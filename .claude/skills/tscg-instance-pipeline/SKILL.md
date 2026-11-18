@@ -7,11 +7,19 @@ description: >
   or proposes a system/process to analyze through the TSCG lens (ASFID/REVOI dimensions,
   M2 GenericConcepts, M1 extensions). Also applicable when the user asks "what do you
   think?" about a known system, or requests an HTML/Electron simulation of a TSCG system.
-  Do NOT use for Case Studies or Real World Systems (too complex) — this pipeline is
-  reserved for Instances.
-version: 2.2.2
+  Also covers Case Studies (m3:CaseStudy — a "maquette de modèle" of a documented,
+  anecdotal event with stereotype value for a transformation, e.g. a short squeeze or
+  a company's conversion). Do NOT use for Real World Systems (deployed systems with
+  stakeholders — a future, unpopulated category).
+version: 2.3.0
 ---
 
+<!-- v2.3.0 (2026-11-19) — Case Studies admitted. The former exclusion "Case Studies or
+     Real World Systems (too complex)" was a vestige: M3 defines m3:CaseStudy as LESS
+     rigorous than a Poclet, not more complex, and no "other pipeline" ever existed.
+     New verdict 🟣 Case Study in Step 1 with its own criteria; Poclet requirements
+     (minimal + complete) relaxed for it in 3.3; compartment instances/case-studies/
+     (accepted by M0 SHACL gate v1.10). Real World Systems remain excluded. -->
 <!-- v2.2.2 (2026-11-03) — Reference documentation no longer points at
      docs/reboot-kit/M2_FormulasReference_v15.10.0.md (tensor-era table) or SmartPrompts/:
      M2/M1 on HEAD, the ReferenceCorpus and OntologyModeling_Guidelines instead. -->
@@ -100,7 +108,8 @@ Base: `https://raw.githubusercontent.com/Echopraxium/tscg/main/`
 
 **Other existing instances (for comparison):** list them from HEAD
 (`instances/poclets/`, `instances/systemic-frameworks/`,
-`instances/symbolic-system-grammars/`, `instances/tscg-tools/`).
+`instances/symbolic-system-grammars/`, `instances/tscg-tools/`,
+`instances/case-studies/` — the latter may still be empty).
 
 **Reference documentation (read on HEAD, never from a copy):**
 - `ontology/M2_GenericConcepts.jsonld` and `ontology/M1_CoreConcepts.jsonld` — the
@@ -150,11 +159,34 @@ Produce a **dual evaluation**:
 | Verdict | Criterion | Next Step |
 |---------|-----------|-----------|
 | 🟡 **Too trivial** | Too few active dimensions, no dynamics, no feedback | ⏸ Stop with explanation |
-| 🟢 **Valid instance** | Appropriate complexity, modelable in minimal complete JSON-LD | → Continue to Step 2 |
-| 🔵 **Too complex** | LLM, Microprocessor, Mitochondria… → requires different pipeline | ⏸ Stop with orientation |
+| 🟢 **Valid instance** | Appropriate complexity, modelable in minimal complete JSON-LD | → Continue to Step 2 (`m3:Poclet`, or the matching framework/grammar/tool type) |
+| 🟣 **Case Study** | A documented, anecdotal event whose value is to stereotype a transformation (criteria below) | → Continue to Step 2 with `m3:CaseStudy` |
+| 🔵 **Too complex** | LLM, Microprocessor, Mitochondria… a deployed system with stakeholders is a Real World System (not handled) | ⏸ Stop with orientation (reduced scope?) |
 
 > If the system is "borderline", propose a reduced scope to make it
 > a valid instance (e.g., "simple chemical synapse" instead of "the brain").
+
+**Case Study criteria (all required).** A Case Study is not a system but an *event
+seen as a stereotype*; the deliverable is still a "maquette de modèle", not a
+historical account. Examples: the GameStop short squeeze; Nintendo's conversions
+(playing cards → toys → video games); the Wells Fargo sales-quota scandal.
+1. **Bounded and documented** — a dated episode backed by public, citable sources
+   (court/regulatory documents, reputable press). No source, no Case Study.
+2. **Stereotype value** — the anecdote illustrates a recognizable, named pattern
+   that outlives it (Goodhart's law, a pivot, a squeeze…). Name the pattern, and
+   credit it when it is already named elsewhere (no novelty claim).
+3. **A transformation** — there is a trajectory: identify its phases (before →
+   triggers → turning point → after). No trajectory, no Case Study (it is a Poclet
+   or nothing).
+4. **Role level, not persons** — components are roles (management, agents,
+   regulator…), never named individuals; contested responsibilities stay out.
+5. **Scope discipline** — one pattern per Case Study. A second mechanism spotted
+   in the same event becomes a separate candidate, not an extra layer.
+
+Relaxed versus a Poclet: minimality and ASFID completeness are **not required**,
+but what is missing or over-specified must be stated explicitly (it feeds the
+"Reality Check" of the maquette). A Case Study may later yield a Poclet or a
+TransDisclet that captures its mechanism alone.
 
 ⏸ **Sync point if verdict ≠ Valid instance** — wait for Michel's decision.
 
@@ -288,7 +320,8 @@ QRCodeToPocketCity, otherwise clean, has `m3:eagle_eye`, `m3:sphinx_eye`,
    { "@id": "M2_GenericConcepts.jsonld" }, { "@id": "M1_CoreConcepts.jsonld" },
    { "@id": "M0_Common.jsonld" }, { "@id": "M1_extensions/<domain>/M1_<Domain>.jsonld" }]`
    — never plain strings (a string is a literal: nothing is imported).
-3. `m3:ontologyType`, `m1:domain`, and the `m0:` scores / means / epistemic gap as
+3. `m3:ontologyType` (`m3:Poclet`, `m3:CaseStudy`, … — the values accepted by the
+   M0 SHACL gate's `sh:in` at HEAD), `m1:domain`, and the `m0:` scores / means / epistemic gap as
    defined in `M0_Common` at HEAD.
 4. Instance sections, each a **local term** with **prefixed sub-fields**:
    `m0.<instanceId>:completeness`, `…:minimality`, `…:pedagogy`, `…:observer`,
@@ -296,6 +329,10 @@ QRCodeToPocketCity, otherwise clean, has `m3:eagle_eye`, `m3:sphinx_eye`,
    `…:territorySpace` (ASFID / Eagle Eye), `…:mapSpace` (REVOI / Sphinx Eye),
    `…:epistemicGap` (ΔΘ, delta vector, norm, interpretation), `…:revoi`,
    `…:GenericConceptsMobilized`, `…:validation`.
+   For a **Case Study**, `…:completeness` / `…:minimality` *describe* what is missing
+   or over-specified instead of claiming either, and two more sections are expected:
+   `…:trajectory` (the phases of the transformation) and `…:sources` (the public
+   sources, as IRIs where possible).
    Inside them, reuse a standard term when one fits (`rdfs:label` for a name,
    `dcterms:description` for a description, `skos:note`, `skos:example`,
    `schema:unitText` for a unit text…), otherwise a `m0.<instanceId>:` term.
@@ -319,10 +356,11 @@ After JSON-LD validation, generate `M0_[InstanceName]_README.md` with:
 ### REVOI State (Map / Sphinx Eye)
 ### Epistemic Gap
 ## Components
+## Trajectory (Case Study only — phases of the transformation)
 ## GenericConcepts Mobilized
 ## Key Insights
 ## Transdisciplinary Analogies (if relevant)
-## References
+## References (mandatory and sourced for a Case Study)
 ```
 
 #### 3.5 — Validation — MANDATORY, all must pass
@@ -473,7 +511,8 @@ instances/[type]/[InstanceName]/
 
 `[InstanceName]` is in PascalCase (e.g., `FireTriangle`, `ColorSynthesis`).
 `[type]`: list the categories under `instances/` at HEAD (e.g. `poclets`,
-`symbolic-system-grammars`, `systemic-frameworks`, `tscg-tools`).
+`symbolic-system-grammars`, `systemic-frameworks`, `tscg-tools`, `case-studies`).
+The compartment ↔ type mapping is `INSTANCE_DIRS` in `ontology/toolchain/tscg_paths.py`.
 
 ---
 
@@ -482,8 +521,8 @@ instances/[type]/[InstanceName]/
 ```
 PROPOSITION
   └─ Diagnostic (TSCG lens + experience perspective)
-  └─ Classification: Trivial⏸ | Valid instance✅ | Too complex⏸
-       ↓ (if Valid instance)
+  └─ Classification: Trivial⏸ | Valid instance✅ | Case Study✅ | Too complex⏸
+       ↓ (if Valid instance or Case Study)
 ANALYSIS → analysis.md
   └─ Alignment✅ | Gap⏸ | Refutation⏸
        ↓ (if Alignment)
