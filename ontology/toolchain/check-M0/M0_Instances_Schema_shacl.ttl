@@ -1,5 +1,6 @@
 # TSCG Instances - Complete Grammar SHACL Schema v1.6
 # 2026-11-15 (v1.9): the scoring family is retired (score shapes removed).
+# 2026-11-19 (v1.10): m3:CaseStudy accepted as an M0 instance type.
 # Author: Echopraxium with the collaboration of Claude AI
 # Date: 2026-06-28
 # Status: ACTIVE
@@ -7,6 +8,12 @@
 # ============================================
 # CHANGELOG
 # ============================================
+# v1.10 (2026-11-19): m3:CaseStudy ACCEPTED in m3:ontologyType (sh:in).
+#   The type was declared in M3_GrammarFoundation (TscgOntologyTypeScheme) but this gate
+#   rejected it — a vestige of the time when only Poclets and frameworks were populated.
+#   A Case Study is a "maquette de modèle" of a documented, anecdotal event with stereotype
+#   value for a transformation (e.g. GameStop short squeeze, Nintendo's conversions).
+#   Compartment: instances/case-studies/ (tscg_paths.INSTANCE_DIRS, optional).
 # v1.9 (2026-11-15): SCORING FAMILY RETIRED (epistemological reason: a model is not
 #   legitimate to evaluate itself — CH4 LayerCake_Models_The_Kit.md §6).
 #   - REMOVED: the 20 property shapes m0:scoreA … m0:focalClass of m0:TscgInstanceShape,
@@ -120,12 +127,13 @@
 # ============================================
 
 # ============================================
-# TSCG INSTANCE TYPES (v1.3 — 4 validated types)
+# TSCG INSTANCE TYPES (v1.10 — 5 validated types)
 # ============================================
 # m3:Poclet              — primary M0 instance type (26 instances)
 # m3:SystemicFramework   — external methodology (Vsm, Triz, Bmc)
 # m3:SymbolicSystemGrammar — formal symbolic grammar (IChing)
 # m3:TscgTool            — reflexive TSCG tooling instances
+# m3:CaseStudy           — maquette of a documented anecdotal event, stereotype of a transformation
 # ============================================
 
 # ============================================
@@ -149,10 +157,10 @@ m0:TscgInstanceShape
   sh:property [
     sh:path m3:ontologyType ;
     sh:nodeKind sh:IRI ;
-    sh:in ( m3:Poclet m3:SystemicFramework m3:SymbolicSystemGrammar m3:TscgTool ) ;
+    sh:in ( m3:Poclet m3:SystemicFramework m3:SymbolicSystemGrammar m3:TscgTool m3:CaseStudy ) ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
-    sh:message "CRITICAL: m3:ontologyType MUST be one of: m3:Poclet, m3:SystemicFramework, m3:SymbolicSystemGrammar, m3:TscgTool. NEVER use m3:ontologyCategory or m2:ontologyCategory."
+    sh:message "CRITICAL: m3:ontologyType MUST be one of: m3:Poclet, m3:SystemicFramework, m3:SymbolicSystemGrammar, m3:TscgTool, m3:CaseStudy. NEVER use m3:ontologyCategory or m2:ontologyCategory."
   ] ;
 
   sh:property [

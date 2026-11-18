@@ -117,6 +117,7 @@ INSTANCE_DIRS = {
     "symbolic_grammar":   (INSTANCES_ROOT / "symbolic-system-grammars",  "m3:SymbolicSystemGrammar"),
     "tscg_tool":          (INSTANCES_ROOT / "tscg-tools",                "m3:TscgTool"),
     "transdisclet":       (INSTANCES_ROOT / "transdisclet",              "m3:TransDisclet"),
+    "case_study":         (INSTANCES_ROOT / "case-studies",              "m3:CaseStudy"),
 }
 
 # ---------------------------------------------------------------------------
@@ -135,7 +136,7 @@ INSTANCE_DIRS = {
 # is exactly how the 479 violations stayed invisible for six months.
 # ---------------------------------------------------------------------------
 REQUIRED_COMPARTMENTS = {"poclet", "systemic_framework", "symbolic_grammar", "tscg_tool"}
-OPTIONAL_COMPARTMENTS = {"transdisclet"}   # planned; empty is legitimate
+OPTIONAL_COMPARTMENTS = {"transdisclet", "case_study"}   # planned; empty is legitimate
 
 
 def verify_layout(warn=print) -> dict:
