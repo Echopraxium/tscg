@@ -11,9 +11,14 @@ description: >
   anecdotal event with stereotype value for a transformation, e.g. a short squeeze or
   a company's conversion). Do NOT use for Real World Systems (deployed systems with
   stakeholders — a future, unpopulated category).
-version: 2.3.0
+version: 2.4.0
 ---
 
+<!-- v2.4.0 (2026-11-19) — Scoring family retired from the pipeline, in line with
+     M0_Common (terms owl:deprecated 2026-11-15) and M0 SHACL v1.9: no m0: score, mean,
+     epistemic gap or focal score is produced any more (check_m0 C16 fails on any use).
+     README "Epistemic Gap" section replaced by "Validation — outside the model";
+     simulation sidebar no longer shows scores. -->
 <!-- v2.3.0 (2026-11-19) — Case Studies admitted. The former exclusion "Case Studies or
      Real World Systems (too complex)" was a vestige: M3 defines m3:CaseStudy as LESS
      rigorous than a Poclet, not more complex, and no "other pipeline" ever existed.
@@ -95,7 +100,8 @@ Base: `https://raw.githubusercontent.com/Echopraxium/tscg/main/`
 - `ontology/M2_GenericConcepts.jsonld` — GenericConcepts (count them at HEAD)
 - `ontology/M1_CoreConcepts.jsonld` — core concepts
 - `ontology/M1_extensions/chemistry/M1_Chemistry.jsonld` — domain extension example
-- `ontology/M0_Common.jsonld` — shared M0 vocabulary (`m0:` scores, gap, …)
+- `ontology/M0_Common.jsonld` — shared M0 vocabulary (federating namespace and generic properties;
+  its score / mean / gap terms are deprecated — never use them)
 
 **Reference instances (2026-10-01 — re-measure with the 3.5 bare-key check):**
 - **Structure reference** (sections, README, simulation):
@@ -321,13 +327,16 @@ QRCodeToPocketCity, otherwise clean, has `m3:eagle_eye`, `m3:sphinx_eye`,
    { "@id": "M0_Common.jsonld" }, { "@id": "M1_extensions/<domain>/M1_<Domain>.jsonld" }]`
    — never plain strings (a string is a literal: nothing is imported).
 3. `m3:ontologyType` (`m3:Poclet`, `m3:CaseStudy`, … — the values accepted by the
-   M0 SHACL gate's `sh:in` at HEAD), `m1:domain`, and the `m0:` scores / means / epistemic gap as
-   defined in `M0_Common` at HEAD.
+   M0 SHACL gate's `sh:in` at HEAD) and `m1:domain`.
+   **No scores.** No `m0:` score, mean, epistemic gap or focal score: they are
+   deprecated in `M0_Common` (2026-11-15 — a model is not legitimate to evaluate
+   itself) and any use fails check_m0 C16. Evaluation belongs to the observers of
+   the maquette, outside the model.
 4. Instance sections, each a **local term** with **prefixed sub-fields**:
    `m0.<instanceId>:completeness`, `…:minimality`, `…:pedagogy`, `…:observer`,
    `…:components` (with each component's ASFID contribution), `…:process`,
    `…:territorySpace` (ASFID / Eagle Eye), `…:mapSpace` (REVOI / Sphinx Eye),
-   `…:epistemicGap` (ΔΘ, delta vector, norm, interpretation), `…:revoi`,
+   `…:revoi` (a qualitative reading, never a score),
    `…:GenericConceptsMobilized`, `…:validation`.
    For a **Case Study**, `…:completeness` / `…:minimality` *describe* what is missing
    or over-specified instead of claiming either, and two more sections are expected:
@@ -337,7 +346,7 @@ QRCodeToPocketCity, otherwise clean, has `m3:eagle_eye`, `m3:sphinx_eye`,
    `dcterms:description` for a description, `skos:note`, `skos:example`,
    `schema:unitText` for a unit text…), otherwise a `m0.<instanceId>:` term.
    ASFID / REVOI letters (`A`, `S`, `F`, `It`, `D`, `R`, `E`, `V`, `O`, `Im`) used as
-   **keys** are bare keys too: use the `m0:` score terms or a prefixed term.
+   **keys** are bare keys too: use a prefixed term.
 
 > ⏸ **"Duo analysis" mode** if any blocking occurs at any sub-step
 > (concept not found, tension between dimensions, namespace doubt, a field with no
@@ -354,14 +363,18 @@ After JSON-LD validation, generate `M0_[InstanceName]_README.md` with:
 ## TSCG Analysis
 ### ASFID State (Territory / Eagle Eye)
 ### REVOI State (Map / Sphinx Eye)
-### Epistemic Gap
 ## Components
 ## Trajectory (Case Study only — phases of the transformation)
 ## GenericConcepts Mobilized
 ## Key Insights
 ## Transdisciplinary Analogies (if relevant)
+## Validation — by the observers, outside the model (no score)
 ## References (mandatory and sourced for a Case Study)
 ```
+
+The Validation section records what human observers say, not a figure. For guidance
+(a draft for reflection, not a procedure), see
+`ontology/docs/_02_EpistemicReview/MockupValidation_Heuristics_Draft.md` on HEAD.
 
 #### 3.5 — Validation — MANDATORY, all must pass
 
@@ -482,7 +495,7 @@ The FireTriangle HTML is the **canonical template**. Conform to it for:
 
 **First draft**: generate a functional simulation covering:
 - p5.js canvas animation representing system dynamics
-- Sidebar with ASFID/REVOI scores (colored progress bars)
+- Sidebar with the ASFID/REVOI reading of the components (qualitative — no scores, no progress bars)
 - List of mobilized GenericConcepts
 - README tab with instance description
 
