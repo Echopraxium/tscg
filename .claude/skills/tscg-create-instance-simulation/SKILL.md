@@ -2,14 +2,14 @@
 name: tscg-create-instance-simulation
 description: >
   Create interactive 3D simulations for TSCG instances (Poclets, Systemic Frameworks,
-  Symbolic System Grammars, etc.) using BabylonJS with modular architecture. This skill
+  Symbolic System Grammars, Case Studies, etc.) using BabylonJS with modular architecture. This skill
   generates browser-based 3D simulations following standardized UI layout with ESLint-validated
   code. Works in 4 sequential steps: Inputs & Layout → Visualization Conceptualization →
   Prototype Creation & Iteration → Manual Testing & Finalization. Use when user wants to
   create a 3D simulation, mentions "visualization", "BabylonJS", "interactive simulation",
   or asks to visualize a TSCG instance. Prerequisites: Instance must be modeled using
   tscg-instance-pipeline skill first (M0_*.jsonld and M0_*_README.md required).
-  Do NOT use for Case Studies or systems not yet modeled in TSCG.
+  Do NOT use for systems not yet modeled in TSCG.
 ---
 
 # create_instance_simulation
@@ -75,7 +75,8 @@ This skill operates in **4 sequential steps**. Each step must be completed and v
    - Used in paths: `instances/poclets/NuclearReactorsTypology/static/`
 
 3. **M0_*.jsonld** (file): Instance ontology created by `tscg-instance-pipeline`
-   - Contains: scores, M2/M1 concepts, m1:simulationTitle, structure
+   - Contains: M2/M1 concepts, m1:simulationTitle, structure (no scores: the scoring
+     family is deprecated in M0_Common since 2026-11-15)
 
 4. **M0_*_README.md** (file): Instance documentation
    - Contains: descriptions, context, educational content
@@ -89,7 +90,7 @@ All simulations follow this standard layout (defined in UX Controls catalog):
 │ [🏠 Home] [TSCG]  Instance Title                           │ ← Header (40px)
 ├───────────────────────────────────┬──┬─────────────────────┤
 │                                   │ S│ Tab: Description    │
-│                                   │ P│      Scores         │
+│                                   │ P│      ASFID/REVOI    │
 │   BabylonJS 3D Canvas            │ L│      M2 Concepts    │
 │   (Central view)                 │ I│      User's Guide   │
 │                                   │ T│                     │
@@ -107,7 +108,8 @@ All simulations follow this standard layout (defined in UX Controls catalog):
 - **Splitter**: 5px vertical draggable bar (DragToAdjust pattern)
 - **Sidebar**: 4 tabs with content from M0_*.jsonld (TabPanel pattern)
   - Description (from README + domain-specific content)
-  - Scores (ASFID + REVOI with epistemic gap δ₁ badge)
+  - ASFID/REVOI (qualitative reading of the components — no scores, no δ₁ badge,
+    no progress bars; for a Case Study, add the phases of its trajectory)
   - M2 Concepts (GenericConcepts mobilized, organized by family)
   - User's Guide (interaction instructions)
 - **Bottom bar**: Reset button (mandatory) + optional controls
@@ -163,7 +165,9 @@ instances/{type-plural}/{instanceName}/static/
 
 **Extract Data**:
 - `m1:simulationTitle` (or `m1core:simulationTitle` - see error detection below)
-- Epistemic gap: `δ₁`, `ASFID_mean`, `REVOI_mean`, `spectralClass`
+- No scores to extract: `δ₁`, `ASFID_mean`, `REVOI_mean`, `spectralClass` are deprecated
+  in M0_Common (a model is not legitimate to evaluate itself). If an older M0 still
+  carries them, ignore them — never display them.
 - M2 GenericConcepts used
 - M1 Core concepts used
 - Domain-specific content (e.g., element families, reactor types)
@@ -268,16 +272,10 @@ Two scenarios:
   "@id": "m0:InstanceName_Simulation",
   "@type": "m3:InstanceSimulation",
   "m3:instanceName": "InstanceName",
-  "m3:ontologyType": "Poclet",
+  "m3:ontologyType": { "@id": "m3:Poclet" },
   "m1:simulationTitle": "Full Display Title",
   "m3:visualizationPattern": "LogarithmicSpiral",
   "m3:uxControlsUsed": ["CombolistWithClear", "LegendList", "DualCanvasLayout", "NumericStepper"],
-  "m3:epistemicGap": {
-    "δ₁": 0.08,
-    "ASFID_mean": 0.81,
-    "REVOI_mean": 0.89,
-    "spectralClass": "OnCriticalLine"
-  },
   "m3:babylonJSTechniques": [
     "ParametricCurve for spiral path",
     "InstancedMesh for 118 elements",
@@ -315,7 +313,7 @@ This file contains copy-paste ready code examples for all standard UX patterns. 
    - Standard header (Home button, TSCG badge, title, chips)
    - Main layout grid (left panel, canvas, splitter, sidebar)
    - Bottom bar (Reset button + optional controls)
-   - Tab structure (Description, Scores, Concepts, User's Guide)
+   - Tab structure (Description, ASFID/REVOI, Concepts, User's Guide)
    - Link to CSS: `<link rel="stylesheet" href="src/{instanceName}.css">`
    - Link to JS: `<script src="src/{instanceName}.js"></script>`
    - Link to BabylonJS: `<script src="https://cdn.babylonjs.com/babylon.js"></script>`
