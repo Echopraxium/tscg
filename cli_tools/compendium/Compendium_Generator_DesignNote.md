@@ -152,7 +152,7 @@ Tab order (2026-10-22): **Project management** is the 2nd tab, right after "Unde
 ## 11. Semweb vocabularies tab (added 2026-11-16, WS-15 SF-7)
 
 A rubric **"Semweb vocabularies: overview"**, visible to **KitArchitect** only (just
-before LayerCake Health), embeds the *Semantic Web Starter Atlas*: twelve starter
+before LayerCake Health), embeds the *SemWeb Vocabularies mini Atlas*: twelve starter
 vocabularies (RDF, RDFS, OWL, XSD, SHACL, SKOS, DCTerms, PROV-O, DCAT, ADMS, FOAF,
 schema.org), the domain each covers and how they build on, reuse or overlap each other.
 It serves the "reuse before inventing" rule: check an existing vocabulary before
