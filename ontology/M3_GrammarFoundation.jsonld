@@ -16,9 +16,9 @@
     {
       "@id": "m3:grammar_foundation:GrammarFoundation",
       "@type": "owl:Ontology",
-      "owl:versionInfo": "2.22.0",
+      "owl:versionInfo": "2.23.0",
       "dcterms:created": "2026-05-12",
-      "dcterms:modified": "2026-11-18",
+      "dcterms:modified": "2026-11-22",
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:title": "TSCG M3 Grammar Foundation",
@@ -55,6 +55,11 @@
       },
       "m3:changelog": [
         {
+          "owl:versionInfo": "2.23.0",
+          "dcterms:date": "2026-11-22",
+          "adms:versionNotes": "Preprint v7 lot A (text only, Appendix G #6): TypeSystem definition says 16 primitive types (was 10, against its own cardinality 16); T0 notation_convention replaced by the SC-2 rule (S and I subscripted in every monoidal formula) and the 'scoring terminology' clause dropped; T1 examples read from M2 at HEAD (Process = D × F, Coherence and Entropy with St/It and poles); T2 notation and description state that combos are Fm2/Fm1m2 signatures of named concepts, defined in M1 (the text said Fm2 was 'removed'); Fm2 comment loses the scoring vestige 'functor reserved for F_x : System → Score'; operators example uses existing concepts (Context replaces the non-existent ModelQuality)."
+        },
+        {
           "owl:versionInfo": "2.22.0",
           "dcterms:date": "2026-11-18",
           "adms:versionNotes": "WS-15 SF-3 batches B-C (Michel, 2026-11-18, decision record position 17: Q2-7, D17, D20): m3:grammar_foundation:intersubjectiveBenchmark DELETED (nothing left to calibrate). defeasibilityStatus generalised: every TSCG model is provisional and refutable (revision triggers: refuted_by_an_observer, model_superseded, domain_expansion, corpus_maturation). MonoidalType_base: role (2) is now 'at M0, a qualitative reading grid of the instance, with no numeric value'. Header: 'the intersubjective benchmark properties' -> 'the defeasibility status property'."
@@ -83,11 +88,6 @@
           "owl:versionInfo": "2.17.0",
           "dcterms:date": "2026-11-08",
           "adms:versionNotes": "dcterms:requires declared in the apex (ExternalVocabularyPolicy: external terms are declared once here), for its first use: m2:Adaptation dcterms:requires m2:FeedbackLoop (M2 16.37.0, Michel 2026-11-08)."
-        },
-        {
-          "owl:versionInfo": "2.16.0",
-          "dcterms:date": "2026-10-12",
-          "adms:versionNotes": "SC-5 Domain fusion (Michel, 2026-10-12): the Fm1m2 description reads 'Domain + GenericConcept composition' (KnowledgeField is obsolete)."
         }
       ],
       "three_alphabets": {
@@ -233,7 +233,7 @@
       },
       "m3:grammar_foundation:precedence": "× > + > |  (highest to lowest binding strength)",
       "m3:grammar_foundation:associativity": "All three are associative and commutative",
-      "skos:example": "D × It × F = Process  |  R + O = ModelQuality  |  A × S × It | R + O = Coherence"
+      "skos:example": "D × F = Process  |  O + R + Im + E = Context  |  A × St × It | R + O | _^ = Coherence"
     },
     {
       "@id": "m3:grammar_foundation:dualityOperator",
@@ -261,7 +261,7 @@
       "@type": "owl:NamedIndividual",
       "rdfs:label": "TSCG Type System",
       "rdfs:comment": "Complete type hierarchy of the TSCG Structural Grammar across all layers.",
-      "skos:definition": "Four-level type hierarchy derived from 10 primitive types via 3 operators.",
+      "skos:definition": "Four-level type hierarchy derived from the 16 primitive types of 𝕋₀ via the 3 grammar operators (×, +, |).",
       "m3:grammar_foundation:levels": {
         "T0": {
           "rdfs:label": "Primitive Types",
@@ -280,7 +280,7 @@
             "map": "{R, E, V, O, Im} — 𝕋₀(+) Gm  (5 primitives — REVOI)",
             "stereopsis": "𝕋₀(|) Gs — 6 primitives: T (Temporality), _^ (PositivePole), _$ (NegativePole), K (Knowledge), Ss (Symbol/Stereopsic), L (Localizability)  [TKSL + poles]"
           },
-          "notation_convention": "In hybrid formulas (containing |), Territory and Map types carry their monoid index: It (Information/Territory), St (Structure/Territory), O (Observability/Map). Pure intra-monoid formulas (A×S×F) and ASFID/REVOI scoring terminology are unaffected."
+          "notation_convention": "SC-2 rule (supersedes the former hybrid-only convention): S and I are monoid-subscripted in EVERY monoidal formula — St (Structure/Gt) vs Ss (Symbol/Gs), It (Information/Gt) vs Im (Interoperability/Gm); A, F and D stay bare. Authority: m3:notation_disambiguation in M3_OdinsWisdom.jsonld."
         },
         "T1": {
           "rdfs:label": "Derived Types (Named Product Types)",
@@ -288,17 +288,17 @@
           "layer": "M2",
           "role": "M2 GenericConcepts — named structural formulas",
           "skos:example": [
-            "Process    = D × I × F",
-            "Coherence  = A × S × It | R + O",
-            "Entropy    = D × F | _$"
+            "Process    = D × F",
+            "Coherence  = A × St × It | R + O | _^",
+            "Entropy    = F × It × D | _$"
           ]
         },
         "T2": {
           "rdfs:label": "Compound Types (Emergent Combos)",
-          "notation": "𝕋₂ = compositions of 𝕋₁ expressions via ×, +, |",
+          "notation": "𝕋₂ = { Fm2(c₁, …, cₙ)  |  n ≥ 2,  cᵢ named concepts of 𝕋₁ ∪ 𝕋₂ }",
           "layer": "M1",
           "role": "M1 GenericConceptCombos — emergent compound concepts",
-          "dcterms:description": "Higher-order types — complex compositions of 𝕋₁. Emergence operators (Fm2) were defined here but removed (no corpus usage). Composition of GenericConcepts is now expressed via the Fm2 and Fm1m2 FUNCTIONS (not morphisms — emergence is non-compositional)."
+          "dcterms:description": "Higher-order types — GenericConceptCombos, produced by the Fm2 and Fm1m2 FUNCTIONS (not morphisms — emergence is non-compositional) from at least two NAMED concepts. A combo has no monoidal expansion: its formula is the function signature (see m3:grammar_foundation:Fm2). Combos are defined in M1 (M1_CoreConcepts.jsonld)."
         },
         "M0": {
           "rdfs:label": "Terms (Proof Terms)",
@@ -719,7 +719,7 @@
       "@id": "m3:grammar_foundation:Fm2",
       "@type": "owl:DatatypeProperty",
       "rdfs:label": "Fm2 — GenericConcept Combination (function)",
-      "rdfs:comment": "Producing FUNCTION for GenericConceptCombos. Fm2 : GenericConcept²⁺ → GenericConceptCombo. Fm2 is NOT a morphism and NOT a functor: its essence is combination with EMERGENCE, which is non-compositional, while a morphism/functor must preserve composition. (The word 'functor' stays reserved for M0 dimension evaluation F_x : System → Score.) Consequently a combo has NO monoidal expansion: its formula IS this signature. Arguments are ≥2 NAMED CONCEPTS declared in M2_GenericConcepts.jsonld or M1_CoreConcepts.jsonld — never primitive types, never a monoidal expression, juxtaposed by comma and never joined by a grammar operator (×, +, |). An argument may be followed by a block in braces, attached to that argument: { properties: [name: value, final: true|false], constraints: [expr, …] } — properties bind an m2:hasAttribute of the argument to one of its possibleValues (final: true = fixed, absent = false = a default value), constraints relate dimensions of the arguments (Fm2(Amplification, Regulation { constraints: [range(Amplification.F) << range(F)] })). Nothing follows the closing parenthesis. Grammar: ontology/toolchain/grammars/Fm2_notation.ebnf (Michel, 2026-11-08; resolves D11). Supersedes the retired ⊗⇒ notation.",
+      "rdfs:comment": "Producing FUNCTION for GenericConceptCombos. Fm2 : GenericConcept²⁺ → GenericConceptCombo. Fm2 is NOT a morphism and NOT a functor: its essence is combination with EMERGENCE, which is non-compositional, while a morphism/functor must preserve composition. Consequently a combo has NO monoidal expansion: its formula IS this signature. Arguments are ≥2 NAMED CONCEPTS declared in M2_GenericConcepts.jsonld or M1_CoreConcepts.jsonld — never primitive types, never a monoidal expression, juxtaposed by comma and never joined by a grammar operator (×, +, |). An argument may be followed by a block in braces, attached to that argument: { properties: [name: value, final: true|false], constraints: [expr, …] } — properties bind an m2:hasAttribute of the argument to one of its possibleValues (final: true = fixed, absent = false = a default value), constraints relate dimensions of the arguments (Fm2(Amplification, Regulation { constraints: [range(Amplification.F) << range(F)] })). Nothing follows the closing parenthesis. Grammar: ontology/toolchain/grammars/Fm2_notation.ebnf (Michel, 2026-11-08; resolves D11). Supersedes the retired ⊗⇒ notation.",
       "skos:example": "Fm2(Memory, Entropy) = Inertia  |  Fm2(Incoherence, Invariant) = TopologicalDefect  |  Fm2(Process, Step, Trajectory) = PipelineProcess",
       "m3:grammar_foundation:signature": "Fm2 : GenericConcept²⁺ → GenericConceptCombo",
       "m3:grammar_foundation:operatesAt": "𝕋₁ (GenericConcept level — not 𝕋₀ primitive level)",

@@ -45,7 +45,7 @@ snapshots IS the progress record). Generate snapshots on a commit that is on `ma
 
 **Reading it.** The Layer Cake seen from above: M3 at the centre (abstract), M0 on
 the periphery (concrete). One hexagonal cell per node; one meta-hexagon per cluster
-of nodes (M3: the three Eyes on three axes — Eagle/Gt, Sphinx/Gm, Bicephalous/Gs —
+of nodes (M3: the three Eyes on three axes — Eagle/Gt, Sphinx/Gm, Odin's Wisdom/Gs —
 with Genesis between them and the apex Grammar Foundation at the heart; M2: one per
 family + meta-schema + properties; M1: one per domain; M0: one cell per instance).
 Holes are normal.

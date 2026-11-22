@@ -5,7 +5,7 @@
 **Location**: `docs/CoreHypotheses/README.md`
 
 The documents in this folder are not independent: several use notions that
-another one introduces (the Map–Territory distinction, δ₁, ASFID / REVOI, the
+another one introduces (the Map–Territory distinction, ASFID / REVOI, the
 Layer Cake, Ontological Overfitting…). The order below is a **suggestion** — a
 path in which each document only assumes what came before it. Every document
 remains readable on its own; forward references are signposted.
@@ -27,7 +27,7 @@ not established results.
 
 | # | Document | Introduces | Assumes |
 |---|---|---|---|
-| 3 | `TerritoryMap_Dichotomy.md` (CH1) | Map vs Territory; ASFID / REVOI / Stereopsis; the epistemic gap δ₁ | 1 |
+| 3 | `TerritoryMap_Dichotomy.md` (CH1) | Map vs Territory; ASFID / REVOI / Stereopsis | 1 |
 | 4 | `SystemicEsperanto.md` (CH2) | M2 generic concepts as a shared, transdisciplinary vocabulary | 1 |
 | 5 | `LegoTechnic_Modularity.md` (CH3) | Composition: building models from reusable pieces | 3, 4 |
 | 6 | `LayerCake_Models_The_Kit.md` (CH4) | M3–M1 describe the kit, not the world; M0 is a scale model | 3, 4, 5 |

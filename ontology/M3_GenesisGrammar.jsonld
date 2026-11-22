@@ -14,9 +14,9 @@
     {
       "@id": "m3:GenesisGrammar",
       "@type": "owl:Ontology",
-      "owl:versionInfo": "4.20.0",
+      "owl:versionInfo": "4.21.0",
       "dcterms:created": "2026-01-21",
-      "dcterms:modified": "2026-11-18",
+      "dcterms:modified": "2026-11-22",
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:title": "TSCG M3 Genesis Grammar — the three perspectives",
@@ -277,6 +277,11 @@
       },
       "m3:changelog": [
         {
+          "owl:versionInfo": "4.21.0",
+          "dcterms:date": "2026-11-22",
+          "adms:versionNotes": "Preprint v7 lot A (text only, Appendix G #6): CouplingStructure definition no longer reads ƒᵢⱼ as a numeric 'coupling strength' (qualitative correspondence, nothing computed); F_structuralFormula examples re-read from M2 at HEAD (St/It subscripts, poles on Entropy and Coherence; Reservoir dropped — not an M2 concept at HEAD; 'metaconcepts' → GenericConcepts)."
+        },
+        {
           "owl:versionInfo": "4.20.0",
           "dcterms:date": "2026-11-18",
           "adms:versionNotes": "WS-15 SF-3 batch C (Michel, 2026-11-18, decision record position 17, D20): the primitive type's role (2) is 'at M0, a qualitative reading grid of the instance, with no numeric value' (comment and definition); integrationGuidelines step5 no longer asks for gaps and scores; the F magnitude note no longer points to F_score. Header: the sentence 'the epistemic gap δ₁ is the source of depth of the Stereopsis' deleted (D14: Gs is an algebra, its naming rationale lives in the narrative docs)."
@@ -305,11 +310,6 @@
           "owl:versionInfo": "4.15.0",
           "dcterms:date": "2026-10-08",
           "adms:versionNotes": "WS-5 DEBT LOT (A), decision Michel 2026-10-08 (Debt Overview §8.0): the declarations of m3:ontologyType, m3:TscgOntologyType, m3:TscgOntologyTypeScheme and its 11 concepts moved up to the apex M3_GrammarFoundation (IRIs unchanged). Kept here, on the same @id: the descriptive blocks of SystemicFramework, SymbolicSystemGrammar, TscgTool, TransDisclet (option c, until their keys are declared). Header texts rewritten (Michel, 2026-10-10, Debt Overview §8.0b): M3 as the most abstract layer of the Layer Cake (OMG/UML numbering); the three perspectives and their three lenses (structural grammar Gt/Gm/Gs, epistemology Territory/Map/Stereopsis, metaphor Eagle Eye/Sphinx Eye/Odin's Wisdom); Φ/Ψ as Synesthesia. Title and label no longer use 'bicephalous' (retired as a metaphor). The former description ('complete orthogonal basis… two complementary perspectives') predated the structural-grammar reform and omitted Gs. Formalism named precisely (Michel, 2026-10-10): the COMMUTATIVE Lambek calculus — Lambek's 1958 calculus is non-commutative; the three TSCG operators ×, +, | are commutative on the types of their monoid, primitive or derived. Precedence unchanged: × (Gt) > + (Gm) > | (Gs). Header: one role, one property — dcterms:description only; the former rdfs:comment repeated it (its δ₁ sentence moved into the description)."
-        },
-        {
-          "owl:versionInfo": "4.14.0",
-          "dcterms:date": "2026-10-06",
-          "adms:versionNotes": "WS-5 DEBT LOT (2a), decision D5(a) (Michel, 2026-10-06): removed the legacy 'changelog' object from the 'metadata' block (option i: dropped, not folded). Its entries (v4.3.0, v4.2.0, v4.1.0) predate the m3:changelog entries kept here and remain in git history; folding them would have exceeded the 7-entry M3 window. The only changelog is m3:changelog on the owl:Ontology node."
         }
       ]
     },
@@ -470,7 +470,7 @@
       "@type": "owl:Class",
       "rdfs:label": "Synesthesia — Territory/Map Coupling (Natural Transformations Φ, Ψ)",
       "rdfs:comment": "Natural transformations Φ and Ψ encoding bidirectional connection between Territory Grammar Gt and Map Grammar Gm.",
-      "skos:definition": "ƒᵢⱼ represents coupling strength between ASFID types i and REVOI types j",
+      "skos:definition": "ƒᵢⱼ denotes the coupling between ASFID type i and REVOI type j — a qualitative correspondence, not a numeric strength (no gap or distance is computed)",
       "m3:mathematicalForm": "Φ : Gt → Gm, Ψ : Gm → Gt (natural transformations)",
       "m3:role": "Encodes Map/Territory bidirectional epistemological connection"
     },
@@ -883,18 +883,17 @@
         "m3:Functor"
       ],
       "rdfs:label": "Structural Composition Functor",
-      "rdfs:comment": "Functor mapping M3 dimensions to M2 metaconcepts via structural composition.",
+      "rdfs:comment": "Functor mapping M3 primitive types to M2 GenericConcepts via structural composition. The examples are read from m2:hasStructuralGrammarFormula in M2_GenericConcepts.jsonld (HEAD is the authority).",
       "m3:functorType": "covariant",
       "m3:functorSourceCategory": "m3:Cat_M3_ASFID",
       "m3:signature": "F_×: Cat_M3 → Cat_M2",
       "m3:examples": [
-        "F_×(S × F) = Link",
-        "F_×(A × S × F) = Reservoir",
-        "F_×(S × I × D × F) = Processor (v3.9.0)",
-        "F_×(F × S × I) = Transducer (v3.9.0)",
-        "F_×(F × I × D) = Entropy (v3.9.0)",
-        "F_×(S × A) = Stase — F-absent ground state (v3.9.0)",
-        "F_×(A × S × I | R + O) = Coherence (v3.9.0)"
+        "F_×(St × It × F) = Link",
+        "F_×(St × It × F × D) = Processor",
+        "F_×(F × St × It) = Transducer",
+        "F_×(F × It × D | _^) = Entropy",
+        "F_×(St × A) = Stase — F-absent ground state",
+        "F_×(A × St × It | R + O | _^) = Coherence"
       ]
     },
     {

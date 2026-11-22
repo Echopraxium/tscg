@@ -80,16 +80,11 @@ M2_GenericConcepts
 
 ## 🎭 Korzybski Principle
 
-**"The map is not the territory"** — formalized as epistemic gap:
-
-```
-δ₁ = ||ASFID_mean − REVOI_mean|| / √2
-
-SpectralClass:
-  Coherent       →  δ₁ ≈ 0   (StereopsisUniversalSet — Convergent Strabismus)
-  OnCriticalLine →  δ₁ ≈ 0.5
-  Incoherent     →  δ₁ ≈ 1   (StereopsisEmptySet — Divergent Strabismus)
-```
+**"The map is not the territory"** — formalized structurally, not numerically:
+the Territory (Gt, ASFID) and the Map (Gm, REVOI) are two grammars coupled by
+Φ (observation) and Ψ (interpretation). Their gap is not measured: no distance,
+score or spectral class is computed (the former δ₁ metric belongs to the retired
+scoring era, WS-15 SF-5).
 
 **Extended Korzybski:** "The map influences how we observe the territory"
 — the Φ/Ψ loop is never a perfect isomorphism.

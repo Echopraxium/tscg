@@ -69,7 +69,7 @@ combine. It asserts nothing about any particular system.
 
 **M2 — generic concepts, built by composition of the M3 types.** Each generic
 concept is assembled from M3 primitives via the monoidal operators
-(`×`, `+`, `|`, and the duality `^op`). Combinations of *several* generic
+(`×`, `+`, `|`, and the poles `_^` / `_$`). Combinations of *several* generic
 concepts are produced by a naming function:
 
 > **Fm2** : `GenericConcept²⁺ → GenericConceptCombo`

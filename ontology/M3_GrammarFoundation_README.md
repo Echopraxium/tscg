@@ -190,12 +190,12 @@ This convention is **backward-compatible** — only hybrid formulas are affected
 
 ## 🌀 Special Elements
 
-| Element | Role | Visual | δ₁ |
-|---|---|---|---|
-| `EmptyTerritory` | Neutral of × | Black (no color) | — |
-| `EmptyMap` | Neutral of + | Empty pentagon | — |
-| `EmptyStereopsis` | Neutral of \| | Black + Empty pentagon | max |
-| `StereopsisUniversalSet` | Perfect alignment | White + Full pentagon | 0 |
+| Element | Role | Visual |
+|---|---|---|
+| `EmptyTerritory` | Neutral of × | Black (no color) |
+| `EmptyMap` | Neutral of + | Empty pentagon |
+| `EmptyStereopsis` | Neutral of \| | Black + Empty pentagon |
+| `StereopsisUniversalSet` | Pseudo-absorbent of \| | White + Full pentagon |
 
 ```
 EmptyStereopsis        =  EmptyTerritory | EmptyMap          (neutral of |)
@@ -204,10 +204,9 @@ StereopsisUniversalSet =  𝕋₀(×) ∪ 𝕋₀(+) ∪ 𝕋₀(|) = 𝕋₀   
 StereopsisUniversalSet | a  =  StereopsisUniversalSet  for all a
 → "empty of meaning" — contains ALL 16 types (Base16), discriminates nothing
 → Borges 1:1 paradox — a DEGENERATE LIMIT, not a semantic ideal
-→ distinct from δ₁ ≈ 0 (SpectralClass Coherent — desirable alignment)
 
-EmptyStereopsis        →  Divergent Strabismus  (δ₁ = max) — neutral
-StereopsisUniversalSet →  Convergent Strabismus (δ₁ = 0)  — pseudo-absorbent
+EmptyStereopsis        →  Divergent Strabismus  — neutral
+StereopsisUniversalSet →  Convergent Strabismus — pseudo-absorbent
 ```
 
 ---

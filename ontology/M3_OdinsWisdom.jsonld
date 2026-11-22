@@ -15,9 +15,9 @@
     {
       "@id": "m3:odins_wisdom.OdinsWisdom",
       "@type": "owl:Ontology",
-      "owl:versionInfo": "1.14.0",
+      "owl:versionInfo": "1.15.0",
       "dcterms:created": "2026-05-18",
-      "dcterms:modified": "2026-11-18",
+      "dcterms:modified": "2026-11-22",
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
       "owl:imports": [
@@ -89,7 +89,7 @@
         "rule": "In hybrid formulas (formulas containing |), Territory and Map types carry their monoid index to prevent ambiguity with new Gs type Ss.",
         "territory_index": "It = Information (Territory), St = Structure (Territory)",
         "map_index": "O = Observability (Map)",
-        "scope": "Only in hybrid formulas. Pure intra-monoid formulas (e.g. A × S × F) and ASFID/REVOI scoring terminology are unaffected.",
+        "scope": "SUPERSEDED by the SC-2 rule (m3:notation_disambiguation, same file): S and I are monoid-subscripted in every monoidal formula, not only in hybrid ones.",
         "m3:rationale": "Ss (Symbol/Gs) could be confused with S (Structure/Territory) in mixed formulas. Indexing eliminates the ambiguity without changing the semantics of pure-monoid formulas."
       },
       "parent_ontology": {
@@ -102,6 +102,11 @@
         "architecture": "TSCG = three perspectives: Gt and Gm, and Gs, the reification of their synergy"
       },
       "m3:changelog": [
+        {
+          "owl:versionInfo": "1.15.0",
+          "dcterms:date": "2026-11-22",
+          "adms:versionNotes": "Preprint v7 lot A (text only, Appendix G #6): the old hybrid-only notation_convention scope is marked SUPERSEDED by SC-2; the clause 'ASFID/REVOI scoring terminology is unaffected' removed from it and from m3:notation_disambiguation (scoring-era residue)."
+        },
         {
           "owl:versionInfo": "1.14.0",
           "dcterms:date": "2026-11-18",
@@ -131,11 +136,6 @@
           "owl:versionInfo": "1.9.0",
           "dcterms:date": "2026-09-30",
           "adms:versionNotes": "WS-1 VOCABULARY CONSOLIDATION, lot 1g (Family A). Bare keys (dropped on JSON-LD expansion) replaced: alternative_names -> skos:altLabel, comment -> dcterms:description (consistent with lot 1b), note -> skos:note, definition -> skos:definition, label -> rdfs:label, title -> dcterms:title, id -> dcterms:identifier, rationale -> m3:rationale (declared in M3_GrammarFoundation, rdfs:subPropertyOf skos:note). In this file: definition 1, rationale 1. Triage: ontology/docs/_01_Worksite/WS-1/WS-1_FamilyA_Triage.md. Side fix: bogus owl:<key> terms minted by this file's @vocab (owl#) removed."
-        },
-        {
-          "owl:versionInfo": "1.8.0",
-          "dcterms:date": "2026-09-30",
-          "adms:versionNotes": "WS-1 VOCABULARY CONSOLIDATION, lot 1f (Family A). Bare key 'name' (declared in no @context, dropped on JSON-LD expansion) replaced by the standard rdfs:label (a human-readable version of the resource's name). Bare 'name' inside legacy 'metadata' blocks left for the vestiges lot. Triage: ontology/docs/_01_Worksite/WS-1/WS-1_FamilyA_Triage.md. 1 occurrence. Side fix: under this file's @vocab (owl#) the bare key had minted the bogus term owl:name; it is now rdfs:label."
         }
       ]
     },
@@ -262,7 +262,7 @@
       "m3:typeIndex": 4,
       "m3:grammar": "Gs",
       "m3:transcendentalQuestion": "Sign?",
-      "m3:notation_disambiguation": "SC-2 RULE (supersedes the former hybrid-only convention). S and I are ALWAYS monoid-subscripted in EVERY monoidal formula, because they are the only letters that collide across the three grammars: St (Structure/Gt) vs Ss (Symbol/Gs), and It (Information/Gt) vs Im (Interoperability/Gm). A, F and D stay bare — no collision. SCOPE: monoidal formulas only (m2:hasStructuralGrammarFormula). Combos carry a function signature (Fm2/Fm1m2) whose arguments are NAMED CONCEPTS, never primitives, so no subscript applies there. WHY THE OLD RULE WAS RETIRED: it made indexation context-dependent (bare in pure-Territory formulas, indexed only in formulas containing |), so the same primitive had two spellings depending on its neighbours — ambiguous to read and impossible to check mechanically. ASFID/REVOI scoring terminology is unaffected.",
+      "m3:notation_disambiguation": "SC-2 RULE (supersedes the former hybrid-only convention). S and I are ALWAYS monoid-subscripted in EVERY monoidal formula, because they are the only letters that collide across the three grammars: St (Structure/Gt) vs Ss (Symbol/Gs), and It (Information/Gt) vs Im (Interoperability/Gm). A, F and D stay bare — no collision. SCOPE: monoidal formulas only (m2:hasStructuralGrammarFormula). Combos carry a function signature (Fm2/Fm1m2) whose arguments are NAMED CONCEPTS, never primitives, so no subscript applies there. WHY THE OLD RULE WAS RETIRED: it made indexation context-dependent (bare in pure-Territory formulas, indexed only in formulas containing |), so the same primitive had two spellings depending on its neighbours — ambiguous to read and impossible to check mechanically.",
       "skos:definition": "Semiotic interface — the sign-relation between signifier (Territory/Gt) and signified (Map/Gm). Ss is the Gs primitive that formalises the Peircean sign: a Territory entity (signifier) stands for a Map meaning (signified) for an interpreter. Not the structure itself (St) nor the representation (R), but the semiotic bridge that links them.",
       "rdfs:comment": "Fifth primitive of 𝕋₀(|). Ss is irreducible — not derivable from St (Territory structure) nor from R (Map representability). It answers 'What is the sign for?' — the semiotic question. Theoretical basis: Peirce (sign = signifier + signified + interpretant), Saussure (signifier/signified), Eco (semiotics of culture).",
       "m3:independence": "Ss cannot be derived from St or R. St (Territory) is physical/structural organisation; R (Map) is representational quality; Ss is neither — it is the semiotic bridge that makes St carry Gm meaning.",
