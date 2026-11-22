@@ -247,3 +247,35 @@ Order of writing: §2 → §3 → §5 → §6 → §4 → §1 → §7 → append
   (generator footer); §2 strabismus, hybrid notation, type system, encoding → new Appendix D "Formal details";
   §2.8 rewritten; §2 opening merged; §4.1 domain list → Appendix A.
   At assembly: re-letter appendices (A, B, C, D, F, G → no E gap) and fix every "Appendix X" reference.
+
+## Ontology lots before publication (2026-11-22, evening) — pushed: A 7801e6c1, B1 dc8ace3c, F d4cba3e6, P 0635ded1
+Michel's decisions (his words where quoted; details in the four commit messages):
+- Lot A (text only): apex 16 primitive types, SC-2 notation rule, scoring vestiges out of M3 comments and READMEs.
+- Lot B1: "combos belong to M1"; Fm2 signature only (no monoidal formula, no comboExpansion); old M2 IRIs
+  deleted, not deprecated; keep the atomic m2:Processor, delete the m1:Processor combo. Inertia and
+  AbsorbingState moved to M1; the M2 duplicate of TopologicalDefect deleted.
+- The pole closes the whole product: "(A × D × F) | _^ et (A × D × F) | _$" — F is not polarized.
+- An M3 rule must not rest on an M2 (or M1) concept: "M3 ne peut dépendre de M2".
+- Lot F: the functor is "un vestige des notations tensorielles" (F_⊗ since v0.0.1, renamed F_× at the
+  ⊗ → × migration) → the whole category-theory apparatus deleted from M3 (and m2:categoryTheory).
+  F amendments rewritten in M3 terms (F = structural flow capacity; activation and magnitude are
+  instance states).
+- Φ = projection (observation), Ψ = grounding (interpretation, "avoir les pieds sur terre"; Harnad 1990
+  symbol grounding); the pair = the Φ/Ψ coupling. Ψ is not the inverse of Φ; distinct from Ss.
+- Lot P: m2:Potentialization removed "jusqu'à nouvel ordre" — redundant with Activation (filter Test 1:
+  Fm2(Activation, Process) has no emergent property); born in the NakamotoConsensus session with the
+  F latent/active modes. Activation replaces it in ButterflyMetamorphosis and NakamotoConsensus.
+Consequences for the paper (to do in the next conversation):
+- §2.5 calls Φ/Ψ "two natural transformations" → projection / grounding (the Φ/Ψ coupling).
+- Appendix D (AD_FormalDetails.md) "morphisms (Φ, Ψ: they preserve structure and compose)" → coupling, not morphisms.
+- §3 "(Inertia and AbsorbingState are being moved …)" → done; no combo left in M2 (re-measure at HEAD).
+- Appendix C: regenerate (gen_appendix_C.py) — the "Combos still in M2" block must disappear.
+- Appendix G #6: Open → Addressed (lots A, B1, F, P); keep the remaining debt below as pointers.
+- §9: add Harnad, S. (1990). The symbol grounding problem. Physica D 42, 335–346 (verify).
+Remaining debt seen on the way (not done):
+- m1:Oscillator: comment in old symbols (S × I, D × I × F), minDomainsRequired 3.
+- M1_CoreConcepts_README: "12 combos" and old formulas in the summary table.
+- docs/CoreHypotheses/ContextSwitching.md: δ₁ still cited (SF-5).
+- Stase, Hierarchy, Invariant share St × A (Resilience A × St): WS-3 collision group; Stase to pass the M2 filter.
+- m3:examples: phantom predicate (G8), now used by M3_OdinsWisdom only.
+- Many "S × I"-style old symbols in vs_* texts of M1/M2 (SC-2 backlog).
