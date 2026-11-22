@@ -22,17 +22,17 @@ The file stated *"Fm2 is a morphism, not a monoidal operator"*, grouped `Fm2`/`F
 
 A **morphism composes**. An **emergence does not**. `Fm2`/`Fm1m2` combine named concepts to produce
 semantics **irreducible to any subset of their arguments** — that is non-compositional, hence
-**non-functorial**, hence **not a morphism**. (The word *functor* stays reserved for M0 dimension
-evaluation `F_x : System -> Score`.)
+**non-functorial**, hence **not a morphism**. (TSCG declares no functor: the category-theory
+apparatus was removed in preprint v7 ontology lot F.)
 
 **The family is now split, not purged** — this matters:
 
 | | | |
 |---|---|---|
-| **Morphisms** | `Φ (Gt -> Gm)`, `Ψ (Gm -> Gt)` | structure-preserving — **they compose** |
+| **Coupling** | `Φ (Gt -> Gm)` projection, `Ψ (Gm -> Gt)` grounding | observation / interpretation |
 | **Functions** | `Fm2`, `Fm1m2` | emergence — **they do not compose** |
 
-`Φ` and `Ψ` are genuine morphisms and are untouched.
+`Φ` and `Ψ` were called morphisms until preprint v7 lot F; they are now the projection (Φ) and the grounding (Ψ).
 
 ### Error 2 — `Fm1m2` was defined as "crossing the M1/M2 boundary" ← **the root error**
 

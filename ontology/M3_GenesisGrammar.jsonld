@@ -14,7 +14,7 @@
     {
       "@id": "m3:GenesisGrammar",
       "@type": "owl:Ontology",
-      "owl:versionInfo": "4.22.0",
+      "owl:versionInfo": "4.23.0",
       "dcterms:created": "2026-01-21",
       "dcterms:modified": "2026-11-22",
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
@@ -38,7 +38,7 @@
         "authors": [
           "Echopraxium with the collaboration of Claude AI"
         ],
-        "description": "Complete orthogonal basis for the TSCG framework, consisting of two complementary perspectives: Eagle Eye (ASFID) for Territory measurement and Sphinx Eye (REVOI) for Map construction. Integrates Category Theory formalization as mathematical foundation (definitions included in this file) for functors, morphisms, and categorical structure of TSCG layers."
+        "description": "Complete orthogonal basis for the TSCG framework, consisting of two complementary perspectives: Eagle Eye (ASFID) for Territory measurement and Sphinx Eye (REVOI) for Map construction."
       },
       "grammar_foundation": {
         "formalism": "Commutative Lambek Calculus / Free Commutative Monoidal Categories",
@@ -49,8 +49,8 @@
           "Gs": "Stereopsis Grammar — primitives {T,_^,_$,K,Ss,L} — TKSsL+poles (6) — Odin's Wisdom — relational — operator | — Base16 extension"
         },
         "connection": {
-          "Phi": "Φ : Gt → Gm  (natural transformation — observation: Territory → Map)",
-          "Psi": "Ψ : Gm → Gt  (natural transformation — interpretation: Map → Territory)",
+          "Phi": "Φ : Gt → Gm  (projection — observation: Territory → Map)",
+          "Psi": "Ψ : Gm → Gt  (grounding — interpretation: Map → Territory)",
           "korzybski": "Φ is never a perfect isomorphism — the map is not the territory"
         },
         "see_also": "M3_GrammarFoundation.jsonld for operators, type system"
@@ -105,47 +105,6 @@
           "see_also": "M3_OdinsWisdom.jsonld"
         }
       },
-      "category_theory_foundation": {
-        "dcterms:description": "Category Theory provides mathematical foundation for TSCG structure",
-        "category_theory": {
-          "@id": "m3:CategoryTheory",
-          "rdfs:seeAlso": "Definitions below in this @graph",
-          "role": "Mathematical foundation",
-          "provides": [
-            "MathematicalCategory class",
-            "CategoryObject class",
-            "Morphism class",
-            "Functor class",
-            "NaturalTransformation class",
-            "Adjunction class",
-            "Properties for categorical annotations"
-          ]
-        },
-        "tscg_as_categories": {
-          "Cat_TSCG": "Category of TSCG layers {M3, M2, M1, M0}",
-          "Cat_M3_ASFID": "Category of Territory Grammar Gt primitives {A, St, F, It, D} — ASFID (5)",
-          "Cat_M3_REVOI": "Category of Map Grammar Gm primitives {R, E, V, O, Im} — REVOI (5)",
-          "Cat_M2": "Category of metaconcepts (defined in M2)",
-          "Cat_Domain": "Category of domains (m1:Domain, defined in M1)",
-          "Cat_M3_Gs": "Category of Stereopsis Grammar Gs primitives {T,_^,_$,K,Ss,L} — TKSsL+poles (6) — relational types between Territory and Map — Base16"
-        },
-        "functors": {
-          "F_structuralFormula": "F_×: Cat_M3 → Cat_M2 (structural grammar operators create GenericConcept types)",
-          "F_instantiation": "F_inst: Cat_M2 → Cat_M1 (metaconcepts → domain concepts)",
-          "F_concretize": "Cat_M1 → Cat_M0 (concepts → concrete instances)"
-        },
-        "morphisms": {
-          "inclusion": "↪ (e.g., Homeostasis ↪ Regulation)",
-          "composition": "∘ (e.g., Learning = Memory ∘ Adaptation)",
-          "duality": "op (e.g., Divergence = Convergence^op)",
-          "emergence": "⇒ (e.g., MetaconceptCombo: M_A × M_B ⇒ M_C)"
-        },
-        "reification": {
-          "dcterms:description": "Objects in categories are reifications (concrete instances)",
-          "skos:example": "Chemistry is an object in Cat_Domain (reification of the Domain category)"
-        },
-        "integration_note": "Category Theory definitions integrated directly in this file (not imported)"
-      },
       "dual_axes_framework": {
         "axis_1": {
           "rdfs:label": "Model vs Reality",
@@ -173,9 +132,9 @@
           "mechanisms": [
             {
               "source": "m3:eagle_eye:EagleEye",
-              "operation": "projects_onto",
+              "operation": "generates",
               "formula": "Gt primitives → 𝕋₁ type expressions via ×",
-              "dcterms:description": "Each ASFID types projects onto all M2 metaconcepts, creating 5D analytical perspective on each metaconcept"
+              "dcterms:description": "Each ASFID type is a generator of 𝕋₁ type expressions (structural formulas) via ×"
             },
             {
               "source": "m3:sphinx_eye:SphinxEye",
@@ -277,6 +236,11 @@
       },
       "m3:changelog": [
         {
+          "owl:versionInfo": "4.23.0",
+          "dcterms:date": "2026-11-22",
+          "adms:versionNotes": "Preprint v7 ontology lot F (Michel, 2026-11-22). (1) Category-theory apparatus REMOVED — a tensor-era vestige (F_⊗ : Cat_M3 → Cat_M2 since v0.0.1, renamed F_× at the ⊗ → × migration, never re-examined); no file, tool or grammar used it: classes MathematicalCategory, CategoryObject, Morphism, Functor, NaturalTransformation, Adjunction; properties belongsToCategory, hasMorphism, morphismSource, morphismTarget, composedWith, functorSourceCategory, functorTargetCategory, mapsObjectTo, mapsMorphismTo, morphismType, functorType, categoryName; individuals Cat_TSCG, Cat_M3_ASFID, Cat_M3_REVOI, F_structuralFormula, F_instantiation, F_CategoryTheoryNote; header block category_theory_foundation. Φ and Ψ renamed (Michel, 2026-11-22): Φ = projection (observation), Ψ = grounding (interpretation), the pair = the Φ/Ψ coupling — no longer natural transformations. Header derived_layers: Gt primitives 'generate' 𝕋₁ expressions (was 'projects onto all M2 metaconcepts', a tensor-era residue). (2) F amendments stated in M3 terms only: amendment 1 ground states without m2:Stase / AbsorbingState; amendment 2 'F relational' replaces 'F ∈ Mor(Cat_M3) ∩ Ob(Cat_M3)', consequence_forM2 removed; amendment 3 reduced — the pole closes the whole product, F is a flow capacity, activation and magnitude are instance states (activationModes, category3Resolution, transitionOperators and the F_score residue removed)."
+        },
+        {
           "owl:versionInfo": "4.22.0",
           "dcterms:date": "2026-11-22",
           "adms:versionNotes": "Preprint v7 ontology lot B: F amendment 1 — sealedGroundState no longer cites m2:AbsorbingState and its monoidal formula (the concept moved to M1 as Fm2(Stase, Entropy)); groundState formula written St × A (SC-2)."
@@ -305,11 +269,6 @@
           "owl:versionInfo": "4.17.0",
           "dcterms:date": "2026-10-12",
           "adms:versionNotes": "SC-5 Domain fusion (Michel, 2026-10-12: there is no KnowledgeField any more, it is Domain). Category-theory examples: Cat_KnowledgeField -> Cat_Domain (the category of domains, m1:Domain, defined in M1 — not an M2 metaconcept); wording only, no term renamed."
-        },
-        {
-          "owl:versionInfo": "4.16.0",
-          "dcterms:date": "2026-10-11",
-          "adms:versionNotes": "RENAME LOT R (Michel, 2026-10-10/11): M3_BicephalousPerspective.jsonld → M3_OdinsWisdom.jsonld; prefix m3:bicephalous:X → m3:odins_wisdom.X (no colon inside a namespace path); 'bicephalous' retired as a metaphor — three perspectives, named in three coexisting terminology contexts (monoidal Gt/Gm/Gs, epistemological Territory/Map/Stereopsis, metaphoric Eagle Eye/Sphinx Eye/Odin's Wisdom); acronyms suffixed in prose (AStFItD, REVOIm, TKSsL). This file: owl:imports M3_OdinsWisdom.jsonld; 'bicephalous' prose rewritten (metadata name/architecture, grammar_foundation, Gs entry, Cat_M3_Gs, derived_layers; key bicephalous_architecture → three_perspectives; m3:CouplingStructure label → 'Synesthesia — Territory/Map Coupling (Natural Transformations Φ, Ψ)'); description: 'three lenses' → 'three coexisting terminology contexts'. evolution_history kept."
         }
       ]
     },
@@ -344,7 +303,7 @@
       "rdfs:range": {
         "@id": "xsd:string"
       },
-      "skos:definition": "Symbolic identifier for a M3 primitive type (e.g., A, S, R, V). Used in structural formulas and evaluation functor notation.",
+      "skos:definition": "Symbolic identifier for a M3 primitive type (e.g., A, S, R, V). Used in structural formulas.",
       "skos:example": [
         "A  for Attractor  (ASFID/Territory)",
         "S  for Structure  (ASFID/Territory)",
@@ -468,10 +427,10 @@
     {
       "@id": "m3:CouplingStructure",
       "@type": "owl:Class",
-      "rdfs:label": "Synesthesia — Territory/Map Coupling (Natural Transformations Φ, Ψ)",
-      "rdfs:comment": "Natural transformations Φ and Ψ encoding bidirectional connection between Territory Grammar Gt and Map Grammar Gm.",
+      "rdfs:label": "Synesthesia — Territory/Map Coupling (Φ, Ψ)",
+      "rdfs:comment": "The coupling Φ / Ψ encoding the bidirectional connection between Territory Grammar Gt and Map Grammar Gm: Φ = projection (observation — the Map keeps some invariants of the Territory and distorts others, as a cartographic projection does), Ψ = grounding (interpretation — the Map is brought back to the ground). Ψ is not the inverse of Φ: what the projection lost does not come back.",
       "skos:definition": "ƒᵢⱼ denotes the coupling between ASFID type i and REVOI type j — a qualitative correspondence, not a numeric strength (no gap or distance is computed)",
-      "m3:mathematicalForm": "Φ : Gt → Gm, Ψ : Gm → Gt (natural transformations)",
+      "m3:mathematicalForm": "Φ : Gt → Gm (observation), Ψ : Gm → Gt (interpretation)",
       "m3:role": "Encodes Map/Territory bidirectional epistemological connection"
     },
     {
@@ -483,12 +442,12 @@
       "m3:operators": {
         "Phi": {
           "symbol": "Φ",
-          "signature": "Φ : Gt → Gm  (natural transformation)",
+          "signature": "Φ : Gt → Gm  (projection — observation)",
           "dcterms:description": "Observation operator - transforms Territory data into Map representations"
         },
         "Psi": {
           "symbol": "Ψ",
-          "signature": "Ψ : Gm → Gt  (natural transformation)",
+          "signature": "Ψ : Gm → Gt  (grounding — interpretation)",
           "dcterms:description": "Interpretation operator - Map predictions guide Territory measurement strategies"
         }
       }
@@ -504,419 +463,10 @@
       "m3:formalization": "Φ : Gt → Gm is never a perfect isomorphism — the map is not the territory"
     },
     {
-      "@id": "m3:MathematicalCategory",
-      "@type": "owl:Class",
-      "rdfs:label": "Mathematical Category",
-      "rdfs:comment": "A category in the mathematical sense: a collection of objects (Ob(C)) and morphisms (Mor(C)) between them, satisfying identity and associativity axioms. In TSCG: Cat_M3 (ASFID types), Cat_M2 (metaconcepts), Cat_M1 (concepts), Cat_Domain (Chemistry, Biology, Optics...).",
-      "m3:structure": {
-        "objects": "Collection Ob(C) of category objects",
-        "morphisms": "Collection Mor(C) of arrows between objects",
-        "identity": "For each object A ∈ Ob(C), exists id_A: A → A",
-        "composition": "For f: A → B and g: B → C, exists g∘f: A → C",
-        "associativity": "(h∘g)∘f = h∘(g∘f)",
-        "identity_law": "f∘id_A = f = id_B∘f for f: A → B"
-      },
-      "m3:categoryAxioms": [
-        "Identity: ∀A ∈ Ob(C), ∃ id_A ∈ Mor(A,A)",
-        "Composition: ∀f ∈ Mor(A,B), g ∈ Mor(B,C), ∃ g∘f ∈ Mor(A,C)",
-        "Associativity: (h∘g)∘f = h∘(g∘f)",
-        "Unit law: f∘id_A = f, id_B∘f = f"
-      ],
-      "m3:tscgExamples": [
-        "Cat_Domain: Ob = {Chemistry, Biology, Optics...}, Mor = knowledge transfers",
-        "Cat_M2: Ob = {Link, Processor, Component...}, Mor = metaconcept inclusions",
-        "Cat_M3_ASFID: Ob = {A, S, F, I, D} (Gt primitives), Mor = × structural products",
-        "Cat_TSCG: Ob = {M3, M2, M1, M0}, Mor = functors F_×, F_inst"
-      ]
-    },
-    {
-      "@id": "m3:CategoryObject",
-      "@type": "owl:Class",
-      "rdfs:label": "Category Object",
-      "rdfs:comment": "An object within a mathematical category. Objects are the 'things' in a category; morphisms are the 'relationships' between them. In TSCG: Chemistry is an object in Cat_Domain, Link is an object in Cat_M2, ASFID is an object in Cat_M3.",
-      "m3:formalDefinition": "An element A ∈ Ob(C) for some category C",
-      "m3:properties": [
-        "Every object has an identity morphism id_A: A → A",
-        "Objects are sources and targets of morphisms",
-        "Objects themselves have no internal structure in category theory",
-        "Structure comes from morphisms TO and FROM the object"
-      ],
-      "m3:tscgReification": {
-        "dcterms:description": "In TSCG, metaconcepts (M2) are reified as Category Objects when viewed categorically",
-        "skos:example": "Domain (m1:Domain, an M1 class) IS ALSO a mathematical category with Chemistry, Biology... as objects",
-        "doubleRole": "Chemistry is BOTH an object in Cat_Domain AND potentially a category itself (Cat_Chemistry with subconcepts as objects)"
-      }
-    },
-    {
-      "@id": "m3:Morphism",
-      "@type": "owl:Class",
-      "rdfs:label": "Category Morphism",
-      "rdfs:comment": "An arrow (morphism) between category objects. Morphisms represent structure-preserving transformations. In TSCG: structural composition (M3→M2), instantiation (M2→M1), concept application (M1→M0), knowledge transfer between domains.",
-      "m3:formalDefinition": "An element f ∈ Mor(A,B) for objects A,B ∈ Ob(C)",
-      "m3:notation": {
-        "arrow": "f: A → B",
-        "source": "dom(f) = A (domain)",
-        "target": "cod(f) = B (codomain)",
-        "composition": "g∘f for f: A → B, g: B → C"
-      },
-      "m3:morphismTypes": {
-        "identity": "id_A: A → A (trivial morphism)",
-        "isomorphism": "f: A → B with inverse f⁻¹: B → A",
-        "monomorphism": "injective morphism",
-        "epimorphism": "surjective morphism",
-        "endomorphism": "f: A → A (same source and target)",
-        "automorphism": "isomorphic endomorphism"
-      },
-      "m3:tscgMorphisms": {
-        "inclusion": "↪ (e.g., Homeostasis ↪ Regulation)",
-        "composition": "∘ (e.g., Learning = Memory ∘ Adaptation)",
-        "duality": "op (e.g., Divergence = Convergence^op)",
-        "emergence": "⇒ (e.g., MetaconceptCombo: M_A × M_B ⇒ M_C)",
-        "structuralComposition": "× or + (combination of objects)",
-        "instantiation": "inst (M2 concept → M1 concept → M0 instance)"
-      }
-    },
-    {
-      "@id": "m3:Functor",
-      "@type": "owl:Class",
-      "rdfs:label": "Functor",
-      "rdfs:comment": "A structure-preserving map between categories. Functors map objects to objects and morphisms to morphisms, preserving identity and composition. In TSCG: F_× (structural composition M3→M2), F_inst (instantiation M2→M1), domain projection functors.",
-      "m3:formalDefinition": "F: C → D mapping Ob(C) → Ob(D) and Mor(C) → Mor(D)",
-      "m3:functorLaws": [
-        "Object mapping: F: Ob(C) → Ob(D)",
-        "Morphism mapping: F: Mor_C(A,B) → Mor_D(F(A),F(B))",
-        "Identity preservation: F(id_A) = id_F(A)",
-        "Composition preservation: F(g∘f) = F(g)∘F(f)"
-      ],
-      "m3:functorTypes": {
-        "covariant": "Preserves direction of morphisms",
-        "contravariant": "Reverses direction of morphisms",
-        "endofunctor": "F: C → C (same category)",
-        "identity_functor": "Id_C: C → C (trivial functor)",
-        "forgetful": "Forgets structure (e.g., from algebra to set)",
-        "free": "Builds free structure (left adjoint to forgetful)"
-      },
-      "m3:tscgFunctors": {
-        "F_structuralFormula_examples": {
-          "signature": "F_×: Cat_M3 → Cat_M2",
-          "dcterms:description": "Maps ASFID types to metaconcepts via structural composition",
-          "skos:example": "F_×(S × F) = Link (metaconcept from structural composition of Structure and Flow)"
-        },
-        "F_instantiation": {
-          "signature": "F_inst: Cat_M2 → Cat_M1",
-          "dcterms:description": "Maps metaconcepts to domain-specific concepts",
-          "skos:example": "F_inst(Link) = ChemicalLink (in Chemistry domain)"
-        },
-        "F_domain_projection": {
-          "signature": "F_proj: Cat_M1 → Cat_Domain",
-          "dcterms:description": "Projects M1 concepts onto their parent knowledge domain",
-          "skos:example": "F_proj(ChemicalLink) = Chemistry"
-        }
-      }
-    },
-    {
-      "@id": "m3:NaturalTransformation",
-      "@type": "owl:Class",
-      "rdfs:label": "Natural Transformation",
-      "rdfs:comment": "A morphism between functors. Natural transformations relate two functors F,G: C → D via a family of morphisms. In TSCG: transformations between different observer perspectives (human vs AI), translations between knowledge representations.",
-      "m3:formalDefinition": "η: F ⇒ G is a family η_A: F(A) → G(A) for each A ∈ Ob(C)",
-      "m3:naturality": {
-        "dcterms:description": "Naturality square commutes",
-        "diagram": "For f: A → B, the square F(A) \"η_A→ G(A), F(B) \"η_B→ G(B) commutes",
-        "law": "η_B ∘ F(f) = G(f) ∘ η_A"
-      },
-      "m3:tscgApplications": [
-        "Observer transformations: different perspectives on same territory",
-        "Knowledge transfer: translation between disciplines",
-        "Representation changes: different encodings of same concept"
-      ]
-    },
-    {
-      "@id": "m3:Adjunction",
-      "@type": "owl:Class",
-      "rdfs:label": "Adjunction",
-      "rdfs:comment": "A relationship between two functors F: C → D and G: D → C where F is left adjoint to G (F ⊣ G). Adjunctions capture the idea of 'best approximation'. In TSCG: observation-interpretation duality (Φ ⊣ Ψ), free-forgetful pairs.",
-      "m3:formalDefinition": "F ⊣ G iff Mor_D(F(A),B) ≈ Mor_C(A,G(B)) naturally in A,B",
-      "m3:components": {
-        "unit": "η: Id_C ⇒ G∘F",
-        "counit": "ε: F∘G ⇒ Id_D"
-      },
-      "m3:tscgAdjunctions": {
-        "observation_interpretation": {
-          "dcterms:description": "Φ (Territory→Map) ⊣ Ψ (Map→Territory)",
-          "interpretation": "Best map given territory \" Best territory interpretation given map"
-        }
-      }
-    },
-    {
-      "@id": "m3:belongsToCategory",
-      "@type": "owl:ObjectProperty",
-      "rdfs:label": "belongs to category",
-      "rdfs:domain": {
-        "@id": "m3:CategoryObject"
-      },
-      "rdfs:range": {
-        "@id": "m3:MathematicalCategory"
-      },
-      "rdfs:comment": "Relates an object to the category it belongs to. Example: Chemistry belongsToCategory Cat_Domain."
-    },
-    {
-      "@id": "m3:hasMorphism",
-      "@type": "owl:ObjectProperty",
-      "rdfs:label": "has morphism",
-      "rdfs:domain": {
-        "@id": "m3:MathematicalCategory"
-      },
-      "rdfs:range": {
-        "@id": "m3:Morphism"
-      },
-      "rdfs:comment": "Relates a category to one of its morphisms."
-    },
-    {
-      "@id": "m3:morphismSource",
-      "@type": "owl:ObjectProperty",
-      "rdfs:label": "morphism source",
-      "rdfs:domain": {
-        "@id": "m3:Morphism"
-      },
-      "rdfs:range": {
-        "@id": "m3:CategoryObject"
-      },
-      "rdfs:comment": "The source (domain) object of a morphism."
-    },
-    {
-      "@id": "m3:morphismTarget",
-      "@type": "owl:ObjectProperty",
-      "rdfs:label": "morphism target",
-      "rdfs:domain": {
-        "@id": "m3:Morphism"
-      },
-      "rdfs:range": {
-        "@id": "m3:CategoryObject"
-      },
-      "rdfs:comment": "The target (codomain) object of a morphism."
-    },
-    {
-      "@id": "m3:composedWith",
-      "@type": "owl:ObjectProperty",
-      "rdfs:label": "composed with",
-      "rdfs:domain": {
-        "@id": "m3:Morphism"
-      },
-      "rdfs:range": {
-        "@id": "m3:Morphism"
-      },
-      "rdfs:comment": "Morphism composition: if f: A→B and g: B→C, then f composedWith g yields g∘f: A→C."
-    },
-    {
-      "@id": "m3:functorSourceCategory",
-      "@type": "owl:ObjectProperty",
-      "rdfs:label": "functor source category",
-      "rdfs:domain": {
-        "@id": "m3:Functor"
-      },
-      "rdfs:range": {
-        "@id": "m3:MathematicalCategory"
-      },
-      "rdfs:comment": "The source category of a functor."
-    },
-    {
-      "@id": "m3:functorTargetCategory",
-      "@type": "owl:ObjectProperty",
-      "rdfs:label": "functor target category",
-      "rdfs:domain": {
-        "@id": "m3:Functor"
-      },
-      "rdfs:range": {
-        "@id": "m3:MathematicalCategory"
-      },
-      "rdfs:comment": "The target category of a functor."
-    },
-    {
-      "@id": "m3:mapsObjectTo",
-      "@type": "owl:ObjectProperty",
-      "rdfs:label": "maps object to",
-      "rdfs:domain": {
-        "@id": "m3:Functor"
-      },
-      "rdfs:range": {
-        "@id": "m3:CategoryObject"
-      },
-      "rdfs:comment": "How a functor maps objects. F mapsObjectTo F(A) for object A."
-    },
-    {
-      "@id": "m3:mapsMorphismTo",
-      "@type": "owl:ObjectProperty",
-      "rdfs:label": "maps morphism to",
-      "rdfs:domain": {
-        "@id": "m3:Functor"
-      },
-      "rdfs:range": {
-        "@id": "m3:Morphism"
-      },
-      "rdfs:comment": "How a functor maps morphisms. F mapsMorphismTo F(f) for morphism f."
-    },
-    {
-      "@id": "m3:morphismType",
-      "@type": "owl:DatatypeProperty",
-      "rdfs:label": "morphism type",
-      "rdfs:domain": {
-        "@id": "m3:Morphism"
-      },
-      "rdfs:range": {
-        "@id": "xsd:string"
-      },
-      "rdfs:comment": "Type classification of morphism (identity, isomorphism, inclusion, etc.)."
-    },
-    {
-      "@id": "m3:functorType",
-      "@type": "owl:DatatypeProperty",
-      "rdfs:label": "functor type",
-      "rdfs:domain": {
-        "@id": "m3:Functor"
-      },
-      "rdfs:range": {
-        "@id": "xsd:string"
-      },
-      "rdfs:comment": "Type classification of functor (covariant, contravariant, endofunctor, etc.)."
-    },
-    {
-      "@id": "m3:categoryName",
-      "@type": "owl:DatatypeProperty",
-      "rdfs:label": "category name",
-      "rdfs:domain": {
-        "@id": "m3:MathematicalCategory"
-      },
-      "rdfs:range": {
-        "@id": "xsd:string"
-      },
-      "rdfs:comment": "Name of the category (e.g., 'Cat_M2', 'Cat_Domain')."
-    },
-    {
-      "@id": "m3:Cat_TSCG",
-      "@type": [
-        "owl:NamedIndividual",
-        "m3:MathematicalCategory"
-      ],
-      "rdfs:label": "Category of TSCG Layers",
-      "rdfs:comment": "The category whose objects are TSCG layers {M3, M2, M1, M0} and morphisms are functors between them.",
-      "m3:categoryName": "Cat_TSCG",
-      "m3:objects": [
-        "M3",
-        "M2",
-        "M1",
-        "M0"
-      ],
-      "m3:morphisms": [
-        "F_×: M3→M2",
-        "F_inst: M2→M1",
-        "F_concretize: M1→M0"
-      ]
-    },
-    {
-      "@id": "m3:Cat_M3_ASFID",
-      "@type": [
-        "owl:NamedIndividual",
-        "m3:MathematicalCategory"
-      ],
-      "rdfs:label": "Category of ASFID Types",
-      "rdfs:comment": "Category whose objects are ASFID types and morphisms are structural compositions.",
-      "m3:categoryName": "Cat_M3_ASFID",
-      "m3:objects": [
-        "Attractor",
-        "Structure",
-        "Flow",
-        "Information",
-        "Dynamics"
-      ],
-      "m3:typeAsymmetryNote": {
-        "date": "2026-03-23",
-        "discovery": "emergent",
-        "statement": "ASFID types are NOT homogeneous — Flow (F) has a unique dual ontological nature absent from the other 4.",
-        "objectDimensions": {
-          "types": [
-            "Attractor (A)",
-            "Structure (S)",
-            "Information (I)",
-            "Dynamics (D)"
-          ],
-          "nature": "describe states/objects of the system — Ob(Cat_M3)",
-          "question": "A: toward what? S: how organized? I: what known? D: how evolving?"
-        },
-        "morphismDimension": {
-          "type": "Flow (F)",
-          "nature": "describes transformations between states — Mor(Cat_M3) AND Ob(Cat_M3)",
-          "question": "F: what is transported? (requires source AND target — intrinsically relational)",
-          "formalAxiom": "F ∈ Mor(Cat_M3) ∩ Ob(Cat_M3)",
-          "consequence": "Any M2 structural formula containing F inherits latent morphic capacity (entity_and_morphism)"
-        },
-        "fiberBundleInterpretation": {
-          "status": "hypothesis — requires expert mathematical review",
-          "base": "{A,S,I,D} — object-space types",
-          "fiber": "{F} — morphism-space type over each state",
-          "model": "M3 as fibered space rather than a homogeneous metric space (see Structural Grammar reform)"
-        },
-        "riskLevel": "low — additive annotation, does not invalidate existing ASFID structural composition"
-      }
-    },
-    {
-      "@id": "m3:Cat_M3_REVOI",
-      "@type": [
-        "owl:NamedIndividual",
-        "m3:MathematicalCategory"
-      ],
-      "rdfs:label": "Category of REVOI Types",
-      "rdfs:comment": "Category whose objects are REVOI types and morphisms are structural compositions.",
-      "m3:categoryName": "Cat_M3_REVOI",
-      "m3:objects": [
-        "Representable",
-        "Evolvable",
-        "Verifiable",
-        "Observable",
-        "Interoperable"
-      ]
-    },
-    {
-      "@id": "m3:F_structuralFormula",
-      "@type": [
-        "owl:NamedIndividual",
-        "m3:Functor"
-      ],
-      "rdfs:label": "Structural Composition Functor",
-      "rdfs:comment": "Functor mapping M3 primitive types to M2 GenericConcepts via structural composition. The examples are read from m2:hasStructuralGrammarFormula in M2_GenericConcepts.jsonld (HEAD is the authority).",
-      "m3:functorType": "covariant",
-      "m3:functorSourceCategory": "m3:Cat_M3_ASFID",
-      "m3:signature": "F_×: Cat_M3 → Cat_M2",
-      "m3:examples": [
-        "F_×(St × It × F) = Link",
-        "F_×(St × It × F × D) = Processor",
-        "F_×(F × St × It) = Transducer",
-        "F_×(F × It × D | _^) = Entropy",
-        "F_×(St × A) = Stase — F-absent ground state",
-        "F_×(A × St × It | R + O | _^) = Coherence"
-      ]
-    },
-    {
-      "@id": "m3:F_instantiation",
-      "@type": [
-        "owl:NamedIndividual",
-        "m3:Functor"
-      ],
-      "rdfs:label": "Instantiation Functor",
-      "rdfs:comment": "Functor mapping M2 metaconcepts to M1 domain-specific concepts.",
-      "m3:functorType": "covariant",
-      "m3:signature": "F_inst: Cat_M2 → Cat_M1",
-      "m3:examples": [
-        "F_inst(Link) = ChemicalLink (in Chemistry)",
-        "F_inst(Processor) = BiologicalProcessor (in Biology)",
-        "F_inst(Component) = MechanicalComponent (in Mechanics)"
-      ]
-    },
-    {
       "@id": "m3:F_ArchitecturalAmendments",
       "@type": "owl:NamedIndividual",
       "rdfs:label": "Flow Type Architectural Amendments v3.9.0",
-      "rdfs:comment": "Three amendments to the Flow (F) type of ASFID, emerging from the Ranaora & Yii poclet session (2026-03-23). Amendments 1 (structural optionality) and 2 (morphic capacity) are additive and non-destructive. Amendment 3 was REDUCED on 2026-06-29: its continuous numeric F-spectrum (F_crit, F_max, F_total conservation) was removed as a scalar residue inconsistent with m3:MonoidalType; the qualitative latent/active distinction is retained via m2:Potentialization poles. Existing M2 structural compositions remain valid (no concept references the removed spectrum).",
+      "rdfs:comment": "Three amendments to the Flow (F) type of ASFID, emerging from the Ranaora & Yii poclet session (2026-03-23). Amendments 1 (structural optionality) and 2 (relational type) are additive and non-destructive. Amendment 3 was REDUCED twice: on 2026-06-29 its continuous numeric F-spectrum (F_crit, F_max, F_total conservation) was removed as a scalar residue inconsistent with m3:MonoidalType; on 2026-11-22 its latent/active activation modes were removed (F in a formula is a structural flow capacity; whether a flow is active is a state of the instance). Since 2026-11-22 the amendments are stated in M3 terms only: an M3 rule does not rest on an M2 or M1 concept.",
       "dcterms:date": "2026-03-23",
       "dcterms:source": "DOI: 10.5281/zenodo.19160047",
       "m3:amendmentType": "additive",
@@ -929,74 +479,34 @@
         "after": "F structurally optional in boundary/ground states (e.g., vacuum, degenerate systems where F is absent from the structural formula). Replaces numeric F≥0 with qualitative structural optionality.",
         "m3:rationale": "F=0 represents the lowest degraded energy level of a system, not its absence. Examples: tardigrade cryptobiosis, quantum ground state |0⟩, suspended thread, dormant seed. The old axiom was over-restrictive — it excluded legitimate resting states from TSCG modeling.",
         "groundState": {
-          "rdfs:label": "Stase",
-          "m2Formula": "St × A",
-          "m2Reference": "m2:Stase",
-          "reversibility": "necessarily reversible — D absent from structural formula by construction"
+          "rdfs:label": "Ground state",
+          "reversibility": "reversible — F and D both absent from the structural formula"
         },
         "sealedGroundState": {
-          "rdfs:label": "Absorbing State",
-          "rdfs:comment": "An M1 GenericConceptCombo since preprint v7 lot B: AbsorbingState = Fm2(Stase, Entropy) (M1_CoreConcepts.jsonld). A combo has no monoidal formula.",
-          "reversibility": "irreversible — Entropy seals return path"
+          "rdfs:label": "Sealed ground state",
+          "reversibility": "irreversible — F absent and the return path closed by an irreversible dynamics (D present)"
         }
       },
       "m3:amendment_2": {
         "dcterms:identifier": "F_morphic_annotation",
-        "dcterms:title": "F Morphic Capacity: F ∈ Mor(Cat_M3) ∩ Ob(Cat_M3)",
+        "dcterms:title": "F Relational Capacity: the only ASFID type that requires a source and a target",
         "status": "DECIDED",
-        "formalAxiom": "F ∈ Mor(Cat_M3) ∩ Ob(Cat_M3)",
-        "m3:rationale": "F is the only ASFID types whose definition structurally requires a source AND a target. A flux cannot exist without transport direction. A, S, I, D can describe static states — F is intrinsically relational. This emergent asymmetry was not designed but discovered through analysis.",
-        "consequence_forM2": "Any M2 structural formula containing F is a natural candidate for dual entity/morphism ontological nature. M2 property m2:ontologicalNature='entity_and_morphism' applies to all F-containing structural formulas.",
-        "consequence_forF0": "F=0 means no active morphisms: Mor_active(Cat_M3) = ∅. System in Stase (ground state) — valid per Amendment 1.",
+        "formalAxiom": "F is relational: a flow presupposes a source and a target; A, St, It and D can each describe a state on their own",
+        "m3:rationale": "F is the only ASFID type whose definition structurally requires a source AND a target. A flux cannot exist without transport direction. A, St, It, D can describe static states — F is intrinsically relational. This emergent asymmetry was not designed but discovered through analysis.",
+        "consequence_forF0": "F absent from a formula: no transport in the structure — a ground state, valid per Amendment 1.",
         "dimensionRoles": {
-          "A_S_I_D": "object types — describe system states",
-          "F": "morphism type — describes transitions between states"
+          "A_S_I_D": "state types — describe system states",
+          "F": "relational type — describes transfers between states"
         }
       },
       "m3:amendment_3": {
         "dcterms:identifier": "F_activation_modes",
-        "dcterms:title": "F Activation Modes: latent / active as qualitative pole states (not a numeric spectrum)",
+        "dcterms:title": "F as structural flow capacity (no activation modes and no magnitude at M3)",
         "status": "REDUCED",
-        "supersedes": "F_potential_active_spectrum (v3.9.0) — the continuous numeric spectrum (F_crit, F_max, the 0<F<F_crit band, and F_total conservation) is removed as a scalar residue inconsistent with m3:MonoidalType (qualitative, no metric at M3). Reduced 2026-06-29.",
-        "m3:rationale": "When present, F has two qualitative activation modes — latent and active — connected by the poles of m2:Potentialization (_^ mobilization, _$ depletion). This is NOT a numeric continuum: F is a generator, present or absent in a structural formula (per Amendment 1), and when present it is qualitatively latent or active. Any magnitude ('how much flow') is an M0 instance score (F_score in the M0 ValueSpace), never an M3 axiom — per m3:MonoidalType.",
-        "activationModes": {
-          "absent": "F omitted from the structural formula — Stase (m2:Stase, S×A); the degenerate case of Amendment 1",
-          "latent": "F present but dormant — structural flow capacity not currently transporting",
-          "active": "F present and mobilized — effective morphism / transport operator"
-        },
-        "category3Resolution": {
-          "concepts": [
-            "Resource",
-            "Storage",
-            "Hub",
-            "Stateful",
-            "Environment"
-          ],
-          "interpretation": "These M2 concepts carry F in the latent activation mode (dormant Potentialization state) — not a contradiction. Their formulas legitimately contain F as structural flow capacity; whether a given instance is actively flowing is an M0 score, not an M3 property."
-        },
-        "transitionOperators": {
-          "Potentialization_plus": "latent/absent → active (mobilization) — m2:Potentialization pole _^",
-          "Potentialization_minus": "active → latent/absent (depletion) — m2:Potentialization pole _$"
-        },
-        "magnitudeNote": "Flow magnitude is not encoded as a score: the M3 grammar carries only the qualitative present/absent and latent/active distinctions; a magnitude, when needed, belongs to the instance's own description or to its simulation."
+        "supersedes": "F_potential_active_spectrum (v3.9.0) — the continuous numeric spectrum (F_crit, F_max, the 0<F<F_crit band, and F_total conservation) is removed as a scalar residue inconsistent with m3:MonoidalType (qualitative, no metric at M3). Reduced 2026-06-29. Reduced again 2026-11-22: the latent/active activation modes and their transition operators are removed — a pole (_^ / _$) closes a whole product, e.g. (A × D × F) | _^, never F alone; and an M3 rule does not rest on an M2 concept.",
+        "m3:rationale": "F is a generator, present or absent in a structural formula (per Amendment 1). When present, it denotes a structural capacity for flow. Whether a flow is currently transporting in a given system, and how much, is a state of the instance (M0) or of its simulation — never a property of the M3 grammar (per m3:MonoidalType).",
+        "magnitudeNote": "Flow magnitude is not encoded as a score: the M3 grammar carries only whether F is present or absent in a formula; a magnitude, or whether the flow is active, when needed, belongs to the instance's own description or to its simulation."
       }
-    },
-    {
-      "@id": "m3:F_CategoryTheoryNote",
-      "@type": "owl:NamedIndividual",
-      "rdfs:label": "M3 Categorical Structure — Theoretical Note on F Asymmetry",
-      "rdfs:comment": "The F_morphic amendment (v3.9.0) reveals that M3 has richer categorical structure than a pure homogeneous metric space. ASFID types are not equivalent: {A,S,I,D} describe objects, {F} describes morphisms. This suggests M3 is closer to an enriched category or fibered space than to a simple cartesian product of homogeneous dimensions.",
-      "m3:status": "HYPOTHESIS — requires expert mathematical review",
-      "m3:currentModel": "M3 as Structural Grammar G_T (Territory) + G_M (Map) — free commutative monoidal (post-reform)",
-      "m3:proposedModel": "M3 as enriched category Cat_M3 with Ob={A,S,I,D}-described states and Mor={F}-described transitions",
-      "m3:fiberBundleInterpretation": {
-        "base": "{A,S,I,D} — object-space (states)",
-        "fiber": "{F} — morphism-space (flows over each state)",
-        "interpretation": "Each system state (point in base) has a fiber of possible flows (F-values, from 0 to F_max)"
-      },
-      "m3:implicationForStructuralComposition": "F-containing M2 structural formulas naturally encode morphic capacity. M2 = ×-products of object-dimensions (static) combined with F (dynamic relational component). This is consistent with existing structural composition — it adds interpretive depth, not contradiction.",
-      "m3:riskAssessment": "Low — the amendment is interpretive and additive. All existing M2 structural formulas remain valid. No refactoring of M3_EagleEye.jsonld required.",
-      "m3:futureWork": "Formal proof of M3 as fibered category. Expert review of F ∈ Mor(Cat_M3) ∩ Ob(Cat_M3) axiom. Investigation of higher-order morphisms in M3."
     },
     {
       "@id": "m3:Facet",

@@ -437,16 +437,21 @@ no composition law over the arguments for a morphism to preserve. Emergence is t
 > which `⊗⇒`, `lattice_join(dims(parents))` and `structuralGrammarFormulaExpanded` all
 > grew. That property is now `owl:deprecated` (M2 v16.17.0, SC-1).
 
-**`Φ` and `Ψ` remain genuine morphisms** — they are structure-preserving and they *do*
-compose. The two families are kept separate on purpose:
+**`Φ` and `Ψ` form the Territory/Map coupling** — `Φ` is the **projection** (observation:
+the Map keeps some invariants of the Territory and distorts others, as a cartographic
+projection does), `Ψ` the **grounding** (interpretation: the Map is brought back to the
+ground — symbol grounding, Harnad 1990). `Ψ` is not the inverse of `Φ`: what the projection
+lost does not come back. Not to be confused with `Ss`, the sign relation itself. They are
+not claimed to be morphisms: the category-theory apparatus
+(categories, morphisms, functors, natural transformations) was a tensor-era vestige and is
+removed from M3 (preprint v7 ontology lot F, 2026-11-22). The two families stay separate:
 
 ```
-MORPHISMS   Φ : Gt → Gm      Ψ : Gm → Gt          structure-preserving; they compose
-FUNCTIONS   Fm2              Fm1m2                emergence; they do NOT compose
+COUPLING         Φ : Gt → Gm      Ψ : Gm → Gt     projection / grounding
+FUNCTIONS        Fm2              Fm1m2           emergence; they do NOT compose
 ```
 
-The word **functor** stays reserved for M0 dimension evaluation (`F_x : System → Score`),
-where it is used correctly.
+TSCG declares no functor.
 
 ### Atoms vs combos — two different languages
 

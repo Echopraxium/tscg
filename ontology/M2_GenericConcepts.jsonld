@@ -23,7 +23,7 @@
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-01-14",
       "dcterms:modified": "2026-11-22",
-      "owl:versionInfo": "16.43.0",
+      "owl:versionInfo": "16.44.0",
       "owl:imports": [
         { "@id": "M3_GenesisGrammar.jsonld" }
       ],
@@ -50,13 +50,6 @@
         "order3": 125
       },
       "m2:polarityPrinciple": "N-ary polarity framework: neutral (N=1), dual (N=2), ternary (N=3), quaternary (N=4), pentagonal (N=5), or general N-ary (N>5). Binary dual is most common case but not exclusive. Hybrid polarity: simultaneous fusion of ASFID (Territory) and REVOI (Map) in single genericConcept through structural composition coupling. Polarity describes intrinsic multiplicity of genericConcept manifestation.",
-      "m2:categoryTheory": {
-        "m2:functor_structuralComposition": "F_ × : Cat_M3 → Cat_M2",
-        "m2:functor_instantiation": "F_inst: Cat_M2 → Cat_M1",
-        "m2:morphism_inclusion": "↪ (e.g., Homeostasis ↪ Regulation)",
-        "m2:morphism_composition": "∘ (e.g., Learning = Memory ∘ Adaptation)",
-        "m2:morphism_duality": "op (e.g., Divergence = Convergence^op)"
-      },
       "m2:criticalDecisions": {
         "m2:time_external": "Time is parameter in M3, not a 6th primitive type. Temporal genericConcepts (Memory, Process) require integration → M2",
         "m2:memory_is_m2": "M(t) = ∫(D - F)dρ requires temporal integration, hence M2 not M3",
@@ -94,6 +87,11 @@
       },
       "m3:changelog": [
         {
+          "owl:versionInfo": "16.44.0",
+          "dcterms:date": "2026-11-22",
+          "adms:versionNotes": "Preprint v7 ontology lot F: header block m2:categoryTheory and its annotation-property declaration DELETED — functors F_× / F_inst and morphisms (inclusion, composition, duality ^op) of the retired category-theory apparatus (removed from M3_GenesisGrammar 4.23.0); 0 uses elsewhere. m2:Modelisation: Φ called the projection (observation), no longer a natural transformation."
+        },
+        {
           "owl:versionInfo": "16.43.0",
           "dcterms:date": "2026-11-22",
           "adms:versionNotes": "Preprint v7 ontology lot B (Michel, 2026-11-22: combos belong to M1). DELETED from the Combo family: m2:Inertia and m2:AbsorbingState (moved to M1_CoreConcepts 2.28.0 as Fm2 signatures), m2:TopologicalDefect (duplicate of m1:TopologicalDefect, migrated in M1 v2.5.0 but never removed here). m2:Stase loses its distinctFrom entry for AbsorbingState (the distinction now lives on m1:AbsorbingState, vs_Stase); the stereopsic list loses TopologicalDefect. m2:progress recomputed from the data: 83 concepts (82 atomic + 1 combo: Potentialization, pending), neutral 60. m2:genericConceptsDefined/Total (92) left as is — its counting rule is not documented."
@@ -102,11 +100,6 @@
           "owl:versionInfo": "16.42.0",
           "dcterms:date": "2026-11-18",
           "adms:versionNotes": "WS-15 SF-3 batch D (Michel, 2026-11-18, decision record position 17, D8): m2:hasEpistemicGap DEPRECATED first (owl:deprecated + the epistemological reason used in M0_Common); 0 uses at HEAD; deletion later."
-        },
-        {
-          "owl:versionInfo": "16.41.0",
-          "dcterms:date": "2026-11-18",
-          "adms:versionNotes": "WS-15 SF-3 (Michel, 2026-11-18, decision record positions 17-18): header m2:epistemicGapFormula deleted; m2:Modelisation korzybskiConnection keeps Korzybski without the gap ('this imperfection is constitutive of Modelisation'); the two citers of m3:AlignmentLoop (Alignment hasExample, FeedbackLoop architecturalNote) now say the alignment runs outside the model (m3:AlignmentLoop deprecated)."
         }
       ],
       "metadata": {
@@ -624,18 +617,6 @@
       },
       "m2:valuePattern": "^[\\[(][^,]+,[^,]+[\\])]$",
       "dcterms:created": "2026-09-30",
-      "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
-      "dcterms:contributor": "Claude AI (Anthropic)"
-    },
-    {
-      "@id": "m2:categoryTheory",
-      "@type": "owl:AnnotationProperty",
-      "rdfs:label": "category theory",
-      "rdfs:comment": "Annotation documenting the category-theoretic structure of an M2 ontology. Value is a JSON object describing functors (structural composition, instantiation) and morphisms (inclusion, composition, duality, emergence) between TSCG layers.",
-      "rdfs:domain": {
-        "@id": "m2:M2_GenericConcepts"
-      },
-      "dcterms:created": "2026-02-24",
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)"
     },
@@ -6515,7 +6496,7 @@
         "@id": "m2:GenericConcept"
       },
       "rdfs:label": "Modelisation",
-      "rdfs:comment": "The process of constructing a Map representation from Territory observations — the M2 reification of the natural transformation Φ: Gt → Gm. Modelisation is functionally stereopsic: its purpose IS the Territory→Map traversal, not merely a structural feature of its formula. It is the only M2 concept whose stereopsic nature is constitutive rather than incidental. Distinct from Representation (static result of modelisation) and Alignment (iterative bidirectional process): Modelisation is the directed constructive act of building a Map from Territory.",
+      "rdfs:comment": "The process of constructing a Map representation from Territory observations — the M2 reification of the projection Φ: Gt → Gm (observation). Modelisation is functionally stereopsic: its purpose IS the Territory→Map traversal, not merely a structural feature of its formula. It is the only M2 concept whose stereopsic nature is constitutive rather than incidental. Distinct from Representation (static result of modelisation) and Alignment (iterative bidirectional process): Modelisation is the directed constructive act of building a Map from Territory.",
       "m2:hasFamily": "m2:Dynamic",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Dynamics",
@@ -6549,7 +6530,7 @@
         "vs_Alignment": "Alignment (I×A×S) is iterative bidirectional (A↔B); Modelisation is directed unidirectional (Territory→Map)",
         "vs_Process": "Process (D×F) is generic temporal unfolding; Modelisation specialises Process with the specific Territory→Map directionality"
       },
-      "m2:korzybskiConnection": "Modelisation is the formal M2 instantiation of Korzybski's map-making act. Φ (natural transformation Gt→Gm) is always imperfect — this imperfection is constitutive of Modelisation, not a failure of it.",
+      "m2:korzybskiConnection": "Modelisation is the formal M2 instantiation of Korzybski's map-making act. Φ (the projection Gt→Gm, observation) is always imperfect — this imperfection is constitutive of Modelisation, not a failure of it.",
       "m2:ontologicalOverfittingRisk": "Modelisation is the process susceptible to Ontological Overfitting — adding one M2 concept per phenomenon observed is a degenerate Modelisation where E (Evolvability) and V (Verifiability) are sacrificed for local R (Representability). See OntologicalOverfitting.md in CoreHypotheses.",
       "m2:hasExample": [
         "Science — construction of a physical theory from experimental observations",

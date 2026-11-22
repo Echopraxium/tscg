@@ -46,10 +46,10 @@ produces a third ontological level — Gs — which Genesis formalizes.
                {T, ...}
 ```
 
-**Natural transformations:**
+**Coupling Φ / Ψ:**
 ```
-Φ : Gt → Gm   (observation: Territory measurements inform Map)
-Ψ : Gm → Gt   (interpretation: Map predictions guide Territory)
+Φ : Gt → Gm   (projection — observation: Territory measurements inform Map)
+Ψ : Gm → Gt   (grounding — interpretation: Map predictions guide Territory)
 ```
 
 The architecture is **stereopsic** — two heads, two perspectives.
@@ -87,7 +87,7 @@ score or spectral class is computed (the former δ₁ metric belongs to the reti
 scoring era, WS-15 SF-5).
 
 **Extended Korzybski:** "The map influences how we observe the territory"
-— the Φ/Ψ loop is never a perfect isomorphism.
+— Φ is never a perfect isomorphism.
 
 ---
 
@@ -118,8 +118,8 @@ Imagine a **giant human body** with:
 
 1. **Stereopsic aggregation** — Gt (Territory) + Gm (Map)
 2. **Gs reification** — Stereopsis Grammar formalizes the Φ/Ψ synergy
-3. **Natural transformations** — Φ/Ψ coupling (never a perfect isomorphism)
-4. **Korzybski formalized** — epistemic gap δ₁, SpectralClass
+3. **Coupling Φ / Ψ** — projection and grounding (Φ is never a perfect isomorphism)
+4. **Korzybski formalized** — two grammars, coupled, never identical (no gap is measured)
 5. **Complete M3 foundation** — imported by M2_GenericConcepts
 
 **Genesis is where Territory and Map unite — and Stereopsis is born.** 🌅

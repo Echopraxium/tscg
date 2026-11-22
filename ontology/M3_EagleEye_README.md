@@ -78,27 +78,22 @@ Gs (Stereopsis) = reification of their stereopsic synergy
 
 ## 🔗 Coupling with Map Grammar
 
-Natural transformation **Φ** couples Territory to Map:
+The projection **Φ** couples Territory to Map:
 ```
-Φ : Gt → Gm   (observation: Territory measurements inform Map construction)
-Ψ : Gm → Gt   (interpretation: Map predictions guide Territory measurement)
+Φ : Gt → Gm   (projection — observation: Territory measurements inform Map construction)
+Ψ : Gm → Gt   (grounding — interpretation: Map predictions guide Territory measurement)
 ```
 
-The Φ/Ψ enrichment loop between Gt and Gm produces the stereopsic synergy
-formalized in Gs (M3_OdinsWisdom.jsonld).
+Coupled by Φ (projection) and Ψ (grounding), Gt and Gm produce the
+stereopsic synergy formalized in Gs (M3_OdinsWisdom.jsonld).
 
 ---
 
-## ⚡ F — The Morphic Type
+## ⚡ F — The Relational Type
 
-Flow (F) has a unique dual ontological nature in Gt:
-```
-F ∈ Ob(Cat_M3) ∩ Mor(Cat_M3)
-```
-
-F is both an **object** (like A, St, It, D — describes a state) and a
-**morphism** (describes transitions between states). Any M2 structural
-formula containing F inherits latent morphic capacity.
+Flow (F) is the only ASFID type that requires a source and a target: A, St,
+It and D can each describe a state on their own; F describes a transfer
+between states (M3_GenesisGrammar, F amendment 2).
 
 ---
 
@@ -120,8 +115,8 @@ The eagle flies high above the territory, seeing vast landscapes with clarity:
    (SC-2: `S`/`I` always subscripted; `A`/`F`/`D` bare)
 3. **× operator** — structural product (replaces former ⊗ᵗ notation)
 4. **EmptyTerritory** — neutral element of × (Black in symbolic grammar)
-5. **Φ coupling** — natural transformation to Map Grammar
-6. **F morphic** — only type with entity AND morphism nature
+5. **Φ coupling** — projection to Map Grammar (observation)
+6. **F relational** — only type that requires a source and a target
 
 **The Eagle sees the Territory as it is.** 🦅
 

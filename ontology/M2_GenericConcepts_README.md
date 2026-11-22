@@ -78,7 +78,7 @@ Each combo class declares its own via **`m2:producingFunction`**.
 
 `Fm2`/`Fm1m2` produce **emergence**: semantics irreducible to any subset of the arguments.
 Emergence is **non-compositional** — and a functor must *preserve* composition. So these are
-**functions, not functors**, and *functor* stays reserved for M0 evaluation (`F_x : System → Score`).
+**functions, not functors** (TSCG declares no functor since preprint v7 ontology lot F).
 
 > **A combo has NO monoidal expansion.** The arguments are **combined, not associated**.
 
@@ -223,7 +223,7 @@ Polarity    : neutral
 ```
 
 The process of constructing a Map from Territory observations — the M2
-reification of the natural transformation Φ: Gt → Gm.
+reification of the projection Φ: Gt → Gm (observation).
 
 **Functionally stereopsic** — the only M2 concept whose stereopsic nature
 is **constitutive** rather than incidental: its purpose IS the Territory→Map

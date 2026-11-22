@@ -608,8 +608,6 @@ already does.
   are three formalisms applied to the same object.
 - **Stereopsis** is holding two contexts at once, with the gap δ₁ kept visible — the
   lucid dreamer's stance (Section 7.2).
-- **`m3:Functor`**, in the category-theoretic vocabulary of M3, is the name for a
-  switch that preserves structure.
 - **The `observer` field** carried by many M0 instances is a first declaration of
   perspective (Section 3.5).
 - **`ModelSupersession.md`** describes switches made by whole communities, recorded by

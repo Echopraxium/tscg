@@ -79,10 +79,10 @@ Gs (Stereopsis) = reification of their stereopsic synergy
 
 ## 🔗 Coupling with Territory Grammar
 
-Natural transformation **Ψ** couples Map to Territory:
+The grounding **Ψ** couples Map to Territory:
 ```
-Φ : Gt → Gm   (observation: Territory measurements inform Map construction)
-Ψ : Gm → Gt   (interpretation: Map predictions guide Territory measurement)
+Φ : Gt → Gm   (projection — observation: Territory measurements inform Map construction)
+Ψ : Gm → Gt   (grounding — interpretation: Map predictions guide Territory measurement)
 ```
 
 The Φ/Ψ enrichment loop between Gm and Gt produces the stereopsic synergy
@@ -122,7 +122,7 @@ The Sphinx poses riddles at the crossroads, constructing understanding:
 2. **REVOI primitives** — 5 irreducible generators 𝕋₀(+)
 3. **+ operator** — structural sum (replaces former ⊗ᵐ notation)
 4. **EmptyMap** — neutral element of + (Empty pentagon in symbolic grammar)
-5. **Ψ coupling** — natural transformation to Territory Grammar
+5. **Ψ coupling** — grounding in Territory Grammar (interpretation)
 6. **R = Representability** — never Reproducibility (critical invariant)
 
 **The Sphinx constructs the Map through enigmatic wisdom.** 🦁

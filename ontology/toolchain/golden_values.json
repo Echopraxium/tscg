@@ -5,24 +5,25 @@
     "status": "INSTRUMENTED",
     "note": "Measured by the WS-5 validator engine (validator/tscg_validator.py --doc --ext --shacl, working copy). errors = document-plane D2–D7 + cross-file G1b/G5/G6/G8 (G8 = phantom TSCG predicates, lot K0, one per distinct predicate); warnings = D1 bare-key OCCURRENCES (the WS-1 VOC backlog, invisible to any graph check); shacl_violations = structural grammar ontology/toolchain/grammars/M3_Structural_Schema_shacl.ttl (G1–G4), one per sh:ValidationResult. by_code gives every non-zero code: a NEW code (an engine fault, a blind shape, a missing pyshacl/pyld) fails the gate. COVERAGE: structural only (decision Q4) — no semantic grammar of M3 primitives / grammars yet. The frozen values are the counts above; history under _previous / _delta. Lower them ONLY by repairing data, never by loosening a check. Definitions: ontology/docs/_01_Worksite/WS-5/WS-5_M3M2_Instrumentation_Scoping.md.",
     "files": 5,
-    "errors": 191,
-    "warnings": 574,
+    "errors": 164,
+    "warnings": 474,
     "shacl_violations": 3,
     "by_code": {
-      "D1": 574,
+      "D1": 474,
       "D2": 2,
       "G2": 3,
       "G6": 125,
-      "G8": 64
+      "G8": 37
     },
     "_previous": {
       "files": 5,
       "errors": 191,
-      "warnings": 576,
+      "warnings": 574,
       "shacl_violations": 3
     },
     "_delta": {
-      "warnings": "576 -> 574"
+      "errors": "191 -> 164",
+      "warnings": "574 -> 474"
     },
     "_updated": "2026-11-22",
     "_delta_reason": "WS-15 SF-3 batches B-C (2026-11-18, Michel, decision record position 17): m3:grammar_foundation:intersubjectiveBenchmark DELETED; defeasibilityStatus generalised; D20 wording (primitive = qualitative reading grid at M0) in GrammarFoundation, GenesisGrammar, EagleEye, SphinxEye. The defect disappears with the data: G6 139 -> 125 = 14 bare keys of the benchmark block that @vocab turned into owl: non-terms (benchmarkRefs, canonType, convergenceScore, epistemicScore, expertConsensus, formula, items, method, numberOfExperts, objectivityLevel, range, type, uri, weight); G8 65 -> 64 = grammar_foundation:resolutionOrder (only in the benchmark); D1 594 -> 576 = the benchmark's bare-key occurrences. Earlier the same day (batch A): G8 68 -> 65, D1 604 -> 594."
@@ -31,24 +32,23 @@
     "status": "INSTRUMENTED",
     "note": "Measured by the WS-5 validator engine (validator/tscg_validator.py --doc --ext --shacl, working copy). errors = document-plane D2–D7 + cross-file G1b/G5/G6/G8 (G8 = phantom TSCG predicates, lot K0, one per distinct predicate); warnings = D1 bare-key OCCURRENCES (the WS-1 VOC backlog, invisible to any graph check); shacl_violations = structural grammar ontology/toolchain/grammars/M3_Structural_Schema_shacl.ttl (G1–G4) + the 2 SC-2 monoidal-formula shapes (G7), one per sh:ValidationResult. by_code gives every non-zero code: a NEW code (an engine fault, a blind shape, a missing pyshacl/pyld) fails the gate. COVERAGE: structural only (decision Q4) — no semantic grammar of GenericConcepts (SC-11b, after WS-1) yet. The frozen values are the counts above; history under _previous / _delta. Lower them ONLY by repairing data, never by loosening a check. Definitions: ontology/docs/_01_Worksite/WS-5/WS-5_M3M2_Instrumentation_Scoping.md.",
     "files": 1,
-    "errors": 158,
+    "errors": 153,
     "warnings": 1341,
     "shacl_violations": 6,
     "by_code": {
       "D1": 1341,
       "D5": 1,
       "G2": 6,
-      "G8": 157
+      "G8": 152
     },
     "_previous": {
       "files": 1,
-      "errors": 166,
-      "warnings": 1347,
+      "errors": 158,
+      "warnings": 1341,
       "shacl_violations": 6
     },
     "_delta": {
-      "errors": "166 -> 158",
-      "warnings": "1347 -> 1341"
+      "errors": "158 -> 153"
     },
     "_updated": "2026-11-22",
     "_delta_reason": "WS-15 SF-3 batch D (2026-11-18, Michel, decision record position 17, D8): m2:hasEpistemicGap deprecated with an rdfs:comment (the epistemological reason) -> SHACL G2 7 -> 6 (it was a TSCG term without rdfs:comment). Earlier the same day: batch A G8 166 -> 165 (m2:epistemicGapFormula), SF-7 G8 167 -> 166, D1 1353 -> 1347."
@@ -75,25 +75,23 @@
     "shacl_violations": 274,
     "_previous": {
       "files": 17,
-      "errors": 128,
+      "errors": 127,
       "warnings": 1,
-      "shacl_violations": 280
+      "shacl_violations": 274
     },
     "_delta": {
-      "errors": "128 -> 127",
-      "shacl_violations": "280 -> 274",
-      "engine.D1": "1268 -> 1262"
+      "engine.G8": "397 -> 396"
     },
     "_updated": "2026-11-22",
     "engine": {
-      "errors": 401,
+      "errors": 400,
       "warnings": 1262,
       "by_code": {
         "D1": 1262,
         "D5": 2,
         "G5": 1,
         "G6": 1,
-        "G8": 397
+        "G8": 396
       }
     },
     "_delta_reason_engine": "Lot K0 (2026-11-01, Michel: reveal the vocabulary debt, never mask it): the engine gains G8 — a TSCG-namespace predicate used in the expanded graph but declared AS A PROPERTY nowhere (OWL 2: an entity's type comes from its declaration). It closes the escape hatch of D1: a bare key 'fixed' by a @context entry alone becomes a G8. M1 and M0 were counted only by check_M1/check_m0, which never see the document plane nor the cross-file checks: their engine view (doc + ext, no SHACL) is now frozen as a SEPARATE 'engine' section — the historical counters keep their meaning. First capture M1: D1 1268, D5 2, G5 1, G6 1, G8 397.",
