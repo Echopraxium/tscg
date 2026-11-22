@@ -279,3 +279,17 @@ Remaining debt seen on the way (not done):
 - Stase, Hierarchy, Invariant share St × A (Resilience A × St): WS-3 collision group; Stase to pass the M2 filter.
 - m3:examples: phantom predicate (G8), now used by M3_OdinsWisdom only.
 - Many "S × I"-style old symbols in vs_* texts of M1/M2 (SC-2 backlog).
+
+## Paper updates caused by the lots (2026-11-22, late) — done, measured at HEAD `78838893`
+- §2.5: Φ/Ψ = coupling of two directed passages, Φ projection / Ψ grounding (Harnad 1990); "Synesthesia"
+  kept (still the M3 label of the coupling); "natural transformations" removed.
+- Appendix D: "morphisms (Φ, Ψ …)" → the Φ/Ψ coupling, not morphisms; Fm2/Fm1m2 not morphisms either.
+- §3.2/§3.3/§3.5: SHA → `78838893`; "Combo family excluded" → M2 holds no combo since lot B1;
+  Inertia/AbsorbingState "were moved". Re-measured: 82 atomic, 9 families, 35 stereopsic; M2 header
+  `comboConcepts: 0`.
+- Appendix C regenerated: 14 M1 GenericConceptCombos (AbsorbingState, Inertia in; m1:Processor out);
+  "Combos still in M2" block gone.
+- Appendix A regenerated (not on the list, but lot P touched M0): Activation in ButterflyMetamorphosis,
+  Inertia now tagged (M1).
+- Appendix G #6: Open → Addressed (lots A, B1, F, P), remaining debt as pointers.
+- §9: Harnad 1990 added — verified (Physica D 42(1–3), 335–346, doi:10.1016/0167-2789(90)90087-6).

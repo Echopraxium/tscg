@@ -1,6 +1,6 @@
 ## Appendix C — GenericConcepts Catalogue
 
-*Generated from HEAD `a57e17c7` by `gen_appendix_C.py`; regenerate before publication.*
+*Generated from HEAD `78838893` by `gen_appendix_C.py`; regenerate before publication.*
 
 A GenericConcept is a concept described by a structural-grammar formula (§3.1). Formulas are given as they stand at HEAD, **before** the Gs review of worksite WS-3 (§3.6): many predate the Stereopsis monoid, and some distinct concepts share a formula.
 
@@ -135,33 +135,23 @@ A GenericConcept is a concept described by a structural-grammar formula (§3.1).
 *Total: 82 atomic GenericConcepts in 9 families.*
 
 
-### M1 GenericConceptCombos (13)
+### M1 GenericConceptCombos (14)
 
 Named by the producing function Fm2 in `M1_CoreConcepts` (§2.6).
 
 | Combo | Fm2 signature |
 |---|---|
+| AbsorbingState | `Fm2(Stase, Entropy)` |
 | ButterflyEffect | `Fm2(Amplification, Trajectory { properties: [shape: Chaotic, final: true] })` |
 | Cascade | `Fm2(Process, Step, Trajectory)` |
 | CascadeAmplification | `Fm2(Cascade, Amplification)` |
 | ConstraintBalance | `Fm2(TriadicBalance, Constraint)` |
 | Hysteresis | `Fm2(Threshold, Memory)` |
+| Inertia | `Fm2(Memory, Entropy)` |
 | LocalActivationLateralInhibition | `Fm2(Amplification, Regulation { constraints: [range(Amplification.F) << range(F)] })` |
 | Narration | `Fm2(Transformation, Representation, Relation)` |
 | Oscillator | `Fm2(Component, Process, Trajectory { properties: [shape: Circular, final: true] })` |
 | Permeability | `Fm2(Channel, Interface, Gradient)` |
-| Processor | `Fm2(Process, Structure, Information) \| V + R` |
 | Propagation | `Fm2(Cascade, Duplication, Network)` |
 | StratifiedDissipation | `Fm2(Layer, Dissipation)` |
 | TopologicalDefect | `Fm2(Incoherence, Invariant)` |
-
-### Combos still in M2 (4) — to be moved to M1
-
-Written as monoidal formulas in an older M2 "Combo" family; recorded technical debt (Appendix G, #6).
-
-| Combo | Formula at HEAD |
-|---|---|
-| AbsorbingState | `St × A × F × It × D` |
-| Inertia | `St × F × It × D` |
-| Potentialization | `A × D × F \| _^ ; A × D × F \| _$` |
-| TopologicalDefect | `St × A × It \| R + O` |

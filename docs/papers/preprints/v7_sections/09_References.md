@@ -32,6 +32,9 @@ Bruner, J. S. (1966). *Toward a Theory of Instruction*. Harvard University Press
 
 Eco, U. (1976). *A Theory of Semiotics*. Indiana University Press.
 
+Harnad, S. (1990). The symbol grounding problem. *Physica D: Nonlinear Phenomena*,
+42(1–3), 335–346. https://doi.org/10.1016/0167-2789(90)90087-6
+
 Korzybski, A. (1933). *Science and Sanity: An Introduction to Non-Aristotelian Systems
 and General Semantics*. International Non-Aristotelian Library.
 

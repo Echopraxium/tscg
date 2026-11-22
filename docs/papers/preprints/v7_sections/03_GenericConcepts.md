@@ -29,8 +29,8 @@ Fm2, whose results — the GenericConceptCombos — live in M1 (§2.6, §3.4).
 ### 3.2 Nine Families
 
 The atomic concepts are grouped in nine families by their dominant structural role.
-The counts below were measured at HEAD `a57e17c` (concepts carrying
-`m2:hasStructuralGrammarFormula`, Combo family excluded); Appendix C is generated from
+The counts below were measured at HEAD `78838893` (concepts carrying
+`m2:hasStructuralGrammarFormula`; M2 holds no combo since ontology lot B1); Appendix C is generated from
 HEAD at the time of publication.
 
 | Family | Concepts | Examples (formula at HEAD) |
@@ -54,7 +54,7 @@ a concept mostly plays in the kit, and a concept could be argued into another on
 ### 3.3 Stereopsic Concepts
 
 Most concepts are written in the Territory grammar alone. A large minority — 35 of
-the 82 at `a57e17c` — use the Stereopsis operator `|`: they are **stereopsic
+the 82 at `78838893` — use the Stereopsis operator `|`: they are **stereopsic
 concepts**, whose meaning needs the two perspectives at once. Three patterns recur:
 
 - **Territory read through a Gs type.** Homeostasis `A × St × F | L` needs
@@ -118,8 +118,8 @@ M1   Fm2(Memory, Entropy)  = Inertia         the system keeps the trace
 ```
 
 The atomic concepts carry the structure; the combos in M1 name what emerges when they
-meet. (Inertia and AbsorbingState are being moved from an older M2 "Combo" family to
-M1, where combos belong.)
+meet. (Inertia and AbsorbingState were moved from an older M2 "Combo" family to M1,
+where combos belong; M2 now holds no combo.)
 
 ---
 

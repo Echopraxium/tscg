@@ -177,10 +177,14 @@ limit configurations and the hybrid notation are detailed in Appendix D.)
 ### 2.5 Korzybski Without a Gap: Φ and Ψ
 
 *The map is not the territory* (Korzybski, 1933) is a foundation of TSCG. M3
-formalises it with two natural transformations, together called **Synesthesia** (one
-perspective evokes the other): **Φ : Gt → Gm** (observation) and **Ψ : Gm → Gt**
-(interpretation). The formalisation is deliberately minimal: **Φ is never a perfect
-isomorphism**, and that imperfection is constitutive of modelling. TSCG derives **no
+formalises it with a **coupling** of two directed passages, together called
+**Synesthesia** (one perspective evokes the other): **Φ : Gt → Gm**, a **projection**
+(observation — like a cartographic projection, the Map keeps some invariants and
+distorts others), and **Ψ : Gm → Gt**, a **grounding** (interpretation — the Map is
+brought back to the ground, in the sense of symbol grounding; Harnad, 1990). Ψ is not
+the inverse of Φ: what the projection lost does not come back. The formalisation is
+deliberately minimal: **Φ is never a perfect isomorphism**, and that imperfection is
+constitutive of modelling. TSCG derives **no
 gap, distance or disparity** from it; the scalar "epistemic gap" of earlier versions
 was retired with the scores it was computed from (§5).
 

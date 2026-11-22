@@ -1,6 +1,6 @@
 ## Appendix A — Instance Catalogue
 
-*Generated from HEAD `a57e17c7` by `gen_appendix_A.py`; regenerate before publication.*
+*Generated from HEAD `78838893` by `gen_appendix_A.py`; regenerate before publication.*
 
 Key concepts are the M2 GenericConcepts and M1 combos referenced in each instance's M0 files, most referenced first (at most 6 shown); "—" means the M0 file declares no concept in a form the generator recognises (the M0 files do not yet share one key for this). M2 formulas are under review (WS-3, §3.6).
 
@@ -11,7 +11,7 @@ Key concepts are the M2 GenericConcepts and M1 combos referenced in each instanc
 |---|---|---|
 | AdaptativeImmuneResponse | Biology | Mediator, Trigger, System, Network, Environment |
 | BloodPressureControl | Physiology | Homeostasis, Emergence, Network, Signal, Hierarchy, Convergence (+1) |
-| ButterflyMetamorphosis | DevelopmentalBiology | Threshold, Transformation, Layer, Emergence, Behavior, Regulation (+8) |
+| ButterflyMetamorphosis | DevelopmentalBiology | Activation, Threshold, Transformation, Layer, Emergence, Behavior (+8) |
 | CanopyGraphVizProto *(functional prototype; ergonomics still buggy)* | TSCG | — |
 | CellSignalingModes | Endocrinology | Component, Balance, Trade-off, Gradient, Signal, Channel (+14) |
 | ColorSynthesis | Printing / Commercial Graphics | Signal, Channel, Fusion, Transformation, Code, Constraint (+12) |
@@ -23,14 +23,14 @@ Key concepts are the M2 GenericConcepts and M1 combos referenced in each instanc
 | Kidneys | Biology | Homeostasis, Processor, Transformation, Resource, Interoperability, Regulation (+5) |
 | KindlebergerMinsky | Economics | Bifurcation, Threshold, Amplification, Network, Regulation, Emergence (+7) |
 | MtgColorWheel | Game Theory | Synergy |
-| NakamotoConsensus | Blockchain | Dissipation, Entropy, Emergence, Constraint, Inertia, Self-Organization (+4) |
+| NakamotoConsensus | Blockchain | Dissipation, Entropy, Emergence, Constraint, Inertia (M1), Self-Organization (+4) |
 | NuclearReactorsTypology | Energy Systems | Processor, Trade-off, Polarity, Homeostasis, Regulation, Threshold (+1) |
 | PhaseTransition | Chemistry | Threshold, Bifurcation, Transformation, Emergence, Symmetry, Constraint (+4) |
 | PlateTectonics | Geology | Entropy, Transformation, Layer, Threshold, Bifurcation, Trajectory |
 | Ptoe | Chemistry | Component, Hierarchy, Signature, Gradient, Threshold, Constraint (+13) |
 | QRCodeToPocketCity | Procedural Generation | Symmetry, Code, Segmentation, Invariant, Role, Constraint (+10) |
 | Raas | Biology | Regulation, Amplification, Homeostasis, Process, Convergence, Trajectory (+6) |
-| Thermostat | Cybernetics | Hysteresis (M1), Threshold, Memory, Storage, Inertia, Dissipation (+13) |
+| Thermostat | Cybernetics | Inertia (M1), Storage, Dissipation, Signal, Trajectory, Hysteresis (M1) (+13) |
 | Tpack | Education | Component, Synergy, Transformation, Balance, Trade-off, Constraint (+1) |
 | Transistor | Electronics | Threshold, Amplification, Signal, Processor, Transformation, Interoperability (+6) |
 | TrophicPyramid | Ecology | Layer, Entropy, Dissipation, Transducer, Regulation, Context (+8) |
