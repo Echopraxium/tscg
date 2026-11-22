@@ -6,7 +6,8 @@
 **Date**: 2026-05-23  
 **Framework**: TSCG (Transdisciplinary System Construction Game) v16.0.0+  
 **Status**: Position Statement — operational vocation  
-**Location**: `docs/CoreHypotheses/TSCG_as_StereoscopicGlasses.md`  
+**Revised**: 2026-11-22 — scoring-era residue removed (δ₁, ASFID/REVOI scoring, SpectralClass, Φ/Ψ "enrichment loop"), WS-15 SF-5  
+**Location**: `docs/CoreHypotheses/_00_TSCG_as_StereoscopicGlasses.md`  
 **See also**: `docs/CoreHypotheses/TerritoryMap_Dichotomy.md`,
 `docs/CoreHypotheses/SystemicEsperanto.md`,
 `docs/CoreHypotheses/LegoTechnic_Modularity.md`,
@@ -39,7 +40,7 @@ Left lens  (red)   =  🦅 Eagle Eye / ASFID / Territory
 Right lens (blue)  =  🦁 Sphinx Eye / REVOI / Map
                        "How well can we represent it?"
 
-Stereoscopic image =  🔭 Gs / Stereopsis / δ₁
+Stereoscopic image =  🔭 Gs / Stereopsis / Odin's Wisdom
                        "What depth emerges from combining both views?"
 ```
 
@@ -78,10 +79,9 @@ The reformulation is:
 ```
 Input  :  Any system, theory, model, myth, phenomenon
 
-Process:  Apply ASFID/REVOI scoring
+Process:  Read it along ASFID and REVOI (a qualitative grid, no numbers)
           Identify M2 GenericConcepts
-          Compute δ₁ (epistemic gap)
-          Assign SpectralClass
+          Note what the Map keeps and what it leaves out
 
 Output :  A structural reading — not a verdict
           "This system, seen through TSCG glasses, looks like this."
@@ -98,10 +98,12 @@ layers — are in fact three aspects of the same stereoscopic gesture:
 
 ### The Red Lens: Territory/Map Dichotomy
 
-The left lens (Eagle Eye/ASFID) measures what the system *does* in the
-Territory. The right lens (Sphinx Eye/REVOI) evaluates how well our Map
-*represents* it. The gap between them (δ₁) is the depth signal — the
-structural information that neither lens alone can produce.
+The left lens (Eagle Eye/ASFID) reads what the system *does* in the
+Territory. The right lens (Sphinx Eye/REVOI) reads how our Map
+*represents* it. Holding the two readings together gives the depth — the
+structural information that neither lens alone can produce. The Map is never
+the Territory (Φ is never a perfect isomorphism), but that imperfection is not
+measured: no gap, no distance is computed.
 
 Without the dichotomy, there are no glasses — just one eye, no depth.
 
@@ -222,12 +224,12 @@ Given this operational vocation, success for TSCG is precisely defined:
 > adopted in their projects.**
 
 A reader who, after encountering TSCG, finds themselves spontaneously
-asking *"what is the Attractor of this system?"* or *"what is the
-epistemic gap between how this field models itself and what it actually
-does?"* — that reader has successfully put on the glasses.
+asking *"what is the Attractor of this system?"* or *"what does the way
+this field models itself leave out of what it actually does?"* — that reader
+has successfully put on the glasses.
 
 They may never use a poclet. They may never read the SHACL grammar.
-They may never score an instance. And yet the glasses are working.
+They may never build a maquette. And yet the glasses are working.
 
 ```
 Level 1 — "Interesting"          : glasses tried on, then set down
@@ -249,13 +251,14 @@ The deepest reason the glasses metaphor is not external to TSCG is this:
 
 **Gs (Stereopsis)** is already formalised as the third monoidal grammar
 in M3_GenesisGrammar — the reification of what the Eagle Eye and Sphinx
-Eye produce *together* through their interaction, via the Φ/Ψ enrichment
-loop.
+Eye produce *together*, coupled by Φ (observation) and Ψ (interpretation).
+Gs is an algebra, not a feedback loop: the Territory ↔ Map alignment is not
+in the model — it is the validation done by the maquette's users and observers.
 
 ```
 M3_EagleEye   (Gt / × / Territory)
 M3_SphinxEye  (Gm / + / Map)
-M3_Stereopsis (Gs / | / Stereopsic Interface)
+M3_OdinsWisdom (Gs / | / Stereopsis)
       ↓
 M3_GenesisGrammar = Gt + Gm + Gs
 ```
