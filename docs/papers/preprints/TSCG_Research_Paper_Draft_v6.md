@@ -299,7 +299,7 @@ foundation.
 
 *Figure 1 (below) shows the Base16 hexagonal monoidal grid. The connecting lines illustrate how **m2:Coherence** simultaneously mobilizes primitives from all three grammars: Territory (A, St, It), Map (R, O), and Stereopsis (polar modifiers).*
 
-<div style="text-align:center"><img src="Screenshot-TscgFoundationGrammar-M2ConceptOnMonodialGrid.png" width="88%" alt="Figure 1 — TSCG Base16 Hexagonal Monoidal Grid"/></div>
+<div style="text-align:center"><img src="Screenshots/Screenshot-TscgFoundationGrammar-M2ConceptOnMonodialGrid.png" width="88%" alt="Figure 1 — TSCG Base16 Hexagonal Monoidal Grid"/></div>
 
 *Figure 1 — Base16 hexagonal monoidal grid. Red = Gt/ASFID (A, S, F, It, D). Green = Gm/REVOI (R, E, V, O, Im). Blue = Gs/TKSL (T, _^, _$, K, Ss, L). The connecting lines illustrate m2:Coherence spanning all three grammars — dark circles mark the monoidal fusion points.*
 
@@ -811,7 +811,7 @@ inventive principles and contradiction matrix are re-encoded as a combinatorial
 Constraint × Transformation space, with the Ideal Final Result modeled as an
 Attractor.
 
-<div style="text-align:center"><img src="Screenshot-Triz-SystemicFramework.png" width="100%" alt="Figure 2 — TRIZ SystemicFramework BabylonJS simulation"/></div>
+<div style="text-align:center"><img src="Screenshots/Screenshot-Triz-SystemicFramework.png" width="100%" alt="Figure 2 — TRIZ SystemicFramework BabylonJS simulation"/></div>
 
 *Figure 2 — The TRIZ SystemicFramework BabylonJS 3D simulation. The 40 inventive
 principles are distributed across the faces of a polyhedron, color-coded by family
@@ -860,7 +860,7 @@ itself — instances whose domain is TSCG's own infrastructure.
 **TscgOntologyExplorer**: Desktop application (ElectronJS) for navigating the TSCG
 ontology hierarchy.
 
-<div style="text-align:center"><img src="Screenshot-TscgOntologyExplorer.png" width="100%" alt="Figure 3 — TscgOntologyExplorer desktop application"/></div>
+<div style="text-align:center"><img src="Screenshots/Screenshot-TscgOntologyExplorer.png" width="100%" alt="Figure 3 — TscgOntologyExplorer desktop application"/></div>
 
 *Figure 3 — The TscgOntologyExplorer desktop application (ElectronJS, v1.0). The
 three-panel interface exposes M3/M2/M1 layer navigation (left: Object Explorer with
@@ -872,7 +872,7 @@ field — the authorship convention is machine-readable and enforced by SHACL.*
 
 **TscgOntologyAPIServer**: Local REST API server (FastAPI + pyoxigraph) exposing the complete TSCG ontology corpus — all four layers M3→M0 — via SPARQL 1.1 queries and corpus management endpoints. The server was developed specifically to encourage third-party application development: any tool needing to query, navigate, or reason over the TSCG ontology layers can do so programmatically without parsing JSON-LD files directly. It uses pyoxigraph as a named-graph triple store with optional disk persistence, and is self-documented via Swagger UI.
 
-<div style="text-align:center"><img src="Screenshot-TscgOntologyAPIServer.png" width="100%" alt="Figure 4 — TscgOntologyAPIServer Swagger UI"/></div>
+<div style="text-align:center"><img src="Screenshots/Screenshot-TscgOntologyAPIServer.png" width="100%" alt="Figure 4 — TscgOntologyAPIServer Swagger UI"/></div>
 
 *Figure 4 — The TscgOntologyAPIServer Swagger UI (v1.1.0, OAS 3.1). The standalone
 REST server exposes the TSCG ontology corpus via SPARQL 1.1 and corpus management
@@ -898,7 +898,7 @@ Two rendering technologies are used:
 - **p5.js** (Canvas2D): For systems whose dynamics are better represented in 2D.
 - **Tone.js**: Audio simulations (Counterpoint).
 
-<div style="text-align:center"><img src="Screenshot-TrophicPyramid-Poclet.png" width="100%" alt="Figure 5 — TrophicPyramid Poclet BabylonJS simulation"/></div>
+<div style="text-align:center"><img src="Screenshots/Screenshot-TrophicPyramid-Poclet.png" width="100%" alt="Figure 5 — TrophicPyramid Poclet BabylonJS simulation"/></div>
 
 *Figure 5 — The TrophicPyramid Poclet BabylonJS 3D simulation (Ecology/Biology,
 v2.1.0). Six trophic levels (Producers, Decomposers, Herbivores, Carnivores, Apex
@@ -909,7 +909,7 @@ temperature (+2.8°C), biodiversity index (71%), and Meadows projections (LtG 19
 Paris Accord, BAU 2050). Humanity is modeled as a supra-trophic super-predator —
 a GenericConcept extension of the standard trophic hierarchy.*
 
-<div style="text-align:center"><img src="Screenshot-Ptoe-Poclet.png" width="100%" alt="Figure 6 — Ptoe Poclet BabylonJS simulation"/></div>
+<div style="text-align:center"><img src="Screenshots/Screenshot-Ptoe-Poclet.png" width="100%" alt="Figure 6 — Ptoe Poclet BabylonJS simulation"/></div>
 
 *Figure 6 — The Periodic Table of Elements (Ptoe) Poclet BabylonJS 3D simulation.
 118 elements are arranged as a navigable spiral structure, color-coded by family
