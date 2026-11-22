@@ -319,6 +319,29 @@ DOI (Prior Work): [mettre à jour si nouvelle version Zenodo]
 
 ---
 
+## Continuité entre conversations — HandOver
+
+Un article se rédige sur plusieurs conversations : une conversation trop longue sature
+son contexte et l'IA se met à improviser. Découper le travail et transmettre l'état par
+un HandOver. À la fin de chaque conversation :
+
+1. **Rédiger le HandOver** dans `_02_housekeeping/<AAAA_MM_JJ>/TSCG_HandOver_<AAAA-MM-JJ>_<sujet>.md` :
+   des pointeurs, pas des faits (tout nombre est à re-mesurer sur HEAD) ; l'état des
+   sections ; les décisions de Michel (ses mots) ; la suite. Le commiter avec le lot (mbox).
+2. **L'enregistrer aussi dans le Projet claude.ai** (`project_write`, chemin `claude/…`),
+   pour que la conversation suivante le trouve d'emblée.
+3. **Un seul HandOver dans le Projet.** Une fois le nouveau HandOver poussé par Michel,
+   supprimer le précédent du Projet (`project_delete`) — après avoir vérifié sur HEAD qu'il
+   est archivé dans `_02_housekeeping/`. S'il ne l'est pas : l'archiver d'abord (copie
+   verbatim, patch), et ne le supprimer du Projet qu'après le push.
+4. **Les décisions détaillées vivent dans le dossier de travail de l'article** (ex.
+   `docs/papers/preprints/v7_sections/00_Plan.md`) ; le HandOver y pointe.
+
+Le Projet garde ainsi ses 4 documents résidents (FileTree, les deux corpus de référence,
+UserGuide) plus le dernier HandOver.
+
+---
+
 ## Résumé du pipeline
 
 ```
