@@ -78,7 +78,6 @@ rationale.
 |---|---|---|---|
 | `m1:Cascade` | Cascade | `Fm2(Process, Step, Trajectory)` | Process, Step, Trajectory |
 | `m1:Oscillator` | Oscillator | `Fm2(Component, Process, Trajectory) \| trajectoryShape=Circular` | Component, Process, Trajectory |
-| `m1:Processor` | Processor | `Fm2(Process, Structure, Information) \| V + R` | Process, Structure, Information |
 | `m1:LocalActivationLateralInhibition` | LALI | `Fm2(Amplification, Regulation) \| range(F_A) << range(F_R)` | Amplification, Regulation |
 | `m1:ButterflyEffect` | ButterflyEffect | `Fm2(Amplification, Trajectory) \| trajectoryShape=Chaotic ∧ λ > 0` | Amplification, Trajectory |
 | `m1:Propagation` | Propagation | `Fm1m2(Cascade, Duplication, Network)` | Cascade (M1), Duplication, Network |
@@ -86,6 +85,8 @@ rationale.
 | `m1:StratifiedDissipation` | StratifiedDissipation | `Fm2(Layer, Dissipation)` | Layer, Dissipation |
 | `m1:CascadeAmplification` | CascadeAmplification | `Fm1m2(Cascade, Amplification) \| gain_per_stage > 1` | Cascade (M1), Amplification |
 | `m1:TopologicalDefect` | Topological Defect | `Fm2(Coherence, Invariant)` | Coherence, Invariant |
+| `m1:Inertia` | Inertia | `Fm2(Memory, Entropy)` | Memory, Entropy |
+| `m1:AbsorbingState` | Absorbing State | `Fm2(Stase, Entropy)` | Stase, Entropy |
 | `m1:Permeability` | Permeability (Permeability/Impermeability) | `Fm2(Channel, Interface, Gradient)` | Channel, Interface, Gradient |
 | `m1:ConstraintBalance` | Constraint Balance | `Fm2(TriadicBalance, Constraint)` | TriadicBalance, Constraint |
 
@@ -119,20 +120,6 @@ A system component that sustains periodic return to previous states through
 a cyclic trajectory around an attractor. The emergent property is **sustained
 periodicity** — the circular trajectory is maintained without external driving,
 distinguishing it from a transient oscillation.
-
----
-
-### m1:Processor
-
-```
-Formula  : Fm2(Process, Structure, Information) | V + R
-Parents  : Process, Structure, Information
-```
-
-Generic system with inputs and outputs that transforms incoming resources,
-signals, or matter into outputs. The `V + R` Map qualification encodes that
-the transformation must be verifiable and representable — a Processor is
-not a black box.
 
 ---
 
@@ -234,7 +221,6 @@ cascade, enzymatic signalling cascade, compound interest, nuclear chain reaction
 
 ```
 Formula  : Fm2(Coherence, Invariant)
-Expanded : St × A × It | R + O
 ```
 
 Localized Incoherence whose singularity is topologically protected by a
@@ -248,6 +234,29 @@ accessibility at M2 level).
 (cosmic string), Distributed Systems (blockchain persistent fork),
 Neuroscience (phase singularity in neural oscillations), Biology
 (morphogenetic singularity).
+
+---
+
+### m1:Inertia *(moved from M2, preprint v7 lot B)*
+
+```
+Formula  : Fm2(Memory, Entropy)
+```
+
+Structural resistance to state reversal, emerging from the temporal
+integration of accumulated Entropy (thermodynamic memory). The former M2
+monoidal formula is gone: a combo has no monoidal expansion.
+
+---
+
+### m1:AbsorbingState *(moved from M2, preprint v7 lot B)*
+
+```
+Formula  : Fm2(Stase, Entropy)
+```
+
+Stase irreversibly sealed by Entropy production: the terminal state from
+which Potentialization is structurally impossible.
 
 ---
 

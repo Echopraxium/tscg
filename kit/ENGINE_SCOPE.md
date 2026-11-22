@@ -44,7 +44,7 @@ mechanical, hydraulic and thermal systems:
 | m2:Transducer | `transducer` | |
 | m2:Gradient | `gradient` | |
 | m2:Signal, m2:Channel | information wire, flux wire | |
-| m2:Inertia | element I | **not yet**: needed for any harmonic oscillation |
+| m1:Inertia | element I | **not yet**: needed for any harmonic oscillation |
 
 Kit kinds with **no M2 class** at HEAD: `source`, `sink`, `clock`. To be decided:
 skins over an existing concept (m2:Resource?), or simulator-only primitives that are
@@ -79,14 +79,14 @@ m2:Environment, m2:Context, m2:Scope, m2:Constraint (only as clamps `lo` / `hi`)
 ### D. Out of scope for this engine
 
 - **Needs another engine** (not yet): spatial fields (m1:LocalActivationLateralInhibition,
-  m2:Self-Organization, m2:TopologicalDefect), agents and learning (m2:Agent, m2:Adaptation),
+  m2:Self-Organization, m1:TopologicalDefect), agents and learning (m2:Agent, m2:Adaptation),
   sensitivity to initial conditions (m1:ButterflyEffect needs at least three coupled
   nonlinear states; possible later, not with the current workshops).
 - **Not dynamic** (semantic, representational): m2:Code, m2:Coding, m2:Language,
   m2:Representation, m2:Modelisation, m2:Identity, m2:Observer, m2:Signature,
   m2:Invariant, m2:Pattern, m2:Symmetry, m2:Emergence, m1:Narration.
 - **Unclassified** (to discuss): every other concept of M2 / M1, including m2:Process,
-  m2:Processor, m2:Resource, m2:Stase, m2:Potentialization, m2:AbsorbingState, m2:Trade-off,
+  m2:Processor, m2:Resource, m2:Stase, m2:Potentialization, m1:AbsorbingState, m2:Trade-off,
   m2:Synergy, m2:Fusion, m2:Coherence, m2:Entropy, m2:Alignment, m2:Polarity,
   m2:TriadicBalance, m2:Mediator, m2:Interoperability.
 

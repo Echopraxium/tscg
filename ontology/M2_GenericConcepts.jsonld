@@ -22,8 +22,8 @@
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-01-14",
-      "dcterms:modified": "2026-11-18",
-      "owl:versionInfo": "16.42.0",
+      "dcterms:modified": "2026-11-22",
+      "owl:versionInfo": "16.43.0",
       "owl:imports": [
         { "@id": "M3_GenesisGrammar.jsonld" }
       ],
@@ -83,16 +83,21 @@
         "m2:genericConceptsDefined": 92,
         "m2:genericConceptsTotal": 92,
         "m2:completionPercentage": 100,
-        "m2:neutralPolarity": 63,
+        "m2:neutralPolarity": 60,
         "m2:dualPolarity": 19,
         "m2:ternaryPolarity": 1,
         "m2:naryPolarity": 1,
         "m2:hybridPolarity": 2,
-        "totalConcepts": 86,
-        "comboConcepts": 4,
+        "totalConcepts": 83,
+        "comboConcepts": 1,
         "atomicConcepts": 82
       },
       "m3:changelog": [
+        {
+          "owl:versionInfo": "16.43.0",
+          "dcterms:date": "2026-11-22",
+          "adms:versionNotes": "Preprint v7 ontology lot B (Michel, 2026-11-22: combos belong to M1). DELETED from the Combo family: m2:Inertia and m2:AbsorbingState (moved to M1_CoreConcepts 2.28.0 as Fm2 signatures), m2:TopologicalDefect (duplicate of m1:TopologicalDefect, migrated in M1 v2.5.0 but never removed here). m2:Stase loses its distinctFrom entry for AbsorbingState (the distinction now lives on m1:AbsorbingState, vs_Stase); the stereopsic list loses TopologicalDefect. m2:progress recomputed from the data: 83 concepts (82 atomic + 1 combo: Potentialization, pending), neutral 60. m2:genericConceptsDefined/Total (92) left as is — its counting rule is not documented."
+        },
         {
           "owl:versionInfo": "16.42.0",
           "dcterms:date": "2026-11-18",
@@ -102,11 +107,6 @@
           "owl:versionInfo": "16.41.0",
           "dcterms:date": "2026-11-18",
           "adms:versionNotes": "WS-15 SF-3 (Michel, 2026-11-18, decision record positions 17-18): header m2:epistemicGapFormula deleted; m2:Modelisation korzybskiConnection keeps Korzybski without the gap ('this imperfection is constitutive of Modelisation'); the two citers of m3:AlignmentLoop (Alignment hasExample, FeedbackLoop architecturalNote) now say the alignment runs outside the model (m3:AlignmentLoop deprecated)."
-        },
-        {
-          "owl:versionInfo": "16.40.0",
-          "dcterms:date": "2026-11-18",
-          "adms:versionNotes": "WS-15 SF-7 (Michel, 2026-11-18, decision record position 17): the phantom predicate m2:stereopsicArchitecture (never declared; a descriptive block repeating M3) is deleted from the header. The header points to M3 instead: rdfs:seeAlso M3_GenesisGrammar.jsonld added next to the README (owl:imports unchanged)."
         }
       ],
       "metadata": {
@@ -6297,8 +6297,7 @@
         "Quiescent ecosystem under ice (ecology)"
       ],
       "m2:distinctFrom": {
-        "m2:AbsorbingState": "Absorbing State = Stase sealed by Entropy (irréversible); Stase = F=0 with intact Potentialization potential (reversible)",
-        "m2:Homeostasis": "Homeostasis (A × S × F) maintains a stable state via active flow regulation; Stase has F=0 (no active flow)",
+                "m2:Homeostasis": "Homeostasis (A × S × F) maintains a stable state via active flow regulation; Stase has F=0 (no active flow)",
         "m2:State": "State (S × A) is any instantaneous configuration; Stase specifically implies F=0 (flow suspension) as constitutive property"
       },
       "m3:semanticSignature": "structure_preserved + attractor_maintained + flow_suspended_reversibly",
@@ -6387,51 +6386,6 @@
       "m2:isStereopsic": true
     },
     {
-      "@id": "m2:Inertia",
-      "@type": "owl:Class",
-      "rdfs:subClassOf": {
-        "@id": "m2:GenericConceptCombo"
-      },
-      "rdfs:label": "Inertia",
-      "rdfs:comment": "Structural resistance to state reversal, emerging from temporal integration of accumulated Entropy. Thermodynamic memory: the more Entropy a system has produced, the greater its resistance to inversion. Inertia = Memory(Entropy) = ∫(F × I × D)dτ. Instance blockchain: M_eff^(phen) = S_PoW/e_ref = ∫Pnet·dt/e_ref.",
-      "m2:hasFamily": "m2:Combo",
-      "m2:hasComboComponents": [
-        {
-          "@id": "m2:Memory",
-          "role": "temporal integration operator"
-        },
-        {
-          "@id": "m2:Entropy",
-          "role": "accumulated irreversibility"
-        }
-      ],
-      "m2:comboFormula": "Fm2(Memory, Entropy)",
-      "m2:comboExpansion": "∫(D−F)dτ × (F × I × D) = S × F × I × D",
-      "m2:hasDominantM3": [
-        "m3:eagle_eye:Structure",
-        "m3:eagle_eye:Flow",
-        "m3:eagle_eye:Information",
-        "m3:eagle_eye:Dynamics"
-      ],
-      "m2:hasPolarity": "neutral",
-      "m2:perspective": "territory",
-      "m2:hasExample": [
-        "Blockchain: ΔF(z)=z·kBTeff·ln(p/q) — barrier grows with PoW history (Ranaora & Yii 2026)",
-        "Newtonian mechanics: p=∫F·dt (accumulated momentum)",
-        "Epigenetics: reprogramming cost grows with differentiation history (Yamanaka)",
-        "Path dependency: institutional lock-in (North — economics)",
-        "LTP: memory consolidation resistance to erasure (neuroscience)",
-        "Geological hysteresis: energy to invert stratigraphy"
-      ],
-      "m2:distinctFrom": {
-        "m2:Memory": "Memory (∫(D-F)dτ) stores any past state; Inertia specifically integrates Entropy — thermodynamic resistance, not informational retention",
-        "m2:Constraint": "Constraint (S × F) bounds accessible states statically; Inertia resists trajectory reversal dynamically and historically",
-        "m2:Dissipation": "Dissipation is the instantaneous mechanism; Inertia is its temporally accumulated structural effect"
-      },
-      "m3:semanticSignature": "thermodynamic_memory + accumulated_entropy + structural_resistance_to_reversal",
-      "m2:hasStructuralGrammarFormula": "St × F × It × D"
-    },
-    {
       "@id": "m2:Potentialization",
       "@type": "owl:Class",
       "rdfs:subClassOf": {
@@ -6503,101 +6457,6 @@
       "m2:isStereopsic": true
     },
     {
-      "@id": "m2:AbsorbingState",
-      "@type": "owl:Class",
-      "rdfs:subClassOf": {
-        "@id": "m2:GenericConceptCombo"
-      },
-      "rdfs:label": "Absorbing State",
-      "rdfs:comment": "Stase irreversibly sealed by Entropy production. Terminal state from which Potentialization is structurally impossible — the Entropy produced has closed the return path permanently. Distinct from Stase (reversible, D absent) by the presence of Entropy (F × I × D) which introduces irreversible temporal sealing. F=0 is permanent, not merely suspended. Relation to TSCG axiom: Absorbing State is the limit case where F=0 AND Potentialization=impossible.",
-      "m2:hasFamily": "m2:Combo",
-      "m2:hasComboComponents": [
-        {
-          "@id": "m2:Stase",
-          "role": "F=0 ground state (reversible base)"
-        },
-        {
-          "@id": "m2:Entropy",
-          "role": "irreversible sealing operator"
-        }
-      ],
-      "m2:comboFormula": "Fm2(Stase, Entropy)",
-      "m2:comboExpansion": "(S × A) × (F × I × D) = S × A × F × I × D",
-      "m2:hasDominantM3": [
-        "m3:eagle_eye:Structure",
-        "m3:eagle_eye:Attractor",
-        "m3:eagle_eye:Flow",
-        "m3:eagle_eye:Information",
-        "m3:eagle_eye:Dynamics"
-      ],
-      "m2:hasPolarity": "neutral",
-      "m2:perspective": "territory",
-      "m2:hasExample": [
-        "Species extinction — irreversible, ¬Potentialization (ecology)",
-        "51% attack total network collapse — blockchain absorbed (distributed systems)",
-        "Apoptosis: programmed irreversible cell death (biology)",
-        "System fatal crash / stack overflow (computing)",
-        "Bankruptcy with no recovery path (economics)",
-        "Thermodynamic heat death — F=0 permanent (physics)"
-      ],
-      "m2:distinctFrom": {
-        "m2:Stase": "Stase (S × A) has F=0 reversible (D absent — a-temporal); Absorbing State has F=0 sealed by Entropy (D present via Entropy component — temporal sealing)",
-        "m2:Attractor": "Attractor admits reversible basin trajectories; Absorbing State is strictly unidirectional (no return trajectory possible)",
-        "m2:Constraint": "Constraint bounds accessible states; Absorbing State permanently forecloses all states except the terminal one"
-      },
-      "m3:semanticSignature": "terminal_stase + entropy_sealed + potentialization_impossible",
-      "m2:hasStructuralGrammarFormula": "St × A × F × It × D"
-    },
-    {
-      "@id": "m2:TopologicalDefect",
-      "@type": "owl:Class",
-      "rdfs:subClassOf": {
-        "@id": "m2:GenericConceptCombo"
-      },
-      "rdfs:label": "Topological Defect",
-      "rdfs:comment": "Localized Incoherence whose singularity is protected by a discrete topological invariant (n ∈ ℤ) — not eliminable by continuous deformation of the surrounding field. The defect is LOCAL but its invariant is a GLOBAL property of the field: this local↔global tension is constitutive and irreducible. Stability arises not from energy minimization but from topological protection. Key: the order parameter field is undefined at the defect core.",
-      "m2:hasFamily": "m2:Combo",
-      "m2:hasComboComponents": [
-        {
-          "@id": "m2:Coherence",
-          "role": "Incoherence pole — local rupture of alignment"
-        },
-        {
-          "@id": "m2:Invariant",
-          "role": "discrete topological invariant protecting stability"
-        }
-      ],
-      "m2:comboFormula": "Fm2(Incoherence, Invariant)",
-      "m2:comboExpansion": "¬(A × S × I | R | O) ∧ (S × A) → S × A × I | R + O",
-      "m2:hasDominantM3": [
-        "m3:eagle_eye:Structure",
-        "m3:eagle_eye:Attractor",
-        "m3:eagle_eye:Information",
-        "m3:sphinx_eye:Representability",
-        "m3:sphinx_eye:Observability"
-      ],
-      "m2:hasPolarity": "neutral",
-      "m2:perspective": "dual",
-      "m2:topologicalInvariant": "winding number n ∈ ℤ (or charge, index) — discrete, conserved, non-zero at defect core",
-      "m2:hasExample": [
-        "Abrikosov vortex in type-II superconductor (condensed matter)",
-        "Crystal dislocation — edge/screw (materials science)",
-        "Liquid crystal disclination line (soft matter)",
-        "Cosmic string / magnetic monopole (cosmology)",
-        "Persistent fork in P2P blockchain network — vortex KT (distributed systems, Ranaora & Yii 2026)",
-        "Phase singularity in collective neural oscillations (neuroscience)",
-        "Morphogenetic singularity in cell orientation fields (biology)"
-      ],
-      "m2:distinctFrom": {
-        "m2:Coherence": "Coherence is the global ordered state; Topological Defect is a localized incoherence within it, stable via topological protection",
-        "m2:Invariant": "Invariant (S × A) is a preserved property under transformation; Topological Defect is a singularity CARRYING a discrete invariant — not just preserving one",
-        "m2:Bifurcation": "Bifurcation is a global state transition; Topological Defect is a localized persistent singularity in an otherwise ordered field"
-      },
-      "m3:semanticSignature": "local_incoherence + discrete_topological_invariant + globally_protected_stability",
-      "m2:hasStructuralGrammarFormula": "St × A × It | R + O",
-      "m2:isStereopsic": true
-    },
-    {
       "@id": "m2:isStereopsic",
       "@type": "owl:DatatypeProperty",
       "rdfs:label": "is Stereopsic",
@@ -6623,7 +6482,6 @@
         "m2:Layer",
         "m2:Resource",
         "m2:Scope",
-        "m2:TopologicalDefect",
         "m2:ValueSpace"
       ],
       "dcterms:created": "2026-05-18",

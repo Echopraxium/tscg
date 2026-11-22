@@ -44,7 +44,7 @@ exists as a playable, tested scale model (the kit), which is unusual for a pocle
 | Kit element | GenericConcept | Formula | Role |
 |---|---|---|---|
 | Room, Radiator | `m2:Storage` | `St × F` | accumulate heat |
-| Room, Radiator | `m2:Inertia` | `St × F × It × D` | thermal inertia; the radiator's delay causes overshoot |
+| Room, Radiator | `m1:Inertia` | `Fm2(Memory, Entropy)` | thermal inertia; the radiator's delay causes overshoot |
 | Heater | `m2:Transducer` | `F × St × It` | converts electric power (or gas) into heat |
 | Heater on/off | `m2:Activation` | `A × D \| _^` / `_$` | the command enables or blocks the heat flow |
 | Wall (losses) | `m2:Dissipation` | `F × D` | heat degraded toward the outside |

@@ -17,7 +17,7 @@ checked against it, and the truth of a model is in its M0 / M1 files, not in a p
 
 | Layer | Holds | Example (Thermostat) |
 |---|---|---|
-| M2 | the transdisciplinary roles, already there | m2:Storage, m2:Dissipation, m2:Inertia, m2:Transducer, m2:Threshold |
+| M2 | the transdisciplinary roles, already there | m2:Storage, m2:Dissipation, m1:Inertia (M1 combo), m2:Transducer, m2:Threshold |
 | M1 `simulation_engine` (new extension, facet `Formalism`) | the formalism: effort / flow, elements C, R, I, Se, Sf, junctions 0 / 1, coupling elements TF / GY, the solver's rules (fixed step, pass order, first source that speaks) | "a C element integrates the net flow into an effort" |
 | M1 physical domains (existing extensions) | each domain's laws and its mapping to the formalism (which quantity is the effort, which is the flow, units) | M1_Physics: Newton's law of cooling; thermal effort = temperature, flow = heat power |
 | M0 instance | the netlist: which elements, which wires, which parameter values, which domains it uses | room C = 0.5 kWh/°C, leak k = 0.1 kW/°C, wall at 5 °C |

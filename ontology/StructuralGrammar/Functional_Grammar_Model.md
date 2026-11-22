@@ -417,8 +417,9 @@ Fm2(Amplification, Regulation { constraints: [range(Amplification.F) << range(F)
 The grammar is `ontology/toolchain/grammars/Fm2_notation.ebnf` (single source); the parser
 `fm2_notation.py` follows it and generates the SHACL pattern of SHAPE 14; `check_M1.py`
 checks the meaning (GCC011 malformed block, GCC012 unknown attribute or value, GCC013
-constraint on an unknown argument or dimension). The remaining guard `| V + R` of
-`m1:Processor` is a monoidal suffix (SC-6 class), not a guard to convert.
+constraint on an unknown argument or dimension). The last guard, `| V + R` on
+`m1:Processor` (a monoidal suffix, SC-6 class), left with that combo: `m1:Processor` was deleted
+as a duplicate of the atomic `m2:Processor` (preprint v7 ontology lot B, 2026-11-22).
 
 ---
 

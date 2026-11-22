@@ -30,8 +30,8 @@
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-01-22",
-      "dcterms:modified": "2026-11-16",
-      "owl:versionInfo": "2.27.0",
+      "dcterms:modified": "2026-11-22",
+      "owl:versionInfo": "2.28.0",
       "m3:ontologyType": {
         "@id": "m3:DomainExtension"
       },
@@ -228,11 +228,11 @@
         ]
       },
       "m1:validationStatus": {
-        "m1:conceptsDefined": 15,
-        "m1:conceptsValidated": 15,
-        "m1:genericConceptCombos": 13,
+        "m1:conceptsDefined": 16,
+        "m1:conceptsValidated": 16,
+        "m1:genericConceptCombos": 14,
         "m1:patterns": 2,
-        "m1:note": "13 subclasses of m2:GenericConceptCombo + 2 instances of m1:CorePattern"
+        "m1:note": "14 subclasses of m2:GenericConceptCombo + 2 instances of m1:CorePattern"
       },
       "m1:changelog": {
         "v2.1.0": {
@@ -257,6 +257,11 @@
       },
       "m3:changelog": [
         {
+          "owl:versionInfo": "2.28.0",
+          "dcterms:date": "2026-11-22",
+          "adms:versionNotes": "Preprint v7 ontology lot B (Michel, 2026-11-22: combos belong to M1). NEW m1:Inertia = Fm2(Memory, Entropy) and m1:AbsorbingState = Fm2(Stase, Entropy), moved from the M2 Combo family with their Fm2 signature only (M2 monoidal formula and comboExpansion removed). m1:Processor DELETED: duplicate of the atomic m2:Processor (St × It × F × D), and its formula 'Fm2(Process, Structure, Information) | V + R' carried a monoidal suffix the Fm2 grammar forbids (SC-6). validationStatus: 16 concepts, 14 combos."
+        },
+        {
           "owl:versionInfo": "2.27.0",
           "dcterms:date": "2026-11-16",
           "adms:versionNotes": "Lot D1 of the Ontology Encoding Review (WS-15 SF-7), decided by Michel 2026-11-16: dcterms:creator is now an IRI, <https://github.com/Echopraxium> (a dcterms:Agent declared in the apex), as DCMI recommends; the collaboration is kept, separately, as dcterms:contributor \"Claude AI (Anthropic)\" (22 node(s))."
@@ -265,11 +270,6 @@
           "owl:versionInfo": "2.26.0",
           "dcterms:date": "2026-11-08",
           "adms:versionNotes": "Fm2 notation (Michel, 2026-11-08; D11 resolved): the guards leave the formulas. m1:Oscillator = Fm2(Component, Process, Trajectory { properties: [shape: Circular, final: true] }); m1:ButterflyEffect = Fm2(Amplification, Trajectory { properties: [shape: Chaotic, final: true] }) (scalar λ > 0 deleted); m1:LocalActivationLateralInhibition = Fm2(Amplification, Regulation { constraints: [range(Amplification.F) << range(F)] }); m1:CascadeAmplification = Fm2(Cascade, Amplification) (scalar gain_per_stage > 1 deleted). The attribute of m2:Trajectory is 'shape' (the old guards said trajectoryShape, a name that exists nowhere). m1:Processor keeps '| V + R' (a monoidal suffix, SC-6)."
-        },
-        {
-          "owl:versionInfo": "2.25.0",
-          "dcterms:date": "2026-11-08",
-          "adms:versionNotes": "NEW m1:Hysteresis = Fm2(Threshold, Memory), dual polarity (Michel, 2026-11-08; gap G2 of the Thermostat poclet, TSCG Kit friction log). Passed tscg-m2-candidate-filter: decomposable (emergent dead band and bistability), so M1, not M2. No restriction on Threshold: its value threshold_behavior=Hysteretic already means a memory effect, and Memory is the other argument. The fiche uses only properties required by SHAPE 9 or declared terms (skos:example, dcterms:*); polarity is stated in rdfs:comment because M1 has no declared polarity property (m1:hasPolarity is a phantom)."
         }
       ]
     },
@@ -938,126 +938,6 @@
           "@id": "m2:Trajectory",
           "formula": "A × D × F",
           "contribution": "Goal-directed path through state space constrained to Circular shape — the attractor closes the path back to its origin, producing periodicity"
-        }
-      ]
-    },
-    {
-      "@id": "m1:Processor",
-      "@type": "owl:Class",
-      "rdfs:subClassOf": "m2:GenericConceptCombo",
-      "rdfs:label": "Processor",
-      "rdfs:comment": "Generic system with inputs and outputs that transforms/processes incoming resources, signals, or matter into outputs. Dual synergistic combinations: Territory (Fm2(Transformation, Flow, Resource)) provides empirical processing dynamics, Map (Fm2(Transformation, Representation, Interoperability)) provides conceptual interface model. Distinct from pure Transformation (abstract process) by being a concrete entity that IMPLEMENTS transformations while managing flows and interfacing with environment.",
-      "m1:comboOf": [],
-      "m1:structuralGrammarFormula": "Fm2(Process, Structure, Information) | V + R",
-      "m1:hasPolarity": "dual",
-      "m1:perspective": "dual",
-      "m1:transdisciplinaryValidation": {
-        "domains": [
-          {
-            "domain": "Biology",
-            "skos:example": [
-              "Digestive System (food → nutrients + waste)",
-              "Lungs (air + blood → oxygenated blood + CO2)",
-              "Kidneys (blood → filtered blood + urine)",
-              "Liver (toxins + nutrients → detoxified compounds + metabolites)"
-            ]
-          },
-          {
-            "domain": "Electronics",
-            "skos:example": [
-              "Microprocessor (instructions + data → results)",
-              "Transistor (input signal → amplified/switched output)",
-              "Op-Amp (differential input → amplified output)",
-              "ADC (analog signal → digital values)"
-            ]
-          },
-          {
-            "domain": "Computing",
-            "skos:example": [
-              "Compiler (source code → executable + errors)",
-              "Database (query → result set)",
-              "Neural Network (input vector → prediction)",
-              "Parser (text → AST)"
-            ]
-          },
-          {
-            "domain": "Engineering",
-            "skos:example": [
-              "Engine (fuel + air → power + exhaust)",
-              "Filter (unfiltered → filtered)",
-              "Pump (low pressure → high pressure fluid)",
-              "Heat exchanger (hot fluid + cold fluid → tempered outputs)"
-            ]
-          },
-          {
-            "domain": "Chemistry",
-            "skos:example": [
-              "Catalyst (reactants → products at faster rate)",
-              "Reactor vessel (inputs → chemical products)",
-              "Chromatography column (mixture → separated components)"
-            ]
-          }
-        ]
-      },
-      "m1:distinctionFromRelated": {
-        "vs_Transformation": "Transformation is abstract process; Processor is concrete ENTITY that implements transformations",
-        "vs_Flow": "Flow is movement of something; Processor is entity that CAUSES and CONTROLS flows",
-        "vs_Resource": "Resource is what is available/consumed; Processor is what CONSUMES and PRODUCES resources",
-        "vs_System": "System is generic whole; Processor is specialized System with explicit input/output architecture",
-        "vs_Mediator": "Mediator enables interaction; Processor actively TRANSFORMS content while mediating",
-        "vs_Filter": "Filter (M1 concept) is specific type of Processor (selecting/blocking); Processor is broader pattern"
-      },
-      "m1:migrationNote": "Migrated from m2:Processor (M2 Combo family) to M1_CoreConcepts v2.0.0 — 2026-03-13",
-      "dcterms:created": "2026-03-13",
-      "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
-      "dcterms:contributor": "Claude AI (Anthropic)",
-      "m2:hasAttribute": [
-        {
-          "rdfs:label": "Input",
-          "@type": "m2:NaryAttribute",
-          "m2:cardinality": "1..*",
-          "rdfs:comment": "Input channels, streams, or materials processed by the system. Cardinality 1..* (at least one input required for processing). ValueSpace defined in M1 domain extensions or M0 poclets.",
-          "m2:examples": {
-            "Biology": [
-              "nutrients",
-              "oxygen",
-              "hormones",
-              "blood"
-            ],
-            "Electronics": [
-              "digital_signal",
-              "analog_signal",
-              "power"
-            ],
-            "Computing": [
-              "source_code",
-              "data",
-              "commands"
-            ]
-          }
-        },
-        {
-          "rdfs:label": "Output",
-          "@type": "m2:NaryAttribute",
-          "m2:cardinality": "1..*",
-          "rdfs:comment": "Output products, results, or signals produced by the system. Cardinality 1..* (at least one output required). ValueSpace defined in M1 domain extensions or M0 poclets.",
-          "m2:examples": {
-            "Biology": [
-              "waste",
-              "carbon_dioxide",
-              "processed_nutrients",
-              "filtered_blood"
-            ],
-            "Electronics": [
-              "amplified_signal",
-              "switched_output"
-            ],
-            "Computing": [
-              "executable",
-              "processed_data",
-              "results"
-            ]
-          }
         }
       ]
     },
@@ -1883,6 +1763,96 @@
       "m1:migrationNote": "Migrated from m2:TopologicalDefect (M2 Combo family) to M1_CoreConcepts v2.5.0 — 2026-06-23. Migration rationale: M2 purity constraint requires concepts accessible without domain expertise. TopologicalDefect requires topological knowledge (winding numbers, order parameter fields) — this limits its transdisciplinary accessibility at the M2 level. Pattern remains valid and well-validated across ≥7 domains.",
       "dcterms:created": "2026-06-23",
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
+      "dcterms:contributor": "Claude AI (Anthropic)"
+    },
+    {
+      "@id": "m1:Inertia",
+      "@type": "owl:Class",
+      "rdfs:subClassOf": "m2:GenericConceptCombo",
+      "rdfs:label": "Inertia",
+      "rdfs:comment": "Structural resistance to state reversal, emerging from temporal integration of accumulated Entropy. Thermodynamic memory: the more Entropy a system has produced, the greater its resistance to inversion. Instance blockchain: M_eff^(phen) = S_PoW/e_ref = ∫Pnet·dt/e_ref.",
+      "m1:comboOf": [
+        "m2:Memory",
+        "m2:Entropy"
+      ],
+      "m1:structuralGrammarFormula": "Fm2(Memory, Entropy)",
+      "m1:parentGenericConcepts": [
+        {
+          "@id": "m2:Memory",
+          "role": "temporal integration operator"
+        },
+        {
+          "@id": "m2:Entropy",
+          "role": "accumulated irreversibility"
+        }
+      ],
+      "m1:hasPolarity": "neutral",
+      "m1:perspective": "territory",
+      "m1:distinctionFromRelated": {
+        "vs_Memory": "Memory stores any past state; Inertia specifically integrates Entropy — thermodynamic resistance, not informational retention",
+        "vs_Constraint": "Constraint bounds accessible states statically; Inertia resists trajectory reversal dynamically and historically",
+        "vs_Dissipation": "Dissipation is the instantaneous mechanism; Inertia is its temporally accumulated structural effect"
+      },
+      "m1:transdisciplinaryValidation": {
+        "domains": [
+          "Blockchain: ΔF(z)=z·kBTeff·ln(p/q) — barrier grows with PoW history (Ranaora & Yii 2026)",
+          "Newtonian mechanics: p=∫F·dt (accumulated momentum)",
+          "Epigenetics: reprogramming cost grows with differentiation history (Yamanaka)",
+          "Path dependency: institutional lock-in (North — economics)",
+          "LTP: memory consolidation resistance to erasure (neuroscience)",
+          "Geological hysteresis: energy to invert stratigraphy"
+        ]
+      },
+      "m1:migrationNote": "Migrated from m2:Inertia (M2 Combo family) to M1_CoreConcepts v2.28.0 — 2026-11-22 (preprint v7 ontology lot B, Michel: combos belong to M1). Only the Fm2 signature is kept: the former M2 monoidal formula (St × F × It × D) and comboExpansion are removed — a combo has no monoidal expansion (m3:grammar_foundation:Fm2).",
+      "dcterms:created": "2026-11-22",
+      "dcterms:creator": {
+        "@id": "https://github.com/Echopraxium"
+      },
+      "dcterms:contributor": "Claude AI (Anthropic)"
+    },
+    {
+      "@id": "m1:AbsorbingState",
+      "@type": "owl:Class",
+      "rdfs:subClassOf": "m2:GenericConceptCombo",
+      "rdfs:label": "Absorbing State",
+      "rdfs:comment": "Stase irreversibly sealed by Entropy production. Terminal state from which Potentialization is structurally impossible — the Entropy produced has closed the return path permanently. Distinct from Stase (reversible, D absent) by the presence of Entropy, which introduces irreversible temporal sealing. F=0 is permanent, not merely suspended. Relation to TSCG axiom: Absorbing State is the limit case where F=0 AND Potentialization=impossible.",
+      "m1:comboOf": [
+        "m2:Stase",
+        "m2:Entropy"
+      ],
+      "m1:structuralGrammarFormula": "Fm2(Stase, Entropy)",
+      "m1:parentGenericConcepts": [
+        {
+          "@id": "m2:Stase",
+          "role": "F=0 ground state (reversible base)"
+        },
+        {
+          "@id": "m2:Entropy",
+          "role": "irreversible sealing operator"
+        }
+      ],
+      "m1:hasPolarity": "neutral",
+      "m1:perspective": "territory",
+      "m1:distinctionFromRelated": {
+        "vs_Stase": "Stase (St × A) has F=0 reversible (D absent — a-temporal), with Potentialization still possible; Absorbing State has F=0 sealed by Entropy (D present via the Entropy component — temporal sealing, irreversible)",
+        "vs_Attractor": "Attractor admits reversible basin trajectories; Absorbing State is strictly unidirectional (no return trajectory possible)",
+        "vs_Constraint": "Constraint bounds accessible states; Absorbing State permanently forecloses all states except the terminal one"
+      },
+      "m1:transdisciplinaryValidation": {
+        "domains": [
+          "Species extinction — irreversible, ¬Potentialization (ecology)",
+          "51% attack total network collapse — blockchain absorbed (distributed systems)",
+          "Apoptosis: programmed irreversible cell death (biology)",
+          "System fatal crash / stack overflow (computing)",
+          "Bankruptcy with no recovery path (economics)",
+          "Thermodynamic heat death — F=0 permanent (physics)"
+        ]
+      },
+      "m1:migrationNote": "Migrated from m2:AbsorbingState (M2 Combo family) to M1_CoreConcepts v2.28.0 — 2026-11-22 (preprint v7 ontology lot B, Michel: combos belong to M1). Only the Fm2 signature is kept: the former M2 monoidal formula (St × A × F × It × D) and comboExpansion are removed — a combo has no monoidal expansion (m3:grammar_foundation:Fm2).",
+      "dcterms:created": "2026-11-22",
+      "dcterms:creator": {
+        "@id": "https://github.com/Echopraxium"
+      },
       "dcterms:contributor": "Claude AI (Anthropic)"
     },
     {
