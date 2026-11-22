@@ -1,6 +1,6 @@
 # TSCG — Repository File Tree
 
-*Generated from `git ls-files` (1750 tracked files). Directory-level map; backup / `node_modules` / `_sim` / cache folders are collapsed to a count. ★ = live authority file, i.e. the canonical layer ontology under `ontology/` (read it from HEAD). Regenerate with `tscg_generate_filetree.py` after structural changes, then reload it into Project Knowledge.*
+*Generated from `git ls-files` (1780 tracked files). Directory-level map; backup / `node_modules` / `_sim` / cache folders are collapsed to a count. ★ = live authority file, i.e. the canonical layer ontology under `ontology/` (read it from HEAD). Regenerate with `tscg_generate_filetree.py` after structural changes, then reload it into Project Knowledge.*
 
 - **.claude/**
   - **skills/**
@@ -141,6 +141,12 @@
     - TSCG_HandOver_2026-11-09.md
   - **2026_11_15/**
     - TSCG_HandOver_2026-11-15_evening.md
+  - **2026_11_16/**
+    - TSCG_HandOver_2026-11-16.md
+  - **2026_11_18/**
+    - TSCG_HandOver_2026-11-18_preprint.md
+  - **2026_11_22/**
+    - TSCG_HandOver_2026-11-22_preprint-v7.md
 - **_03_SerendipCrates/**
   - **EpistemologyMaquette/**
     - CRATE.md
@@ -224,6 +230,39 @@
         - TSCG_Research_Paper_Draft_v1.md
         - TSCG_Research_Paper_Draft_v2.md
         - TSCG_Research_Paper_Draft_v2.pdf
+      - **Screenshots/**
+        - Screenshot-Compendium.png
+        - Screenshot-Compendium_KitArchitect_HealthMap.png
+        - Screenshot-Compendium_KitArchitect_SemWeb_VocabMap.png
+        - Screenshot-Compendium_KitArchitect_WS_DependencyGraph.png
+        - Screenshot-Kit_Thermostat.png
+        - Screenshot-Ptoe-Poclet.png
+        - Screenshot-Triz-SystemicFramework.png
+        - Screenshot-TrophicPyramid-Poclet.png
+        - Screenshot-TscgFoundationGrammar-M2ConceptOnMonodialGrid.png
+        - Screenshot-TscgOntologyAPIServer.png
+        - Screenshot-TscgOntologyExplorer.png
+      - **v7_sections/**
+        - 00_Plan.md
+        - 00a_Abstract.md
+        - 00b_ReadersGuide.md
+        - 01_Introduction.md
+        - 02_Architecture.md
+        - 03_GenericConcepts.md
+        - 04_Instances_Kits_Simulations.md
+        - 05_NoSelfScoring.md
+        - 06_Validation_Tooling.md
+        - 07_Discussion.md
+        - 08_Conclusion.md
+        - 09_References.md
+        - AA_InstanceCatalogue.md
+        - AB_HumanAI_Method.md
+        - AC_ConceptCatalogue.md
+        - AD_FormalDetails.md
+        - AF_CoreHypotheses.md
+        - AG_SelfCritiqueLog.md
+        - gen_appendix_A.py
+        - gen_appendix_C.py
       - **Zenodo/**
         - _00_Zenodo - TSCG- The Transdisciplinary System Construction Game.url
         - _05_TSCG_Zenodo_Submission_Notice.md
@@ -235,12 +274,6 @@
       - Preamble.tex
       - preprint.css
       - PREPRINT_SECTION_Templates_Methodology.md
-      - Screenshot-Ptoe-Poclet.png
-      - Screenshot-Triz-SystemicFramework.png
-      - Screenshot-TrophicPyramid-Poclet.png
-      - Screenshot-TscgFoundationGrammar-M2ConceptOnMonodialGrid.png
-      - Screenshot-TscgOntologyAPIServer.png
-      - Screenshot-TscgOntologyExplorer.png
       - TSCG_ The Transdisciplinary System Construction Game.pdf
       - TSCG_Research_Paper_Draft_v6.html
       - TSCG_Research_Paper_Draft_v6.md
@@ -278,6 +311,8 @@
     - TSCG_SmartPrompt.md
     - TSCG_ValueSpace_Quick_Reference.md
     - TSCG_ValueSpace_User_Guide.md
+  - **semweb/**
+    - SemwebVocabularies_Atlas.html
 - **domain_format_fix_backups/** _(collapsed, 5 entries)_
 - **instances/**
   - **_00_simulation gallery/**
@@ -1690,6 +1725,7 @@
         - delta1_inventory.py
         - delta1_inventory_5a26560.md
         - EpistemicGap_Feasibility_DecisionRecord_Draft.md
+        - OntologyEncodingReview_Draft.md
         - worksite.yaml
       - **WS-16/**
         - worksite.yaml
