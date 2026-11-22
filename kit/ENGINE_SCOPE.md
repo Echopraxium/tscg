@@ -86,7 +86,7 @@ m2:Environment, m2:Context, m2:Scope, m2:Constraint (only as clamps `lo` / `hi`)
   m2:Representation, m2:Modelisation, m2:Identity, m2:Observer, m2:Signature,
   m2:Invariant, m2:Pattern, m2:Symmetry, m2:Emergence, m1:Narration.
 - **Unclassified** (to discuss): every other concept of M2 / M1, including m2:Process,
-  m2:Processor, m2:Resource, m2:Stase, m2:Potentialization, m1:AbsorbingState, m2:Trade-off,
+  m2:Processor, m2:Resource, m2:Stase, m1:AbsorbingState, m2:Trade-off,
   m2:Synergy, m2:Fusion, m2:Coherence, m2:Entropy, m2:Alignment, m2:Polarity,
   m2:TriadicBalance, m2:Mediator, m2:Interoperability.
 

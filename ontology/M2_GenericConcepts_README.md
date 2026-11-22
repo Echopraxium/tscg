@@ -177,7 +177,6 @@ is stored as a **2-element array** `[formula | _^, formula | _$]`:
 | Composition / Decomposition | `St × It × A \| _^` | `St × It × A \| _$` |
 | Entropy / Negentropy | `F × It × D \| _^` | `F × It × D \| _$` |
 | Synergy (Positive/Negative) | `It × D \| _^` | `It × D \| _$` |
-| Potentialization / F-Depletion | `A × D × F \| _^` | `A × D × F \| _$` |
 
 **Note Entropy:** `_^` = Entropy (natural disorder increase) / `_$` = Negentropy (artificial order).
 

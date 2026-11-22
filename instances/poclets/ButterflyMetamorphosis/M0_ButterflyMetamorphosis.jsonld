@@ -34,7 +34,7 @@
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-01-24",
-      "owl:versionInfo": "1.5.0",
+      "owl:versionInfo": "1.6.0",
       "m1:domain": "m1.ext:biology:DevelopmentalBiology",
       "m0:check_following_attributes:START": "",
       "m0:status": "VALIDATED",
@@ -45,8 +45,13 @@
         "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M2_GenericConcepts.jsonld"
       ],
       "m0:check_following_attributes:END": "",
-      "dcterms:modified": "2026-11-16",
+      "dcterms:modified": "2026-11-22",
       "m3:changelog": [
+        {
+          "owl:versionInfo": "1.6.0",
+          "dcterms:date": "2026-11-22",
+          "adms:versionNotes": "m2:Potentialization removed from M2 (Michel, 2026-11-22, until further notice): the activation of the dormant imaginal discs is m2:Activation (A × D | _^); node m0:m2_potentialization → m0:m2_activation."
+        },
         {
           "owl:versionInfo": "1.5.0",
           "dcterms:date": "2026-11-16",
@@ -56,11 +61,6 @@
           "owl:versionInfo": "1.4.0",
           "dcterms:date": "2026-09-30",
           "adms:versionNotes": "WS-1 VOCABULARY CONSOLIDATION, lot 1i. owl:imports written as plain strings (JSON-LD literals: no reasoner followed them, so this file was reasoned in isolation and the apex declarations of M3_GrammarFoundation were invisible to it) rewritten as IRIs {\"@id\": ...}: 4 import(s). Target = the imported file's document URL, resolved by @base (Michel, 2026-09-30: aligning ontology IRIs with document URLs is recorded as a later lot). Triage: ontology/docs/_01_Worksite/WS-1/WS-1_FamilyA_Triage.md."
-        },
-        {
-          "owl:versionInfo": "1.3.0",
-          "dcterms:date": "2026-09-30",
-          "adms:versionNotes": "WS-1 VOCABULARY CONSOLIDATION, lot 1e. Changelog container m2:changelog -> m3:changelog (the owl:AnnotationProperty declared in M3_GrammarFoundation); entry keys version/date/changes -> owl:versionInfo / dcterms:date / adms:versionNotes (ADMS accepted, Michel 2026-09-30); prefix adms declared. Previously the whole changelog was dropped on JSON-LD expansion."
         }
       ]
     },
@@ -573,14 +573,14 @@
       "m0:hasStructuralGrammarFormula": "S × A"
     },
     {
-      "@id": "m0:m2_potentialization",
+      "@id": "m0:m2_activation",
       "@type": [
         "m0:M2GenericConceptActivation"
       ],
-      "m0:GenericConcept": "m2:Potentialization",
+      "m0:GenericConcept": "m2:Activation",
       "m0:dominance": 0.8,
-      "rdfs:comment": "Activation of dormant imaginal discs at emergence: F=0 -> F_active. Replaces the retired candidate 'Latency' — activation half.",
-      "m0:hasStructuralGrammarFormula": "A × D × F | _^"
+      "rdfs:comment": "Activation of the dormant imaginal discs at emergence (Activation pole). Replaces the retired candidate 'Latency' — activation half (was m2:Potentialization, removed from M2 on 2026-11-22).",
+      "m0:hasStructuralGrammarFormula": "A × D | _^"
     },
     {
       "@id": "m0:BicephalousPerspective",
@@ -646,14 +646,14 @@
         ],
         "M2_reused_from_v16_16_0": [
           "Stase",
-          "Potentialization"
+          "Activation"
         ],
         "M2_candidates": [],
         "M2_retired": [
           "Switch",
           "Mode",
           "Cycle",
-          "Latency (absorbed by Stase + Potentialization)"
+          "Latency (absorbed by Stase + Activation; first by Stase + Potentialization, removed from M2 on 2026-11-22)"
         ],
         "M1_population": [
           "Histolysis",

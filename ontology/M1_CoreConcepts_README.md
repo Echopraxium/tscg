@@ -256,7 +256,7 @@ Formula  : Fm2(Stase, Entropy)
 ```
 
 Stase irreversibly sealed by Entropy production: the terminal state from
-which Potentialization is structurally impossible.
+which reactivation is structurally impossible.
 
 ---
 

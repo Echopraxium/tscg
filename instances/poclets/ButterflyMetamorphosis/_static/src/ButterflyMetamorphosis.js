@@ -454,7 +454,7 @@
 
     document.getElementById('tab-concepts').innerHTML =
       '<p class="meta">M2 GenericConcepts per M2 v16.16.0 (Structural Grammar). ' +
-      'Switch / Mode / Cycle / Latency (obsolete) remapped to Behavior · Step · Stase · Potentialization.</p>' +
+      'Switch / Mode / Cycle / Latency (obsolete) remapped to Behavior · Step · Stase · Activation.</p>' +
       META.m2.map(function (c) {
         return '<div class="m2-row"><span class="m2-name">' + c.name + '</span>' +
           '<span class="m2-dom">' + c.dominance.toFixed(2) + '</span>' +
@@ -471,7 +471,7 @@
       '<li><b>Auto-rotate</b> — toggle a slow turntable (off by default).</li>' +
       '<li><b>Drag / pinch</b> — orbit freely and zoom to inspect.</li>' +
       '<li>Pause on the <b>Caterpillar</b> to see it crawl, or the <b>Imago</b> to see it flap.</li>' +
-      '<li>On the <b>Pupa</b>, the translucent chrysalis reveals the imago forming inside — imaginal discs dormant (<i>Stase</i>, S × A) then activated at emergence (<i>Potentialization</i>, A × D × F).</li>' +
+      '<li>On the <b>Pupa</b>, the translucent chrysalis reveals the imago forming inside — imaginal discs dormant (<i>Stase</i>, S × A) then activated at emergence (<i>Activation</i>, A × D | _^).</li>' +
       '</ul>';
   }
   buildSidebar();
