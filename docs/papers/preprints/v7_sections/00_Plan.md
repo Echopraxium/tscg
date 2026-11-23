@@ -293,3 +293,14 @@ Remaining debt seen on the way (not done):
   Inertia now tagged (M1).
 - Appendix G #6: Open → Addressed (lots A, B1, F, P), remaining debt as pointers.
 - §9: Harnad 1990 added — verified (Physica D 42(1–3), 335–346, doi:10.1016/0167-2789(90)90087-6).
+
+## Michel's decisions (2026-11-23) — Context Switching / Epistemic Pivot
+- "Il y a 2 redécouvertes principales : Epistemic Pivot et Context Switching" → §8 presents both
+  (Kuhn, von Uexküll added to §9 for Context Switching; von Uexküll verified: Univ. of Minnesota
+  Press 2010, trans. J. D. O'Neil, orig. 1934). Appendix F #7 and #12 updated; Abstract keyword added.
+- Context Switching illustrates the triple vocabulary (monoidal / epistemic / metaphoric) → §2.1
+  ("pivot between representations" → "exercise in context switching", which also removes the
+  ambiguity with the Epistemic Pivot).
+- §7.4 whale: stays an illustration of the Epistemic Pivot only; no mention of Context Switching,
+  ContextSwitching.md reference removed — "cela n'a pas de sens pour l'enfant qui n'a pas encore le
+  'choix des lunettes stéréoscopiques'".

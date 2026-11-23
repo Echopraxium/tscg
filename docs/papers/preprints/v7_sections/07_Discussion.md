@@ -173,7 +173,7 @@ says that a whale is a fish is not being foolish — on the criterion *an animal
 entirely in the water*, the classification is coherent. On the criteria of comparative
 anatomy (lungs, warm blood, milk) the whale is a mammal; on the genealogical criterion of
 cladistics, "fish" no longer excludes it at all. Three criteria, three coherent answers
-around one animal (`docs/CoreHypotheses/ContextSwitching.md` §3.1); in the terms of Star and Griesemer (1989), a boundary object keeps its
+around one animal; in the terms of Star and Griesemer (1989), a boundary object keeps its
 identity while each community reads it its own way. Divergent models around one pivot
 are a sign the pivot works; the kit fails if it cannot produce such an object at all.
 

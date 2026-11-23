@@ -38,6 +38,9 @@ Harnad, S. (1990). The symbol grounding problem. *Physica D: Nonlinear Phenomena
 Korzybski, A. (1933). *Science and Sanity: An Introduction to Non-Aristotelian Systems
 and General Semantics*. International Non-Aristotelian Library.
 
+Kuhn, T. S. (1962). *The Structure of Scientific Revolutions*. University of Chicago
+Press.
+
 Latour, B. (1999). *Pandora's Hope: Essays on the Reality of Science Studies*. Harvard
 University Press.
 
@@ -53,6 +56,10 @@ Saussure, F. de (1916). *Cours de linguistique générale*. Payot.
 Star, S. L., & Griesemer, J. R. (1989). Institutional ecology, "translations" and
 boundary objects: Amateurs and professionals in Berkeley's Museum of Vertebrate
 Zoology, 1907–39. *Social Studies of Science*, 19(3), 387–420.
+
+von Uexküll, J. (2010). *A Foray into the Worlds of Animals and Humans, with A Theory of
+Meaning* (J. D. O'Neil, Trans.). University of Minnesota Press. (Original work
+published 1934.)
 
 Wimsatt, W. C. (1981). Robustness, reliability, and overdetermination. In M. B. Brewer &
 B. E. Collins (Eds.), *Scientific Inquiry and the Social Sciences* (pp. 124–163).

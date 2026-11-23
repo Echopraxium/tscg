@@ -25,20 +25,25 @@ way TSCG proposes to its own users.
 **Its aim is a sandbox for systemic experimentation.** TSCG is not a Grand Unifying
 Framework and does not return verdicts. It is a set of prisms — the Eagle Eye, the
 Sphinx Eye, their Stereopsis — and a workshop in which maquettes can be built, run and
-compared. A maquette that anyone can run and that returns the same behaviour to anyone
-can become what `docs/CoreHypotheses/EpistemicPivot.md` calls an **epistemic pivot**: one
-object around which building, observing, experimenting and transmitting turn while
-reaching the same structure. TSCG itself is not such a pivot; it is a place where pivots
-can be made.
+compared. TSCG itself is not a pivot; it is a place where pivots can be made, and
+where contexts can be switched.
 
-The author regards the epistemic pivot as the project's main discovery: **another kind
-of truth**, carried not by a single correct model but by a system that everyone can
-experiment with, and understand through his or her own prisms. It is, as far as a
-partial literature search could tell, a synthesis and an independent rediscovery of
-published ideas — boundary objects (Star & Griesemer), robustness across independent
-modes of access (Wimsatt), multiple representations in learning (Bruner, Ainsworth) —
-rather than a new concept; whether the synthesis lets one see something its parents do
-not is for others to judge.
+The author regards two rediscoveries as the project's main ones. The first is **context
+switching** (`docs/CoreHypotheses/ContextSwitching.md`): every paradigm rests on
+declared criteria, coherence is relative to them, and moving the same object
+deliberately from one context to another — without electing one as the true home —
+gives new handles on it (the triple vocabulary of §2.1 is a first exercise in it),
+while being locked in a single context is the pathology. The second is the **epistemic
+pivot** (`docs/CoreHypotheses/EpistemicPivot.md`): **another kind of truth**, carried
+not by a single correct model but by a maquette that anyone can run, that returns the
+same behaviour to anyone, and that everyone can understand through his or her own
+prisms. As far as a partial literature search could tell, both are a synthesis and an
+independent rediscovery of published ideas — paradigms and their criteria (Kuhn), the
+*Umwelt* of each observer (von Uexküll) for the first; boundary objects (Star &
+Griesemer), robustness across independent modes of access (Wimsatt), multiple
+representations in learning (Bruner, Ainsworth) for the second — rather than new
+concepts; whether the synthesis lets one see something its parents do not is for others
+to judge.
 
 **Its ambition is to promote the systemic perspective for curious non-experts.** The
 recurring patterns of systems — feedback, thresholds, attractors, regulation — are

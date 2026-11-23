@@ -42,5 +42,5 @@ states its limits, the strongest case against it, and a log of self-criticisms w
 their status.
 
 **Keywords**: systems thinking, transdisciplinarity, ontology engineering, Semantic Web,
-map and territory, cybernetics, maquette, epistemic pivot, human–AI collaboration,
+map and territory, cybernetics, maquette, epistemic pivot, context switching, human–AI collaboration,
 sycophancy, mixed-initiative interaction

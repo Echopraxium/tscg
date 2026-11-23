@@ -28,7 +28,8 @@ reading order, followed here; each document assumes only those before it.
 
 7. **Context Switching** (`ContextSwitching.md`). Every paradigm rests on declared
    criteria; coherence is relative to them; being locked in one context is the
-   pathology; rediscovery is worth more than recitation.
+   pathology; rediscovery is worth more than recitation. One of the author's two main
+   rediscoveries (§8); practised by the triple vocabulary (§2.1).
 
 **Guard-rails and epistemology**
 
@@ -48,7 +49,7 @@ reading order, followed here; each document assumes only those before it.
 12. **Epistemic Pivot** (`EpistemicPivot.md`). One object, many ways in: modes of access
     and readers' prisms around a fixed object; what is invariant, what each mode loses.
     A synthesis of published ideas, with no innovation claimed — and what the author
-    regards as the project's main discovery (§8).
+    regards as one of the project's two main rediscoveries (§8).
 
 Three documents on measurement and trust (a scoring system, a multi-subjective score
 protocol, a credibility-accretion process) were deleted in November 2026 with the

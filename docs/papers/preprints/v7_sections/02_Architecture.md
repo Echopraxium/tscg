@@ -54,10 +54,11 @@ Territory and Map perspectives are held together, and what they give jointly nei
 gives alone. (Earlier versions called it "bicephalous".)
 
 **The triple vocabulary is deliberate.** Three names for each grammar is a real
-mental load, and the author accepts it as an investment. The triplet is itself a
-pivot between representations: moving from `×` to "Territory" to "Eagle Eye" is a
-small exercise in **changing glasses** — the posture TSCG asks of its users
-(`docs/CoreHypotheses/_00_TSCG_as_StereoscopicGlasses.md`). Practising this tripod is
+mental load, and the author accepts it as an investment. The triplet is itself an
+exercise in **context switching** (`docs/CoreHypotheses/ContextSwitching.md`): moving
+from `×` to "Territory" to "Eagle Eye" changes the register, not the object, and no
+register is the "home" one — the posture of **changing glasses** that TSCG asks of its
+users (`docs/CoreHypotheses/_00_TSCG_as_StereoscopicGlasses.md`). Practising this tripod is
 meant to make thinking more fluid, through the movement between its three poles: the
 monoidal register is checked by tools, the epistemological register states what is
 claimed, and the **metaphoric register is a meeting place between imagination and
