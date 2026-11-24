@@ -2,7 +2,7 @@
 # M2_MonoidalFormula_Schema_shacl.ttl
 #
 # Author  : Echopraxium with the collaboration of Claude AI
-# Version : 0.1.0
+# Version : 0.1.1
 # Date    : 2026-07-24
 # Worksite: WS-0 / SC-2 / step 3
 #
@@ -18,13 +18,17 @@
 # M2_Schema_shacl.ttl free for the day a real grammar exists — the same reason
 # M0_Instances_Schema_shacl.ttl carries its own scope qualifier.
 #
-# RUNNER — interim
+# RUNNER
+#   Executed by the acceptance gate since WS-5 step 3 (2026-10-05): the WS-5
+#   validator wires this file for M2 together with the shared structural grammar
+#   (validator/checks/shacl_runner.py, GRAMMARS["M2"]); run_all_layers.py maps
+#   its two shapes to code G7. M2 is INSTRUMENTED in golden_values.json — for
+#   STRUCTURE only: this file still makes no claim of coverage over M2.
+#   Stand-alone run (still valid):
 #   python ontology/toolchain/tscg_metrics.py --root ontology --shacl \
 #          --shacl-path ontology/toolchain/check-M2/M2_MonoidalFormula_Schema_shacl.ttl
-# run_all_layers.py does NOT execute this file: M2 remains NOT_INSTRUMENTED,
-# which is the honest status. To be replaced by the WS-5 M2/M3 runner, which
-# should also give run_all_layers a third state (PARTIAL) between INSTRUMENTED
-# and NOT_INSTRUMENTED.
+#   Not done: a third gate state (PARTIAL) between INSTRUMENTED and
+#   NOT_INSTRUMENTED, which would state this coverage in the gate itself.
 #
 # HARD PREREQUISITE — verified 2026-07-24
 # These shapes only fire if the m2 prefix of the validated file is ABSOLUTE.
@@ -112,6 +116,10 @@ m2:NoTeXSerialisationShape
 
 #############################################################################
 # CHANGELOG
+#
+# 0.1.1 (2026-11-25) — Header only, no shape changed: the RUNNER paragraph
+#   brought up to date (executed by the gate since WS-5 step 3, code G7;
+#   M2 INSTRUMENTED for structure only). Found by the preprint v7 cold review.
 #
 # 0.1.0 (2026-07-24) — File created for WS-0/SC-2 step 3. SHAPE M2-1
 #   MonoidalFormulaShape (NOT-1, targetSubjectsOf, lookbehind-free regex,
