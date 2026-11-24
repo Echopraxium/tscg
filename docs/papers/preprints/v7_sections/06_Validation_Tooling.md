@@ -35,12 +35,13 @@ Each layer is checked against a **SHACL grammar** extracted from its own rules:
 | Layer | Grammar |
 |---|---|
 | M3, M2 | structural grammar shared by the two upper layers (`grammars/M3_Structural_Schema_shacl.ttl`) |
-| M2 | monoidal-formula grammar: formulas use only the M3 alphabet and operators (`check-M2/…`) |
+| M2 | two targeted constraints on monoidal formulas — no bare `S`/`I`, no TeX (`check-M2/…`); no alphabet or operator check yet |
 | M1 | M1 schema: domains, CoreConcepts, combos (`check-M1/…`) |
 | M0 | instance schema (`check-M0/…`) |
 
 A separate EBNF grammar defines the notation of Fm2 signatures. The ontologies have
-been **aligned on their grammars** lot by lot, and the work of formalising each Mn
+been **brought closer to their grammars** lot by lot — what still violates them is
+frozen as measured debt (§6.4) — and the work of formalising each Mn
 grammar further is a worksite of its own (WS-11). A grammar can *reject* a file: it is
 a falsifiable statement about the corpus, not a description of it.
 

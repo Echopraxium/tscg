@@ -146,10 +146,11 @@ alone, and distinct concepts share a formula: 38 of the 82 fall into 13 groups o
 identical signatures (§3.1) — Hierarchy, Stase, Resilience and Invariant are all
 `A × St`; State, Capacity, Node and Component are all `St × It | L`. A dedicated worksite, **WS-3 "Gs monoid review"**, is scoped to
 review every formula, concept by concept; the formulas quoted in this paper are those
-at HEAD before that review. Two kinds of check apply today. A SHACL grammar for M2
-formulas (`ontology/toolchain/check-M2/M2_MonoidalFormula_Schema_shacl.ttl`) and the
-acceptance gate (§6) verify that formulas are *well formed* against the M3 alphabet and
-operators. Whether a formula is *apt* — whether `A × St × F | L` really captures
+at HEAD before that review. Two kinds of check apply today. The acceptance gate (§6) runs two
+targeted constraints on M2 formulas
+(`ontology/toolchain/check-M2/M2_MonoidalFormula_Schema_shacl.ttl`: no bare `S` or `I`,
+no TeX serialisation); it does **not** yet verify that a formula stays within the M3
+alphabet and operators — some formulas at HEAD do not (Memory, `∫(D−F)dτ`). Whether a formula is *apt* — whether `A × St × F | L` really captures
 Homeostasis — no tool can say: it is judged by people, through the maquettes that use
 the concept (§5). The notation is inspired by monoidal categories (§2.2); whether it
 satisfies their axioms in the strict sense has not been reviewed by a mathematician,

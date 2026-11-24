@@ -320,3 +320,22 @@ Remaining debt seen on the way (not done):
   Bechhofer, Knublauch & Kontokostas, Sirin et al., Lamy, Sporny et al.
 - Still open for Michel: Husserl (which work?); blocking points B1, B2, B4, B5 (text or ontology
   lot); placeholders [month]/[sha]/[v] and SHA alignment at assembly (Step 5).
+
+## Blocking points, one by one (2026-11-25)
+- B1 (M2 formula check) — Michel: option (a), text corrected (§2.2, §3.6, §6.3 table + "brought
+  closer to their grammars", Appendix F #2). At HEAD: gate runs only the 2 G7 shapes (no bare S/I,
+  no TeX) + the M3 structural grammar; no alphabet/operator check (golden_values.json M2 note).
+  Debt noted, not touched: header of check-M2/M2_MonoidalFormula_Schema_shacl.ttl is stale ("run_all_
+  layers does NOT execute this file" — it does, via the WS-5 validator).
+- B2 (scores at M0) — Michel: "pas de scores", purge BEFORE publication (not a text-only fix).
+  Instrumentation first: check_m0 1.9.0, C16 sees @context aliases (0 -> 19 files, frozen). Then the
+  purge lot (WS-15/ScorePurge_2026-11-25): 38 instances + M0_INSTANCE_TEMPLATE; C16 19 -> 0, C07
+  22 -> 6, D1 -684, G8 -58, G5 -4, deletions only; reasoner 37/38 PASSED + Yggdrasil frozen ERROR.
+  Michel's decisions: D1 justifications -> skos:note per type, without figures ("on garde le texte sans
+  le chiffre, sous une propriété qualitative existante"); D2 figures out of prose, judgement kept; D3
+  changelogs untouched; D4 qualitative gap kept; D5 code reviewed separately; D6 instrument first;
+  tools' scoring features kept ("Garder"); method blocks deleted ("Supprimer les blocs").
+  §5.1 and §7.5 rewritten accordingly. OPEN (D5, Michel): ~30 code files still read or display scores
+  (legacy Python sims in lib/simulation/FourLegs and their copies, hard-coded epistemicGap badges in
+  FireTriangle/ExposureTriangle/TrophicPyramid/ButterflyMetamorphosis, gallery generator, RAG corpus
+  builders, API client example, diagnose_scores.py, skill tscg-create-instance-simulation "Scores" tab).

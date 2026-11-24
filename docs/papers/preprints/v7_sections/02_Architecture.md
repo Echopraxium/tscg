@@ -114,8 +114,10 @@ l'Hypothèse*, 1902, ch. II) — *mathematicians do not study objects but the re
 between objects; it matters little to them if the objects are replaced by others,
 provided the relations do not change; the matter does not concern them, only the
 form.* TSCG's formulas are forms of this kind. What the notation does in practice is
-checkable: the M2 formula grammar (§6.3) rejects any formula that leaves the M3
-alphabet or misuses an operator. The operators are **monoidal
+checkable, within stated limits: the acceptance gate runs two targeted constraints on
+every M2 formula (no bare `S` or `I`, no TeX serialisation) together with the
+structural grammar shared with M3 (§6.3). A full check of the alphabet and operators
+does not exist yet; it is recorded debt. The operators are **monoidal
 products, not tensor products**: no metric, no Hilbert space, no inner product, no
 scalar multiplication. Coherence, written `A × St × It | R + O`, means the co-presence
 of its types, not a quantity. This is the outcome of the **Structural Grammar

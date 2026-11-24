@@ -209,7 +209,8 @@ apart from the bare-key figures, they are not quantified.
 - **The simulation engine** of §4.4, which would make the maquettes' laws part of the
   ontology.
 - **Repaying the debt**: the bare-key vocabulary, the remaining combos to move to M1,
-  the score residue in narrative documents — each tracked in a worksite.
+  the score values still read or displayed by some simulations and tools — each
+  tracked in a worksite.
 - **The Epistemic Pivot** (`docs/CoreHypotheses/EpistemicPivot.md`): turning a Kit
   maquette into an object anyone can run and that returns the same behaviour to anyone
   — the bridge from a private model to shared knowledge (§8).

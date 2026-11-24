@@ -10,10 +10,15 @@ justifications. The scores looked like measurements and were read as such.
 
 In November 2026 the whole family was retired (worksite WS-15): the definitions were
 deprecated in the ontology with the reason in their comment, and every use of them
-was removed from the instance files (a gate check keeps that count at zero). Ad hoc
-score encodings in a few instances and older narrative documents are being cleaned up
-in the same worksite. What is left at M0 is the qualitative reading grid of
-§2.3 — the same ten types, used to describe, with no value attached.
+was then removed from the instance files: the deprecated terms, their aliases, and the
+local re-encodings that had grown around them in 38 of the 43 instances (score blocks,
+means, state vectors, epistemic-gap values, and the figures quoted in prose). A gate
+check (C16) keeps the uses of a deprecated term at zero, aliases included, and the
+instance template no longer carries a score. The qualitative justifications that sat
+inside the score blocks were kept, without their figures, as notes. What is left at M0
+is the qualitative reading grid of §2.3 — the same ten types, used to describe, with no
+value attached. Some simulations and tools still read or display the retired values;
+their cleanup is tracked in the same worksite.
 
 ### 5.2 The Reason: a Model Is Not Legitimate to Evaluate Itself
 
