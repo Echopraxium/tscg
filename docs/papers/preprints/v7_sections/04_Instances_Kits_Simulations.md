@@ -9,7 +9,7 @@ of ASFID and REVOI (§2.3), names the GenericConcepts and combos it uses, and de
 defeasibility status — `provisional` unless stated otherwise. It carries no score
 (§5).
 
-Under the Curry–Howard reading of §2.6, an instance is a **proof term**: it shows that
+Under the Curry–Howard reading (Howard, 1980; Appendix D.3), an instance is a **proof term**: it shows that
 the kit's pieces *can* build a maquette of this system. It does not show that the
 maquette is good; that is for its users and observers to judge.
 
@@ -18,7 +18,7 @@ Four instance types are populated, each an M0 ontology type declared in M3:
 | Type | What it models | Instances with an M0 file (HEAD `a57e17c`) |
 |---|---|---|
 | **Poclet** | one concrete system, minimal yet complete (all five ASFID aspects) | 29 |
-| **SystemicFramework** | an existing systems framework re-read with the kit (VSM, TRIZ, BMC) | 3 |
+| **SystemicFramework** | an existing systems framework re-read with the kit (VSM — Beer, 1972; TRIZ — Altshuller, 1996; BMC — Osterwalder & Pigneur, 2010) | 3 |
 | **SymbolicSystemGrammar** | a symbolic or generative system (I-Ching, TriskeleToolchain) | 2 |
 | **TscgTool** | a tool that works on the kit itself (in active use) | 2 |
 
@@ -27,7 +27,7 @@ that is a functional prototype whose ergonomics are still buggy. Three further t
 are declared but not yet populated (CaseStudy, TransDisclet, RealWorldSystem). The
 **TransDisclet** is the one that matters most for TSCG's transdisciplinary promise: a
 single M0 instance modelling one system concept that arises *independently* in several
-disciplines, with a validated case in each (§7.4). The full list is in Appendix A, generated from HEAD.
+disciplines, with a validated case in each (§7.5). The full list is in Appendix A, generated from HEAD.
 
 The poclets range from biology and chemistry to engineering, economics, music,
 photography, mythology and cartography (Appendix A). Range matters more than number: the
@@ -92,7 +92,8 @@ homeostasis: the concepts are met by playing before they are named. The Map/Terr
 distinction is **never stated**: the Panel shows only what its instruments measure, the
 Maquette shows the rest, and the visitor finds the gap by playing. An "Under the hood"
 view reveals afterwards the generic names of the pieces (Storage, Sink, Source,
-Threshold) — the M2 concepts the visitor has been handling all along.
+Threshold) — the generic blocks the visitor has been handling all along. Storage and
+Threshold are M2 GenericConcepts; Sink and Source are, so far, names of the Kit only.
 
 Other workshops start from the Thermostat and change one thing: **Larsen** (a loop that
 reinforces: microphone, amplifier, loudspeaker), **Sunflower** (a loop that tracks a
@@ -141,20 +142,20 @@ specifying its simulation logic in the Synoptic.
 The TscgTool instances turn the kit on itself. Both give
 access to the corpus:
 
-- **TscgOntologyExplorer** (Figure 8) — a desktop application (ElectronJS) to navigate
+- **TscgOntologyExplorer** (Figure 4) — a desktop application (ElectronJS) to navigate
   the layers, inspect a node's properties and run predefined SPARQL queries.
-- **TscgOntologyAPIServer** (Figure 9) — a local REST server (FastAPI, pyoxigraph)
+- **TscgOntologyAPIServer** (Figure 5) — a local REST server (FastAPI, pyoxigraph)
   that exposes all four layers through SPARQL 1.1 and corpus-management endpoints, so
   that third-party tools can query the ontology without parsing it.
 
-<div style="text-align:center"><img src="Screenshots/Screenshot-TscgOntologyExplorer.png" width="85%" alt="Figure 8 — TscgOntologyExplorer"/></div>
+<div style="text-align:center"><img src="Screenshots/Screenshot-TscgOntologyExplorer.png" width="85%" alt="Figure 4 — TscgOntologyExplorer"/></div>
 
-*Figure 8 — TscgOntologyExplorer: layer navigation, property inspector and SPARQL
+*Figure 4 — TscgOntologyExplorer: layer navigation, property inspector and SPARQL
 queries.*
 
-<div style="text-align:center"><img src="Screenshots/Screenshot-TscgOntologyAPIServer.png" width="85%" alt="Figure 9 — TscgOntologyAPIServer"/></div>
+<div style="text-align:center"><img src="Screenshots/Screenshot-TscgOntologyAPIServer.png" width="85%" alt="Figure 5 — TscgOntologyAPIServer"/></div>
 
-*Figure 9 — TscgOntologyAPIServer: the Swagger UI of the REST / SPARQL endpoints.*
+*Figure 5 — TscgOntologyAPIServer: the Swagger UI of the REST / SPARQL endpoints.*
 
 ---
 

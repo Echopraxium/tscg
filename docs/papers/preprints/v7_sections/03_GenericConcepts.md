@@ -1,12 +1,24 @@
 ## 3. The GenericConcepts Layer (M2)
 
-### 3.1 A Concept Is a Formula
+### 3.1 A Concept Has a Signature
 
 A **GenericConcept** is a concept described by a **structural-grammar formula**: a
-combination of the primitive types of Gt, Gm and Gs with their operators (§2.2). The
-verbal definition explains; the formula states the structural signature.
+combination of the primitive types of Gt, Gm and Gs with their operators (§2.2). Its
+`×` part is best read as a **monomial** over the primitive types — `A × St × F` as one
+reads x²y in school algebra: a product whose order does not matter and in which a type
+may recur (Imbrication is `St × St`, that is St²). It is a monomial as a *form*: no
+coefficient, no evaluation, no quantity. (The pole, `| _^`, and the Map part of a
+formula such as Coherence, `A × St × It | R + O`, fall outside the monomial.)
 
-The formula claims the **co-presence** of its types, not a sum of parts. Homeostasis,
+Like a physical dimension, the signature constrains a concept without identifying it:
+energy and torque share the dimension M·L²·T⁻² and remain two quantities. In the same
+way, 38 of the 82 GenericConcepts share their signature with at least one other —
+57 distinct signatures in all, measured at HEAD `78838893` under commutativity (§3.6).
+The verbal definition tells such concepts apart; the signature states what they have in
+common.
+
+The formula claims the **co-presence** of its types, with multiplicity, not a sum of
+parts. Homeostasis,
 `A × St × F | L`, is not Attractor plus Structure plus Flow: it is a stable
 organisation, open to its environment, held near an attractor, and read through
 Localizability — is the system converging toward it? Remove one type and the concept
@@ -88,14 +100,14 @@ the territory. Three instruments keep M2 compact:
    named by Fm1m2 in that discipline's M1 extension, in the form the apex prescribes —
    e.g. `Fm1m2(Physics, Coherence) = LaserCoherence`. (Many DomainConceptCombos in the
    M1 extensions still take monoidal expressions as arguments instead of named
-   concepts; their migration is recorded technical debt, §7.)
+   concepts; their migration is recorded technical debt, `ontology/docs/_01_Worksite/TSCG_Debt_Overview.md`.)
 3. **A three-test filter for candidates.** A concept proposed for M2 must pass, in
    order: **Decomposability** (it cannot be composed from existing concepts),
    **Transdisciplinarity** (it is found in at least six genuinely unrelated domains —
    physics, chemistry and engineering count as one cluster, not three) and
    **Atomicity** (it does not bundle two concepts). Otherwise it is placed in
    M1_CoreConcepts, in an M1 domain, or rejected. The filter is a written procedure
-   (a skill used by the human–AI pair, §7), not an automatic check.
+   (a skill used by the human–AI pair, Appendix B), not an automatic check.
    The six-domain rule ties M2 membership to the instance corpus: a concept is kept
    because maquettes in unrelated fields use it, not because it is prominent in one
    well-studied system.
@@ -130,8 +142,9 @@ The formulas were developed in human–AI collaboration and are held as **provis
 formulas were written *before* the Stereopsis monoid Gs was introduced, and have never
 been systematically re-examined in its light. Many concepts that should carry a Gs type
 — Knowledge, Symbol, Localizability, Temporality, a pole — are still written in Gt
-alone, and some distinct concepts end up with the same formula (Hierarchy and Stase
-are both `St × A`). A dedicated worksite, **WS-3 "Gs monoid review"**, is scoped to
+alone, and distinct concepts share a formula: 38 of the 82 fall into 13 groups of
+identical signatures (§3.1) — Hierarchy, Stase, Resilience and Invariant are all
+`A × St`; State, Capacity, Node and Component are all `St × It | L`. A dedicated worksite, **WS-3 "Gs monoid review"**, is scoped to
 review every formula, concept by concept; the formulas quoted in this paper are those
 at HEAD before that review. Two kinds of check apply today. A SHACL grammar for M2
 formulas (`ontology/toolchain/check-M2/M2_MonoidalFormula_Schema_shacl.ttl`) and the

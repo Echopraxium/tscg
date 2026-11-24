@@ -48,4 +48,4 @@ Compendium (§6.5).
 
 **Asking for criticism.** Because assistants tend to agree with their user (§7.3), the
 author asks explicitly, at key points, for a critical and uncompromising analysis — and
-records the answers (Appendix G).
+records the answers (Appendix F).

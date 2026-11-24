@@ -1,7 +1,7 @@
 ## 2. The TSCG Architecture
 
-TSCG is organised as a **Layer Cake** of four ontology layers, written in JSON-LD on
-the W3C Semantic Web stack. The layers are numbered as in the OMG/UML four-layer
+TSCG is organised as a **Layer Cake** of four ontology layers, written in JSON-LD (Sporny et al., 2020) on
+the W3C Semantic Web stack. The layers are numbered as in the OMG/UML four-layer (Object Management Group, 2016)
 metamodel architecture: **M3** is the level every other layer instantiates, **M0**
 holds the concrete instances.
 
@@ -119,7 +119,7 @@ alphabet or misuses an operator. The operators are **monoidal
 products, not tensor products**: no metric, no Hilbert space, no inner product, no
 scalar multiplication. Coherence, written `A × St × It | R + O`, means the co-presence
 of its types, not a quantity. This is the outcome of the **Structural Grammar
-migration**, which replaced the earlier tensor reading of the framework (§7).
+migration**, which replaced the earlier tensor reading of the framework (§7.2).
 
 <div style="text-align:center"><img src="Screenshots/Screenshot-TscgFoundationGrammar-M2ConceptOnMonodialGrid.png" width="88%" alt="Figure 1 — TSCG Base16 hexagonal monoidal grid"/></div>
 
@@ -243,4 +243,4 @@ evidence supports, and no higher. The named anti-pattern is **Ontological
 Overfitting** — one M2 concept per phenomenon instead of a composition of existing
 ones (`docs/CoreHypotheses/OntologicalOverfitting.md`). An M2 candidate must pass
 three tests — Decomposability, Transdisciplinarity (at least six genuinely unrelated
-domains), Atomicity — or is placed in M1 or rejected (§6).
+domains), Atomicity — or is placed in M1 or rejected (§3.4).

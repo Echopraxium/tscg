@@ -33,7 +33,7 @@ recognise when they are describing the same thing.
 ### 1.2 Three Pillars
 
 That response rests on three pillars, each the subject of a Core Hypothesis
-(Appendix F).
+(Appendix E).
 
 **A systemic Esperanto — a proposal, not a doctrine.** In 1887 Zamenhof proposed
 Esperanto as a common language that would reveal what languages share without replacing
@@ -115,4 +115,4 @@ It presents the toolkit as it stands at the time of writing, with its known debt
 
 The reading guide after the abstract suggests a path through these sections for each
 kind of reader. The criticisms this draft was put through, and their status, are listed
-in Appendix G.
+in Appendix F.

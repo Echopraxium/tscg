@@ -1,4 +1,4 @@
-## Appendix F — The Core Hypotheses
+## Appendix E — The Core Hypotheses
 
 The folder `docs/CoreHypotheses/` holds the positions and hypotheses that frame the
 toolkit. They are open and revisable, not established results. Its README suggests a

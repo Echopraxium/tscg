@@ -304,3 +304,19 @@ Remaining debt seen on the way (not done):
 - §7.4 whale: stays an illustration of the Epistemic Pivot only; no mention of Context Switching,
   ContextSwitching.md reference removed — "cela n'a pas de sens pour l'enfant qui n'a pas encore le
   'choix des lunettes stéréoscopiques'".
+
+## Patch 3 (2026-11-25) — monomial reading + cold-review mechanical fixes
+- Michel, 2026-11-24: "la signature M2 (formule monoïdale) pourrait être considérée comme analogue
+  à un monôme" — accepted with its consequences ("ok", 2026-11-25): §3.1 retitled "A Concept Has a
+  Signature"; multiset reading (Imbrication St × St = St², the only repeated factor at HEAD);
+  dimensional-analysis comparison (energy / torque). Measured at HEAD 78838893: 82 concepts,
+  57 distinct signatures under commutativity, 38 concepts in 13 shared groups (§3.1, §3.6).
+- Cross-references fixed (§7.2, §3.4, Appendix B, Appendix D.3, §7.5, §7.3, §4.4, §6.5);
+  figures renumbered in order of appearance; appendices relettered F→E, G→F (E was missing).
+- §4.3: Sink and Source are Kit block names (Thermostat workshop.js), not M2 concepts — stated.
+- §7.4 open points: G#6 (now F#6, Addressed) removed from the list.
+- References: Howard (1980), OMG MOF 2.5.1 (2016) added and verified; in-text citations added for
+  Beer, Altshuller, Osterwalder & Pigneur, Arp et al., Masolo et al., Hitzler et al., Miles &
+  Bechhofer, Knublauch & Kontokostas, Sirin et al., Lamy, Sporny et al.
+- Still open for Michel: Husserl (which work?); blocking points B1, B2, B4, B5 (text or ontology
+  lot); placeholders [month]/[sha]/[v] and SHA alignment at assembly (Step 5).

@@ -81,7 +81,7 @@ for n in sorted(combos, key=lambda n: n["@id"]):
 if old_combos:
     out.append(f"\n### Combos still in M2 ({len(old_combos)}) — to be moved to M1\n")
     out.append("Written as monoidal formulas in an older M2 \"Combo\" family; recorded "
-               "technical debt (Appendix G, #6).\n")
+               "technical debt (Appendix F, #6).\n")
     out.append("| Combo | Formula at HEAD |")
     out.append("|---|---|")
     for n in sorted(old_combos, key=lambda n: n["@id"]):

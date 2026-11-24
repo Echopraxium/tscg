@@ -39,9 +39,9 @@ Hysteresis`) and **Fm1m2** : `Domain⁺, GenericConcept⁺ → DomainConceptComb
 ### D.4 Encoding
 
 **Encoding.** Every layer must be readable by a plain RDF parser, with no implicit
-term. TSCG reuses standard vocabularies (RDF, RDFS, OWL 2, XSD, SKOS, SHACL, DCMI
+term. TSCG reuses standard vocabularies (RDF, RDFS, OWL 2 — Hitzler et al., 2012; XSD; SKOS — Miles & Bechhofer, 2009; SHACL — Knublauch & Kontokostas, 2017; DCMI
 Terms, ADMS, schema.org) under one policy declared in the apex: each external term is
 **declared once**, in `M3_GrammarFoundation`, with its OWL type and source; external
 vocabularies are **never** `owl:imports`-ed, so that their axioms cannot push the
 corpus out of OWL 2 DL and make reasoner results unreliable. The SemWeb Vocabularies
-mini Atlas supports this "reuse before inventing" rule (§6, Figure 5).
+mini Atlas supports this "reuse before inventing" rule (§6.5, Figure 9).

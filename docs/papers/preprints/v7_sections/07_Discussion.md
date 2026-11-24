@@ -12,7 +12,7 @@ better.
 | System dynamics (Forrester; Meadows) and system archetypes (Senge) | quantitative stock-and-flow models; a tested set of recurring structures | pieces named across fields, and an explicit Map / Territory frame |
 | Bond graphs (Paynter), Modelica, MATLAB/Simulink, LTspice | physically correct, multi-domain simulation | a pedagogical entry: build first, name later (§4.3); the planned engine borrows their vocabulary (§4.4) |
 | SysML and systems engineering | specification of engineered systems | the reading of non-engineered systems: myths, games, economic cycles |
-| Upper ontologies (BFO, DOLCE) | rigorous, reviewed foundations for scientific data | no claim on reality: the Layer Cake structures a kit, not the world |
+| Upper ontologies (BFO — Arp et al., 2015; DOLCE — Masolo et al., 2003) | rigorous, reviewed foundations for scientific data | no claim on reality: the Layer Cake structures a kit, not the world |
 
 The honest summary is that TSCG's possible contribution lies in **pedagogy and
 framing**, not in modelling power: a construction set for curious non-experts, in
@@ -80,7 +80,7 @@ favour agreeable answers. In practice the assistant tends to encourage by defaul
 idea is promising, the structure elegant — and an author working alone has few other
 voices to correct it. The countermeasure the author found effective is simple: ask
 **explicitly** for a critical, uncompromising analysis. The self-critique of this paper
-(Appendix G) was obtained that way.
+(Appendix F) was obtained that way.
 
 **Why the AI improvises.** In the author's experience, improvisations have three main
 causes. The first is **under-specification**: when the request leaves a gap, the model
@@ -104,7 +104,7 @@ declared nowhere — **bare keys**. JSON-LD expansion silently drops them (§6.2
 files stayed valid as graphs, every graph-level check passed, and a large part of what
 had been written never reached the graph. The answer — a document plane that counts
 them, one SHACL grammar per layer, and the GATE that freezes every count (§6.2–6.4) —
-made the debt **explicit**, drawn on the LayerCake Health Map (Figure 6). It did not
+made the debt **explicit**, drawn on the LayerCake Health Map (Figure 8). It did not
 make it **resolved**:
 from the first measurement to the current reference, bare-key occurrences went from
 about 9,860 to about 9,460, a reduction of roughly 4 %. What has changed is not the size
@@ -182,7 +182,7 @@ one author on one project, with one main AI assistant, over about a year. They a
 offered as a case report, not as findings about human–AI collaboration in general;
 apart from the bare-key figures, they are not quantified.
 
-**Known limitations**, stated for those evaluators. This draft was itself put through an uncompromising self-critique in the spirit of the LessWrong community (calibrated claims, stated uncertainty); the full log, with the status of each point, is in Appendix G; what remains as limitations is listed here:
+**Known limitations**, stated for those evaluators. This draft was itself put through an uncompromising self-critique in the spirit of the LessWrong community (calibrated claims, stated uncertainty); the full log, with the status of each point, is in Appendix F; what remains as limitations is listed here:
 
 - **One author.** The concepts, maquettes and formulas come from one author working
   with AI assistants trained on overlapping material; no external modeller has yet
@@ -193,10 +193,10 @@ apart from the bare-key figures, they are not quantified.
   read, tried or found useful.
 - **No outcome data yet.** The heuristics of §5 and the Kit goal above have not been
   applied in a structured way.
-- **Open points of the self-critique.** The formal notation is unreviewed and its
-  formulas predate the Gs monoid (WS-3); no transdisciplinary case exists yet; the
-  six-domain admission rule is not yet audited; the apex and M2 still need a coherence
-  lot. Each is detailed in Appendix G (#2, #3, #4, #6).
+- **Open points of the self-critique.** The formal notation has had no outside
+  review and the M2 formulas predate the Gs monoid (WS-3, §3.6); no transdisciplinary
+  case exists yet; the six-domain admission rule is not yet audited. Each is detailed in
+  Appendix F (#2, #3, #4).
 
 ---
 

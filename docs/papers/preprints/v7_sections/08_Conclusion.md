@@ -51,5 +51,5 @@ usually taught in the vocabulary of one discipline at a time. TSCG offers them a
 of a construction set, to be handled before they are named: in a Kit workshop, a
 newcomer builds a thermostat loop, opens a window, watches the room recover, and only
 then learns that this has a name. The Compendium, the Kits and the planned simulation
-engine (§4.6) are the steps that move TSCG in that direction. Whether they succeed is not
+engine (§4.4) are the steps that move TSCG in that direction. Whether they succeed is not
 for the model to say: it is for its users and observers to judge (§5).

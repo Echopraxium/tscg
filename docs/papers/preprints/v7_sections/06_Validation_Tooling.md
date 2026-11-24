@@ -24,7 +24,7 @@ declared in any vocabulary — a **bare key** — is silently dropped when JSON-
 expanded into RDF: no SHACL shape and no reasoner can ever see it. A file can thus be
 perfectly valid as a graph while a large part of what its author wrote never reaches the graph.
 Bare keys were the largest single debt of the corpus, and they stayed invisible to every
-graph-level tool until the document plane measured them (§7).
+graph-level tool until the document plane measured them (§7.3).
 
 ---
 
@@ -55,7 +55,7 @@ Nothing enters `main` without passing the acceptance gate,
    plane run (errors, warnings, SHACL violations, broken down by code).
 2. **Path check.** File and folder names are checked for case defects that are
    invisible on Windows and broken on GitHub (`PATH_CHECK`).
-3. **Reasoner** (`--reasoner`). The OWL reasoner Pellet (via Owlready2) runs on every
+3. **Reasoner** (`--reasoner`). The OWL reasoner Pellet (Sirin et al., 2007; via Owlready2 — Lamy, 2017) runs on every
    M0 instance and on every ontology file changed since `origin/main`; a changed file
    that is not consistent fails the gate.
 4. **Comparison with the golden values.** Every count is compared with a frozen
@@ -82,7 +82,7 @@ commit that breaks the authorship rules.
 
 The repository holds well over a thousand files. Nobody — newcomer or author — can hold
 them in mind. The **Compendium** is a generated, read-only view of the whole toolkit,
-published at `https://echopraxium.github.io/tscg/` (Figure 4).
+published at `https://echopraxium.github.io/tscg/` (Figure 6).
 
 - **Generated, never edited.** A GitHub Actions workflow rebuilds and redeploys it on
   **every push to `main`**. It stores no framework fact of its own: it renders what is
@@ -98,42 +98,42 @@ published at `https://echopraxium.github.io/tscg/` (Figure 4).
   simulations, epistemology, the layers M3–M0, gate and tooling, guides — with a global
   search and a link to the simulation gallery.
 
-<div style="text-align:center"><img src="Screenshots/Screenshot-Compendium.png" width="80%" alt="Figure 4 — TSCG Compendium, home page"/></div>
+<div style="text-align:center"><img src="Screenshots/Screenshot-Compendium.png" width="80%" alt="Figure 6 — TSCG Compendium, home page"/></div>
 
-*Figure 4 — The TSCG Compendium (home page, KitArchitect level).*
+*Figure 6 — The TSCG Compendium (home page, KitArchitect level).*
 
 Three KitArchitect views make the state of the kit itself inspectable:
 
-**The SemWeb Vocabularies mini Atlas** (Figure 5) maps the standard vocabularies TSCG
+**The SemWeb Vocabularies mini Atlas** (Figure 7) maps the standard vocabularies TSCG
 builds on and how they relate, in support of the "reuse before inventing" rule (§2.8).
 
-<div style="text-align:center"><img src="Screenshots/Screenshot-Compendium_KitArchitect_SemWeb_VocabMap.png" width="60%" alt="Figure 5 — SemWeb Vocabularies mini Atlas"/></div>
+<div style="text-align:center"><img src="Screenshots/Screenshot-Compendium_KitArchitect_SemWeb_VocabMap.png" width="60%" alt="Figure 7 — SemWeb Vocabularies mini Atlas"/></div>
 
-*Figure 5 — SemWeb Vocabularies mini Atlas (Compendium); a dot marks a vocabulary used
+*Figure 7 — SemWeb Vocabularies mini Atlas (Compendium); a dot marks a vocabulary used
 in TSCG files.*
 
-**The LayerCake Health Map** (Figure 6) draws the measured debt on the Layer Cake seen
+**The LayerCake Health Map** (Figure 8) draws the measured debt on the Layer Cake seen
 from above: M3 at the centre, M0 on the periphery, one hexagonal cell per node, one
 meta-hexagon per cluster (the three grammars and the apex in M3, the families in M2,
 the domains in M1, the instances in M0). Cells keep a stable place from one snapshot to
 the next, so a repaired node turns green where it stands.
 
-<div style="text-align:center"><img src="Screenshots/Screenshot-Compendium_KitArchitect_HealthMap.png" width="80%" alt="Figure 6 — LayerCake Health Map"/></div>
+<div style="text-align:center"><img src="Screenshots/Screenshot-Compendium_KitArchitect_HealthMap.png" width="80%" alt="Figure 8 — LayerCake Health Map"/></div>
 
-*Figure 6 — LayerCake Health Map: the Layer Cake seen from above (M3 at the centre, M0
+*Figure 8 — LayerCake Health Map: the Layer Cake seen from above (M3 at the centre, M0
 on the periphery), one hex cell per node. Green: no finding; magenta: measured, frozen
 technical debt; orange: bare-key backlog only; red: node invisible or misread by the
 tools because of a file-level defect. Snapshot of November 2026.*
 
-**The worksites dependency graph** (Figure 7). Debt is repaired in **worksites**, each
+**The worksites dependency graph** (Figure 9). Debt is repaired in **worksites**, each
 registered in a `worksite.yaml` with its items, status and priority, and its declared
 dependencies on other worksites (hard, soft, or batched on the same files). The graph is
 generated from those files and its integrity (unknown worksite, cycle) is checked by the
 same workflow that builds the Compendium.
 
-<div style="text-align:center"><img src="Screenshots/Screenshot-Compendium_KitArchitect_WS_DependencyGraph.png" width="80%" alt="Figure 7 — Worksites dependency graph"/></div>
+<div style="text-align:center"><img src="Screenshots/Screenshot-Compendium_KitArchitect_WS_DependencyGraph.png" width="80%" alt="Figure 9 — Worksites dependency graph"/></div>
 
-*Figure 7 — Worksites dependency graph, generated from `worksite.yaml` (field
+*Figure 9 — Worksites dependency graph, generated from `worksite.yaml` (field
 `depends_on`) at HEAD e9823c4.*
 
 ---

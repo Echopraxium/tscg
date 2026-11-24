@@ -1,4 +1,4 @@
-## Appendix G — Self-Critique Log
+## Appendix F — Self-Critique Log
 
 Before publication, this draft was put through an uncompromising self-critique in the
 spirit of the LessWrong community: each point below is a criticism a careful reader
@@ -15,5 +15,5 @@ and find what was left unanswered.
 | 5 | "Debt partly repaid" overstates: the measured reduction of bare keys is small. | **Addressed.** The figures are given (about 9,860 → 9,460, roughly −4 %): the debt is explicit, not repaid (§7.3). |
 | 6 | Internal coherence is one of the kit's two criteria, yet the apex and M2 still contradict themselves in places. | **Addressed** by four ontology lots before publication: apex type system (16 primitive types) and scoring residue in M3 comments (lot A); the M2 combos moved to M1 or deleted as duplicates, so that M2 holds atomic concepts only (lot B1); the category-theory vocabulary retired from M3, with Φ / Ψ restated as projection and grounding (lot F, §2.5); a redundant concept, Potentialization, removed (lot P). Remaining inconsistencies are recorded at HEAD as debt — old symbols in some M1/M2 comments, formula-collision groups under review in WS-3 (§3.6), one M1 combo recording a three-domain threshold (#4). |
 | 7 | No positioning against stronger neighbours (system dynamics, bond graphs, Modelica, SysML, upper ontologies). | **Addressed.** §7.1: what each does better, and what TSCG tries to add (pedagogy and framing, not modelling power). |
-| 8 | The triple vocabulary (monoidal, epistemological, metaphoric) is a heavy load for curious non-experts. | **Answered by design.** The load is deliberate: the triplet is a training in "changing glasses", the metaphoric register a guarded meeting place between imagination and formalism (§2.1). A reading guide routes each kind of reader through the paper. |
+| 8 | The triple vocabulary (monoidal, epistemological, metaphoric) is a heavy load for curious non-experts. | **Answered by design.** The load is deliberate: the triplet is an exercise in context switching ("changing glasses"), the metaphoric register a guarded meeting place between imagination and formalism (§2.1). A reading guide routes each kind of reader through the paper. |
 | 9 | The instance catalogue lost the key concepts of each poclet that v6 listed. | **Addressed** in Appendix A, generated from the M0 files at HEAD. |
