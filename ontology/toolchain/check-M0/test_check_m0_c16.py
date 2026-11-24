@@ -4,7 +4,7 @@ test_check_m0_c16.py — negative tests for check_m0 C16 (no use of a deprecated
 and for the C03 alias rule (1.8.1).
 
 Author : Echopraxium with the collaboration of Claude AI
-Version: 0.1.0 (2026-11-15)
+Version: 0.2.0 (2026-11-25 — C16 alias tests, check_m0 1.9.0)
 Home   : ontology/toolchain/check-M0/test_check_m0_c16.py
 
 Every check must be able to FAIL. C16 reads the deprecated set from M0_Common.jsonld;
@@ -63,6 +63,23 @@ def main() -> int:
           mutated(lambda d: d["@graph"][0].__setitem__("z", {"@id": "m0:spectralClass.Coherent"})) == 1)
     check("bare string value caught",
           mutated(lambda d: d["@graph"][0].__setitem__("z", ["m0:scoringStatus.Complete"])) == 1)
+
+    # C16 aliases (1.9.0): an @context term mapped to a deprecated IRI, and its uses
+    NS = "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#"
+    def alias_ctx(d, v):
+        d["@context"]["A_score"] = v
+    check("alias to compact deprecated IRI caught (definition)",
+          mutated(lambda d: alias_ctx(d, {"@id": "m0:scoreA", "@type": "xsd:float"})) == 1)
+    check("alias to full deprecated IRI caught (definition)",
+          mutated(lambda d: alias_ctx(d, NS + "scoreA")) == 1)
+    check("alias definition + graph use caught (2 uses)",
+          mutated(lambda d: (alias_ctx(d, {"@id": NS + "scoreA"}),
+                             d["@graph"][0].__setitem__("A_score", 0.5))) == 2)
+    check("alias to a non-deprecated IRI NOT caught",
+          mutated(lambda d: (d["@context"].__setitem__("myLabel", {"@id": "rdfs:label"}),
+                             d["@graph"][0].__setitem__("myLabel", "x"))) == 0)
+    check("unmapped look-alike key NOT caught by C16 (a bare key: D1's business)",
+          mutated(lambda d: d["@graph"][0].__setitem__("B_score", 0.5)) == 0)
 
     # C03 alias rule (1.8.1): an acronym name gives an all-lowercase alias
     from check_m0_instances import InstanceChecker

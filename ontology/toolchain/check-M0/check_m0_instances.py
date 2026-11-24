@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-TSCG M0 Instance Checker — v1.8.1 (C03: an acronym name gives an all-lowercase alias)
+TSCG M0 Instance Checker — v1.9.0 (C16 sees @context aliases of deprecated terms)
 Author: Echopraxium with the collaboration of Claude AI
 Date: 2026-06-26
 
@@ -35,7 +35,14 @@ Checks performed (each reported as PASS / WARN / FAIL):
        a "m0:<term>" key anywhere in @graph or in @context, or a "m0:<term>" IRI
        value ({"@id": ...} or a bare string). Added 2026-11-15 with the deprecation
        of the scoring family (evaluation is outside the model: CH4 §6).
+       1.9.0: an @context ALIAS whose IRI is a deprecated term (compact "m0:scoreA"
+       or full "<M0_Common>#scoreA") is a use, and so is every key of the graph that
+       is such an alias ("A_score" -> m0:scoreA). The alias hid 74 uses from 1.8.
 
+Changes vs v1.8.1 (2026-11-25):
+  C16 sees aliases: an @context term mapped to a deprecated M0_Common IRI, and its
+  uses as keys in @graph. Found by the preprint v7 cold review (6 instances used
+  A_score … Im_score as node keys, aliased to m0:scoreA … m0:scoreIm).
 Changes vs v1.7.0 (2026-11-15):
   C10, C11 retired with the scoring family they checked (deprecated in M0_Common:
   a model is not legitimate to evaluate itself). C16 guards against any use of a
@@ -131,15 +138,38 @@ def load_deprecated_terms(path: Path = M0_COMMON_FILE) -> frozenset:
     return frozenset(x for x in out if isinstance(x, str) and x.startswith("m0:"))
 
 
+M0_COMMON_NS = "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#"
+
+
+def _deprecated_aliases(ctx_list, deprecated: frozenset) -> set:
+    """C16 (1.9.0): @context terms whose IRI is a deprecated term, compact or full."""
+    full = {M0_COMMON_NS + d[3:] for d in deprecated}
+    out = set()
+    for c in ctx_list:
+        if not isinstance(c, dict):
+            continue
+        for k, v in c.items():
+            iri = v.get("@id") if isinstance(v, dict) else v
+            if k not in deprecated and isinstance(iri, str) and (iri in deprecated or iri in full):
+                out.add(k)
+    return out
+
+
 def find_deprecated_uses(data: dict, deprecated: frozenset) -> list:
-    """C16: every use of a deprecated term in an instance (keys and IRI values)."""
+    """C16: every use of a deprecated term in an instance (keys and IRI values),
+    directly or through an @context alias (1.9.0)."""
     uses = []
+    ctx = data.get("@context", {})
+    ctx_list = ctx if isinstance(ctx, list) else [ctx]
+    aliases = _deprecated_aliases(ctx_list, deprecated)
 
     def walk(o, where):
         if isinstance(o, dict):
             for k, v in o.items():
                 if k in deprecated:
                     uses.append(f"{where}:{k}")
+                elif k in aliases:
+                    uses.append(f"{where}:{k}(alias)")
                 if k == "@id" and isinstance(v, str):
                     if v in deprecated:
                         uses.append(f"{where}:@id={v}")
@@ -151,10 +181,10 @@ def find_deprecated_uses(data: dict, deprecated: frozenset) -> list:
         elif isinstance(o, str) and o in deprecated:
             uses.append(f"{where}:value={o}")
 
-    ctx = data.get("@context", {})
-    for c in (ctx if isinstance(ctx, list) else [ctx]):
+    for c in ctx_list:
         if isinstance(c, dict):
             uses += [f"@context:{k}" for k in c if k in deprecated]
+            uses += [f"@context:{k}(alias)" for k in c if k in aliases]
     walk(data.get("@graph", []), "@graph")
     return uses
 
@@ -556,7 +586,7 @@ def write_json_report(reports, path):
 # ============================================================================
 
 def main():
-    parser = argparse.ArgumentParser(description="TSCG M0 Instance Checker v1.8.1")
+    parser = argparse.ArgumentParser(description="TSCG M0 Instance Checker v1.9.0")
     parser.add_argument("--instance",    metavar="NAME")
     parser.add_argument("--verbose",     action="store_true")
     parser.add_argument("--fails",       action="store_true")
@@ -569,7 +599,7 @@ def main():
     run_shacl    = not args.no_shacl
 
     print("=" * 70)
-    print("TSCG M0 INSTANCE CHECKER — v1.8.1")
+    print("TSCG M0 INSTANCE CHECKER — v1.9.0")
     print("=" * 70)
 
     deprecated = load_deprecated_terms()   # C16: read from M0_Common, never hardcoded
