@@ -33,63 +33,11 @@
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-07-27",
       "dcterms:modified": "2026-11-16",
-      "owl:versionInfo": "0.5.0",
+      "owl:versionInfo": "0.6.0",
       "m1:domain": "TSCG",
       "m0.tscgCanopyGraphVizProto:pocletType": "ToolPrototype",
       "m0.tscgCanopyGraphVizProto:phenomenon": "Egocentric navigation of a graph/ontology from a mobile viewpoint, unifying interior (barycentre) and exterior vantages, with a stylesheet that binds representation to graph semantics.",
       "m0.tscgCanopyGraphVizProto:maturityStatus": "Prototype — serverless HTML, single artifact; not yet the projected ElectronJS TscgTool.",
-      "A_score": {
-        "@value": "0.82",
-        "@type": "xsd:float"
-      },
-      "S_score": {
-        "@value": "0.86",
-        "@type": "xsd:float"
-      },
-      "F_score": {
-        "@value": "0.78",
-        "@type": "xsd:float"
-      },
-      "It_score": {
-        "@value": "0.84",
-        "@type": "xsd:float"
-      },
-      "D_score": {
-        "@value": "0.68",
-        "@type": "xsd:float"
-      },
-      "R_score": {
-        "@value": "0.80",
-        "@type": "xsd:float"
-      },
-      "E_score": {
-        "@value": "0.88",
-        "@type": "xsd:float"
-      },
-      "V_score": {
-        "@value": "0.62",
-        "@type": "xsd:float"
-      },
-      "O_score": {
-        "@value": "0.90",
-        "@type": "xsd:float"
-      },
-      "Im_score": {
-        "@value": "0.70",
-        "@type": "xsd:float"
-      },
-      "m0.tscgCanopyGraphVizProto:scoreJustification": {
-        "A_score": "One stable attractor — bring a large graph into a legible, navigable field. Interior and exterior views are two poses of the same goal, not competing goals.",
-        "S_score": "Clear separation of concerns: DATA (typed nodes/edges) | LAYOUT STRATEGY (a library selected as a style channel) | STYLE (the stylesheet = the legend). Three files with an explicit boundary.",
-        "F_score": "Well-defined flows: load data -> spanning forest -> layout -> render; hover/right-click -> action; fold policy -> derived visibility. Some flows (magnitude from degree) are provisional.",
-        "It_score": "Rich structure surfaced: layer, kind, facet, magnitude, containment vs contract, recovered spectral clusters, Visible/Observed counts.",
-        "D_score": "Several interacting subsystems (instrument, folding LRU, cone slices, radar, structure recovery). Moderate; not fully stabilised at v0.1.",
-        "R_score": "The M0 faithfully represents the prototype's architecture, controls, and stylesheet principle. Reduced because the shipped data is a synthetic fixture, not the live corpus.",
-        "E_score": "Explicitly a way-to-explore, not a finished claim: the stylesheet, layout library and data adapter are each designed to be swapped and grown.",
-        "V_score": "Lowest score, honestly: verification is headless smoke tests plus manual on-screen inspection. Visual behaviour (occlusion, billboarding, event order) is not machine-verified — a real limitation, not a rounding.",
-        "O_score": "Everything the observer needs is on screen: field angle, seeing magnitude, Visible/Observed, folded-mass brightness, a generated legend, an egocentric radar.",
-        "Im_score": "Plain HTML + BabylonJS + a single data adapter emitting {nodes, edges}; portable to Neo4j/GEXF inputs. Reduced because the default stylesheet is TSCG-flavoured."
-      },
       "m0.tscgCanopyGraphVizProto:mobilizedGenericConcepts": [
         {
           "GenericConcept": "Observer",
@@ -162,7 +110,7 @@
       },
       "m0.tscgCanopyGraphVizProto:knownLimitations": [
         "Rendering does not yet scale to the full corpus (one mesh + one material per node, per-edge meshes rebuilt on relayout); edge-merge and shared materials are the first fixes, instancing later.",
-        "Magnitude is derived from degree — the crudest centrality — over all relation types; corpus properties (epistemicGap, asfidMean, revoiMean) would be more meaningful drivers.",
+        "Magnitude is derived from degree — the crudest centrality — over all relation types.",
         "Concentric shells saturate with depth (area grows as r^2, node count as b^d); the nautilus arrangement addresses this, folding and the seeing limit postpone it elsewhere.",
         "The shipped data is a synthetic fixture matched to the corpus's proportions, not the live M0-M3 graph; the JSON-LD parser is the next milestone.",
         "Verification of visual behaviour (occlusion, billboarding, browser event order) is manual, not machine-checked — the honest reason V_score is low."
@@ -177,6 +125,11 @@
       "m0.tscgCanopyGraphVizProto:summary": "A serverless prototype proposing egocentric, jetpack-navigated graph visualisation with a stylesheet that is at once encoding and legend — offered as a way to explore graph visualisation, not as a finished tool.",
       "m3:changelog": [
         {
+          "owl:versionInfo": "0.6.0",
+          "dcterms:date": "2026-11-25",
+          "adms:versionNotes": "Score purge (preprint v7 cold review, decided by Michel 2026-11-25: \"pas de scores\"): the retired scoring family leaves this instance — 11 score item(s) deleted (numeric ASFID/REVOI scores, means, state vectors, epistemic-gap values); 10 qualitative justification(s) kept, without figures, as skos:note; score figures removed from 2 text(s), the qualitative judgement kept. Changelog history and domain quantities untouched."
+        },
+        {
           "owl:versionInfo": "0.5.0",
           "dcterms:date": "2026-11-16",
           "adms:versionNotes": "Lot D1 of the Ontology Encoding Review (WS-15 SF-7), decided by Michel 2026-11-16: dcterms:creator is now an IRI, <https://github.com/Echopraxium> (a dcterms:Agent declared in the apex), as DCMI recommends; the collaboration is kept, separately, as dcterms:contributor \"Claude AI (Anthropic)\" (1 node(s))."
@@ -185,16 +138,23 @@
           "owl:versionInfo": "0.4.0",
           "dcterms:date": "2026-11-08",
           "adms:versionNotes": "M0 reasoner campaign (2026-11-08). 3 score properties (m0:asfidMean, m0:revoiMean, m0:epistemicGap) typed xsd:float in @context: written as JSON numbers (or numeric strings) they expanded to xsd:double (or xsd:string), outside the xsd:float range declared in M0_Common (reasoner: inconsistent)."
-        },
-        {
-          "owl:versionInfo": "0.3.0",
-          "dcterms:date": "2026-09-30",
-          "adms:versionNotes": "WS-1 VOCABULARY CONSOLIDATION, lot 1i. owl:imports written as plain strings (JSON-LD literals: no reasoner followed them, so this file was reasoned in isolation and the apex declarations of M3_GrammarFoundation were invisible to it) rewritten as IRIs {\"@id\": ...}: 4 import(s). Target = the imported file's document URL, resolved by @base (Michel, 2026-09-30: aligning ontology IRIs with document URLs is recorded as a later lot). Triage: ontology/docs/_01_Worksite/WS-1/WS-1_FamilyA_Triage.md."
         }
       ],
       "m1:simulationTitle": "Canopy — egocentric graph star-map (prototype)",
       "rdfs:seeAlso": "instances/poclets/TscgCanopyGraphVizProto/M0_TscgCanopyGraphVizProto_README.md",
-      "dcterms:references": "https://echopraxium.github.io/tscg/"
+      "dcterms:references": "https://echopraxium.github.io/tscg/",
+      "skos:note": [
+        "A (Attractor) — One stable attractor — bring a large graph into a legible, navigable field. Interior and exterior views are two poses of the same goal, not competing goals.",
+        "S (Structure) — Clear separation of concerns: DATA (typed nodes/edges) | LAYOUT STRATEGY (a library selected as a style channel) | STYLE (the stylesheet = the legend). Three files with an explicit boundary.",
+        "F (Flow) — Well-defined flows: load data -> spanning forest -> layout -> render; hover/right-click -> action; fold policy -> derived visibility. Some flows (magnitude from degree) are provisional.",
+        "It (Information) — Rich structure surfaced: layer, kind, facet, magnitude, containment vs contract, recovered spectral clusters, Visible/Observed counts.",
+        "D (Dynamics) — Several interacting subsystems (instrument, folding LRU, cone slices, radar, structure recovery). Moderate; not fully stabilised at v0.1.",
+        "R (Representability) — The M0 faithfully represents the prototype's architecture, controls, and stylesheet principle. Reduced because the shipped data is a synthetic fixture, not the live corpus.",
+        "E (Evolvability) — Explicitly a way-to-explore, not a finished claim: the stylesheet, layout library and data adapter are each designed to be swapped and grown.",
+        "V (Verifiability) — The weakest point, honestly: verification is headless smoke tests plus manual on-screen inspection. Visual behaviour (occlusion, billboarding, event order) is not machine-verified — a real limitation, not a rounding.",
+        "O (Observability) — Everything the observer needs is on screen: field angle, seeing magnitude, Visible/Observed, folded-mass brightness, a generated legend, an egocentric radar.",
+        "Im (Interoperability) — Plain HTML + BabylonJS + a single data adapter emitting {nodes, edges}; portable to Neo4j/GEXF inputs. Reduced because the default stylesheet is TSCG-flavoured."
+      ]
     }
   ]
 }

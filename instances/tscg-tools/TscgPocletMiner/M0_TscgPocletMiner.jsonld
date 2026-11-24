@@ -34,50 +34,15 @@
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-03-16",
-      "owl:versionInfo": "1.5.0",
+      "owl:versionInfo": "1.6.0",
       "m1:domain": "TSCG",
       "dcterms:modified": "2026-11-16",
-      "A_score": {
-        "@value": "0.75",
-        "@type": "xsd:float"
-      },
-      "S_score": {
-        "@value": "0.90",
-        "@type": "xsd:float"
-      },
-      "F_score": {
-        "@value": "0.88",
-        "@type": "xsd:float"
-      },
-      "It_score": {
-        "@value": "0.85",
-        "@type": "xsd:float"
-      },
-      "D_score": {
-        "@value": "0.75",
-        "@type": "xsd:float"
-      },
-      "R_score": {
-        "@value": "0.90",
-        "@type": "xsd:float"
-      },
-      "E_score": {
-        "@value": "0.88",
-        "@type": "xsd:float"
-      },
-      "V_score": {
-        "@value": "0.92",
-        "@type": "xsd:float"
-      },
-      "O_score": {
-        "@value": "0.90",
-        "@type": "xsd:float"
-      },
-      "Im_score": {
-        "@value": "0.82",
-        "@type": "xsd:float"
-      },
       "m3:changelog": [
+        {
+          "owl:versionInfo": "1.6.0",
+          "dcterms:date": "2026-11-25",
+          "adms:versionNotes": "Score purge (preprint v7 cold review, decided by Michel 2026-11-25: \"pas de scores\"): the retired scoring family leaves this instance — 11 score item(s) deleted (numeric ASFID/REVOI scores, means, state vectors, epistemic-gap values); 10 qualitative justification(s) kept, without figures, as skos:note. Changelog history and domain quantities untouched."
+        },
         {
           "owl:versionInfo": "1.5.0",
           "dcterms:date": "2026-11-16",
@@ -87,25 +52,8 @@
           "owl:versionInfo": "1.4.0",
           "dcterms:date": "2026-11-08",
           "adms:versionNotes": "M0 reasoner campaign (2026-11-08). 3 score properties (m0:asfidMean, m0:revoiMean, m0:epistemicGap) typed xsd:float in @context: written as JSON numbers (or numeric strings) they expanded to xsd:double (or xsd:string), outside the xsd:float range declared in M0_Common (reasoner: inconsistent)."
-        },
-        {
-          "owl:versionInfo": "1.3.0",
-          "dcterms:date": "2026-09-30",
-          "adms:versionNotes": "WS-1 VOCABULARY CONSOLIDATION, lot 1i. owl:imports written as plain strings (JSON-LD literals: no reasoner followed them, so this file was reasoned in isolation and the apex declarations of M3_GrammarFoundation were invisible to it) rewritten as IRIs {\"@id\": ...}: 4 import(s). Target = the imported file's document URL, resolved by @base (Michel, 2026-09-30: aligning ontology IRIs with document URLs is recorded as a later lot). Triage: ontology/docs/_01_Worksite/WS-1/WS-1_FamilyA_Triage.md."
         }
       ],
-      "m0.tscgPocletMiner:scoreJustification": {
-        "A_score": "Attractor: convergence toward scored verdict (accept/reject) via iterative Q&A + RAG enrichment",
-        "S_score": "Structure: 5-round wizard, corpus JSON, invariant grid, RAG bridge, scoring engine",
-        "F_score": "Flow: user input → Q&A → RAG queries → scoring → web search → verdict → export",
-        "It_score": "Information: ASFID pre-scores, RAG semantic results, gap flags, verdict",
-        "D_score": "Dynamics: RAG results adapt to each query; corpus grows as new poclets are validated",
-        "R_score": "Representability: all RAG results displayed with score, label, definition",
-        "E_score": "Evolvability: corpus JSONs external and growable; RAG model swappable",
-        "V_score": "Verifiability: scoring is deterministic; RAG results traceable to specific ontology entries",
-        "O_score": "Observability: every RAG result, score, and wizard step displayed transparently",
-        "Im_score": "Interoperability: JSON export reusable; rag_bridge.py reusable by other tools"
-      },
       "m0.tscgPocletMiner:workflow": {
         "description": "5-round guided wizard producing scored verdict enriched by TSCG RAG context",
         "rounds": [
@@ -146,7 +94,19 @@
         "@xenova/transformers WASM"
       ],
       "m0.tscgPocletMiner:ragBackend": "all-MiniLM-L6-v2 (384-dim, WASM, in-process via @xenova/transformers)",
-      "rdfs:seeAlso": "instances/tscg-tools/TscgPocletMiner/M0_TscgPocletMiner_README.md"
+      "rdfs:seeAlso": "instances/tscg-tools/TscgPocletMiner/M0_TscgPocletMiner_README.md",
+      "skos:note": [
+        "A (Attractor) — Attractor: convergence toward scored verdict (accept/reject) via iterative Q&A + RAG enrichment",
+        "S (Structure) — Structure: 5-round wizard, corpus JSON, invariant grid, RAG bridge, scoring engine",
+        "F (Flow) — Flow: user input → Q&A → RAG queries → scoring → web search → verdict → export",
+        "It (Information) — Information: ASFID pre-scores, RAG semantic results, gap flags, verdict",
+        "D (Dynamics) — Dynamics: RAG results adapt to each query; corpus grows as new poclets are validated",
+        "R (Representability) — Representability: all RAG results displayed with score, label, definition",
+        "E (Evolvability) — Evolvability: corpus JSONs external and growable; RAG model swappable",
+        "V (Verifiability) — Verifiability: scoring is deterministic; RAG results traceable to specific ontology entries",
+        "O (Observability) — Observability: every RAG result, score, and wizard step displayed transparently",
+        "Im (Interoperability) — Interoperability: JSON export reusable; rag_bridge.py reusable by other tools"
+      ]
     }
   ]
 }

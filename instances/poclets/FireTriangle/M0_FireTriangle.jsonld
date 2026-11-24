@@ -33,13 +33,18 @@
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-01-17",
-      "owl:versionInfo": "2.3.0",
+      "owl:versionInfo": "2.4.0",
       "m1:domain": [
         "Chemistry",
         "Thermodynamics",
         "Fire Safety"
       ],
       "m3:changelog": [
+        {
+          "owl:versionInfo": "2.4.0",
+          "dcterms:date": "2026-11-25",
+          "adms:versionNotes": "Score purge (preprint v7 cold review, decided by Michel 2026-11-25: \"pas de scores\"): the retired scoring family leaves this instance — 8 score item(s) deleted (numeric ASFID/REVOI scores, means, state vectors, epistemic-gap values); 5 qualitative justification(s) kept, without figures, as skos:note; score figures removed from 1 text(s), the qualitative judgement kept. Changelog history and domain quantities untouched."
+        },
         {
           "owl:versionInfo": "2.3.0",
           "dcterms:date": "2026-11-16",
@@ -49,11 +54,6 @@
           "owl:versionInfo": "2.2.0",
           "dcterms:date": "2026-09-30",
           "adms:versionNotes": "WS-1 VOCABULARY CONSOLIDATION, lot 1i. owl:imports written as plain strings (JSON-LD literals: no reasoner followed them, so this file was reasoned in isolation and the apex declarations of M3_GrammarFoundation were invisible to it) rewritten as IRIs {\"@id\": ...}: 4 import(s). Target = the imported file's document URL, resolved by @base (Michel, 2026-09-30: aligning ontology IRIs with document URLs is recorded as a later lot). Triage: ontology/docs/_01_Worksite/WS-1/WS-1_FamilyA_Triage.md."
-        },
-        {
-          "owl:versionInfo": "2.1.0",
-          "dcterms:date": "2026-09-30",
-          "adms:versionNotes": "WS-1 VOCABULARY CONSOLIDATION, lot 1e. Changelog container m2:changelog -> m3:changelog (the owl:AnnotationProperty declared in M3_GrammarFoundation); entry keys version/date/changes -> owl:versionInfo / dcterms:date / adms:versionNotes (ADMS accepted, Michel 2026-09-30); prefix adms declared. Previously the whole changelog was dropped on JSON-LD expansion."
         }
       ],
       "m0.fireTriangle:pocletType": "Composite",
@@ -239,13 +239,6 @@
         "description": "Fire as observed phenomenon",
         "observer": "Human with standard scientific instrumentation",
         "basis": "ASFID (Eagle Eye)",
-        "asfidState": {
-          "A": 0.85,
-          "S": 0.7,
-          "F": 0.9,
-          "I": 0.65,
-          "D": 0.75
-        },
         "observables": [
           "Flame (visible light emission)",
           "Heat (IR radiation, temperature gradient)",
@@ -258,26 +251,12 @@
         "description": "Fire Triangle as theoretical model",
         "observer": "Western scientist (modern)",
         "basis": "REVOI (Sphinx Eye)",
-        "asfidState": {
-          "A": 0.75,
-          "S": 0.9,
-          "F": 0.6,
-          "I": 0.8,
-          "D": 0.5
-        },
         "asfidJustification": {
           "A": "Moderate attractor (model has stability but fire dynamics are complex)",
           "S": "High structure (triangle = perfect geometry, orthogonal edges)",
           "F": "Low-moderate flow (conceptual model, not physical flux)",
           "I": "High information (3-component encoding, precise conditions)",
           "D": "Low dynamics (static diagram, not temporally evolving)"
-        },
-        "reviState": {
-          "R": 0.9,
-          "E": 0.7,
-          "V": 0.95,
-          "O": 0.8,
-          "I": 0.9
         },
         "representation": {
           "geometry": "Equilateral triangle (ideal)",
@@ -295,39 +274,9 @@
         },
         "symbolism": "3-sided shape = 3 essential factors (remove any → no fire)"
       },
-      "m0.fireTriangle:epistemicGap": {
-        "formula": "Per-dimension ASFID divergence between Territory profile (observed fire) and Map profile (triangle model). Canonical scalar gap at root: m0:epistemicGap = |asfidMean − revoiMean| / √2.",
-        "deltaVector": "(+0.10, -0.20, +0.30, -0.15, +0.25)",
-        "interpretation": "Model captures the essence but simplifies reality; largest divergences on S, F, D (see below).",
-        "assessment": "Model reasonably good - captures essence but simplifies reality",
-        "majorDivergences": [
-          {
-            "dimension": "S (Structure)",
-            "divergence": -0.2,
-            "reason": "Triangle = perfect geometry; Real fire = irregular, fluctuating"
-          },
-          {
-            "dimension": "F (Flow)",
-            "divergence": 0.3,
-            "reason": "Real fire = massive flows (gases, heat); Model = conceptual flows"
-          },
-          {
-            "dimension": "D (Dynamics)",
-            "divergence": 0.25,
-            "reason": "Real fire = rapid, chaotic dynamics; Model = static representation"
-          }
-        ]
-      },
       "m0.fireTriangle:revoi": {
         "description": "Sphinx Eye evaluation of Fire Triangle Map quality (REVOI Map-Space)",
         "perspective": "Philosophical interpretation using REVOI basis",
-        "reviState": {
-          "R": 0.9,
-          "E": 0.7,
-          "V": 0.95,
-          "O": 0.8,
-          "I": 0.9
-        },
         "dimensionInterpretations": [
           {
             "dimension": "O (Observability)",
@@ -361,7 +310,7 @@
           }
         ],
         "overallAssessment": "Excellent Map - High REVOI across all dimensions. Fire Triangle is paradigmatic example of effective scientific model: observable, representable, shareable, testable, and evolvable.",
-        "mapQuality": "REVOI_mean = 0.85 → Very high-quality Map",
+        "mapQuality": "Very high-quality Map",
         "comparisonToASFID": {
           "note": "ASFID measures Territory (fire phenomenon), REVOI measures Map (Triangle model). Both high values but different spaces.",
           "territoryASFID": "(A:0.85, S:0.70, F:0.90, I:0.65, D:0.75) - Physical fire",
@@ -487,39 +436,18 @@
           "observer": "Ant",
           "perspective": "Heat gradient danger, chemical threat",
           "basis": "ASFID (Eagle Eye)",
-          "asfidState": {
-            "A": 0.9,
-            "S": 0.3,
-            "F": 0.85,
-            "I": 0.4,
-            "D": 0.7
-          },
           "differences": "Higher A (danger), lower S (scale), lower I (complexity)"
         },
         {
           "observer": "IR Sensor",
           "perspective": "Thermal radiation spectrum",
           "basis": "ASFID (Eagle Eye)",
-          "asfidState": {
-            "A": 0.6,
-            "S": 0.4,
-            "F": 0.95,
-            "I": 0.9,
-            "D": 0.5
-          },
           "differences": "Very high F (radiative flux), high I (spectral info), lower D (static)"
         },
         {
           "observer": "Firefighter",
           "perspective": "Operational threat model",
           "basis": "REVOI (Sphinx Eye)",
-          "reviState": {
-            "R": 0.8,
-            "E": 0.75,
-            "V": 0.85,
-            "O": 0.85,
-            "I": 0.6
-          },
           "differences": "Higher A (danger focus), higher D (spread dynamics), less I (action-focused)"
         }
       ],
@@ -595,7 +523,14 @@
         "NFPA (National Fire Protection Association) materials",
         "OSHA fire safety training"
       ],
-      "m1:simulationTitle": "Fire Triangle"
+      "m1:simulationTitle": "Fire Triangle",
+      "skos:note": [
+        "Model captures the essence but simplifies reality; largest divergences on S, F, D (see below).",
+        "Model reasonably good - captures essence but simplifies reality",
+        "{\"dimension\": \"S (Structure)\", \"divergence\": -0.2, \"reason\": \"Triangle = perfect geometry; Real fire = irregular, fluctuating\"}",
+        "{\"dimension\": \"F (Flow)\", \"divergence\": 0.3, \"reason\": \"Real fire = massive flows (gases, heat); Model = conceptual flows\"}",
+        "{\"dimension\": \"D (Dynamics)\", \"divergence\": 0.25, \"reason\": \"Real fire = rapid, chaotic dynamics; Model = static representation\"}"
+      ]
     }
   ]
 }

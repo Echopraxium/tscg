@@ -11,46 +11,6 @@
     "m2": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M2_GenericConcepts.jsonld#",
     "m0:exposure-triangle": "https://raw.githubusercontent.com/Echopraxium/tscg/main/instances/poclets/ExposureTriangle/M0_ExposureTriangle.jsonld#",
     "m1": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M1_CoreConcepts.jsonld#",
-    "A_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreA",
-      "@type": "xsd:float"
-    },
-    "S_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreS",
-      "@type": "xsd:float"
-    },
-    "F_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreF",
-      "@type": "xsd:float"
-    },
-    "It_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreIt",
-      "@type": "xsd:float"
-    },
-    "D_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreD",
-      "@type": "xsd:float"
-    },
-    "R_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreR",
-      "@type": "xsd:float"
-    },
-    "E_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreE",
-      "@type": "xsd:float"
-    },
-    "V_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreV",
-      "@type": "xsd:float"
-    },
-    "O_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreO",
-      "@type": "xsd:float"
-    },
-    "Im_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreIm",
-      "@type": "xsd:float"
-    },
     "@base": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/"
   },
   "@graph": [
@@ -65,7 +25,7 @@
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-01-20",
-      "owl:versionInfo": "1.5.0",
+      "owl:versionInfo": "1.6.0",
       "dcterms:modified": "2026-11-16",
       "owl:imports": [
         {
@@ -306,14 +266,6 @@
         "observer": "Camera sensor or film emulsion",
         "phenomenon": "Photon accumulation creating latent image",
         "physicalLaw": "E = ∫∫∫ L(λ,x,y) · R(λ) · A(x,y) dλ dx dy dt",
-        "asfidState": {
-          "A": 0.8,
-          "S": 0.85,
-          "F": 0.95,
-          "I": 0.75,
-          "D": 0.6
-        },
-        "stateVector": "|Ω_exposure⟩ = 0.80|A⟩ + 0.85|S⟩ + 0.95|F⟩ + 0.75|I⟩ + 0.60|D⟩",
         "justification": {
           "A": "High attractor - system seeks correct exposure (metering feedback)",
           "S": "High structure - 3-parameter coupling (ISO × Aperture × Time)",
@@ -333,14 +285,6 @@
         "description": "Exposure Triangle pedagogical model",
         "observer": "Photographer / Photography student",
         "model": "Triangular diagram with ISO, Aperture, Shutter as vertices",
-        "asfidState": {
-          "A": 0.85,
-          "S": 0.95,
-          "F": 0.7,
-          "I": 0.85,
-          "D": 0.5
-        },
-        "stateVector": "|M_triangle⟩ = 0.85|A⟩ + 0.95|S⟩ + 0.70|F⟩ + 0.85|I⟩ + 0.50|D⟩",
         "justification": {
           "A": "Strong attractor - model teaches correct exposure (pedagogical goal)",
           "S": "Very high structure - perfect triangular geometry, 3 vertices",
@@ -362,14 +306,6 @@
       "m0:revoiAnalysis": {
         "description": "Sphinx Eye evaluation of Exposure Triangle Map quality",
         "perspective": "Epistemological interpretation using REVOI basis (Representability, Evolvability, Verifiability, Observability, Interoperability)",
-        "revoiState": {
-          "R": 0.95,
-          "E": 0.85,
-          "V": 0.95,
-          "O": 0.95,
-          "I": 0.9
-        },
-        "stateVector": "|M_triangle⟩_REVOI = 0.95|R⟩ + 0.85|E⟩ + 0.95|V⟩ + 0.95|O⟩ + 0.90|I⟩",
         "dimensionInterpretations": [
           {
             "dimension": "R (Representability)",
@@ -402,8 +338,8 @@
             "evidence": "EXIF standard (ISO 12234), camera settings transferable across brands"
           }
         ],
-        "overallAssessment": "Exceptional Map - REVOI_mean = 0.92 (matches RGB color model!). Triangle is one of photography's most successful pedagogical models.",
-        "mapQuality": "REVOI_mean = 0.92 → Excellent Map quality",
+        "overallAssessment": "Exceptional Map. Triangle is one of photography's most successful pedagogical models.",
+        "mapQuality": "Excellent Map quality",
         "sphinxInsight": {
           "question": "Why does Exposure Triangle work so well as teaching tool?",
           "answer": "Three reasons: (1) Reduces complex physics to 3 intuitive parameters, (2) Immediate visual feedback reinforces learning, (3) Trade-offs are universal human experience (no free lunch). Analogous to Fire Triangle's success.",
@@ -730,6 +666,11 @@
       "m1:simulationTitle": "Exposure Triangle",
       "m3:changelog": [
         {
+          "owl:versionInfo": "1.6.0",
+          "dcterms:date": "2026-11-25",
+          "adms:versionNotes": "Score purge (preprint v7 cold review, decided by Michel 2026-11-25: \"pas de scores\"): the retired scoring family leaves this instance — 6 score item(s) deleted (numeric ASFID/REVOI scores, means, state vectors, epistemic-gap values); 10 @context alias(es) of score terms deleted; score figures removed from 2 text(s), the qualitative judgement kept. Changelog history and domain quantities untouched."
+        },
+        {
           "owl:versionInfo": "1.5.0",
           "dcterms:date": "2026-11-16",
           "adms:versionNotes": "Lot D1 of the Ontology Encoding Review (WS-15 SF-7), decided by Michel 2026-11-16: dcterms:creator is now an IRI, <https://github.com/Echopraxium> (a dcterms:Agent declared in the apex), as DCMI recommends; the collaboration is kept, separately, as dcterms:contributor \"Claude AI (Anthropic)\" (1 node(s))."
@@ -738,11 +679,6 @@
           "owl:versionInfo": "1.4.0",
           "dcterms:date": "2026-11-08",
           "adms:versionNotes": "M0 reasoner campaign (2026-11-08). \"rdf:type\": \"m0:Poclet\" deleted: a plain string (a literal, not a class; the reasoner stopped on it) redundant with m3:ontologyType m3:Poclet; m0:Poclet is declared nowhere; owl:imports added (M3_GenesisGrammar, M2_GenericConcepts, M1_CoreConcepts, M0_Common), as in every other instance: without them the file was reasoned alone, M0_Common unseen."
-        },
-        {
-          "owl:versionInfo": "1.3.0",
-          "dcterms:date": "2026-10-03",
-          "adms:versionNotes": "Retired alias m1core replaced by m1 (Michel, 2026-10-03: a vestige, m1 everywhere): 1 occurrence(s) of the m1core: prefix rewritten as m1:. Effect on the graph: properties that were dangling IRIs (an undeclared prefix 'm1core:' read as a URI scheme) now expand to the absolute M1_CoreConcepts IRI; no triple added or lost. Tooling already flagged m1core (check_m0 C07, M0 SHACL namespace constraint)."
         }
       ]
     }

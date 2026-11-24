@@ -14,47 +14,7 @@
     "dcterms": "http://purl.org/dc/terms/",
     "adms": "http://www.w3.org/ns/adms#",
     "skos": "http://www.w3.org/2004/02/skos/core#",
-    "m1": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M1_CoreConcepts.jsonld#",
-    "A_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreA",
-      "@type": "xsd:float"
-    },
-    "S_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreS",
-      "@type": "xsd:float"
-    },
-    "F_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreF",
-      "@type": "xsd:float"
-    },
-    "It_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreIt",
-      "@type": "xsd:float"
-    },
-    "D_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreD",
-      "@type": "xsd:float"
-    },
-    "R_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreR",
-      "@type": "xsd:float"
-    },
-    "E_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreE",
-      "@type": "xsd:float"
-    },
-    "V_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreV",
-      "@type": "xsd:float"
-    },
-    "O_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreO",
-      "@type": "xsd:float"
-    },
-    "Im_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreIm",
-      "@type": "xsd:float"
-    }
+    "m1": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M1_CoreConcepts.jsonld#"
   },
   "@graph": [
     {
@@ -74,13 +34,18 @@
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-04-05",
-      "owl:versionInfo": "1.6.0",
+      "owl:versionInfo": "1.7.0",
       "m1:domain": [
         "Geology",
         "Geophysics"
       ],
       "dcterms:modified": "2026-11-16",
       "m3:changelog": [
+        {
+          "owl:versionInfo": "1.7.0",
+          "dcterms:date": "2026-11-25",
+          "adms:versionNotes": "Score purge (preprint v7 cold review, decided by Michel 2026-11-25: \"pas de scores\"): the retired scoring family leaves this instance — 12 score item(s) deleted (numeric ASFID/REVOI scores, means, state vectors, epistemic-gap values); 10 @context alias(es) of score terms deleted; score figures removed from 2 text(s), the qualitative judgement kept. Changelog history and domain quantities untouched."
+        },
         {
           "owl:versionInfo": "1.6.0",
           "dcterms:date": "2026-11-16",
@@ -90,11 +55,6 @@
           "owl:versionInfo": "1.5.0",
           "dcterms:date": "2026-10-03",
           "adms:versionNotes": "Retired alias m1core replaced by m1 (Michel, 2026-10-03: a vestige, m1 everywhere): 7 occurrence(s) of the m1core: prefix rewritten as m1:, and the relative @context entry \"m1core\": \"M1_CoreConcepts.jsonld#\" removed (m1 is already declared with its absolute IRI). Effect on the graph: properties that were relative IRIs (a term mapping is never resolved against @base) now expand to the absolute M1_CoreConcepts IRI; no triple added or lost. Tooling already flagged m1core (check_m0 C07, M0 SHACL namespace constraint)."
-        },
-        {
-          "owl:versionInfo": "1.4.0",
-          "dcterms:date": "2026-09-30",
-          "adms:versionNotes": "WS-1 VOCABULARY CONSOLIDATION, lot 1i. owl:imports written as plain strings (JSON-LD literals: no reasoner followed them, so this file was reasoned in isolation and the apex declarations of M3_GrammarFoundation were invisible to it) rewritten as IRIs {\"@id\": ...}: 4 import(s). Target = the imported file's document URL, resolved by @base (Michel, 2026-09-30: aligning ontology IRIs with document URLs is recorded as a later lot). Triage: ontology/docs/_01_Worksite/WS-1/WS-1_FamilyA_Triage.md."
         }
       ]
     },
@@ -193,15 +153,9 @@
       },
       "m0:territorySpace": {
         "m0:asfidState": {
-          "A": 0.85,
-          "S": 0.95,
-          "F": 0.9,
-          "I": 0.85,
-          "D": 0.9,
-          "mean": 0.89,
           "commentary": {
-            "A": "Isostasy is the primary attractor: any crustal perturbation triggers compensatory adjustment. Slightly below 1.0: Wilson cycle attractors (~500 Ma) difficult to quantify precisely.",
-            "S": "Highest score — 7 major + ~15 minor plates fully mapped by GPS and seismicity. Plate boundaries sharply delineated structures.",
+            "A": "Isostasy is the primary attractor: any crustal perturbation triggers compensatory adjustment. Limit: Wilson cycle attractors (~500 Ma) difficult to quantify precisely.",
+            "S": "The best-mapped dimension — 7 major + ~15 minor plates fully mapped by GPS and seismicity. Plate boundaries sharply delineated structures.",
             "F": "Mantle convection provides continuous thermodynamic flux. Ridge push + slab pull drive plate motion. Heat flux measurable through ocean floor age-depth profiles.",
             "I": "Seismicity, GPS vectors, paleomagnetic anomalies, and geochemistry encode system state. Slab geometry imaged by seismic tomography.",
             "D": "Multi-scale: seconds (earthquake) to Ma (Wilson cycle). GPS measurable. Evolution reconstructable through paleomagnetism and geochronology."
@@ -210,12 +164,6 @@
       },
       "m0:mapSpace": {
         "m0:reviState": {
-          "R": 0.9,
-          "E": 0.8,
-          "V": 0.92,
-          "O": 0.8,
-          "I": 0.85,
-          "mean": 0.854,
           "commentary": {
             "R": "Global plate boundary maps, GPlates model, NUVEL velocity models — one of the most complete scientific representations ever developed.",
             "E": "Core framework mature since 1970s. Active extensions: mantle plume dynamics, flat-slab subduction, climate-tectonic feedbacks. Deep Earth poorly constrained.",

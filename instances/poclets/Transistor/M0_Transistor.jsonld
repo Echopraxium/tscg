@@ -13,47 +13,7 @@
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "m3": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M3_GenesisGrammar.jsonld#",
-    "m1": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M1_CoreConcepts.jsonld#",
-    "A_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreA",
-      "@type": "xsd:float"
-    },
-    "S_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreS",
-      "@type": "xsd:float"
-    },
-    "F_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreF",
-      "@type": "xsd:float"
-    },
-    "It_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreIt",
-      "@type": "xsd:float"
-    },
-    "D_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreD",
-      "@type": "xsd:float"
-    },
-    "R_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreR",
-      "@type": "xsd:float"
-    },
-    "E_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreE",
-      "@type": "xsd:float"
-    },
-    "V_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreV",
-      "@type": "xsd:float"
-    },
-    "O_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreO",
-      "@type": "xsd:float"
-    },
-    "Im_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreIm",
-      "@type": "xsd:float"
-    }
+    "m1": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M1_CoreConcepts.jsonld#"
   },
   "@graph": [
     {
@@ -71,7 +31,7 @@
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-02-07",
-      "owl:versionInfo": "15.7.0",
+      "owl:versionInfo": "15.8.0",
       "m1:domain": [
         "Electronics",
         "Semiconductor Physics",
@@ -81,6 +41,11 @@
       ],
       "m3:changelog": [
         {
+          "owl:versionInfo": "15.8.0",
+          "dcterms:date": "2026-11-25",
+          "adms:versionNotes": "Score purge (preprint v7 cold review, decided by Michel 2026-11-25: \"pas de scores\"): the retired scoring family leaves this instance — 2 score item(s) deleted (numeric ASFID/REVOI scores, means, state vectors, epistemic-gap values); 10 @context alias(es) of score terms deleted; 10 qualitative justification(s) kept, without figures, as skos:note; score figures removed from 2 text(s), the qualitative judgement kept. Changelog history and domain quantities untouched."
+        },
+        {
           "owl:versionInfo": "15.7.0",
           "dcterms:date": "2026-11-16",
           "adms:versionNotes": "Lot D1 of the Ontology Encoding Review (WS-15 SF-7), decided by Michel 2026-11-16: dcterms:creator is now an IRI, <https://github.com/Echopraxium> (a dcterms:Agent declared in the apex), as DCMI recommends; the collaboration is kept, separately, as dcterms:contributor \"Claude AI (Anthropic)\" (1 node(s))."
@@ -89,11 +54,6 @@
           "owl:versionInfo": "15.6.0",
           "dcterms:date": "2026-10-03",
           "adms:versionNotes": "Retired alias m1core replaced by m1 (Michel, 2026-10-03: a vestige, m1 everywhere): 1 occurrence(s) of the m1core: prefix rewritten as m1:. Effect on the graph: properties that were dangling IRIs (an undeclared prefix 'm1core:' read as a URI scheme) now expand to the absolute M1_CoreConcepts IRI; no triple added or lost. Tooling already flagged m1core (check_m0 C07, M0 SHACL namespace constraint)."
-        },
-        {
-          "owl:versionInfo": "15.5.0",
-          "dcterms:date": "2026-09-30",
-          "adms:versionNotes": "WS-1 VOCABULARY CONSOLIDATION, lot 1j. Root object carried an \"@id\" next to \"@graph\": JSON-LD reads that as a NAMED graph, so the whole content of this file was absent from the default graph a reasoner or SHACL validator reads. Root \"@id\" removed (it also pointed to a lowercase 'transistor' folder that does not exist); the ontology node m0:Transistor_BJT is unchanged. Triage: ontology/docs/_01_Worksite/WS-1/WS-1_FamilyA_Triage.md."
         }
       ],
       "m0:simulation": {
@@ -526,62 +486,6 @@
           "naming_trap": "BJT 'Saturation' ↔ MOSFET 'Triode' (both = switch ON). BJT 'Active' ↔ MOSFET 'Saturation' (both = amplifier). Naming is historically inconsistent."
         }
       },
-      "m0:asfidScores": {
-        "A_score": {
-          "@value": "0.7",
-          "@type": "xsd:float"
-        },
-        "A_justification": "Moderate attractor: Operating point (Q-point) stabilized by bias network, not strict homeostasis",
-        "S_score": {
-          "@value": "0.9",
-          "@type": "xsd:float"
-        },
-        "S_justification": "Well-defined structure: 3 terminals (B, C, E), 2 PN junctions, depletion/neutral regions",
-        "F_score": {
-          "@value": "0.95",
-          "@type": "xsd:float"
-        },
-        "F_justification": "Continuous electron/hole flow (drift + diffusion currents), high bandwidth (MHz-GHz)",
-        "It_score": {
-          "@value": "0.85",
-          "@type": "xsd:float"
-        },
-        "I_justification": "Current/voltage relationships encoded in Ebers-Moll equations, I_C = f(I_B, V_CE)",
-        "D_score": {
-          "@value": "0.8",
-          "@type": "xsd:float"
-        },
-        "D_justification": "Dynamic behavior: switching speed (ns-μs), frequency response (f_T cutoff), transient response",
-        "mean": 0.85
-      },
-      "m0:revoiScores": {
-        "R_score": {
-          "@value": "0.95",
-          "@type": "xsd:float"
-        },
-        "R_justification": "Excellent representability: standardized symbols, SPICE models, datasheets (β, V_BE, I_C)",
-        "E_score": {
-          "@value": "0.6",
-          "@type": "xsd:float"
-        },
-        "E_justification": "Limited evolvability: fixed β at manufacture, aging degrades parameters, no adaptation",
-        "V_score": {
-          "@value": "0.9",
-          "@type": "xsd:float"
-        },
-        "V_justification": "Highly verifiable: curve tracer measurements, I-V characteristics, β testing",
-        "O_score": {
-          "@value": "0.9",
-          "@type": "xsd:float"
-        },
-        "O_justification": "Observable via: oscilloscope (waveforms), multimeter (DC currents/voltages), thermal imaging (heat)",
-        "It_score": {
-          "@value": "0.95",
-          "@type": "xsd:float"
-        },
-        "I_justification": "Excellent interoperability: industry-standard pinouts (TO-92, SOT-23), TTL/CMOS compatible, universal circuit integration",
-        "mean": 0.86
-      },
       "m0:processorAttributes": {
         "signal": {
           "input": {
@@ -718,8 +622,8 @@
         "Amplification dimension critical: β = 50-500 current gain, power gain >10,000",
         "Interoperability essential: standardized symbols (IEEE), pinouts (JEDEC), models (SPICE) enable universal circuit integration",
         "Threshold sharpness (exponential I-V) enables digital switching despite continuous physics",
-        "Excellent REVOI (0.86) reflects mature semiconductor theory and 75+ years industrial standardization",
-        "Minimal epistemic gap (0.01) - one of best-understood processors in any domain"
+        "An excellent Map, reflecting mature semiconductor theory and 75+ years industrial standardization",
+        "Minimal epistemic gap - one of best-understood processors in any domain"
       ],
       "m0:historicalContext": {
         "invention": "1947 - Point-contact transistor (Bardeen, Brattain, Shockley at Bell Labs)",
@@ -742,7 +646,19 @@
         "Sharp threshold despite continuous physics enables digital computing foundation",
         "Interoperability dimension justifies inclusion: standardization critical for transistor ubiquity (>10^21 manufactured)"
       ],
-      "m1:simulationTitle": "Transistor"
+      "m1:simulationTitle": "Transistor",
+      "skos:note": [
+        "A (Attractor) — Moderate attractor: Operating point (Q-point) stabilized by bias network, not strict homeostasis",
+        "S (Structure) — Well-defined structure: 3 terminals (B, C, E), 2 PN junctions, depletion/neutral regions",
+        "F (Flow) — Continuous electron/hole flow (drift + diffusion currents), high bandwidth (MHz-GHz)",
+        "It (Information) — Current/voltage relationships encoded in Ebers-Moll equations, I_C = f(I_B, V_CE)",
+        "D (Dynamics) — Dynamic behavior: switching speed (ns-μs), frequency response (f_T cutoff), transient response",
+        "R (Representability) — Excellent representability: standardized symbols, SPICE models, datasheets (β, V_BE, I_C)",
+        "E (Evolvability) — Limited evolvability: fixed β at manufacture, aging degrades parameters, no adaptation",
+        "V (Verifiability) — Highly verifiable: curve tracer measurements, I-V characteristics, β testing",
+        "O (Observability) — Observable via: oscilloscope (waveforms), multimeter (DC currents/voltages), thermal imaging (heat)",
+        "Im (Interoperability) — Excellent interoperability: industry-standard pinouts (TO-92, SOT-23), TTL/CMOS compatible, universal circuit integration"
+      ]
     }
   ]
 }

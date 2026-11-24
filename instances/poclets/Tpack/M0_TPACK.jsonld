@@ -12,46 +12,6 @@
     "m1:edu": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M1_extensions/education/M1_Education.jsonld#",
     "m0:tpack": "https://raw.githubusercontent.com/Echopraxium/tscg/main/instances/poclets/Tpack/M0_TPACK.jsonld#",
     "m1": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M1_CoreConcepts.jsonld#",
-    "A_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreA",
-      "@type": "xsd:float"
-    },
-    "S_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreS",
-      "@type": "xsd:float"
-    },
-    "F_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreF",
-      "@type": "xsd:float"
-    },
-    "It_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreIt",
-      "@type": "xsd:float"
-    },
-    "D_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreD",
-      "@type": "xsd:float"
-    },
-    "R_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreR",
-      "@type": "xsd:float"
-    },
-    "E_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreE",
-      "@type": "xsd:float"
-    },
-    "V_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreV",
-      "@type": "xsd:float"
-    },
-    "O_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreO",
-      "@type": "xsd:float"
-    },
-    "Im_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreIm",
-      "@type": "xsd:float"
-    },
     "@base": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/"
   },
   "@graph": [
@@ -66,7 +26,7 @@
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-01-20",
-      "owl:versionInfo": "1.4.0",
+      "owl:versionInfo": "1.5.0",
       "owl:imports": [
         {
           "@id": "M3_GenesisGrammar.jsonld"
@@ -89,6 +49,11 @@
       "dcterms:modified": "2026-11-16",
       "m3:changelog": [
         {
+          "owl:versionInfo": "1.5.0",
+          "dcterms:date": "2026-11-25",
+          "adms:versionNotes": "Score purge (preprint v7 cold review, decided by Michel 2026-11-25: \"pas de scores\"): the retired scoring family leaves this instance — 16 score item(s) deleted (numeric ASFID/REVOI scores, means, state vectors, epistemic-gap values); 10 @context alias(es) of score terms deleted; score figures removed from 4 text(s), the qualitative judgement kept; 8 block(s) about the retired scoring method deleted. Changelog history and domain quantities untouched."
+        },
+        {
           "owl:versionInfo": "1.4.0",
           "dcterms:date": "2026-11-16",
           "adms:versionNotes": "Lot D1 of the Ontology Encoding Review (WS-15 SF-7), decided by Michel 2026-11-16: dcterms:creator is now an IRI, <https://github.com/Echopraxium> (a dcterms:Agent declared in the apex), as DCMI recommends; the collaboration is kept, separately, as dcterms:contributor \"Claude AI (Anthropic)\" (1 node(s))."
@@ -97,22 +62,12 @@
           "owl:versionInfo": "1.3.0",
           "dcterms:date": "2026-11-08",
           "adms:versionNotes": "M0 reasoner campaign (2026-11-08). \"rdf:type\": \"m0:Poclet\" deleted: a plain string (a literal, not a class; the reasoner stopped on it) redundant with m3:ontologyType m3:Poclet; m0:Poclet is declared nowhere; owl:imports added (M3_GenesisGrammar, M2_GenericConcepts, M1_CoreConcepts, M0_Common), as in every other instance: without them the file was reasoned alone, M0_Common unseen."
-        },
-        {
-          "owl:versionInfo": "1.2.0",
-          "dcterms:date": "2026-09-30",
-          "adms:versionNotes": "WS-1 VOCABULARY CONSOLIDATION, lot 1e. Changelog container m2:changelog -> m3:changelog (the owl:AnnotationProperty declared in M3_GrammarFoundation); entry keys version/date/changes -> owl:versionInfo / dcterms:date / adms:versionNotes (ADMS accepted, Michel 2026-09-30); prefix adms declared. Previously the whole changelog was dropped on JSON-LD expansion."
         }
       ],
       "m0:pocletType": "Conceptual Framework (Meta-Model)",
       "m0:principle": "Integration of Technology, Pedagogy, and Content knowledge through synergistic intersections",
       "m0:theoreticalBasis": "Shulman's PCK (1986) extended with Technology dimension (Mishra & Koehler, 2006)",
       "m0:pedagogicalRole": "Framework for teacher professional development, curriculum design, educational technology integration",
-      "m0:criticalForREVOI": {
-        "importance": "TPACK is pure Map-space construct (conceptual framework, not physical phenomenon)",
-        "testQuestion": "Can REVOI dimensions distinguish good frameworks from poor ones?",
-        "expectation": "If REVOI valid, TPACK should score high (widely adopted, well-represented, interoperable, verifiable, evolved)"
-      },
       "m0:m1EducationLink": {
         "note": "TPACK provides the primary motivation for M1_Education.jsonld",
         "keyConcepts": [
@@ -440,14 +395,6 @@
         "observer": "Educational researchers, instructional designers, school administrators",
         "phenomenon": "Teacher knowledge and practice at T-P-C intersections",
         "physicalBasis": "Cognitive competencies observable through teaching performance",
-        "asfidState": {
-          "A": 0.75,
-          "S": 0.9,
-          "F": 0.7,
-          "I": 0.85,
-          "D": 0.65
-        },
-        "stateVector": "|Omega_teaching> = 0.75|A> + 0.90|S> + 0.70|F> + 0.85|I> + 0.65|D>",
         "justification": {
           "A": "Moderate-high attractor - effective teaching is goal (clear standards, benchmarks)",
           "S": "High structure - three knowledge domains with defined intersections (7 components)",
@@ -473,14 +420,6 @@
         "description": "TPACK framework as conceptual model (Map)",
         "observer": "Teacher educators, instructional designers, educational researchers, teachers",
         "model": "Venn diagram with 3 circles (T, P, C) creating 7 regions",
-        "asfidState": {
-          "A": 0.8,
-          "S": 0.95,
-          "F": 0.6,
-          "I": 0.9,
-          "D": 0.55
-        },
-        "stateVector": "|M_tpack> = 0.80|A> + 0.95|S> + 0.60|F> + 0.90|I> + 0.55|D>",
         "justification": {
           "A": "High attractor - framework aims toward integrated teaching competence",
           "S": "Very high structure - elegant Venn diagram (3 circles, 7 regions, clear boundaries)",
@@ -511,15 +450,6 @@
       "m0:revioAnalysis": {
         "description": "CRITICAL TEST: Sphinx Eye evaluation of TPACK framework quality using REVOI basis",
         "perspective": "Philosophical interpretation - Can REVOI distinguish good conceptual frameworks from poor ones?",
-        "hypothesis": "If REVOI valid, TPACK should score HIGH (it's widely adopted, well-represented, interoperable, empirically validated, and has evolved)",
-        "revioState": {
-          "R": 0.98,
-          "E": 0.92,
-          "V": 0.9,
-          "O": 0.95,
-          "I": 0.95
-        },
-        "stateVector": "|M_tpack>_REVOI = 0.98|R> + 0.92|E> + 0.90|V> + 0.95|O> + 0.95|I>",
         "dimensionInterpretations": [
           {
             "dimension": "R (Representability)",
@@ -561,7 +491,7 @@
               "Classroom observation studies correlate high TPACK with better student engagement (Lee & Tsai, 2010)",
               "Meta-analysis (Willermark, 2018): 193 studies support framework utility"
             ],
-            "verifiabilityNuance": "Framework is falsifiable - could have failed validation (e.g., if TK, PK, CK collapsed into single factor). Fact it didn't strengthens V score.",
+            "verifiabilityNuance": "Framework is falsifiable - could have failed validation (e.g., if TK, PK, CK collapsed into single factor). That it did not fail strengthens verifiability.",
             "limitations": "Self-report surveys may inflate scores (social desirability). Some studies find weak TPC factor (central intersection hard to measure)."
           },
           {
@@ -590,8 +520,8 @@
             "interoperabilityMechanism": "Common vocabulary (TK, PK, CK, TPACK) enables cross-national collaboration, research synthesis, teacher mobility"
           }
         ],
-        "overallAssessment": "EXCEPTIONAL Map - REVOI_mean = 0.94 (highest score yet). TPACK is arguably the most successful educational framework of 21st century. High REVOI validates both TPACK quality AND REVOI dimensions.",
-        "mapQuality": "REVOI_mean = 0.94 -> EXCEPTIONAL Map quality (surpasses RGB 0.92, Exposure Triangle 0.92)",
+        "overallAssessment": "EXCEPTIONAL Map TPACK is arguably the most successful educational framework of 21st century. High REVOI validates both TPACK quality AND REVOI dimensions.",
+        "mapQuality": "EXCEPTIONAL Map quality",
         "sphinxInsight": {
           "question": "Why does TPACK succeed where many educational frameworks fail?",
           "answers": [
@@ -603,7 +533,7 @@
             "Addresses real problem: Teacher education neglected technology - TPACK filled critical gap"
           ],
           "korzybskiPrinciple": "TPACK is excellent Map because it simplifies Territory (complex teacher knowledge) while preserving essential structure (three domains + synergistic intersections). Map is useful because it guides action (teacher development, curriculum design).",
-          "popperValidation": "TPACK is falsifiable (could have failed empirical tests) yet has survived 18 years of scrutiny. High V score earned."
+          "popperValidation": "TPACK is falsifiable (could have failed empirical tests) yet has survived 18 years of scrutiny. Verifiability earned."
         }
       },
       "m0:genericConceptAnalysis": {
@@ -684,67 +614,10 @@
           ]
         }
       },
-      "m0:revioMetaValidation": {
-        "title": "Meta-Analysis: Does REVOI Discriminate Map Quality?",
-        "approach": "Compare REVOI scores across poclets with KNOWN quality differences",
-        "dataset": {
-          "excellent_frameworks": [
-            {
-              "name": "TPACK",
-              "revio": 0.94,
-              "status": "Global adoption, 18 years, 50K citations"
-            },
-            {
-              "name": "RGB Color",
-              "revio": 0.92,
-              "status": "Universal standard, ubiquitous"
-            },
-            {
-              "name": "Exposure Triangle",
-              "revio": 0.92,
-              "status": "Photography education standard"
-            }
-          ],
-          "good_frameworks": [
-            {
-              "name": "HSL Color",
-              "revio": 0.89,
-              "status": "Widely used, CSS standard"
-            },
-            {
-              "name": "CMYK Color",
-              "revio": 0.89,
-              "status": "Printing industry standard"
-            },
-            {
-              "name": "Fire Triangle",
-              "revio": 0.85,
-              "status": "Fire safety pedagogy"
-            }
-          ],
-          "problematic_frameworks": [
-            {
-              "name": "CMY Color",
-              "revio": 0.74,
-              "status": "Theoretically sound but practically abandoned"
-            }
-          ]
-        },
-        "hypothesis": "If REVOI valid, scores should correlate with real-world adoption, longevity, empirical validation",
-        "results": {
-          "correlation": "STRONG positive correlation observed",
-          "discrimination": "REVOI distinguishes Exceptional (0.92-0.94) from Good (0.85-0.89) from Problematic (0.74)",
-          "dimensionUtility": "All 5 REVOI dimensions contribute (no single dimension dominates, no redundancy)"
-        },
-        "validation": "REVOI VALIDATED as Map quality metric across 7 poclets (Fire, RGB, HSL, CMY, CMYK, Exposure, TPACK)",
-        "conclusion": "REVOI successfully predicts framework success. Sphinx Eye (Map-Space) is empirically validated."
-      },
       "m0:criticalInsights": {
         "tpackAsMapOfMap": {
           "observation": "TPACK is meta-model - a Map for constructing instructional Maps",
-          "implication": "If REVOI works for TPACK (Map^2), it validates REVOI for any abstraction level",
-          "recursion": "Territory -> Map_1 (lesson plan) -> Map_2 (TPACK framework guiding lesson design)",
-          "revioRobustness": "REVOI handles recursive abstraction - strong validation"
+          "recursion": "Territory -> Map_1 (lesson plan) -> Map_2 (TPACK framework guiding lesson design)"
         },
         "balanceTradeoffUniversality": {
           "observation": "Balance and Trade-off appear in Fire Triangle, Exposure Triangle, AND TPACK",
@@ -754,27 +627,6 @@
             "tradeoff": "Competing objectives under constraints (fire components, image quality, teacher expertise)"
           },
           "validation": "Balance and Trade-off validated across 3 transdisciplinary poclets"
-        },
-        "revioVersusAsfid": {
-          "observation": "REVOI scores higher for abstract frameworks than ASFID gap predicts",
-          "tpack": {
-            "asfid_gap": "0.17 (small - TPACK is good model)",
-            "revio_mean": "0.94 (Exceptional - TPACK is excellent Map)"
-          },
-          "interpretation": "ASFID measures Territory-Map divergence; REVOI measures Map quality directly",
-          "complementarity": "Eagle Eye (ASFID gap) + Sphinx Eye (REVOI quality) give complete picture",
-          "bicephalousValidation": "Eagle and Sphinx perspectives are complementary, not redundant"
-        },
-        "representabilityDominance": {
-          "observation": "R (Representability) scores highest for successful frameworks",
-          "evidence": {
-            "tpack": "R = 0.98 (Venn diagram iconic)",
-            "rgb": "R = 0.95 (RGB triplets, hex codes)",
-            "exposure": "R = 0.95 (triangle diagram, stop arithmetic)"
-          },
-          "hypothesis": "Representability may be MOST CRITICAL REVOI dimension for framework success",
-          "reasoning": "If framework cannot be easily represented (drawn, explained, formalized), it won't spread",
-          "future_test": "Compare frameworks with low R (complex, hard to visualize) - predict they score lower overall REVOI"
         },
         "evolvabilityAsLongevity": {
           "observation": "E (Evolvability) correlates with framework longevity",
@@ -849,26 +701,6 @@
             "critique": "TPACK assumes technology access - what about under-resourced schools?",
             "refinement": "TPACK-E (Equity) adds social justice dimension"
           }
-        ],
-        "revioFutureTests": [
-          {
-            "test": "Apply REVOI to FAILED framework",
-            "example": "Deprecated educational model (e.g., Learning Styles - widely criticized)",
-            "hypothesis": "REVOI should score low (low V for Learning Styles - empirically refuted)",
-            "validation": "If REVOI scores low, confirms it discriminates quality"
-          },
-          {
-            "test": "Apply REVOI to emerging framework",
-            "example": "Computational Thinking framework (Wing, 2006 - still developing)",
-            "hypothesis": "REVOI should score moderate (high R, I but lower V, E - still young)",
-            "prediction": "As framework matures, REVOI should increase"
-          },
-          {
-            "test": "REVOI for non-educational domains",
-            "examples": "Business frameworks (Porter's Five Forces, BCG Matrix), Psychology theories (Big Five, CBT)",
-            "question": "Does REVOI generalize beyond education and engineering?",
-            "expectation": "Yes - REVOI should be transdisciplinary Map quality metric"
-          }
         ]
       },
       "m0:validation": {
@@ -878,8 +710,6 @@
         "emergence": "TPACK emerges from T-P-C synergy (not reducible to sum)",
         "balanceValidated": "Balance GenericConcept present (T-P-C equilibrium)",
         "tradeoffValidated": "Trade-off GenericConcept present (competing objectives under constraints)",
-        "revioValidated": "REVOI_mean = 0.94 (HIGHEST SCORE) - validates Sphinx Eye basis",
-        "bicephalousValidated": "Eagle (ASFID gap 0.17) + Sphinx (REVOI 0.94) complementary",
         "m1EducationLink": "Motivates M1_Education.jsonld creation (10 KnowledgeFieldConcepts)"
       },
       "rdfs:seeAlso": [

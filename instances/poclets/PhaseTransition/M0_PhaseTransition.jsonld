@@ -35,7 +35,7 @@
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-02-26",
-      "owl:versionInfo": "1.6.0",
+      "owl:versionInfo": "1.7.0",
       "dcterms:modified": "2026-11-16",
       "m1:domain": [
         "Chemistry",
@@ -45,6 +45,11 @@
       "m0.phaseTransition:governingLaw": "Ideal Gas Law: pV = nRT (R = 8.314 J/mol/K)",
       "m3:changelog": [
         {
+          "owl:versionInfo": "1.7.0",
+          "dcterms:date": "2026-11-25",
+          "adms:versionNotes": "Score purge (preprint v7 cold review, decided by Michel 2026-11-25: \"pas de scores\"): the retired scoring family leaves this instance — 11 score item(s) deleted (numeric ASFID/REVOI scores, means, state vectors, epistemic-gap values); 7 qualitative justification(s) kept, without figures, as skos:note; score figures removed from 2 text(s), the qualitative judgement kept. Changelog history and domain quantities untouched."
+        },
+        {
           "owl:versionInfo": "1.6.0",
           "dcterms:date": "2026-11-16",
           "adms:versionNotes": "Lot D1 of the Ontology Encoding Review (WS-15 SF-7), decided by Michel 2026-11-16: dcterms:creator is now an IRI, <https://github.com/Echopraxium> (a dcterms:Agent declared in the apex), as DCMI recommends; the collaboration is kept, separately, as dcterms:contributor \"Claude AI (Anthropic)\" (1 node(s))."
@@ -53,11 +58,6 @@
           "owl:versionInfo": "1.5.0",
           "dcterms:date": "2026-11-16",
           "adms:versionNotes": "Prose (synergyEmergent): \"bicephalous\" -> \"stereopsic\" (Michel, 2026-11-16: one meaning, three vocabularies: Gs for the monoid / | formulas, Odin's Wisdom for the metaphor, stereopsic otherwise; dated archives and changelog entries keep the old word). The score-bearing blocks bicephalousSynthesis and bicephalousBalance are left for WS-15 SF-2."
-        },
-        {
-          "owl:versionInfo": "1.4.0",
-          "dcterms:date": "2026-11-08",
-          "adms:versionNotes": "M0 reasoner campaign (2026-11-08). 1 score property (m0:epistemicGap) typed xsd:float in @context: written as JSON numbers (or numeric strings) they expanded to xsd:double (or xsd:string), outside the xsd:float range declared in M0_Common (reasoner: inconsistent)."
         }
       ],
       "m1:simulationTitle": "Phase Transition"
@@ -132,30 +132,14 @@
         }
       ],
       "m0.phaseTransition:bicephalousSynthesis": {
-        "territory_ASFID_mean": 0.86,
-        "map_REVOI_mean": 0.88,
-        "epistemicGap": 0.12,
-        "balance": "Near-symmetric bicephalous balance. Sphinx Eye (REVOI=0.88) slightly stronger than Eagle Eye (ASFID=0.86), reflecting the exceptional representability and verifiability of thermodynamic phase diagrams.",
+        "balance": "Near-symmetric bicephalous balance. Sphinx Eye slightly stronger than Eagle Eye, reflecting the exceptional representability and verifiability of thermodynamic phase diagrams.",
         "keyCouplings": [
           "A x R: 0.91 (Phase diagram as canonical Map of Attractor landscape)",
           "S x V: 0.92 (Crystal structure verified by X-ray diffraction at precision < 0.01 Angstrom)",
           "D x O: 0.89 (Nucleation kinetics and latent heat plateau directly observable)",
           "I x R: 0.87 (Order parameter and Boltzmann entropy as precise informational encodings)",
           "F x I: 0.86 (Latent heat flow as measurable interoperability signal between phases)"
-        ],
-        "epistemicGapAnalysis": {
-          "lowGap": [
-            "Equilibrium phase boundaries (T_fus, T_boil, T_c, P_triple) known to high precision",
-            "Ideal gas law pV=nRT accurate to < 1% for noble gases at moderate conditions",
-            "Latent heats measurable by DSC calorimetry"
-          ],
-          "moderateGap": [
-            "Nucleation kinetics (stochastic, impurity-sensitive, path-dependent)",
-            "Non-equilibrium phenomena (supercooling, superheating, metastable glasses)",
-            "Critical exponents and universality classes (requires renormalization group theory)",
-            "Real gas deviations at high P or near critical point (van der Waals corrections)"
-          ]
-        }
+        ]
       },
       "m0.phaseTransition:keyInsights": [
         "The phase diagram is a structural analogy to TSCG itself: a Map (REVOI / Sphinx Eye) of Territory attractors (ASFID / Eagle Eye) separated by threshold boundaries.",
@@ -214,24 +198,17 @@
           "@id": "m0.phaseTransition:Substance_Dichloromethane"
         }
       ],
-      "m0.phaseTransition:asfidScore": {
-        "m0.phaseTransition:attractorScore": 0.9,
-        "m0.phaseTransition:structureScore": 0.88,
-        "m0.phaseTransition:flowScore": 0.85,
-        "m0.phaseTransition:informationScore": 0.82,
-        "m0.phaseTransition:dynamicsScore": 0.87,
-        "m0.phaseTransition:asfidTotal": 0.86
-      },
-      "m0.phaseTransition:revoiScore": {
-        "m0.phaseTransition:representabilityScore": 0.92,
-        "m0.phaseTransition:evolvabilityScore": 0.78,
-        "m0.phaseTransition:verifiabilityScore": 0.95,
-        "m0.phaseTransition:observabilityScore": 0.9,
-        "m0.phaseTransition:interoperabilityScore": 0.85,
-        "m0.phaseTransition:revoiTotal": 0.88
-      },
-      "m0.phaseTransition:bicephalousBalance": "Near-symmetric (ASFID=0.86, REVOI=0.88). Sphinx Eye slightly dominant reflecting exceptional phase diagram representability and experimental verifiability.",
-      "m0.phaseTransition:phaseCount": 3
+      "m0.phaseTransition:bicephalousBalance": "Near-symmetric. Sphinx Eye slightly dominant reflecting exceptional phase diagram representability and experimental verifiability.",
+      "m0.phaseTransition:phaseCount": 3,
+      "skos:note": [
+        "Equilibrium phase boundaries (T_fus, T_boil, T_c, P_triple) known to high precision",
+        "Ideal gas law pV=nRT accurate to < 1% for noble gases at moderate conditions",
+        "Latent heats measurable by DSC calorimetry",
+        "Nucleation kinetics (stochastic, impurity-sensitive, path-dependent)",
+        "Non-equilibrium phenomena (supercooling, superheating, metastable glasses)",
+        "Critical exponents and universality classes (requires renormalization group theory)",
+        "Real gas deviations at high P or near critical point (van der Waals corrections)"
+      ]
     },
     {
       "@id": "m0.phaseTransition:Phase_Solid",
@@ -610,8 +587,7 @@
       "m0.phaseTransition:representation": "P-T phase diagram: 2D axes (Temperature, Pressure) with phase regions, coexistence curves, triple point (S+L+G), critical point (L=G)",
       "m0.phaseTransition:formalLanguage": "Gibbs free energy surfaces G(T,P); common tangent plane constructions for phase coexistence",
       "m0.phaseTransition:encodability": "Full state (phase, T, P) encodable in 2D diagram; pV=nRT gives analytical formula for gas phase volume",
-      "m0.phaseTransition:tscgAnalogy": "The phase diagram IS a TSCG representation: it maps ASFID attractors (phases) using REVOI tools (equations, experiments). Eagle Eye meets Sphinx Eye.",
-      "m0.phaseTransition:score": 0.92
+      "m0.phaseTransition:tscgAnalogy": "The phase diagram IS a TSCG representation: it maps ASFID attractors (phases) using REVOI tools (equations, experiments). Eagle Eye meets Sphinx Eye."
     },
     {
       "@id": "m0.phaseTransition:REVOI_Evolvability",
@@ -626,8 +602,7 @@
         "Magnetic phase transitions (ferromagnetic/paramagnetic boundary)",
         "Allotropic transitions (e.g. sulfur alpha/beta, iron BCC/FCC)"
       ],
-      "m0.phaseTransition:currentLimitation": "Ideal gas law deviates at high P or near critical point; van der Waals or Peng-Robinson EOS needed",
-      "m0.phaseTransition:score": 0.78
+      "m0.phaseTransition:currentLimitation": "Ideal gas law deviates at high P or near critical point; van der Waals or Peng-Robinson EOS needed"
     },
     {
       "@id": "m0.phaseTransition:REVOI_Verifiability",
@@ -642,8 +617,7 @@
         "Refractometry / optical microscopy — phase boundary detection",
         "Critical opalescence — optical signature of critical point"
       ],
-      "m0.phaseTransition:idealGasAccuracy": "< 1% error for noble gases at T >> T_boiling and P < 10 atm; up to 5% for polar molecules",
-      "m0.phaseTransition:score": 0.95
+      "m0.phaseTransition:idealGasAccuracy": "< 1% error for noble gases at T >> T_boiling and P < 10 atm; up to 5% for polar molecules"
     },
     {
       "@id": "m0.phaseTransition:REVOI_Observability",
@@ -657,8 +631,7 @@
         "Opacity change: iodine solid (dark) -> violet gas (transparent-tinted)",
         "Camphor odor intensification near sublimation temperature",
         "Critical opalescence: milky turbidity at critical point due to density fluctuations at all length scales"
-      ],
-      "m0.phaseTransition:score": 0.9
+      ]
     },
     {
       "@id": "m0.phaseTransition:REVOI_Interoperability",
@@ -673,8 +646,7 @@
         "Atmospheric science: cloud formation (water condensation/ice nucleation) and precipitation",
         "Cryogenics: liquid helium superfluid lambda transition at 2.17 K",
         "Biology: lipid bilayer phase transitions (gel -> fluid membrane); protein folding as phase-like transition"
-      ],
-      "m0.phaseTransition:score": 0.85
+      ]
     }
   ]
 }

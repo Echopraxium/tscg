@@ -27,7 +27,7 @@
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-01-17",
-      "owl:versionInfo": "1.6.0",
+      "owl:versionInfo": "1.7.0",
       "m1:domain": "Optics / Color Science",
       "m0:pocletType": "Composite (Specialized)",
       "m0:partOfFederation": {
@@ -211,28 +211,12 @@
         "description": "Perceived color - same Territory as RGB",
         "observer": "Human with trichromatic vision",
         "phenomenon": "Color perception (qualia)",
-        "asfidState": {
-          "A": 0.7,
-          "S": 0.85,
-          "F": 0.9,
-          "I": 0.95,
-          "D": 0.4
-        },
-        "stateVector": "|Ω_color⟩ = 0.70|A⟩ + 0.85|S⟩ + 0.90|F⟩ + 0.95|I⟩ + 0.40|D⟩",
         "note": "IDENTICAL to RGB Territory - same physical light, same perception"
       },
       "m0:mapSpace": {
         "description": "HSL cylinder as perceptual Map",
         "observer": "Designer / Artist / UI developer",
         "model": "HSL cylinder (cylindrical coordinates)",
-        "asfidState": {
-          "A": 0.75,
-          "S": 0.9,
-          "F": 0.55,
-          "I": 0.85,
-          "D": 0.35
-        },
-        "stateVector": "|M_HSL⟩ = 0.75|A⟩ + 0.90|S⟩ + 0.55|F⟩ + 0.85|I⟩ + 0.35|D⟩",
         "justification": {
           "A": "Strong attractor (perceptually intuitive)",
           "S": "Very high structure (cylindrical geometry)",
@@ -252,14 +236,6 @@
       "m0:revoiAnalysis": {
         "description": "Sphinx Eye evaluation of HSL Map quality (ORIVE Map-Space)",
         "perspective": "Philosophical interpretation using ORIVE basis",
-        "oriveState": {
-          "O": 0.85,
-          "R": 0.9,
-          "I": 0.9,
-          "V": 0.85,
-          "E": 0.95
-        },
-        "stateVector": "|M_HSL⟩_ORIVE = 0.85|O⟩ + 0.90|R⟩ + 0.90|I⟩ + 0.85|V⟩ + 0.95|E⟩",
         "dimensionInterpretations": [
           {
             "dimension": "O (Observability)",
@@ -293,7 +269,7 @@
           }
         ],
         "overallAssessment": "Excellent Map - High ORIVE especially E (evolvability). HSL exemplifies Map evolution: derived from RGB to match human perception better.",
-        "mapQuality": "ORIVE_mean = 0.89 → Excellent Map quality (slightly lower than RGB due to derived nature)",
+        "mapQuality": "Excellent Map quality (slightly lower than RGB due to derived nature)",
         "sphinxInsight": {
           "question": "Why create HSL if RGB already works?",
           "answer": "Different purpose - RGB for machines (display hardware), HSL for humans (perception/intuition). Same Territory (color), different Map optimized for different observer (silicon vs. wetware).",
@@ -467,6 +443,11 @@
       "dcterms:modified": "2026-11-16",
       "m3:changelog": [
         {
+          "owl:versionInfo": "1.7.0",
+          "dcterms:date": "2026-11-25",
+          "adms:versionNotes": "Score purge (preprint v7 cold review, decided by Michel 2026-11-25: \"pas de scores\"): the retired scoring family leaves this instance — 6 score item(s) deleted (numeric ASFID/REVOI scores, means, state vectors, epistemic-gap values); score figures removed from 1 text(s), the qualitative judgement kept. Changelog history and domain quantities untouched."
+        },
+        {
           "owl:versionInfo": "1.6.0",
           "dcterms:date": "2026-11-16",
           "adms:versionNotes": "Lot D1 of the Ontology Encoding Review (WS-15 SF-7), decided by Michel 2026-11-16: dcterms:creator is now an IRI, <https://github.com/Echopraxium> (a dcterms:Agent declared in the apex), as DCMI recommends; the collaboration is kept, separately, as dcterms:contributor \"Claude AI (Anthropic)\" (1 node(s))."
@@ -475,11 +456,6 @@
           "owl:versionInfo": "1.5.0",
           "dcterms:date": "2026-11-16",
           "adms:versionNotes": "Lot E2 of the Ontology Encoding Review (WS-15 SF-7), option A chosen by Michel 2026-11-16: dcterms:documentation removed (3 occurrence(s)); it is not a DCMI term (a phantom predicate) and repeated the adjacent rdfs:seeAlso. Those rdfs:seeAlso now point to the right files (instances/poclets/ColorSynthesis/, not ontology/poclets/; M0_ColorSynthesis_Federated.jsonld does not exist: M0_ColorSynthesis.jsonld) and are written as IRIs ({\"@id\": ...}), no longer as string literals. Out of scope (WS-10): the m0:color_synthesis prefix still names the missing _Federated file."
-        },
-        {
-          "owl:versionInfo": "1.4.0",
-          "dcterms:date": "2026-11-08",
-          "adms:versionNotes": "M0 reasoner campaign (2026-11-08). 1 score property (m0:epistemicGap) typed xsd:float in @context: written as JSON numbers (or numeric strings) they expanded to xsd:double (or xsd:string), outside the xsd:float range declared in M0_Common (reasoner: inconsistent); \"rdf:type\": \"m0:Poclet\" deleted: a plain string (a literal, not a class; the reasoner stopped on it) redundant with m3:ontologyType m3:Poclet; m0:Poclet is declared nowhere."
         }
       ],
       "owl:imports": [

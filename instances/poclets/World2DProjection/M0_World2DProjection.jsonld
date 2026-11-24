@@ -34,9 +34,14 @@
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-09-13",
-      "owl:versionInfo": "1.3.0",
+      "owl:versionInfo": "1.4.0",
       "m1:domain": "Cartography",
       "m3:changelog": [
+        {
+          "owl:versionInfo": "1.4.0",
+          "dcterms:date": "2026-11-25",
+          "adms:versionNotes": "Score purge (preprint v7 cold review, decided by Michel 2026-11-25: \"pas de scores\"): the retired scoring family leaves this instance — 5 score item(s) deleted (numeric ASFID/REVOI scores, means, state vectors, epistemic-gap values); 3 qualitative justification(s) kept, without figures, as skos:note; score figures removed from 2 text(s), the qualitative judgement kept. Changelog history and domain quantities untouched."
+        },
         {
           "owl:versionInfo": "1.3.0",
           "dcterms:date": "2026-11-16",
@@ -46,11 +51,6 @@
           "owl:versionInfo": "1.2.0",
           "dcterms:date": "2026-09-30",
           "adms:versionNotes": "WS-1 VOCABULARY CONSOLIDATION, lot 1i. owl:imports written as plain strings (JSON-LD literals: no reasoner followed them, so this file was reasoned in isolation and the apex declarations of M3_GrammarFoundation were invisible to it) rewritten as IRIs {\"@id\": ...}: 5 import(s). Target = the imported file's document URL, resolved by @base (Michel, 2026-09-30: aligning ontology IRIs with document URLs is recorded as a later lot). Triage: ontology/docs/_01_Worksite/WS-1/WS-1_FamilyA_Triage.md."
-        },
-        {
-          "owl:versionInfo": "1.1.0",
-          "dcterms:date": "2026-09-30",
-          "adms:versionNotes": "WS-1 VOCABULARY CONSOLIDATION, lot 1e. Changelog container m2:changelog -> m3:changelog (the owl:AnnotationProperty declared in M3_GrammarFoundation); entry keys version/date/changes -> owl:versionInfo / dcterms:date / adms:versionNotes (ADMS accepted, Michel 2026-09-30); prefix adms declared. Previously the whole changelog was dropped on JSON-LD expansion."
         }
       ],
       "m0.world2DProjection:pocletType": "Classification (faceted)",
@@ -160,13 +160,6 @@
         "description": "The terrestrial globe as observed phenomenon (the Territory).",
         "observer": "Human with geodetic instrumentation",
         "basis": "ASFID (Eagle Eye)",
-        "asfidState": {
-          "A": 0.7,
-          "S": 0.85,
-          "F": 0.3,
-          "I": 0.8,
-          "D": 0.25
-        },
         "observables": [
           "Continents and coastlines",
           "Latitude/longitude graticule",
@@ -179,44 +172,16 @@
         "description": "A 2D projection as theoretical model (the Map).",
         "observer": "Modern cartographer",
         "basis": "REVOI (Sphinx Eye)",
-        "asfidState": {
-          "A": 0.55,
-          "S": 0.9,
-          "F": 0.35,
-          "I": 0.85,
-          "D": 0.45
-        },
         "asfidJustification": {
           "A": "Moderate attractor: each projection tends toward preserving its chosen invariant.",
           "S": "Very high structure: the graticule geometry is the projection's defining skeleton.",
           "F": "Low flow: a projection is a static point-to-point mapping (flow appears only under morphing).",
           "I": "High information: the projection encodes exactly which metric invariant is preserved.",
           "D": "Low-moderate dynamics: the parametric family / morphing is the only dynamic axis."
-        },
-        "reviState": {
-          "R": 0.95,
-          "E": 0.7,
-          "V": 0.9,
-          "O": 0.9,
-          "I": 0.85
         }
-      },
-      "m0.world2DProjection:epistemicGap": {
-        "formula": "Canonical scalar at root: m0:epistemicGap = |asfidMean - revoiMean| / sqrt(2) = |0.62 - 0.86| / sqrt(2) = 0.17.",
-        "deltaVector": "(-0.15, +0.05, +0.05, +0.05, +0.20)  [Map ASFID - Territory ASFID]",
-        "theoremaEgregium": "The DEEP gap is not statistical but proven: Gauss's Theorema Egregium (1827) shows Gaussian curvature is an isometric invariant. The sphere has K = 1/R^2 > 0; any flat map has K = 0. No distance-preserving map between them can exist, so every projection MUST distort. This is an IRREDUCIBLE epistemic gap - the Map can never fully equal the Territory. Full proof in the README.",
-        "interpretation": "spectralClass = Liminal (0.15 <= delta1 < 0.30): a substantial, principled gap - which is the whole lesson of the poclet.",
-        "assessment": "The projection is an excellent Map (high REVOI) of a Territory it provably cannot fully capture (Theorema Egregium)."
       },
       "m0.world2DProjection:revoi": {
         "description": "Sphinx Eye evaluation of the projection-as-Map (REVOI Map-Space).",
-        "reviState": {
-          "R": 0.95,
-          "E": 0.7,
-          "V": 0.9,
-          "O": 0.9,
-          "I": 0.85
-        },
         "dimensionInterpretations": [
           {
             "dimension": "R (Representability)",
@@ -249,7 +214,7 @@
             "evidence": "EPSG registry, PROJ library, OGC standards."
           }
         ],
-        "overallAssessment": "REVOI_mean = 0.86 -> a very high-quality Map of an un-fully-knowable Territory."
+        "overallAssessment": "A very high-quality Map of an un-fully-knowable Territory."
       },
       "m0.world2DProjection:transdisciplinaryAnalogy": {
         "principle": "Any lossy representation of a richer source forces a choice of which invariant to preserve.",
@@ -292,7 +257,12 @@
         "Snyder, J.P. (1987). Map Projections - A Working Manual (USGS PP 1395).",
         "Lapaine, M. & Francula, N. (2022). Classification of map projections by graticule geometry."
       ],
-      "m1:simulationTitle": "World 2D Projection"
+      "m1:simulationTitle": "World 2D Projection",
+      "skos:note": [
+        "The DEEP gap is not statistical but proven: Gauss's Theorema Egregium (1827) shows Gaussian curvature is an isometric invariant. The sphere has K = 1/R^2 > 0; any flat map has K = 0. No distance-preserving map between them can exist, so every projection MUST distort. This is an IRREDUCIBLE epistemic gap - the Map can never fully equal the Territory. Full proof in the README.",
+        "A substantial, principled gap - which is the whole lesson of the poclet.",
+        "The projection is an excellent Map (high REVOI) of a Territory it provably cannot fully capture (Theorema Egregium)."
+      ]
     }
   ]
 }

@@ -20,7 +20,7 @@
       "@type": "owl:Ontology",
       "rdfs:label": "Thermostat (studio flat, F1)",
       "rdfs:comment": "A one-room flat heated by a heater and a radiator, losing heat through its wall and window to the outside, and kept near a set point by a wall thermostat with hysteresis (on/off control). The minimal technical negative feedback loop: the room never rests on the set point but oscillates in a sawtooth between the two edges of the hysteresis band. First TSCG Kit workshop to go through the instance pipeline: its playable scale model (Synoptic, Panel, Scale model, Curves) is the simulation of this poclet.",
-      "owl:versionInfo": "1.4.0",
+      "owl:versionInfo": "1.5.0",
       "dcterms:modified": "2026-11-22",
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
@@ -49,8 +49,16 @@
         "Cybernetics",
         "Engineering"
       ],
-      "skos:note": "Scores. Territory: F and D are highest (two explicit heat and information flows; exponential relaxations, a limit cycle and a radiator delay). It is lowest: the command is one bit and the measurement a single temperature. Map: R and V are highest (the block diagram exists as a playable model whose curves can be checked against the physics); Im is lowest because three concepts needed to type it are missing or misfit in the framework (gaps G1-G3).",
+      "skos:note": [
+        "Territory: F and D are highest (two explicit heat and information flows; exponential relaxations, a limit cycle and a radiator delay). It is lowest: the command is one bit and the measurement a single temperature. Map: R and V are highest (the block diagram exists as a playable model whose curves can be checked against the physics); Im is lowest because three concepts needed to type it are missing or misfit in the framework (gaps G1-G3).",
+        "Map and Territory are aligned because the model was built as a working scale model before being formalised."
+      ],
       "m3:changelog": [
+        {
+          "owl:versionInfo": "1.5.0",
+          "dcterms:date": "2026-11-25",
+          "adms:versionNotes": "Score purge (preprint v7 cold review, decided by Michel 2026-11-25: \"pas de scores\"): the retired scoring family leaves this instance — 2 score item(s) deleted (numeric ASFID/REVOI scores, means, state vectors, epistemic-gap values); 1 qualitative justification(s) kept, without figures, as skos:note; score figures removed from 2 text(s), the qualitative judgement kept. Changelog history and domain quantities untouched."
+        },
         {
           "owl:versionInfo": "1.4.0",
           "dcterms:date": "2026-11-22",
@@ -60,11 +68,6 @@
           "owl:versionInfo": "1.3.0",
           "dcterms:date": "2026-11-16",
           "adms:versionNotes": "Lot D1 of the Ontology Encoding Review (WS-15 SF-7), decided by Michel 2026-11-16: dcterms:creator is now an IRI, <https://github.com/Echopraxium> (a dcterms:Agent declared in the apex), as DCMI recommends; the collaboration is kept, separately, as dcterms:contributor \"Claude AI (Anthropic)\" (1 node(s))."
-        },
-        {
-          "owl:versionInfo": "1.2.0",
-          "dcterms:date": "2026-11-08",
-          "adms:versionNotes": "The ASFID/REVOI scores and their means are typed xsd:float in @context, as in M0_FireTriangle: written as JSON numbers they expanded to xsd:double, outside the xsd:float range declared in M0_Common (Pellet: inconsistent, revoiMean)."
         }
       ],
       "m0.thermostat:completeness": {
@@ -87,9 +90,6 @@
       },
       "m0.thermostat:mapSpace": {
         "dcterms:description": "REVOI. R: the Synoptic is the block diagram. E: parameters and blocks are editable; the house scenario extends it. V: curves and scale model can be checked against Newton's law of cooling. O: every state variable has an instrument. Im: maps onto control theory (bang-bang control) and the Schmitt trigger, but needs Boundary, Hysteresis and a relaxation oscillator to be fully typed."
-      },
-      "m0.thermostat:epistemicGap": {
-        "dcterms:description": "asfidMean 0.85, revoiMean 0.83, epistemicGap 0.014: Coherent. Map and Territory are aligned because the model was built as a working scale model before being formalised."
       },
       "m0.thermostat:GenericConceptsMobilized": [
         {
@@ -323,12 +323,6 @@
       "@type": "owl:AnnotationProperty",
       "rdfs:label": "Map space",
       "rdfs:comment": "REVOI reading of the instance (Sphinx Eye)."
-    },
-    {
-      "@id": "m0.thermostat:epistemicGap",
-      "@type": "owl:AnnotationProperty",
-      "rdfs:label": "Epistemic gap (reading)",
-      "rdfs:comment": "Interpretation of the gap between the ASFID and REVOI means."
     },
     {
       "@id": "m0.thermostat:GenericConceptsMobilized",

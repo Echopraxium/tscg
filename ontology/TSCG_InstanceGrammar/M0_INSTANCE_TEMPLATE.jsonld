@@ -13,55 +13,7 @@
     "m3": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M3_GenesisGrammar.jsonld#",
     "eagle_eye": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M3_GenesisGrammar.jsonld#eagle_eye:",
     "sphinx_eye": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M3_GenesisGrammar.jsonld#sphinx_eye:",
-    
-    "A": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M3_GenesisGrammar.jsonld#eagle_eye:Attractor",
-      "@type": "xsd:float"
-    },
-    "S": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M3_GenesisGrammar.jsonld#eagle_eye:Structure",
-      "@type": "xsd:float"
-    },
-    "F": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M3_GenesisGrammar.jsonld#eagle_eye:Flow",
-      "@type": "xsd:float"
-    },
-    "It": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M3_GenesisGrammar.jsonld#eagle_eye:Information",
-      "@type": "xsd:float"
-    },
-    "D": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M3_GenesisGrammar.jsonld#eagle_eye:Dynamics",
-      "@type": "xsd:float"
-    },
-    "R": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M3_GenesisGrammar.jsonld#sphinx_eye:Representable",
-      "@type": "xsd:float"
-    },
-    "E": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M3_GenesisGrammar.jsonld#sphinx_eye:Evolvable",
-      "@type": "xsd:float"
-    },
-    "V": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M3_GenesisGrammar.jsonld#sphinx_eye:Verifiable",
-      "@type": "xsd:float"
-    },
-    "O": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M3_GenesisGrammar.jsonld#sphinx_eye:Observable",
-      "@type": "xsd:float"
-    },
-    "Im": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M3_GenesisGrammar.jsonld#sphinx_eye:Interoperable",
-      "@type": "xsd:float"
-    },
-    "m0:epistemicGap": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/instances/poclets/INSTANCE_NAME/M0_INSTANCE_NAME.jsonld#epistemicGap",
-      "@type": "xsd:float"
-    },
-    "m0:mean": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/instances/poclets/INSTANCE_NAME/M0_INSTANCE_NAME.jsonld#mean",
-      "@type": "xsd:float"
-    }
+    "skos": "http://www.w3.org/2004/02/skos/core#"
   },
   "@id": "",
   "@type": "owl:Ontology",
@@ -70,7 +22,7 @@
   },
   "rdfs:label": "INSTANCE_NAME - Short Descriptive Title",
   "rdfs:comment": "Detailed description of the poclet and its systemic properties. Explain what system/phenomenon is modeled and why it's a good TSCG candidate.",
-  "owl:versionInfo": "1.1.0",
+  "owl:versionInfo": "1.2.0",
   "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
   "dcterms:contributor": "Claude AI (Anthropic)",
   "dcterms:created": "2026-04-18",
@@ -82,6 +34,11 @@
   ],
   "m3:changelog": [
     {
+      "owl:versionInfo": "1.2.0",
+      "dcterms:date": "2026-11-25",
+      "adms:versionNotes": "Score purge (preprint v7 cold review, decided by Michel 2026-11-25: \"pas de scores\"): m0:epistemicGap, m0:asfidScores and m0:revoiScores removed with their float-typed @context aliases (A … Im, m0:epistemicGap, m0:mean); the ten types are read qualitatively, one skos:note per type, with no value attached — so that no new instance writes a score back."
+    },
+    {
       "owl:versionInfo": "1.1.0",
       "dcterms:date": "2026-11-16",
       "adms:versionNotes": "Lot D1 of the Ontology Encoding Review (WS-15 SF-7), decided by Michel 2026-11-16: dcterms:creator is now an IRI, <https://github.com/Echopraxium> (a dcterms:Agent declared in the apex), as DCMI recommends; the collaboration is kept, separately, as dcterms:contributor \"Claude AI (Anthropic)\" (1 node(s))."
@@ -92,25 +49,18 @@
       "adms:versionNotes": "Initial M0 poclet ontology with ASFID/REVOI bicephalous modeling"
     }
   ],
-  "m0:epistemicGap": 0.000,
-  "m0:asfidScores": {
-    "A": 0.00,
-    "S": 0.00,
-    "F": 0.00,
-    "It": 0.00,
-    "D": 0.00,
-    "m0:mean": 0.00,
-    "m0:justification": "ASFID scoring justification:\n- A (Attractor): [explain]\n- S (Structure): [explain]\n- F (Flow): [explain]\n- It (Information/Territory): [explain]\n- D (Dynamics): [explain]"
-  },
-  "m0:revoiScores": {
-    "R": 0.00,
-    "E": 0.00,
-    "V": 0.00,
-    "O": 0.00,
-    "Im": 0.00,
-    "m0:mean": 0.00,
-    "m0:justification": "REVOI scoring justification:\n- R (Representable): [explain]\n- E (Evolvable): [explain]\n- V (Verifiable): [explain]\n- O (Observable): [explain]\n- Im (Interoperable/Map): [explain]"
-  },
+  "skos:note": [
+    "A (Attractor) — [qualitative reading: what the system tends toward]",
+    "S (Structure) — [qualitative reading]",
+    "F (Flow) — [qualitative reading]",
+    "It (Information) — [qualitative reading]",
+    "D (Dynamics) — [qualitative reading]",
+    "R (Representability) — [qualitative reading of the Map]",
+    "E (Evolvability) — [qualitative reading of the Map]",
+    "V (Verifiability) — [qualitative reading of the Map]",
+    "O (Observability) — [qualitative reading of the Map]",
+    "Im (Interoperability) — [qualitative reading of the Map]"
+  ],
   "m0:components": [
     {
       "@id": "m0:Component1",

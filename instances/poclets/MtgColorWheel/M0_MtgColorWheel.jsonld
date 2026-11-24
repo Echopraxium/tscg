@@ -11,47 +11,7 @@
     "m3": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M3_GenesisGrammar.jsonld#",
     "m2": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M2_GenericConcepts.jsonld#",
     "m0": "https://raw.githubusercontent.com/Echopraxium/tscg/main/instances/poclets/MtgColorWheel/M0_MtgColorWheel.jsonld#",
-    "m1": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M1_CoreConcepts.jsonld#",
-    "A_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreA",
-      "@type": "xsd:float"
-    },
-    "S_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreS",
-      "@type": "xsd:float"
-    },
-    "F_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreF",
-      "@type": "xsd:float"
-    },
-    "It_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreIt",
-      "@type": "xsd:float"
-    },
-    "D_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreD",
-      "@type": "xsd:float"
-    },
-    "R_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreR",
-      "@type": "xsd:float"
-    },
-    "E_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreE",
-      "@type": "xsd:float"
-    },
-    "V_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreV",
-      "@type": "xsd:float"
-    },
-    "O_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreO",
-      "@type": "xsd:float"
-    },
-    "Im_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreIm",
-      "@type": "xsd:float"
-    }
+    "m1": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M1_CoreConcepts.jsonld#"
   },
   "@graph": [
     {
@@ -69,7 +29,7 @@
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-01-22",
-      "owl:versionInfo": "1.7.0",
+      "owl:versionInfo": "1.8.0",
       "m1:domain": [
         "Game Theory",
         "Trading Card Games",
@@ -77,6 +37,11 @@
       ],
       "dcterms:modified": "2026-11-16",
       "m3:changelog": [
+        {
+          "owl:versionInfo": "1.8.0",
+          "dcterms:date": "2026-11-25",
+          "adms:versionNotes": "Score purge (preprint v7 cold review, decided by Michel 2026-11-25: \"pas de scores\"): the retired scoring family leaves this instance — 3 score item(s) deleted (numeric ASFID/REVOI scores, means, state vectors, epistemic-gap values); 10 @context alias(es) of score terms deleted. Changelog history and domain quantities untouched."
+        },
         {
           "owl:versionInfo": "1.7.0",
           "dcterms:date": "2026-11-16",
@@ -86,11 +51,6 @@
           "owl:versionInfo": "1.6.0",
           "dcterms:date": "2026-11-08",
           "adms:versionNotes": "M0 reasoner campaign (2026-11-08). \"rdf:type\": \"m0:Poclet\" deleted on m0:MagicColorWheel: a plain string (a literal, not a class; the reasoner stopped on it), redundant with m3:ontologyType m3:Poclet of the ontology node; m0:Poclet is declared nowhere."
-        },
-        {
-          "owl:versionInfo": "1.5.0",
-          "dcterms:date": "2026-10-03",
-          "adms:versionNotes": "Retired alias m1core replaced by m1 (Michel, 2026-10-03: a vestige, m1 everywhere): 1 occurrence(s) of the m1core: prefix rewritten as m1:. Effect on the graph: properties that were dangling IRIs (an undeclared prefix 'm1core:' read as a URI scheme) now expand to the absolute M1_CoreConcepts IRI; no triple added or lost. Tooling already flagged m1core (check_m0 C07, M0 SHACL namespace constraint)."
         }
       ],
       "dcterms:subject": [
@@ -741,13 +701,6 @@
       },
       "m0:asfidAnalysis": {
         "description": "Eagle Eye (Territory-Space) — ASFID measurement",
-        "stateVector": [
-          0.65,
-          0.8,
-          0.45,
-          0.85,
-          0.5
-        ],
         "dimensions": [
           "A",
           "S",
@@ -755,7 +708,6 @@
           "I",
           "D"
         ],
-        "norm": 0.65,
         "A": {
           "coefficient": 0.65,
           "note": "5 philosophical attractor basins (value equilibria); guild attractors add 10 compound states"
@@ -779,13 +731,6 @@
       },
       "m0:mapSpace": {
         "description": "Sphinx Eye (Map-Space) — REVOI measurement",
-        "reviStateVector": [
-          0.9,
-          0.85,
-          0.7,
-          0.75,
-          0.9
-        ],
         "dimensions": [
           "R",
           "E",

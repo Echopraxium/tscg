@@ -104,17 +104,20 @@
     "note": "MIGRATION BACKLOG, measured not blessed: v1.5 namespace/imports cluster C02/C03/C07/C09, SHACL C15, tensor remnants C12. The frozen values are the counts above; per-instance detail: check_m0_instances.py --json. Lower them ONLY by repairing instances (CheckM0 repair campaign), never by loosening a check. Metric mapping: errors = sum of non-SHACL check failures; shacl_violations = C15.",
     "_previous": {
       "files": 44,
-      "errors": 110,
+      "errors": 129,
       "warnings": 0,
       "shacl_violations": 19
     },
     "_delta": {
-      "errors": "110 -> 129"
+      "errors": "129 -> 94",
+      "engine.D1": "6273 -> 5589",
+      "engine.G5": "123 -> 119",
+      "engine.G8": "1123 -> 1065"
     },
-    "_delta_reason": "check_m0 1.9.0 (2026-11-25, preprint v7 cold review, Michel: \"pas de scores\"): C16 now sees @context ALIASES of deprecated M0_Common terms (A_score … Im_score -> m0:scoreA … m0:scoreIm) and their uses as graph keys. Hidden debt revealed, not a new defect: C16 0 -> 19 files (279 uses), M0 errors 110 -> 129. To be repaired by the score purge lot that follows.",
+    "_delta_reason": "Score purge lot (2026-11-25, preprint v7 cold review, Michel: \"pas de scores\", decisions D1–D6 recorded in docs/papers/preprints/v7_sections/00_Plan.md): the retired scoring family is removed from 38 M0 instances. REPAIRS, every one a deletion: C16 19 -> 0 (the alias uses revealed by check_m0 1.9.0 are gone), C07 22 -> 6 (the obsolete A_score … Im_score @context aliases deleted; the 6 left are m1core/sm aliases, untouched); errors 129 -> 94. Engine plane: D1 6273 -> 5589 (bare score keys deleted, not mapped), G8 1123 -> 1065 (phantom score predicates deleted, not declared), G5 123 -> 119 (undeclared terms of deleted method blocks). Debt-honesty check: per file and key, no finding is new and no count rose (validator --source local, pre vs post). Qualitative justifications moved to skos:note (a declared SKOS term, no new bare key). Rebased on main 6cf6e4d1 (2026-12-05): same deltas.",
     "_updated": "2026-12-05",
     "files": 44,
-    "errors": 129,
+    "errors": 94,
     "warnings": 0,
     "shacl_violations": 19,
     "pass": 19,
@@ -122,27 +125,27 @@
     "by_code": {
       "C02": 22,
       "C03": 22,
-      "C07": 22,
+      "C07": 6,
       "C08": 6,
       "C09": 16,
       "C12": 21,
       "C13": 1,
-      "C15": 19,
-      "C16": 19
+      "C15": 19
     },
     "engine": {
-      "errors": 1291,
-      "warnings": 6315,
+      "errors": 1229,
+      "warnings": 5631,
       "by_code": {
         "AXIS-2": 10,
         "CTX-1": 1,
         "CTX-5": 42,
-        "D1": 6273,
+        "D1": 5589,
         "D5": 6,
         "D7": 28,
-        "G5": 123,
-        "G8": 1123
-      }
+        "G5": 119,
+        "G8": 1065
+      },
+      "_delta_reason": "Score purge lot (2026-11-25): D1 6273 -> 5589, G8 1123 -> 1065, G5 123 -> 119 — deletions only; see M0._delta_reason."
     },
     "_delta_reason_engine": "Lot K0 (2026-11-01, Michel: reveal the vocabulary debt, never mask it): the engine gains G8 — a TSCG-namespace predicate used in the expanded graph but declared AS A PROPERTY nowhere (OWL 2: an entity's type comes from its declaration). It closes the escape hatch of D1: a bare key 'fixed' by a @context entry alone becomes a G8. First capture M0 engine section: D1 6364, D7 28 (28 of 42 instances rejected by a strict JSON-LD 1.1 processor — rdflib reads them leniently), G5 129, G8 1162, D5 6, AXIS-2 10, CTX-1 1, CTX-5 42, G6 1.",
     "engine_note": "Lot K0: the validator engine's view of this layer (tscg_validator.py --doc --ext, no SHACL — this layer's SHACL is counted by its own checker above). by_code compared EXACTLY. D1 = bare-key OCCURRENCES; G8 = DISTINCT phantom predicates. A D1 repair is valid only if G8 does not rise (declare the key as a property, map it to an existing one, or delete it).",

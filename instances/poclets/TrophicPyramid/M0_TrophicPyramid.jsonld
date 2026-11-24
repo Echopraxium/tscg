@@ -14,47 +14,7 @@
     "dcterms": "http://purl.org/dc/terms/",
     "adms": "http://www.w3.org/ns/adms#",
     "skos": "http://www.w3.org/2004/02/skos/core#",
-    "m1": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M1_CoreConcepts.jsonld#",
-    "A_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreA",
-      "@type": "xsd:float"
-    },
-    "S_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreS",
-      "@type": "xsd:float"
-    },
-    "F_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreF",
-      "@type": "xsd:float"
-    },
-    "It_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreIt",
-      "@type": "xsd:float"
-    },
-    "D_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreD",
-      "@type": "xsd:float"
-    },
-    "R_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreR",
-      "@type": "xsd:float"
-    },
-    "E_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreE",
-      "@type": "xsd:float"
-    },
-    "V_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreV",
-      "@type": "xsd:float"
-    },
-    "O_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreO",
-      "@type": "xsd:float"
-    },
-    "Im_score": {
-      "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#scoreIm",
-      "@type": "xsd:float"
-    }
+    "m1": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M1_CoreConcepts.jsonld#"
   },
   "@graph": [
     {
@@ -74,7 +34,7 @@
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-03-13",
-      "owl:versionInfo": "2.5.0",
+      "owl:versionInfo": "2.6.0",
       "m1:domain": [
         "Ecology",
         "Biology",
@@ -85,6 +45,11 @@
       "dcterms:modified": "2026-11-16",
       "m3:changelog": [
         {
+          "owl:versionInfo": "2.6.0",
+          "dcterms:date": "2026-11-25",
+          "adms:versionNotes": "Score purge (preprint v7 cold review, decided by Michel 2026-11-25: \"pas de scores\"): the retired scoring family leaves this instance — 18 score item(s) deleted (numeric ASFID/REVOI scores, means, state vectors, epistemic-gap values); 10 @context alias(es) of score terms deleted. Changelog history and domain quantities untouched."
+        },
+        {
           "owl:versionInfo": "2.5.0",
           "dcterms:date": "2026-11-16",
           "adms:versionNotes": "Lot D1 of the Ontology Encoding Review (WS-15 SF-7), decided by Michel 2026-11-16: dcterms:creator is now an IRI, <https://github.com/Echopraxium> (a dcterms:Agent declared in the apex), as DCMI recommends; the collaboration is kept, separately, as dcterms:contributor \"Claude AI (Anthropic)\" (1 node(s))."
@@ -93,11 +58,6 @@
           "owl:versionInfo": "2.4.0",
           "dcterms:date": "2026-10-03",
           "adms:versionNotes": "Retired alias m1core replaced by m1 (Michel, 2026-10-03: a vestige, m1 everywhere): 16 occurrence(s) of the m1core: prefix rewritten as m1:, and the relative @context entry \"m1core\": \"M1_CoreConcepts.jsonld#\" removed (m1 is already declared with its absolute IRI). Effect on the graph: properties that were relative IRIs (a term mapping is never resolved against @base) now expand to the absolute M1_CoreConcepts IRI; no triple added or lost. Tooling already flagged m1core (check_m0 C07, M0 SHACL namespace constraint)."
-        },
-        {
-          "owl:versionInfo": "2.3.0",
-          "dcterms:date": "2026-09-30",
-          "adms:versionNotes": "WS-1 VOCABULARY CONSOLIDATION, lot 1i. owl:imports written as plain strings (JSON-LD literals: no reasoner followed them, so this file was reasoned in isolation and the apex declarations of M3_GrammarFoundation were invisible to it) rewritten as IRIs {\"@id\": ...}: 4 import(s). Target = the imported file's document URL, resolved by @base (Michel, 2026-09-30: aligning ontology IRIs with document URLs is recorded as a later lot). Triage: ontology/docs/_01_Worksite/WS-1/WS-1_FamilyA_Triage.md."
         }
       ],
       "m1:simulationTitle": "Trophic Pyramid"
@@ -123,12 +83,6 @@
       "m0:discoveryReference": "Lindeman R.L. (1942) — The Trophic-Dynamic Aspect of Ecology, Ecology 23(4):399-417",
       "m0:territorySpace": {
         "m0:asfidState": {
-          "A": 0.97,
-          "S": 0.92,
-          "F": 0.97,
-          "I": 0.9,
-          "D": 0.95,
-          "mean": 0.94,
           "commentary": {
             "A": "Pyramid shape is a universal thermodynamic attractor; humanity adds a supra-trophic meta-attractor (global dominance of all ecosystems). Dual attractor: thermodynamic basin (Lindeman) + anthropogenic basin (Anthropocene).",
             "S": "Discrete, ordered strata: each trophic level is a bounded positional partition (m2:Layer). Structure stable across biomes. Humanity adds a structured meta-layer (agriculture, cities, fishing fleets) overlying all natural levels.",
@@ -140,12 +94,6 @@
       },
       "m0:mapSpace": {
         "m0:reviState": {
-          "R": 0.85,
-          "E": 0.8,
-          "V": 0.85,
-          "O": 0.9,
-          "I": 0.95,
-          "mean": 0.87,
           "commentary": {
             "R": "Classic pyramid diagram remains iconic, but adding humanity as a meta-level challenges standard representational conventions — the pyramid metaphor strains when a single species commands all levels simultaneously.",
             "E": "Core thermodynamic structure is constrained (Lindeman). Model gains evolvability: Anthropocene scenarios, climate-driven trophic shifts, rewilding, de-extinction, managed ecosystems.",
@@ -397,13 +345,6 @@
         "Cyanobacteria (prokaryotic)",
         "Chemolithotrophs (hydrothermal vents)"
       ],
-      "m0:dominantASFID": {
-        "A": 0.95,
-        "S": 0.95,
-        "F": 0.85,
-        "I": 0.75,
-        "D": 0.7
-      },
       "m0:layerSemantics": {
         "m2:Layer_S": "Spatial dominance of ecosystem floor / water column base",
         "m2:Layer_I": "Encodes photosynthetic capacity, chlorophyll content, GPP/NPP ratio",
@@ -430,13 +371,6 @@
         "Zooplankton, small fish (aquatic)",
         "Molluscs, sea urchins (marine)"
       ],
-      "m0:dominantASFID": {
-        "A": 0.9,
-        "S": 0.85,
-        "F": 0.9,
-        "I": 0.8,
-        "D": 0.85
-      },
       "m0:layerSemantics": {
         "m2:Layer_S": "Distributed spatial coverage tracking producer density",
         "m2:Layer_I": "Encodes diet breadth (specialist vs generalist), gut flora, digestive efficiency",
@@ -462,13 +396,6 @@
         "Large predatory fish — bass, tuna (aquatic)",
         "Squid, octopus (marine)"
       ],
-      "m0:dominantASFID": {
-        "A": 0.9,
-        "S": 0.8,
-        "F": 0.85,
-        "I": 0.85,
-        "D": 0.9
-      },
       "m0:layerSemantics": {
         "m2:Layer_S": "Wider spatial range than herbivores (home range scales with trophic rank)",
         "m2:Layer_I": "Encodes hunting strategy, prey selection, predation pressure on level 2",
@@ -495,13 +422,6 @@
         "Sharks, orca (marine)",
         "Pike, large catfish (freshwater)"
       ],
-      "m0:dominantASFID": {
-        "A": 0.95,
-        "S": 0.75,
-        "F": 0.75,
-        "I": 0.9,
-        "D": 0.95
-      },
       "m0:layerSemantics": {
         "m2:Layer_S": "Largest spatial range — often keystone species with disproportionate ecosystem control",
         "m2:Layer_I": "Encodes trophic cascade potential: removal → herbivore irruption → vegetation collapse",
@@ -530,13 +450,6 @@
         "Earthworms, millipedes (detritivores)",
         "Vultures, hyenas (macro-detritivores)"
       ],
-      "m0:dominantASFID": {
-        "A": 0.8,
-        "S": 0.85,
-        "F": 0.95,
-        "I": 0.85,
-        "D": 0.9
-      },
       "m0:ecologicalRole": {
         "function": "Nutrient recycling — completes the biogeochemical cycle",
         "output": "Inorganic nutrients (N, P, K, C) returned to soil/water for Producer uptake",
@@ -672,13 +585,6 @@
       "m0:representativeOrganisms": [
         "Homo sapiens (the only member of this trophic level)"
       ],
-      "m0:dominantASFID": {
-        "A": 0.99,
-        "S": 0.95,
-        "F": 0.99,
-        "I": 0.99,
-        "D": 0.99
-      },
       "m0:layerSemantics": {
         "m2:Layer_S": "Highly structured supra-trophic layer: agriculture, cities, fishing fleets, protected areas, managed ecosystems — the most structured 'trophic level' ever to exist on Earth",
         "m2:Layer_I": "Unprecedented information density: technology, symbolic culture, scientific knowledge, global monitoring (IUCN, FAO, NASA) — enables strategic management of all lower levels simultaneously",
