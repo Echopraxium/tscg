@@ -4,13 +4,15 @@
 **Type**: `m3:CaseStudy` (first instance of this type) · **Step**: 2 of the instance pipeline
 **Origin**: case proposed by Tei Brown (AEGIS) in a LinkedIn exchange with Michel.
 Every formula below was read in `M2_GenericConcepts.jsonld` / `M1_CoreConcepts.jsonld`
-at HEAD `4ace790`; re-read them at Step 3.
+at HEAD `4ace790`, except Observer, revised the same day (WS-3 GS-5, M2 16.46.0);
+re-read them at Step 3.
 
 ## Verdict: Alignment
 
 The case models with existing M2 GenericConcepts and M1 combos. No new M2 concept is
 needed (the two "missing" notions, incentive and concealment, decompose — see below).
-One structural observation is recorded for Michel (§ Detailed Verdict), not as a Gap.
+The analysis surfaced a formula collision (Observer = Threshold), repaired the same day
+in WS-3 (§ Detailed Verdict).
 
 ## The stereotype
 
@@ -51,7 +53,9 @@ All five dimensions are active.
 
 ## Anticipated M2 GenericConcepts (formulas read at HEAD)
 
-- **Observer** (`It × A`) — management reading the account count.
+- **Observer** (`It × A | O + Im | K`, revised 2026-11-28) — management reading the account
+  count; it shares the observability of the branches as Patterns through a reporting
+  Workflow (`m2:implementsProcess`, `m2:generates m2:Pattern`).
 - **Threshold** (`A × It`) — the quota.
 - **Signal** (`It × F`) — the reported account figures.
 - **Channel** (`St × F | Ss`) — the customer-survey route, the only independent conduit.
@@ -88,12 +92,14 @@ Candidates examined and rejected (M2 candidate filter, Decomposability):
 
 ## Detailed Verdict
 
-Alignment. One observation for Michel, outside the verdict: at HEAD, **Observer**
-(`It × A`) and **Threshold** (`A × It`) have the same atoms; `×` being commutative, their
-formulas coincide up to order. In this case that coincidence is the stereotype itself —
-the observation reference *becomes* the target. Whether the coincidence is a feature of
-the grammar or an item of ontology debt (two concepts, one formula) is Michel's
-decision; this analysis does not touch the ontology.
+Alignment. The analysis found that **Observer** (`It × A`) and **Threshold** (`A × It`)
+had the same formula (`×` is commutative). In this case the coincidence *is* the
+stereotype — the observation reference becomes the target — but Michel ruled that
+identical formulas are debt (WS-3 R4 revised, 2026-11-28) and revised Observer to
+`It × A | O + Im | K` (GS-5): the Observer shares (Im) the observability (O) of a system
+in the form of Patterns, with K for meaning. Threshold is unchanged. The maquette can now
+*show* Goodhart's collapse as a drift — management's Patterns reduced to the bare quota —
+instead of inheriting it from the grammar.
 
 Case Study specifics (skill v2.5.0): minimality is not claimed — customers, fees and
 regulators are kept at a coarse grain; what the maquette does not reproduce (legal
