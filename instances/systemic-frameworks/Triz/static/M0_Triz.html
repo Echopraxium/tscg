@@ -650,6 +650,13 @@ function selectPrinciple(mesh, autoSelect = false) {
     csInfo.textContent = `ℹ️ This principle is not used in the current case studies`;
     document.getElementById('desc-content').appendChild(csInfo);
   }
+
+  // Active case study no longer matches the new principle → clear it
+  // (otherwise its hidden option stays selected and its tubes/faces stay drawn)
+  if (currentCaseStudy && !currentCaseStudy.principlesUsed.some(pu => pu.number === p.number)) {
+    caseSelect.value = '';
+    selectCaseStudy(true);
+  }
 }
 
 function rotateCameraToFace(faceCenter) {
