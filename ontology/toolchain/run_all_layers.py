@@ -120,7 +120,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from tscg_paths import REPO_ROOT, ONTOLOGY_DIR, TOOLCHAIN_DIR, verify_layout  # noqa: E402
 import path_check  # noqa: E402
 
-__version__ = "1.10.0"  # 2026-11-28: the reasoner runs BY ITSELF on the changed ontology files when Java >= 25 and owlready2 are present (--no-reasoner to skip); 1.9.0 2026-11-16: --reasoner also on the changed files outside instances/, reminder lists only the files not reasoned; 1.8.0 2026-11-15: PATH_CHECK, reasoner file list from git; 1.7.0 M0 reasoner sweep; 1.6.0 reasoner reminder; 1.5.0 K0 engine plane, G8
+__version__ = "1.10.1"  # 2026-11-28: untracked new ontology files count as changed (1.10.1); the reasoner runs BY ITSELF on the changed ontology files when Java >= 25 and owlready2 are present (--no-reasoner to skip); 1.9.0 2026-11-16: --reasoner also on the changed files outside instances/, reminder lists only the files not reasoned; 1.8.0 2026-11-15: PATH_CHECK, reasoner file list from git; 1.7.0 M0 reasoner sweep; 1.6.0 reasoner reminder; 1.5.0 K0 engine plane, G8
 
 GOLDEN_FILE = TOOLCHAIN_DIR / "golden_values.json"
 
@@ -513,6 +513,11 @@ def changed_ontology_files() -> list | None:
     out = git("diff", "--name-only", base)
     if out is None:
         return None
+    # 1.10.1: a NEW ontology file not yet committed (untracked) is a changed file too;
+    # `git diff` alone does not list it, so a brand-new instance escaped the reasoner.
+    untracked = git("ls-files", "--others", "--exclude-standard")
+    if untracked:
+        out = out + "\n" + untracked
     import re
     gov = re.compile(r"^(ontology/M[0-3]_[^/]+\.jsonld|ontology/M1_extensions/[^/]+/M1_[^/]+\.jsonld"
                      r"|instances/.+/M0_[^/]+\.jsonld)$")
