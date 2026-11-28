@@ -683,6 +683,9 @@ function selectPrincipleByDropdown() {
       selectPrinciple(mesh);
       activateTab(0);
     }
+  } else {
+    // "— Select Principle —" chosen → same as the × button
+    clearPrincipleSelection();
   }
 }
 
@@ -712,6 +715,13 @@ function clearPrincipleSelection() {
     selectedPrinciple.material.emissiveColor = selectedPrinciple.baseColor.scale(0.4);
     selectedPrinciple.material.alpha = selectedPrinciple.baseAlpha;
     selectedPrinciple = null;
+  }
+  
+  // Clearing the principle returns to the initial state: no case study either
+  // (autoSelect=true so a running Auto Gallery is not stopped)
+  if (document.getElementById('case-select').value !== '') {
+    document.getElementById('case-select').value = '';
+    selectCaseStudy(true);
   }
   
   // Reset Case Study filter (show all matching current family filter)
