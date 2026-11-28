@@ -55,9 +55,20 @@ USAGE
     python run_all_layers.py --update-golden # accept the current counts as the new reference
                                              # (use ONLY after a deliberate fix — it rewrites
                                              #  golden_values.json and records the delta)
+    python run_all_layers.py --no-reasoner   # skip the automatic reasoner on changed files (1.10.0)
     python run_all_layers.py --reasoner      # + the OWL reasoner on EVERY M0 instance (1.7.0)
                                              #   and on every ontology file outside instances/
                                              #   changed since origin/main (1.9.0)
+
+THE REASONER RUNS BY ITSELF (1.10.0, 2026-11-28)
+------------------------------------------------
+Michel, 2026-11-28: "the gate should run the reasoner by itself as soon as Java 25 is
+present, instead of asking". Without --reasoner, when Java >= 25 and owlready2 are
+available, the gate now reasons every governed ontology file changed since origin/main
+(M3, M2, M1, M1 extensions, M0_Common AND changed M0 instances) — seconds to a minute,
+only the changed files. A changed file not PASSED fails the gate, as under --reasoner.
+Without Java 25 or owlready2 it falls back to the reminder (never "passed"). The full
+M0 sweep stays opt-in (--reasoner, minutes). --no-reasoner skips the automatic run.
 
 THE REASONER ON CHANGED FILES (1.9.0, 2026-11-16)
 -------------------------------------------------
@@ -109,7 +120,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from tscg_paths import REPO_ROOT, ONTOLOGY_DIR, TOOLCHAIN_DIR, verify_layout  # noqa: E402
 import path_check  # noqa: E402
 
-__version__ = "1.9.0"   # 2026-11-16: --reasoner also on the changed files outside instances/, reminder lists only the files not reasoned; 1.8.0 2026-11-15: PATH_CHECK, reasoner file list from git; 1.7.0 M0 reasoner sweep; 1.6.0 reasoner reminder; 1.5.0 K0 engine plane, G8
+__version__ = "1.10.0"  # 2026-11-28: the reasoner runs BY ITSELF on the changed ontology files when Java >= 25 and owlready2 are present (--no-reasoner to skip); 1.9.0 2026-11-16: --reasoner also on the changed files outside instances/, reminder lists only the files not reasoned; 1.8.0 2026-11-15: PATH_CHECK, reasoner file list from git; 1.7.0 M0 reasoner sweep; 1.6.0 reasoner reminder; 1.5.0 K0 engine plane, G8
 
 GOLDEN_FILE = TOOLCHAIN_DIR / "golden_values.json"
 
@@ -527,7 +538,7 @@ def reasoner_reminder(covered: dict | None = None) -> None:
         bad = sum(v != "PASSED" for p, v in covered.items() if p in changed)
         colour = C_OK if not bad else C_BAD
         print(f"  {colour}REASONER — the {len(changed)} ontology file(s) changed since origin/main "
-              f"were all reasoned by --reasoner in this run ({len(changed) - bad} PASSED, "
+              f"were all reasoned in this run ({len(changed) - bad} PASSED, "
               f"{bad} not PASSED: see the two reasoner sections above). Nothing to run by "
               f"hand.{C_END}")
     else:
@@ -604,23 +615,40 @@ def reason_files(files: list, workers: int = 6) -> dict:
         return dict(ex.map(reason_one, files))
 
 
-def run_changed_reasoner() -> dict:
+def run_changed_reasoner(include_instances: bool = False) -> dict:
     """1.9.0: the reasoner on the governed ontology files changed since origin/main outside
-    instances/ (M3, M2, M1, M1 extensions, M0_Common): the M0 instances are the sweep's. Java checked by the caller (run_m0_reasoner)."""
+    instances/ (M3, M2, M1, M1 extensions, M0_Common): the M0 instances are the sweep's. Java checked by the caller (run_m0_reasoner).
+    1.10.0: include_instances=True (automatic run, no sweep) also reasons the changed M0 instances."""
     changed = changed_ontology_files() or []
-    return reason_files([p for p in changed if not p.startswith("instances/")])
+    return reason_files([p for p in changed if include_instances or not p.startswith("instances/")])
 
 
-def compare_changed_reasoner(status: dict | None) -> bool:
-    print("\n── Changed files outside instances/ (--reasoner) " + "─" * 14)
+def reasoner_available() -> str | None:
+    """1.10.0: None when the reasoner can run here (Java >= 25 and owlready2), otherwise
+    the reason it cannot — the automatic run then falls back to the reminder."""
+    major = java_major()
+    if major is None or major < 25:
+        return f"Java {major or 'absent'} (the reasoner needs Java >= 25)"
+    import importlib.util
+    if importlib.util.find_spec("owlready2") is None:
+        return "owlready2 not installed (python -m pip install owlready2)"
+    return None
+
+
+def compare_changed_reasoner(status: dict | None, auto: bool = False) -> bool:
+    if auto:
+        print("\n── Changed ontology files (reasoner, automatic) " + "─" * 15)
+    else:
+        print("\n── Changed files outside instances/ (--reasoner) " + "─" * 14)
     if status is None:
-        print(f"  {C_DIM}[--] not run (add --reasoner).{C_END}")
+        print(f"  {C_DIM}[--] not run (Java >= 25 and owlready2 absent, or --no-reasoner).{C_END}")
         return True
     if "_error" in status:
         print(f"  {C_BAD}[{M_BAD}] RUNNER FAILED{C_END} — {status['_error']}")
         return False
     if not status:
-        print(f"  {C_DIM}[--] no ontology file outside instances/ changed since origin/main.{C_END}")
+        where = "" if auto else " outside instances/"
+        print(f"  {C_DIM}[--] no ontology file{where} changed since origin/main.{C_END}")
         return True
     ok = True
     for k, v in sorted(status.items()):
@@ -679,6 +707,9 @@ def main() -> int:
     ap.add_argument("--reasoner", action="store_true",
                     help="also run the OWL reasoner on every M0 instance and on the ontology "
                          "files outside instances/ changed since origin/main (Java >= 25, minutes)")
+    ap.add_argument("--no-reasoner", action="store_true",
+                    help="do not run the reasoner automatically on the changed ontology files "
+                         "(1.10.0: it runs by itself when Java >= 25 and owlready2 are present)")
     args = ap.parse_args()
 
     print("=" * 62)
@@ -736,6 +767,7 @@ def main() -> int:
             for code, where, what in fs:
                 print(f"     [{code}] {where}: {what}")
     reasoner, covered, changed_status = None, {}, None
+    auto = False
     if args.reasoner:
         reasoner, covered = run_m0_reasoner()
         if "_error" not in reasoner:
@@ -743,8 +775,13 @@ def main() -> int:
             covered = {**covered, **changed_status}
         else:
             changed_status = {"_error": reasoner["_error"]}
+    elif not args.no_reasoner and reasoner_available() is None:
+        # 1.10.0 (Michel, 2026-11-28): the reasoner runs by itself on the changed files.
+        auto = True
+        changed_status = run_changed_reasoner(include_instances=True)
+        covered = dict(changed_status)
     ok &= compare_reasoner(reasoner, golden)
-    ok &= compare_changed_reasoner(changed_status)
+    ok &= compare_changed_reasoner(changed_status, auto=auto)
 
     if args.update_golden:
         # ⚠ Capture EVERY tracked counter, not a hand-written subset. On 2026-07-14 this
