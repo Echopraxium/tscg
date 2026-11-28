@@ -74,7 +74,13 @@ description: >
   M1, M1 extensions, `M0_Common`) changed since `origin/main`
   (one not PASSED fails the gate), and the REASONER block lists only the changed files
   this run did not reason — with `--reasoner` and Java 25 it says nothing is left to run
-  by hand.
+  by hand. **Since 1.10.0 (Michel, 2026-11-28) the reasoner runs by itself**, without
+  `--reasoner`, on every governed ontology file changed since `origin/main` (M3, M2, M1,
+  M1 extensions, `M0_Common` and the changed M0 instances) as soon as Java >= 25 and
+  owlready2 are present — section "Changed ontology files (reasoner, automatic)"; one
+  not PASSED fails the gate. Without Java 25 / owlready2 it falls back to the REASONER
+  reminder. The full M0 sweep stays opt-in (`--reasoner`); `--no-reasoner` skips the
+  automatic run.
 - `validator/tscg_validator.py` — the validation engine: `--doc` (document plane
   D1–D7: bare keys, `@vocab`, changelog, strict JSON-LD expansion…), `--ext`
   (cross-file G1b/G5/G6 and **G8 phantom predicates**: a TSCG predicate used but declared
@@ -281,8 +287,11 @@ PATH=$J:$PATH python ontology/toolchain/owl_reasoning_test/owl_reasoning_test.py
    file and its imports (`owl_reasoning_test.load_with_imports`), drop `owl:imports`,
    serialize to RDF/XML, then
    `java -cp "<owlready2>/pellet/*" pellet.Pellet explain --ignore-imports file://<merged.owl>`.
-4. **Michel confirms** on his machine before the push: Claude gives him the exact commands
-   (the gate prints them too) and waits for his result before declaring the lot pushed.
+4. **Michel confirms** on his machine before the push: since gate 1.10.0 a plain
+   `cd ontology/toolchain && python run_all_layers.py` on his machine (Java 25) reasons the
+   changed files by itself — the section "Changed ontology files (reasoner, automatic)"
+   must read PASSED and the REASONER block "Nothing to run by hand". Claude waits for that
+   result before declaring the lot pushed.
 Record the result (PASSED / FAILED + cause / not run + reason) in the commit message, the
 Debt Overview or the HandOver. A lot that changes no ontology file (tooling, docs) needs
 no reasoner run — say so explicitly.
@@ -737,9 +746,11 @@ This skill **breaks the Ouroboros** by:
 
 **Status:** Active skill
 
-**Version:** 1.5.0
+**Version:** 1.6.0
 
-**Last Updated:** 2026-11-16 (1.5.0: gate 1.9.0 — `--reasoner` also reasons the changed
+**Last Updated:** 2026-11-28 (1.6.0: gate 1.10.0 — the reasoner runs by itself on the
+changed ontology files when Java >= 25 and owlready2 are present; Michel's confirmation
+is a plain gate run. 1.5.0, 2026-11-16: gate 1.9.0 — `--reasoner` also reasons the changed
 ontology files outside instances/ (M3, M2, M1, M0_Common); the REASONER block lists only the files not reasoned in the run. 1.4.0, 2026-11-08: Claude runs the reasoner in the VM with Java 25 —
 install recipe, baseline-before-blame, Pellet explain recipe —, Michel confirms before
 the push; gate `--reasoner` M0 sweep; known causes of M0 inconsistency; Fm2 notation
