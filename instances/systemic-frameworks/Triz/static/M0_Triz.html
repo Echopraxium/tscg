@@ -345,6 +345,10 @@ window.addEventListener('DOMContentLoaded', () => {
   camera.attachControl(canvas, true);
   camera.lowerRadiusLimit = 4;
   camera.upperRadiusLimit = 12;
+  // Proportional zoom: default fixed-step wheel zoom (amplified by inertia)
+  // jumped from radius 8 to the 4 limit in a single notch
+  camera.wheelDeltaPercentage = 0.01;
+  camera.pinchDeltaPercentage = 0.01;
   
   const light1 = new BABYLON.HemisphericLight('light1', new BABYLON.Vector3(1, 1, 0), scene);
   light1.intensity = 0.7;
