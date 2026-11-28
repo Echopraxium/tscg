@@ -11,9 +11,13 @@ description: >
   anecdotal event with stereotype value for a transformation, e.g. a short squeeze or
   a company's conversion). Do NOT use for Real World Systems (deployed systems with
   stakeholders — a future, unpopulated category).
-version: 2.4.0
+version: 2.5.0
 ---
 
+<!-- v2.5.0 (2026-11-28) — Step 4: the rendering engine is chosen per simulation
+     (Michel decides): p5.js for a 2D simulation (this step, FireTriangle template),
+     BabylonJS for a 3D one (skill tscg-create-instance-simulation). p5.js is no longer
+     "mandatory"; CSP note for the BabylonJS CDN. -->
 <!-- v2.4.0 (2026-11-19) — Scoring family retired from the pipeline, in line with
      M0_Common (terms owl:deprecated 2026-11-15) and M0 SHACL v1.9: no m0: score, mean,
      epistemic gap or focal score is produced any more (check_m0 C16 fails on any use).
@@ -453,8 +457,16 @@ M1/M2 changes the VOC gauge before → after.
 Generate a **standalone HTML application** (Electron and browser compatible)
 visualizing the instance in an interactive, pedagogical, and aesthetic way.
 
-### Reference Template
-The FireTriangle HTML is the **canonical template**. Conform to it for:
+### Rendering engine — chosen per simulation
+The engine depends on the simulation; **Michel decides** at the start of Step 4
+(both are in use at HEAD — list them before proposing):
+- **p5.js** — a 2D simulation: diagrams, timelines, phase sequences, flows, loops.
+  Follow this Step 4 (single `.html`, FireTriangle template).
+- **BabylonJS** — a 3D simulation: spatial structures, volumes, a scene to orbit.
+  Follow the skill **`tscg-create-instance-simulation`** (modular `src/` layout).
+
+### Reference Template (p5.js)
+The FireTriangle HTML is the **canonical template** for a p5.js simulation. Conform to it for:
 - CSS Grid layout: `header / canvas + splitter + sidebar / controls`
 - GitHub-style dark theme (CSS variables for ASFID/REVOI colors)
 - Tabbed sidebar: Description | ASFID/REVOI | GenericConcepts | README
@@ -477,9 +489,11 @@ The FireTriangle HTML is the **canonical template**. Conform to it for:
 --sphinx: #79c0ff; /* Sphinx Eye accent */
 ```
 
-### Allowed Libraries (cdnjs.cloudflare.com CDN only)
-- **p5.js** — main canvas animation (mandatory)
-- Chart.js, D3 — complementary visualizations (optional)
+### Allowed Libraries (CDN only)
+- **p5.js** (cdnjs.cloudflare.com) — 2D canvas animation, when p5.js is the chosen engine
+- **BabylonJS** (cdn.babylonjs.com) — 3D, when BabylonJS is the chosen engine
+  (then follow `tscg-create-instance-simulation`)
+- Chart.js, D3 (cdnjs.cloudflare.com) — complementary visualizations (optional)
 
 ### CSP Header (Electron + standalone compatible)
 ```html
@@ -490,11 +504,12 @@ The FireTriangle HTML is the **canonical template**. Conform to it for:
                img-src    'self' data: blob:;
                connect-src http://127.0.0.1:* ws://127.0.0.1:*;">
 ```
+With BabylonJS, add `https://cdn.babylonjs.com` to `default-src` and `script-src`.
 
 ### Iterative Process
 
 **First draft**: generate a functional simulation covering:
-- p5.js canvas animation representing system dynamics
+- Canvas animation representing system dynamics (p5.js or BabylonJS, as chosen)
 - Sidebar with the ASFID/REVOI reading of the components (qualitative — no scores, no progress bars)
 - List of mobilized GenericConcepts
 - README tab with instance description

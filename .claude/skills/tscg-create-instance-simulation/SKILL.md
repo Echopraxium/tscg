@@ -2,7 +2,8 @@
 name: tscg-create-instance-simulation
 description: >
   Create interactive 3D simulations for TSCG instances (Poclets, Systemic Frameworks,
-  Symbolic System Grammars, Case Studies, etc.) using BabylonJS with modular architecture. This skill
+  Symbolic System Grammars, Case Studies, etc.) using BabylonJS with modular architecture, when
+  BabylonJS (3D) is the engine chosen for the simulation. This skill
   generates browser-based 3D simulations following standardized UI layout with ESLint-validated
   code. Works in 4 sequential steps: Inputs & Layout → Visualization Conceptualization →
   Prototype Creation & Iteration → Manual Testing & Finalization. Use when user wants to
@@ -14,7 +15,11 @@ description: >
 
 # create_instance_simulation
 
-Create interactive 3D simulations for TSCG instances (Poclets, Systemic Frameworks, Symbolic System Grammars, etc.) using BabylonJS with modular architecture.
+Create interactive 3D simulations for TSCG instances (Poclets, Systemic Frameworks, Symbolic System Grammars, Case Studies, etc.) using BabylonJS with modular architecture.
+
+> **Engine choice.** The rendering engine is chosen per simulation and Michel decides:
+> BabylonJS for a 3D simulation (this skill), p5.js for a 2D one (diagrams, timelines,
+> phase sequences) — then follow `tscg-instance-pipeline` Step 4 instead.
 
 ## Overview
 
@@ -47,7 +52,8 @@ Use this skill when:
 - User says "create simulation for [instance name]"
 
 Do NOT use this skill for:
-- Case Studies or Real World Systems (too complex)
+- A 2D simulation for which p5.js was chosen (see `tscg-instance-pipeline` Step 4)
+- Real World Systems (deployed systems with stakeholders — not handled)
 - Static documentation or diagrams (use standard tools)
 - Non-TSCG projects
 
