@@ -653,7 +653,7 @@ function selectPrinciple(mesh, autoSelect = false) {
 }
 
 function rotateCameraToFace(faceCenter) {
-  const direction = faceCenter.normalize();
+  const direction = faceCenter.normalizeToNew();  // normalize() mutates in place → corrupted mesh.centerPosition
   const targetAlpha = Math.atan2(direction.z, direction.x);
   const targetBeta = Math.acos(direction.y);
   
