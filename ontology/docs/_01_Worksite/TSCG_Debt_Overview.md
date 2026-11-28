@@ -1,8 +1,8 @@
 # TSCG — Technical debt overview (master level)
 
 **Author**: Echopraxium with the collaboration of Claude AI
-**Version**: 1.22.1
-**Date**: 2026-11-15
+**Version**: 1.23.0
+**Date**: 2026-11-28
 **Level**: master — above the worksites, next to `worksite.yaml` and the worksite map
 (`WS-0/_00_TSCG_Worksite_Map.md`). It routes each debt to the worksite that owns it;
 it does not replace the per-worksite notes.
@@ -108,6 +108,25 @@ The gate's frozen totals per layer are in `golden_values.json` (`files`, `errors
 counts **lines** of the text report, i.e. 344 violations (§5).
 
 ## 4. Modelling debt — WS-3 (Gs monoid review)
+
+> **2026-11-28 (Michel)**: **identical formulas are debt** (WS-3 R4 revised). Two
+> GenericConcepts whose formulas are equal once normalised (R3: commutative) form a
+> collision group. Measured at HEAD `4ace790`: 13 groups / 33 concepts; **12 after GS-5**
+> (`Observer = It × A | O + Im | K`, M2 16.46.0). Not a gate counter yet: a candidate
+> gauge (it would freeze the count so that no new concept adds a collision). Repair is
+> semantic — one group at a time, formula decided by Michel. Groups still open:
+> `A × It × St` (Cluster, Polarity, Alignment) · `A × St` (Resilience, Hierarchy, Invariant,
+> Stase) · `D × F` (Dissipation, Process) · `D × F × St` (Behavior, Workflow) · `D × It`
+> (Event, Trigger, Action) · `D × It × St` (Emergence, Segmentation, Transformation, Path,
+> Step) · `F × It` (Environment, Signal) · `F × It × St` (Network, Link, Transducer) ·
+> `F × St` (System, Substrate, Storage, Hub) · `It × St` (Modularity, Representation) ·
+> `It × St | L` (State, Capacity, Node, Component) · `St | L` (Topology, Space).
+>
+> Same day, outside WS-3: `m2:triggers` / `m2:triggeredBy` are declared
+> `owl:ObjectProperty` with domain and range `m2:GenericConcept`. Unused today; at their
+> first use between two GenericConcepts (classes) they would type the classes as
+> instances of their own domain — the `m2:producingFunction` defect. Same repair as
+> `m2:implementsProcess` (annotation property, M2 16.46.0) when they are first needed.
 
 > **2026-10-11**: WS-3 README 1.1.0 — the L cluster (GS-3 `Convergence = A × F × D | L`,
 > GS-4 "L = sense, Tropism = consumer", findings F7 L label, F8 Ss wording). New
@@ -901,6 +920,10 @@ form and is not changed by this decision.
 
 ## Changelog
 
+- **1.23.0 (2026-11-28)** — §4: identical formulas are debt (WS-3 R4 revised, Michel);
+  13 collision groups measured, 12 after GS-5 (`m2:Observer`). M2 16.46.0: `m2:produces`
+  → `m2:generates` (declared), `m2:implementsProcess` annotation property; gate M2 D1 −7,
+  G8 −1 (deliberate repairs). Risk recorded on `m2:triggers` / `m2:triggeredBy`.
 - **1.22.1 (2026-11-15)** — §8.0h: the scoring-retirement worksite is WS-15 (folder renamed from `WS-TBD_EpistemicGap/`).
 - **1.22.0 (2026-11-15)** — Gate 1.8.0: section PATH_CHECK (`path_check.py`, PC1 naming
   norm, PC2 disk vs git case, PC3 case collisions, PC4 wrong-case references). First

@@ -1,8 +1,8 @@
 # M2 Formulas Review with Gs — Worksite README
 
 **Author**: Echopraxium with the collaboration of Claude AI
-**Version**: 1.2.0
-**Date**: 2026-10-11
+**Version**: 1.3.0
+**Date**: 2026-11-28
 **Status**: OPEN — decisions recorded, execution pending
 **Layer**: M2 (`M2_GenericConcepts.jsonld`, v16.17.0 at time of audit)
 **Pipeline phase**: Phase 0 (change request) + Phase 4 (semantic decisions) of
@@ -97,7 +97,15 @@ guarantees reversibility by construction — no temporal sealing possible."*
 segment is a multiset: `D × It ≡ It × D`. Collision tests in this worksite normalise
 accordingly.
 
-**R4 — A formula is not an identifier.** 14 collision groups already exist
+**R4 — REVISED (Michel, 2026-11-28): two concepts sharing the same formula are debt.**
+Normalised as in R3, an identical formula (all segments) for two GenericConcepts is a
+defect to repair, one group at a time, each new formula decided by Michel (§7 rule 2),
+with the collision check of §7 rule 3. Measured on HEAD `4ace790` (M2 v16.45.0): 92
+formulas, 67 distinct normalised forms, **13 collision groups (33 concepts)**; 12 after
+GS-5. A shared *Territory core* with a different Gs or Map segment is not a collision
+(the `Synergy` precedent below stays valid). The superseded text is kept for history:
+
+> *R4 (2026-07-18) — A formula is not an identifier.* 14 collision groups already exist
 (e.g. `It × St × D` is shared by Emergence, Path, Segmentation, Step,
 Transformation; `A × St` by Hierarchy, Invariant, Resilience, Stase). Formula
 collision is therefore **not disqualifying**. Precedent for discrimination resting
@@ -270,6 +278,27 @@ without direction discrimination would be random motion — L appears constituti
 Candidate formula: `A × St × D × F | L`. **Michel decides** (rule A: `Tropism ⊂ Behavior`
 already conforms; adding `| L` keeps it conformant).
 
+### GS-5 — `m2:Observer` : `It × A` → `It × A | O + Im | K`
+
+**Status**: DECIDED by Michel (2026-11-28) — executed in M2 16.46.0.
+**Trigger**: Case Study WellsFargo (Step 2): Observer (`It × A`) and Threshold (`A × It`)
+were the same formula under R3 — the observation reference and the target, collapsed.
+
+Michel's reading: *"the Observer shares (Im) the observability (O) of a system in the form
+of Patterns"*, and it must involve Gs. Territory `It × A` (information referred to an
+attractor, the existing signature) · Map `O + Im` · Gs `K` (contextualisation into meaning,
+the Gs primitive Pattern also carries). L was rejected for Observer: it is the comparator of
+regulation (Homeostasis, Thermostat) and would have pulled Observer toward the regulator.
+Collision check (M2 + M1_Core + all M1 extensions, R3-normalised): none. Threshold is
+unchanged (`A × It`); the collision group disappears.
+
+Consequences in the same lot: perspective `map` → `dual`; `m2:isStereopsic true`; the
+proposed `sphinxView` `O + Im + V` (PROPOSITION) removed, superseded by the formula. The
+generation of Patterns goes through a Process: `Observer m2:implementsProcess m2:Workflow`,
+`Observer m2:generates m2:Pattern` — the Workflow carries the attributes of the generation,
+the relation stays binary. `m2:produces` (phantom, used once on Dissipation) renamed
+`m2:generates` and declared; `m2:implementsProcess` became an annotation property.
+
 ---
 
 ## 6. Flagged findings (not decisions — inputs to the review)
@@ -386,6 +415,7 @@ Not yet examined; listed so the worksite has a work front rather than a wish.
 
 | Version | Date | Changes |
 |---|---|---|
+| **1.3.0** | 2026-11-28 | R4 REVISED (Michel): identical formulas are debt — 13 collision groups measured at HEAD `4ace790`, 12 after GS-5. GS-5 `Observer = It × A \| O + Im \| K` DECIDED and executed (M2 16.46.0). Trigger: Case Study WellsFargo. |
 | **1.2.0** | 2026-10-11 | Scope extended to the M1_Core combos (Fm2 / Fm1m2), Michel. Rule: a combo with no M1 domain is an Fm2 (Propagation, CascadeAmplification fixed). Drifted formula copies in `parentGenericConcepts` noted. |
 | **1.1.0** | 2026-10-11 | L cluster opened (trigger: Digital-Logic-Sim / Component, session 2026-10-10). GS-3 `Convergence = A × F × D \| L` DECIDED; GS-4 principle "L = sense, Tropism = consumer" DECIDED (formula pending). Findings F7 (L label) and F8 (Ss label/comment). Next candidates: spatial usages of L, absences, Bifurcation, allocation rule. Gauge adopted without target (Michel, 2026-10-10): share of M2 formulas using a nominal Gs primitive. Merged from `WS-5/Next_Conversation_2026-10-11/WS-3_Addendum_GS-3_GS-4_L-Cluster.md`. |
 | **1.0.0** | 2026-07-18 | Worksite opened. Baseline measured on M2 v16.17.0 (97 canonical formulas, 18 using Gs). Scope boundary with SC-2 fixed. Attested rules R1–R5 recorded. Decisions GS-1 (`State = It × D \| T`) and GS-2 (`Symmetry = St \| _0`) recorded with justification and collision checks. Findings F1–F6 flagged. |
@@ -409,6 +439,8 @@ Not yet examined; listed so the worksite has a work front rather than a wish.
 | L work front (§8) | Open |
 | M1_Core combos (Fm2 / Fm1m2) review | Open — added 2026-10-11 |
 | Gauge: share of formulas using a nominal Gs primitive | ADOPTED, no target (2026-10-10) — measurement to wire |
+| GS-5 `Observer` | DECIDED and EXECUTED (2026-11-28, M2 16.46.0) |
+| R4 revised: formula collisions are debt | 12 groups open (2026-11-28) — one group at a time, Michel decides each formula |
 
 **Authority reminder**: the only authority is `git show HEAD:<file>`. All figures
 in this document were measured on files supplied during the 2026-07-18 session and
