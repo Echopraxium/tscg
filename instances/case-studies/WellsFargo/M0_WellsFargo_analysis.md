@@ -56,7 +56,8 @@ All five dimensions are active.
 - **Observer** (`It × A | O + Im | K`, revised 2026-11-28) — management reading the account
   count; it shares the observability of the branches as Patterns through a reporting
   Workflow (`m2:implementsProcess`, `m2:generates m2:Pattern`).
-- **Threshold** (`A × It`) — the quota.
+- **Threshold** (`A × It × D | L`, revised 2026-11-28) — the quota: a pole whose approach
+  and crossing change the trajectory of the branches.
 - **Signal** (`It × F`) — the reported account figures.
 - **Channel** (`St × F | Ss`) — the customer-survey route, the only independent conduit.
 - **Agent** (`St × It × D | K`) — employees (and, at the end, regulators).
@@ -97,7 +98,8 @@ had the same formula (`×` is commutative). In this case the coincidence *is* th
 stereotype — the observation reference becomes the target — but Michel ruled that
 identical formulas are debt (WS-3 R4 revised, 2026-11-28) and revised Observer to
 `It × A | O + Im | K` (GS-5): the Observer shares (Im) the observability (O) of a system
-in the form of Patterns, with K for meaning. Threshold is unchanged. The maquette can now
+in the form of Patterns, with K for meaning. Threshold was then revised as well (GS-6: `A × It × D | L`, a pole whose approach and
+crossing induce a change of trajectory). The maquette can now
 *show* Goodhart's collapse as a drift — management's Patterns reduced to the bare quota —
 instead of inheriting it from the grammar.
 

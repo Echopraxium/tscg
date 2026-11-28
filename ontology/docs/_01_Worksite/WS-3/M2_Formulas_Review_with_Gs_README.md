@@ -1,7 +1,7 @@
 # M2 Formulas Review with Gs — Worksite README
 
 **Author**: Echopraxium with the collaboration of Claude AI
-**Version**: 1.3.0
+**Version**: 1.4.0
 **Date**: 2026-11-28
 **Status**: OPEN — decisions recorded, execution pending
 **Layer**: M2 (`M2_GenericConcepts.jsonld`, v16.17.0 at time of audit)
@@ -299,6 +299,22 @@ generation of Patterns goes through a Process: `Observer m2:implementsProcess m2
 the relation stays binary. `m2:produces` (phantom, used once on Dissipation) renamed
 `m2:generates` and declared; `m2:implementsProcess` became an annotation property.
 
+### GS-6 — `m2:Threshold` : `A × It` → `A × It × D | L`
+
+**Status**: DECIDED by Michel (2026-11-28) — executed in M2 16.47.0, right after GS-5.
+
+Michel's reading: *"a Threshold is a pole whose approach and crossing induce a change of
+trajectory"*, the pole being **A** (not a Gs pole: `_^` / `_$` mark the onset / terminus of
+a concept pair, `_0` the centre of a triadic balance). `It` the critical value (signature
+`information_criticality`) · `D` the change of dynamics · `L` the approach (converging)
+versus the crossing (direction reversed). Threshold is the *place*, `m2:Bifurcation`
+(`D × F | L`) the qualitative change that happens there. Collision check (M2 + M1_Core + all
+M1 extensions, R3): none. `m1:Hysteresis = Fm2(Threshold, Memory)` unaffected.
+`m2:isStereopsic true`; `m3:eagle_eye:Dynamics` added to `m2:hasDominantM3`; perspective
+`territory` kept (precedent: Bifurcation, State, Topology, all `… | L`, all `territory`).
+Not done: a relation `Threshold m2:triggers m2:Bifurcation` (it would first require
+`m2:triggers` as an annotation property — Debt Overview §4).
+
 ---
 
 ## 6. Flagged findings (not decisions — inputs to the review)
@@ -415,6 +431,7 @@ Not yet examined; listed so the worksite has a work front rather than a wish.
 
 | Version | Date | Changes |
 |---|---|---|
+| **1.4.0** | 2026-11-28 | GS-6 `Threshold = A × It × D \| L` DECIDED and executed (M2 16.47.0). |
 | **1.3.0** | 2026-11-28 | R4 REVISED (Michel): identical formulas are debt — 13 collision groups measured at HEAD `4ace790`, 12 after GS-5. GS-5 `Observer = It × A \| O + Im \| K` DECIDED and executed (M2 16.46.0). Trigger: Case Study WellsFargo. |
 | **1.2.0** | 2026-10-11 | Scope extended to the M1_Core combos (Fm2 / Fm1m2), Michel. Rule: a combo with no M1 domain is an Fm2 (Propagation, CascadeAmplification fixed). Drifted formula copies in `parentGenericConcepts` noted. |
 | **1.1.0** | 2026-10-11 | L cluster opened (trigger: Digital-Logic-Sim / Component, session 2026-10-10). GS-3 `Convergence = A × F × D \| L` DECIDED; GS-4 principle "L = sense, Tropism = consumer" DECIDED (formula pending). Findings F7 (L label) and F8 (Ss label/comment). Next candidates: spatial usages of L, absences, Bifurcation, allocation rule. Gauge adopted without target (Michel, 2026-10-10): share of M2 formulas using a nominal Gs primitive. Merged from `WS-5/Next_Conversation_2026-10-11/WS-3_Addendum_GS-3_GS-4_L-Cluster.md`. |
@@ -440,6 +457,7 @@ Not yet examined; listed so the worksite has a work front rather than a wish.
 | M1_Core combos (Fm2 / Fm1m2) review | Open — added 2026-10-11 |
 | Gauge: share of formulas using a nominal Gs primitive | ADOPTED, no target (2026-10-10) — measurement to wire |
 | GS-5 `Observer` | DECIDED and EXECUTED (2026-11-28, M2 16.46.0) |
+| GS-6 `Threshold` | DECIDED and EXECUTED (2026-11-28, M2 16.47.0) |
 | R4 revised: formula collisions are debt | 12 groups open (2026-11-28) — one group at a time, Michel decides each formula |
 
 **Authority reminder**: the only authority is `git show HEAD:<file>`. All figures
