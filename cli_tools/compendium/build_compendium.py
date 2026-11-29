@@ -18,9 +18,11 @@ import os, re, json, glob, shutil, argparse
 import annotate_compendium as ann
 
 CAT = {"poclets":"Poclet","tscg-tools":"TSCG Tool",
-       "systemic-frameworks":"Systemic Framework","symbolic-system-grammars":"Symbolic System Grammar"}
+       "systemic-frameworks":"Systemic Framework","symbolic-system-grammars":"Symbolic System Grammar",
+       "case-studies":"Case Study"}
 DEF = {"poclets":["KitUser"],"tscg-tools":["KitCrafter","KitArchitect"],
-       "systemic-frameworks":["KitCrafter","KitArchitect"],"symbolic-system-grammars":["KitCrafter","KitArchitect"]}
+       "systemic-frameworks":["KitCrafter","KitArchitect"],"symbolic-system-grammars":["KitCrafter","KitArchitect"],
+       "case-studies":["KitUser"]}   # 2026-11-29: m3:CaseStudy (WellsFargo); audience as for poclets
 
 # dirs never copied into dist, and never a source of the canonical sim
 COPY_IGNORE = shutil.ignore_patterns("node_modules","_archives","_proto*","previous",".git","*.zip")
