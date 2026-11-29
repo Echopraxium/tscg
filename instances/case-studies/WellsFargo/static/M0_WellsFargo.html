@@ -436,149 +436,133 @@ const sketch = p => {
   }
   function hex2(a) { const v = Math.max(0, Math.min(255, Math.round(a))); return v.toString(16).padStart(2, '0'); }
 
-  function arrow(x1, y1, x2, y2, col, weight, label, dashed = false, alpha = 255, phase = 0) {
-    p.push();
-    const c = p.color(col + hex2(alpha));
-    p.stroke(c); p.strokeWeight(weight); p.noFill();
+  // ── Synoptic connectors: orthogonal polylines, edge to edge, animated chevrons ──
+  function polyLen(pts) { let L = 0; for (let k = 1; k < pts.length; k++) L += Math.hypot(pts[k][0] - pts[k-1][0], pts[k][1] - pts[k-1][1]); return L; }
+  function pointAt(pts, d) {
+    for (let k = 1; k < pts.length; k++) {
+      const sx = pts[k][0] - pts[k-1][0], sy = pts[k][1] - pts[k-1][1], sl = Math.hypot(sx, sy);
+      if (d <= sl || k === pts.length - 1) { const u = sl ? Math.min(1, d / sl) : 0; return [pts[k-1][0] + sx * u, pts[k-1][1] + sy * u, Math.atan2(sy, sx)]; }
+      d -= sl;
+    }
+    return [pts[0][0], pts[0][1], 0];
+  }
+  // flow: 0 = no flow (no chevron), 1 = strong flow (fast, dense chevrons)
+  function link(pts, col, weight, flow, opts = {}) {
+    const alpha = opts.alpha ?? 255, c = p.color(col + hex2(alpha));
+    p.push(); p.noFill(); p.stroke(c); p.strokeWeight(weight); p.strokeJoin(p.ROUND);
     const ctx = p.drawingContext;
-    if (dashed) ctx.setLineDash([6, 6]); else ctx.setLineDash([]);
-    p.line(x1, y1, x2, y2);
+    ctx.setLineDash(opts.dashed ? [7, 6] : []);
+    p.beginShape(); pts.forEach(q => p.vertex(q[0], q[1])); p.endShape();
     ctx.setLineDash([]);
-    const a = Math.atan2(y2 - y1, x2 - x1);
-    p.noStroke(); p.fill(c);
-    p.translate(x2, y2); p.rotate(a);
-    const s = 6 + weight;
-    p.triangle(0, 0, -s, -s / 2, -s, s / 2);
+    // arrowhead touching the target block
+    const e = pts[pts.length - 1], b = pts[pts.length - 2], a = Math.atan2(e[1] - b[1], e[0] - b[0]);
+    p.noStroke(); p.fill(c); p.translate(e[0], e[1]); p.rotate(a);
+    const s = 7 + weight; p.triangle(0, 0, -s, -s / 2, -s, s / 2);
     p.pop();
-    // moving dots along the arrow (flow)
-    if (alpha > 40 && weight > 1) {
-      p.push(); p.noStroke(); p.fill(p.color(col + hex2(alpha)));
-      for (let k = 0; k < 3; k++) {
-        const u = ((p.frameCount * 0.006 * (1 + weight / 3) + k / 3 + phase) % 1);
-        p.circle(x1 + (x2 - x1) * u, y1 + (y2 - y1) * u, 3 + weight * 0.6);
+    // chevrons moving along the link, only if there is a flow
+    if (flow > 0.02 && alpha > 40) {
+      const L = polyLen(pts), gap = 26, off = (p.frameCount * (0.4 + 2.2 * flow)) % gap;
+      p.push(); p.noFill(); p.stroke(p.color('#ffffff' + hex2(90 + 140 * Math.min(1, flow)))); p.strokeWeight(1.6);
+      for (let d = off + 10; d < L - 14; d += gap) {
+        const [x, y, ang] = pointAt(pts, d), h = 3.5 + weight * 0.5;
+        p.push(); p.translate(x, y); p.rotate(ang); p.line(-h, -h, 0, 0); p.line(-h, h, 0, 0); p.pop();
       }
       p.pop();
     }
-    if (label) {
-      p.push(); p.noStroke(); p.fill(p.color(C.dim + hex2(Math.min(alpha, 230))));
-      p.textAlign(p.CENTER, p.CENTER); p.textSize(10.5);
-      if (typeof label === 'object') { p.text(label.text, label.x, label.y); }
-      else {
-        const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
-        const nx = -(y2 - y1), ny = (x2 - x1), nl = Math.hypot(nx, ny) || 1;
-        p.text(label, mx + nx / nl * 20, my + ny / nl * 20);
-      }
-      p.pop();
+    if (opts.label) {
+      p.push(); p.noStroke(); p.fill(p.color((opts.labelCol || C.dim) + hex2(Math.min(alpha, 235))));
+      p.textSize(10.5); p.textAlign(opts.align || p.LEFT, p.CENTER);
+      p.text(opts.label, opts.lx, opts.ly); p.pop();
     }
   }
 
-  function trim(x1, y1, x2, y2, r1, r2) {
-    const d = Math.hypot(x2 - x1, y2 - y1) || 1, ux = (x2 - x1) / d, uy = (y2 - y1) / d;
-    return [x1 + ux * r1, y1 + uy * r1, x2 - ux * r2, y2 - uy * r2];
-  }
-
-  function drawLoop(cx, cy, R) {
+  function drawLoop(L) {
     const reported = S.real + S.fake;
     const pressure = S.exposed ? 0 : Math.max(0, (S.goal - S.real) / S.goal);
     const share = S.fake / Math.max(1e-6, reported);
-    const pos = {
-      mgmt: [cx, cy - R], goal: [cx + R * 1.25, cy], emp: [cx, cy + R], fig: [cx - R * 1.25, cy]
-    };
-    const nw = 150, nh = 46;
+    const { cx, D, nw, nh, yPic, yMg, yMid, yEmp, yCu } = L;
+    const mg = [cx, yMg], go = [cx + D, yMid], em = [cx, yEmp], rp = [cx - D, yMid], cu = [cx, yCu];
+    const rh = nh + 14;                                   // reported block is taller (it holds the bar)
+    const lane = go[0] + nw / 2 + 30;                     // channel lane, right of every block
+    const bLeft = rp[0] - nw / 2 - 18, bRight = lane + 18, bTop = yPic - 34, bBot = yCu + nh / 2 + 14;
+
     // boundary of the organisation
-    p.push(); p.noFill(); p.stroke(C.border); p.strokeWeight(1);
-    p.drawingContext.setLineDash([3, 5]);
-    p.rect(cx - R * 1.25 - nw / 2 - 18, cy - R - nh / 2 - 30, R * 2.5 + nw + 36, 2 * R + nh + 56, 14);
-    p.drawingContext.setLineDash([]);
-    p.noStroke(); p.fill(C.muted); p.textSize(10); p.textAlign(p.LEFT, p.TOP);
-    p.text('THE BANK', cx - R * 1.25 - nw / 2 - 8, cy - R - nh / 2 - 24);
+    p.push(); p.noFill(); p.stroke(C.border); p.strokeWeight(1); p.drawingContext.setLineDash([3, 5]);
+    p.rect(bLeft, bTop, bRight - bLeft, bBot - bTop, 14); p.drawingContext.setLineDash([]);
+    p.noStroke(); p.fill(C.muted); p.textSize(10); p.textAlign(p.LEFT, p.TOP); p.text('THE BANK', bLeft + 10, bTop + 6);
     p.pop();
 
-    // arrows of the quota loop
-    // labels pushed outward, away from the centre of the loop
-    const out = (P, Q, d = 46) => {
-      const mx = (P[0] + Q[0]) / 2, my = (P[1] + Q[1]) / 2, vx = mx - cx, vy = my - cy, l = Math.hypot(vx, vy) || 1;
-      return [mx + vx / l * d, my + vy / l * d];
-    };
-    let a, L;
-    a = trim(...pos.mgmt, ...pos.goal, 60, 70); L = out(pos.mgmt, pos.goal);
-    arrow(...a, C.eagle, 1.5 + S.goal * 0.9, { text: 'sets the goal', x: L[0], y: L[1] }, false, 255, 0.1);
-    a = trim(...pos.goal, ...pos.emp, 70, 60); L = out(pos.goal, pos.emp);
-    arrow(...a, C.warn, 1 + pressure * 9, { text: `pressure ${(pressure * 100).toFixed(0)}%`, x: L[0], y: L[1] }, false, 255, 0.4);
-    a = trim(...pos.emp, ...pos.fig, 60, 70); L = out(pos.emp, pos.fig);
-    arrow(...a, share > 0.05 ? C.eagle : C.sphinx, 1.5 + reported * 0.9, { text: share > 0.05 ? 'reports (incl. gaming)' : 'reports', x: L[0] - 10, y: L[1] + 6 }, false, 255, 0.7);
-    a = trim(...pos.fig, ...pos.mgmt, 70, 60); L = out(pos.fig, pos.mgmt);
-    arrow(...a, C.sphinx, 1.5 + reported * 0.9, { text: 'signal', x: L[0], y: L[1] }, false, 255, 0.2);
-
-    // nodes
-    node(...pos.mgmt, nw, nh, 'Management', 'm2:Observer · m2:Regulation', C.sphinx);
-    node(...pos.goal, nw, nh, 'Cross-sell goal', 'm2:Threshold', C.warn);
-    node(...pos.emp, nw, nh, 'Branch employees', 'm2:Agent', C.accent);
-    node(...pos.fig, nw, nh, 'Reported count', 'm2:Signal', C.sphinx);
-
-    // reported bar inside the figures node: real (blue) + fabricated (red)
-    const bx = pos.fig[0] - 60, by = pos.fig[1] + nh / 2 + 10, bw = 120;
-    const maxv = Math.max(2.2, S.goal * 1.05);
-    p.noStroke(); p.fill(C.card); p.rect(bx, by, bw, 9, 3);
-    p.fill(C.sphinx); p.rect(bx, by, bw * Math.min(1, S.real / maxv), 9, 3);
-    p.fill(C.eagle); p.rect(bx + bw * Math.min(1, S.real / maxv), by, bw * Math.min(1, S.fake / maxv), 9, 3);
-    p.stroke(C.warn); p.strokeWeight(2); const gx = bx + bw * Math.min(1, S.goal / maxv); p.line(gx, by - 3, gx, by + 12);
-    p.noStroke(); p.fill(C.muted); p.textSize(9.5); p.textAlign(p.LEFT, p.TOP);
-    p.text('real', bx, by + 12); p.fill(C.eagle); p.text('without consent', bx + 28, by + 12);
-    p.fill(C.warn); p.text('goal', gx - 10, by + 22);
-
-    // picture of performance (the Pattern): what management believes vs what is
-    const pw = 205, px = pos.mgmt[0] - nw / 2 - 70 - pw, py = pos.mgmt[1] - 26;
-    p.push(); p.stroke(C.purple); p.strokeWeight(1); p.fill(C.card); p.rect(px, py, pw, 52, 6);
-    p.noStroke(); p.fill(C.purple); p.textSize(10); p.textAlign(p.LEFT, p.TOP);
-    p.text('Picture of performance (m2:Pattern)', px + 8, py + 5);
-    p.fill(C.dim); p.textSize(10);
-    p.text(`believed: ${perceived().toFixed(2)} products/customer`, px + 8, py + 20);
-    p.fill(share > 0.05 ? C.eagle : C.dim);
-    p.text(`real:     ${S.real.toFixed(2)}   (${(100 * Math.max(0, 1 - S.real / perceived())).toFixed(0)}% fiction)`, px + 8, py + 34);
-    p.pop();
-    a = trim(pos.mgmt[0] - nw / 2, pos.mgmt[1], px + pw, py + 26, 0, 4);
-    arrow(...a, C.purple, 1.2, { text: 'generates', x: (a[0] + a[2]) / 2, y: a[1] - 10 }, false, 200);
-
-    // customers and the survey channel
-    const cu = [pos.goal[0] + 10, pos.emp[1] + 10];
-    node(cu[0], cu[1], 130, 40, 'Customers', 'm2:Environment', C.muted);
-    a = trim(pos.emp[0] + nw / 2, pos.emp[1], cu[0] - 65, cu[1], 4, 4);
-    arrow(...a, share > 0.05 ? C.eagle : C.muted, 1.2, 'accounts', false, 180, 0.5);
-    const chAlpha = 30 + 225 * S.channel;
-    const bRight = pos.goal[0] + nw / 2 + 18;
-    const chFrom = [cu[0] + 65, cu[1] - 6], chTo = [pos.mgmt[0] + nw / 2, pos.mgmt[1] - 6];
-    p.push(); p.noFill(); p.stroke(p.color(C.accent + hex2(chAlpha))); p.strokeWeight(1.2 + 1.8 * S.channel);
-    p.drawingContext.setLineDash([7, 6]);
-    p.bezier(chFrom[0], chFrom[1], bRight + 10, chFrom[1], bRight + 10, chTo[1], chTo[0], chTo[1]);
-    p.drawingContext.setLineDash([]); p.pop();
-    p.push(); p.noStroke(); p.fill(p.color(C.accent + hex2(Math.max(110, chAlpha))));
-    p.textSize(10.5); p.textAlign(p.LEFT, p.CENTER);
-    const lab = S.channel > 0.55 ? 'open' : S.channel > 0.2 ? 'being inhibited' : 'cut (Activation _$)';
-    p.text('survey channel (m2:Channel)', bRight + 14, pos.goal[1] - R * 0.55);
-    p.text(lab, bRight + 14, pos.goal[1] - R * 0.55 + 14);
+    const W1 = v => 1.5 + Math.min(4, v * 1.2);
+    // Management → goal (right edge → top of goal)
+    link([[mg[0] + nw / 2, mg[1]], [go[0], mg[1]], [go[0], go[1] - nh / 2]], C.eagle, W1(S.goal), S.exposed ? 0.1 : 0.35,
+      { label: 'sets the goal', lx: (mg[0] + nw / 2 + go[0]) / 2, ly: mg[1] - 11, align: p.CENTER });
+    // goal → employees (bottom of goal → right edge of employees)
+    link([[go[0], go[1] + nh / 2], [go[0], em[1]], [em[0] + nw / 2, em[1]]], C.warn, 1 + pressure * 8, pressure,
+      { label: `pressure ${(pressure * 100).toFixed(0)}%`, lx: go[0] + 8, ly: (go[1] + nh / 2 + em[1]) / 2 });
+    // employees → reported (left edge → bottom of reported)
+    link([[em[0] - nw / 2, em[1]], [rp[0], em[1]], [rp[0], rp[1] + rh / 2]], share > 0.05 ? C.eagle : C.sphinx, W1(reported), 0.4 + share,
+      { label: share > 0.05 ? 'reports (incl. gaming)' : 'reports', lx: rp[0] - 8, ly: (rp[1] + rh / 2 + em[1]) / 2, align: p.RIGHT,
+        labelCol: share > 0.05 ? C.eagle : C.dim });
+    // reported → Management (top of reported → left edge of Management)
+    link([[rp[0], rp[1] - rh / 2], [rp[0], mg[1]], [mg[0] - nw / 2, mg[1]]], C.sphinx, W1(reported), 0.45,
+      { label: 'signal', lx: (rp[0] + mg[0] - nw / 2) / 2, ly: mg[1] - 11, align: p.CENTER });
+    // Management generates the picture of performance (top edge → bottom of picture)
+    const pw = 236, ph = 50;
+    link([[mg[0], mg[1] - nh / 2], [mg[0], yPic + ph / 2]], C.purple, 1.4, 0.3,
+      { label: 'generates', lx: mg[0] + 8, ly: (mg[1] - nh / 2 + yPic + ph / 2) / 2 });
+    // employees → customers (bottom edge → top of customers)
+    link([[em[0], em[1] + nh / 2], [cu[0], cu[1] - nh / 2]], share > 0.05 ? C.eagle : C.muted, 1.3, 0.3,
+      { label: 'accounts', lx: em[0] + 8, ly: (em[1] + nh / 2 + cu[1] - nh / 2) / 2 });
+    // survey channel: customers (right edge) → lane → over the top → down into Management (top right)
+    const chA = 30 + 225 * S.channel, top = mg[1] - nh / 2 - 16, entry = mg[0] + nw / 2 - 18;
+    link([[cu[0] + nw / 2, cu[1]], [lane, cu[1]], [lane, top], [entry, top], [entry, mg[1] - nh / 2]], C.accent,
+      1.2 + 1.8 * S.channel, S.channel > 0.2 ? 0.25 * S.channel : 0, { dashed: true, alpha: chA });
+    // label written along the lane (vertical), so nothing outside the bank is covered
+    p.push(); p.noStroke(); p.fill(p.color(C.accent + hex2(Math.max(130, chA)))); p.textSize(10.5); p.textAlign(p.CENTER, p.CENTER);
+    p.translate(lane - 11, (yMid + yEmp) / 2); p.rotate(-Math.PI / 2);
+    p.text('survey channel (m2:Channel) — ' + (S.channel > 0.55 ? 'open' : S.channel > 0.2 ? 'being inhibited' : 'cut (Activation _$)'), 0, 0);
     p.pop();
 
-    return { right: pos.goal[0] + nw / 2 + 18, cy, R };
+    // blocks (drawn over the links, so the links appear plugged into them)
+    node(...mg, nw, nh, 'Management', 'm2:Observer · m2:Regulation', C.sphinx);
+    node(...go, nw, nh, 'Cross-sell goal', 'm2:Threshold', C.warn);
+    node(...em, nw, nh, 'Branch employees', 'm2:Agent', C.accent);
+    node(...cu, nw, nh, 'Customers', 'm2:Environment', C.muted);
+    // reported block with its bar (real / without consent / goal)
+    p.push(); p.stroke(C.sphinx); p.strokeWeight(1.5); p.fill(C.card); p.rect(rp[0] - nw / 2, rp[1] - rh / 2, nw, rh, 8);
+    p.noStroke(); p.fill(C.text); p.textAlign(p.CENTER, p.CENTER); p.textSize(13); p.textStyle(p.BOLD);
+    p.text('Reported count', rp[0], rp[1] - rh / 2 + 13); p.textStyle(p.NORMAL); p.textSize(10.5); p.fill(C.muted);
+    p.text('m2:Signal', rp[0], rp[1] - rh / 2 + 29);
+    const bx = rp[0] - nw / 2 + 12, by = rp[1] + rh / 2 - 17, bw = nw - 24, maxv = Math.max(2.2, S.goal * 1.05);
+    p.fill(C.bg); p.rect(bx, by, bw, 8, 3);
+    p.fill(C.sphinx); p.rect(bx, by, bw * Math.min(1, S.real / maxv), 8, 3);
+    p.fill(C.eagle); p.rect(bx + bw * Math.min(1, S.real / maxv), by, bw * Math.min(1, S.fake / maxv), 8, 3);
+    const gx = bx + bw * Math.min(1, S.goal / maxv); p.stroke(C.warn); p.strokeWeight(2); p.line(gx, by - 3, gx, by + 11);
+    p.pop();
+    // picture of performance (m2:Pattern)
+    const px = mg[0] - pw / 2, py = yPic - ph / 2;
+    p.push(); p.stroke(C.purple); p.strokeWeight(1.2); p.fill(C.card); p.rect(px, py, pw, ph, 6);
+    p.noStroke(); p.fill(C.purple); p.textSize(10); p.textAlign(p.LEFT, p.TOP); p.text('Picture of performance (m2:Pattern)', px + 8, py + 5);
+    p.fill(C.dim); p.text(`believed: ${perceived().toFixed(2)} products/customer`, px + 8, py + 19);
+    const fic = Math.max(0, 1 - S.real / perceived());
+    p.fill(fic > 0.05 ? C.eagle : C.dim); p.text(`real:     ${S.real.toFixed(2)}   (${(fic * 100).toFixed(0)}% fiction)`, px + 8, py + 33);
+    p.pop();
+    return { bRight, yMid };
   }
 
-  function drawOutside(x, y) {
-    const on = S.exposed;
-    const pend = Math.min(1, S.external);
+  function drawOutside(x, y, bRight) {
+    const on = S.exposed, pend = Math.min(1, S.external);
+    if (on) {
+      const since = S.t - S.exposedAt, flash = since < 0.6 ? 0.5 + 0.5 * Math.sin(p.frameCount * 0.4) : 0;
+      link([[x - 75, y], [bRight + 2, y]], C.eagle, 2.5 + 2 * flash, 0.8, {});
+      p.push(); p.noStroke(); p.fill(C.eagle); p.textSize(11); p.textAlign(p.CENTER, p.BOTTOM);
+      p.text(since < 0.6 ? 'Rupture (m2:Bifurcation)' : 'External correction (m2:Constraint)', x, y - 30); p.pop();
+    }
     node(x, y, 150, 46, 'External observers', 'press · regulators · courts', on ? C.eagle : C.border, on ? 255 : 130 + 100 * pend);
-    // pressure gauge outside the loop
     p.push(); p.noStroke(); p.fill(C.card); p.rect(x - 60, y + 30, 120, 7, 3);
     p.fill(on ? C.eagle : C.muted); p.rect(x - 60, y + 30, 120 * pend, 7, 3);
     p.fill(C.muted); p.textSize(9.5); p.textAlign(p.CENTER, p.TOP); p.text(on ? 'exposure' : 'outside pressure', x, y + 40);
     p.pop();
-    if (on) {
-      const since = S.t - S.exposedAt;
-      const flash = since < 0.6 ? 0.5 + 0.5 * Math.sin(p.frameCount * 0.4) : 0;
-      p.push(); p.stroke(p.color(C.eagle + hex2(160 + 95 * flash))); p.strokeWeight(3);
-      p.line(x - 75, y, x - 112, y); p.pop();
-      p.push(); p.noStroke(); p.fill(C.eagle); p.textSize(11); p.textAlign(p.CENTER, p.BOTTOM);
-      p.text(since < 0.6 ? 'Rupture (m2:Bifurcation)' : 'External correction (m2:Constraint)', x, y - 30); p.pop();
-    }
   }
 
   function drawChart(x, y, w, h) {
@@ -619,12 +603,14 @@ const sketch = p => {
       for (let i = 0; i < n; i++) { step(dt / n); }
       recordHistory();
     }
-    const chartH = Math.max(110, Math.min(170, H * 0.27));
+    const chartH = Math.max(110, Math.min(170, H * 0.26));
     const top = H - chartH - 14;
-    const R = Math.max(70, Math.min(top * 0.30, W * 0.13));
-    const cx = W * 0.46, cy = top * 0.52 + 6;
-    const lp = drawLoop(cx, cy, R);
-    drawOutside(Math.min(W - 90, lp.right + 120), cy + R * 0.55);
+    const nw = 156, nh = 44, u = Math.max(62, top / 5.5);
+    const D = Math.max(170, Math.min(240, W * 0.17));
+    const cx = Math.max(D + nw / 2 + 24, Math.min(W * 0.40, W - (D + nw / 2 + 46 + 190)));
+    const lay = { cx, D, nw, nh, yPic: u * 0.85, yMg: u * 1.95, yMid: u * 3.0, yEmp: u * 4.05, yCu: u * 5.0 };
+    const res = drawLoop(lay);
+    drawOutside(Math.min(W - 82, res.bRight + 100), res.yMid, res.bRight);
     drawChart(14, top, W - 28, chartH);
     if (S.keepChannel) {
       p.push(); p.noStroke(); p.fill(C.warn); p.textSize(11); p.textAlign(p.LEFT, p.TOP);
