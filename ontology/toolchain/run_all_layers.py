@@ -120,7 +120,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from tscg_paths import REPO_ROOT, ONTOLOGY_DIR, TOOLCHAIN_DIR, verify_layout  # noqa: E402
 import path_check  # noqa: E402
 
-__version__ = "1.10.1"  # 2026-11-28: untracked new ontology files count as changed (1.10.1); the reasoner runs BY ITSELF on the changed ontology files when Java >= 25 and owlready2 are present (--no-reasoner to skip); 1.9.0 2026-11-16: --reasoner also on the changed files outside instances/, reminder lists only the files not reasoned; 1.8.0 2026-11-15: PATH_CHECK, reasoner file list from git; 1.7.0 M0 reasoner sweep; 1.6.0 reasoner reminder; 1.5.0 K0 engine plane, G8
+__version__ = "1.10.2"  # 2026-11-29: a reasoner ERROR is retried alone, and its cause is shown (1.10.2); 1.10.1 2026-11-28: untracked new ontology files count as changed (1.10.1); the reasoner runs BY ITSELF on the changed ontology files when Java >= 25 and owlready2 are present (--no-reasoner to skip); 1.9.0 2026-11-16: --reasoner also on the changed files outside instances/, reminder lists only the files not reasoned; 1.8.0 2026-11-15: PATH_CHECK, reasoner file list from git; 1.7.0 M0 reasoner sweep; 1.6.0 reasoner reminder; 1.5.0 K0 engine plane, G8
 
 GOLDEN_FILE = TOOLCHAIN_DIR / "golden_values.json"
 
@@ -606,18 +606,37 @@ def reason_one(rel: str) -> tuple:
                            encoding="utf-8", errors="replace", timeout=600)
         out = p.stdout + p.stderr
     except subprocess.TimeoutExpired:
+        REASONER_CAUSES[rel] = "timeout (600 s)"
         return rel, "ERROR"
     if "Status" in out and "PASSED" in out.split("Status", 1)[1][:120]:
         return rel, "PASSED"
     if "Status" in out and "FAILED" in out.split("Status", 1)[1][:120]:
         return rel, "FAILED"
+    lines = [l.strip() for l in out.splitlines() if l.strip() and not l.strip().startswith("java ")]
+    import re as _re
+    hits = [l for l in lines if _re.search(r"(?i)error|exception|could not|❌|traceback", l)]
+    pick = (hits or lines)[-2:]
+    REASONER_CAUSES[rel] = (f"exit {p.returncode}: " + " | ".join(x[:150] for x in pick)) if pick else f"exit {p.returncode}, no output"
     return rel, "ERROR"
 
 
+# 1.10.2: why a file ended in ERROR (last lines of the reasoner's output), shown by the gate.
+REASONER_CAUSES: dict = {}
+
+
 def reason_files(files: list, workers: int = 6) -> dict:
+    """Parallel run, then (1.10.2) every ERROR is retried ALONE, once. Michel's Windows
+    machine, 2026-11-29: the first batch of 6 parallel runs ended in ERROR (each Pellet JVM
+    starts with -Xmx2000M), while each of those files PASSED when reasoned alone. A file
+    that is still ERROR when run alone is a real ERROR (e.g. M0_Yggdrasil); a retry never
+    turns an ERROR into PASSED unless the file really passes on its own."""
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(max_workers=workers) as ex:
-        return dict(ex.map(reason_one, files))
+        status = dict(ex.map(reason_one, files))
+    for rel in [r for r, v in status.items() if v == "ERROR"]:
+        REASONER_CAUSES.pop(rel, None)
+        status[rel] = reason_one(rel)[1]
+    return status
 
 
 def run_changed_reasoner(include_instances: bool = False) -> dict:
@@ -662,6 +681,8 @@ def compare_changed_reasoner(status: dict | None, auto: bool = False) -> bool:
         else:
             ok = False
             print(f"  {C_BAD}[{M_BAD}] {v:<6}{C_END} {k}")
+            if k in REASONER_CAUSES:
+                print(f"         cause: {REASONER_CAUSES[k]}")
     if not ok:
         print(f"  {C_DIM}A changed ontology file must be consistent. Baseline before blame: "
               f"run the same file at origin/main (git stash) — a failure already there is "
@@ -699,6 +720,8 @@ def compare_reasoner(actual: dict | None, golden: dict) -> bool:
         for k in sorted(set(eg) | set(ag)):
             if eg.get(k) != ag.get(k):
                 print(f"  {C_BAD}[{M_BAD}]{C_END} {k}: {eg.get(k, 'PASSED')} -> {ag.get(k, 'PASSED')}")
+                if k in REASONER_CAUSES:
+                    print(f"         cause: {REASONER_CAUSES[k]}")
     return ok
 
 
