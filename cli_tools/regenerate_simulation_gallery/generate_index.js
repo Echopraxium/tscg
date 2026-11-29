@@ -5,7 +5,8 @@
  * TSCG Static Poclet Gallery Generator
  * Author: Echopraxium with the collaboration of Claude AI
  *
- * Scans instances/poclets/ for sub-folders that contain a "static/" directory
+ * Scans instances/<type>/ (poclets, systemic-frameworks, symbolic-system-grammars,
+ * case-studies — see ONTOLOGY_TYPES) for sub-folders that contain a "static/" directory
  * with at least one .html file, reads the matching M0_*.jsonld and *README*.md,
  * then emits a standalone index.html at the repository root.
  *
@@ -102,6 +103,12 @@ const ONTOLOGY_TYPES = [
     label: 'Symbolic System Grammars', 
     dir: 'symbolic-system-grammars',
     description: 'Symbolic system grammars'
+  },
+  { 
+    id: 'case-studies', 
+    label: 'Case Studies', 
+    dir: 'case-studies',
+    description: 'Maquettes of documented events, stereotypes of a transformation (m3:CaseStudy)'
   }
 ];
 
