@@ -5,6 +5,7 @@
 **Type**: `m3:CaseStudy` (first instance of this type)
 **File**: `instances/case-studies/WellsFargo/M0_WellsFargo.jsonld`
 **Analysis**: `M0_WellsFargo_analysis.md` (Step 2)
+**Simulation**: `static/M0_WellsFargo.html` (p5.js, 2D — first draft, Step 4)
 **Origin**: case proposed by Tei Brown (AEGIS) in an exchange with Michel.
 
 ---
