@@ -421,6 +421,11 @@ attested rule. Related open question: `docs/CoreHypotheses/TerritoryMap_Dichotom
 (a Map of a Map is a Territory for a meta-observer). Michel's criterion stated for GS-7 —
 the perspective says on which side the concept *is*, not where its raw material comes
 from — is a first candidate for the definition.
+**Update 2026-12-01**: `m2:perspective` was a phantom predicate (G8, 82 uses) — Michel: *it
+must be defined / declared*. Declared in M2 16.49.0 (`owl:AnnotationProperty`) with Michel's
+criterion as definition. Still open: the `hybrid` / `dual` distinction, and the five `map`
+concepts with a pure Territory formula (to re-read with the criterion, not to change
+mechanically).
 
 ---
 
@@ -524,7 +529,7 @@ Not yet examined; listed so the worksite has a work front rather than a wish.
 | GS-6 `Threshold` | DECIDED and EXECUTED (2026-11-28, M2 16.47.0) |
 | GS-7 `Representation` | DECIDED and EXECUTED (2026-12-01, M2 16.48.0) |
 | F9 Ss in `×` segments | Open |
-| F10 `m2:perspective` undefined | Open |
+| F10 `m2:perspective` | DECLARED (M2 16.49.0); hybrid/dual and the five `map` cases open |
 | Memory / Processor / Transducer | In discussion (§8) |
 | R4 revised: formula collisions are debt | 12 groups open (2026-11-28) — one group at a time, Michel decides each formula |
 

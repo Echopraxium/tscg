@@ -23,7 +23,7 @@
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-01-14",
       "dcterms:modified": "2026-11-22",
-      "owl:versionInfo": "16.48.0",
+      "owl:versionInfo": "16.49.0",
       "owl:imports": [
         { "@id": "M3_GenesisGrammar.jsonld" }
       ],
@@ -87,6 +87,11 @@
       },
       "m3:changelog": [
         {
+          "owl:versionInfo": "16.49.0",
+          "dcterms:date": "2026-12-01",
+          "adms:versionNotes": "WS-3 F10, Michel 2026-12-01: m2:perspective DECLARED (owl:AnnotationProperty, domain m2:GenericConcept, range xsd:string; was a phantom predicate, G8, 82 uses). Definition from Michel's criterion stated for GS-7: the perspective says on which side of the stereopsis the concept IS, not where its raw material comes from — it is not read off the formula. Values in use: territory, map, dual, hybrid; the hybrid / dual distinction is not documented (open, F10). No concept value changed."
+        },
+        {
           "owl:versionInfo": "16.48.0",
           "dcterms:date": "2026-12-01",
           "adms:versionNotes": "WS-3 GS-7, Michel 2026-12-01: m2:Representation It × St → It × St | R | Ss — \"a Representation is an information-bearing structure, made encodable (R), which thereby gains a symbolic value (Ss)\"; read as ((It × St) | R) | Ss (equal by associativity of |; stored flat). K considered and removed by Michel: what is represented is not necessarily knowledge. Formula now agrees with the semantic signature (symbol_mapping). m2:isStereopsic true; rdfs:comment rewritten; perspective map kept (Michel: the Territory served as raw material to build the Representation, but the Representation is on the Map side). The R4 collision Modularity / Representation (It × St) disappears. Collision check over M2 + M1_Core + all M1 extensions (R3): none. Trigger: candidate poclet CognitiveBiases."
@@ -95,11 +100,6 @@
           "owl:versionInfo": "16.47.0",
           "dcterms:date": "2026-11-28",
           "adms:versionNotes": "WS-3 GS-6, Michel 2026-11-28: m2:Threshold A × It → A × It × D | L — a Threshold is a pole (A) whose approach and crossing induce a change of trajectory; It the critical value, D the change of dynamics, L approach vs crossing. m2:isStereopsic true, m3:eagle_eye:Dynamics added to m2:hasDominantM3, perspective territory kept (precedent: Bifurcation, State, Topology). Collision check over M2 + M1_Core + all M1 extensions: none. m1:Hysteresis = Fm2(Threshold, Memory) unaffected."
-        },
-        {
-          "owl:versionInfo": "16.46.0",
-          "dcterms:date": "2026-11-28",
-          "adms:versionNotes": "WS-3, Michel 2026-11-28: identical formulas are debt (R4 revised). m2:Observer: It × A → It × A | O + Im | K — the Observer shares (Im) the observability (O) of a system in the form of Patterns; resolves the A × It collision with m2:Threshold (unchanged). Observer: perspective map → dual, m2:isStereopsic true, m2:implementsProcess m2:Workflow, m2:generates m2:Pattern; the proposed sphinxView O + Im + V (status PROPOSITION) removed, superseded by the formula. m2:produces (phantom predicate, used once on m2:Dissipation) renamed m2:generates and DECLARED (annotation property); Dissipation's nested bare keys relation / formula moved to skos:note on Dissipation. m2:implementsProcess: owl:ObjectProperty → owl:AnnotationProperty (classes as subjects)."
         }
       ],
       "metadata": {
@@ -405,6 +405,27 @@
         "nary",
         "hybrid"
       ]
+    },
+    {
+      "@id": "m2:perspective",
+      "@type": "owl:AnnotationProperty",
+      "rdfs:label": "perspective",
+      "rdfs:comment": "Side of the Territory / Map stereopsis on which a GenericConcept stands: where the concept IS, not where its raw material comes from (Michel, 2026-12-01, on m2:Representation: the Territory served as raw material to build the Representation, but the Representation is on the Map side). Consequence: the perspective is not read off the formula — a concept may have a Territory core and stand on the Map side. The formula gives the ingredients (which sides the concept is built from); the perspective gives the side the concept stands on. They may differ. Values in use: territory (the concept is on the Territory side), map (on the Map side), dual (on both sides), hybrid (in use on 3 concepts; its distinction from dual is not documented — to define, WS-3 F10). Declared 2026-12-01 (was a phantom predicate, G8, 82 uses). Annotation property: GenericConcepts are classes (same choice as m2:implementsProcess).",
+      "rdfs:domain": {
+        "@id": "m2:GenericConcept"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      },
+      "m2:allowedValues": [
+        "territory",
+        "map",
+        "dual",
+        "hybrid"
+      ],
+      "dcterms:created": "2026-12-01",
+      "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
+      "dcterms:contributor": "Claude AI (Anthropic)"
     },
     {
       "@id": "m2:shortName",
