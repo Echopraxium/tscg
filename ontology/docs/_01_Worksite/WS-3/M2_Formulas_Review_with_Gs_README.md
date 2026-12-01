@@ -1,8 +1,8 @@
 # M2 Formulas Review with Gs — Worksite README
 
 **Author**: Echopraxium with the collaboration of Claude AI
-**Version**: 1.4.0
-**Date**: 2026-11-28
+**Version**: 1.5.0
+**Date**: 2026-12-01
 **Status**: OPEN — decisions recorded, execution pending
 **Layer**: M2 (`M2_GenericConcepts.jsonld`, v16.17.0 at time of audit)
 **Pipeline phase**: Phase 0 (change request) + Phase 4 (semantic decisions) of
@@ -315,6 +315,38 @@ M1 extensions, R3): none. `m1:Hysteresis = Fm2(Threshold, Memory)` unaffected.
 Not done: a relation `Threshold m2:triggers m2:Bifurcation` (it would first require
 `m2:triggers` as an annotation property — Debt Overview §4).
 
+### GS-7 — `m2:Representation` : `It × St` → `It × St | R | Ss`
+
+**Status**: DECIDED by Michel (2026-12-01) — executed in M2 16.48.0.
+**Trigger**: candidate poclet *CognitiveBiases* (Step 2), while reviewing `m2:Memory`
+(see the open front in §8): Memory was read as "a representation of a past Territory",
+which sent the review to Representation first.
+
+**Attested residue.** Formula `It × St`, purely Territory, while the concept carries
+`m2:perspective: map` and the semantic signature `information_structure + symbol_mapping`:
+formula and declared nature disagreed. `It × St` was also shared with `m2:Modularity`
+(R4 collision group).
+
+Michel's reading: *"a Representation is an information-bearing structure, made encodable
+(R), which thereby gains a symbolic value (Ss)"*. Read as `((It × St) | R) | Ss`: the
+structure is first made encodable, and the whole then stands for something else. `|` is
+associative, so the formula is stored flat; the reading order is kept in `rdfs:comment`.
+
+Path to the decision (kept for the record):
+- `It × St | K | Ss` (full Peircean triad, K = interpretant) — **K removed by Michel**:
+  what is represented is not necessarily knowledge.
+- `It × St + R | Ss` — **ill-typed**: `+` has domain Gm × Gm (`M3_GrammarFoundation`),
+  `It × St` is Gt; only `|` joins Territory and Map. Precedence `× > + > |` would have read
+  it `((It × St) + R) | Ss` — the parentheses did not repair the typing.
+
+Collision check (M2 + M1_Core + all M1 extensions, R3): none. The Modularity / Representation
+collision disappears. `m2:isStereopsic true`; `rdfs:comment` rewritten; perspective `map` **kept** — Michel: *the Territory
+served as raw material to build the Representation, but the Representation is on the Map
+side*. (`dual` was briefly applied on an inference from the Observer precedent, then
+reverted: see F10.)
+Consequence noted: `m2:Memory` is not made a subclass of Representation; it shares the core
+`It × St` only (provisional, §8).
+
 ---
 
 ## 6. Flagged findings (not decisions — inputs to the review)
@@ -376,6 +408,20 @@ Label **"Symbol — Stereopsic (Ss)"**, but the comment frames it as answering *
 the sign for?"* (Peirce / Saussure sign theory). The wording led to a misreading during
 the 2026-10-10 session. Harden like F1.
 
+**F9 — Ss used as a Territory factor (`×`) in four formulas.** *(found 2026-12-01)*
+Same operator-reservation violation as F3, on the semiotic family: `Code = It × Ss`,
+`Relation = St × Ss`, `Signature = It × Ss | V`, `Language = Ss × F | K`. `Ss` is a Gs
+primitive: it belongs after `|`. Natural next front after GS-7 (same family).
+
+**F10 — `m2:perspective` has no definition, and does not follow the formulas.** *(found 2026-12-01)*
+No definition of the attribute or of its values (`territory`, `map`, `dual`, `hybrid`) at
+HEAD. Five concepts marked `map` carry a pure Territory formula (`Invariant = St × A`,
+`Path`, `Trade-off`, `Mediator`, `Relation`), so "a Map segment implies `dual`" is not an
+attested rule. Related open question: `docs/CoreHypotheses/TerritoryMap_Dichotomy.md` §9 #5
+(a Map of a Map is a Territory for a meta-observer). Michel's criterion stated for GS-7 —
+the perspective says on which side the concept *is*, not where its raw material comes
+from — is a first candidate for the definition.
+
 ---
 
 ## 7. Method & discipline
@@ -425,12 +471,30 @@ Not yet examined; listed so the worksite has a work front rather than a wish.
   - **`Bifurcation`**: L carrier, or consumer of `Convergence`?
   - **Allocation rule for L** to write into the M2 README once the cluster is settled.
 
+- **Open front opened 2026-12-01 (CognitiveBiases trigger) — step by step, Michel:**
+  - `m2:Memory` = `∫(D−F)dτ` — **outside the grammar** (neither `∫` nor `−` belongs to a
+    monoid); copied verbatim into 3 instances (ButterflyMetamorphosis, ExposureTriangle,
+    CellSignalingModes — F5-like debt). Michel's readings so far: Memory is a system, not a
+    function (write / read are functions — `m2:Coding` Encoding / Decoding); Memory is the
+    **output or input of a Transducer** (the MIDI file between two transductions), not a
+    subclass of it. Provisional candidate, NOT decided: `St × It | T` (no F: nothing is
+    exchanged; no D: inert until read — reversible, cf. R2). Relation Memory → Transducer
+    input has no declared property yet (`m2:generates` covers the write side).
+  - `m2:Processor` — Michel: D (intra-system: change of state variables) and F (inter-system:
+    transfer between systems) are both needed, coupled (input F → D → output F). `| T` under
+    discussion (grain of processing), not decided.
+  - `m2:Transducer` — Michel: "a Processor is temporal too", so Transducer receives D (rule A
+    with Processor satisfied; resolves the WS-13 L3 item "Transducer ± D"). Its core then
+    equals Processor's: a distinguishing factor X ("change of form preserving a Pattern, with
+    possible loss of Signature") is pending. Not executed.
+
 ---
 
 ## 9. Changelog
 
 | Version | Date | Changes |
 |---|---|---|
+| **1.5.0** | 2026-12-01 | GS-7 `Representation = It × St \| R \| Ss` DECIDED and executed (M2 16.48.0). F9 (Ss in `×` segments: Code, Relation, Signature, Language). F10 (`m2:perspective` undefined). Open front Memory / Processor / Transducer recorded (§8), nothing decided there. Trigger: candidate poclet CognitiveBiases. |
 | **1.4.0** | 2026-11-28 | GS-6 `Threshold = A × It × D \| L` DECIDED and executed (M2 16.47.0). |
 | **1.3.0** | 2026-11-28 | R4 REVISED (Michel): identical formulas are debt — 13 collision groups measured at HEAD `4ace790`, 12 after GS-5. GS-5 `Observer = It × A \| O + Im \| K` DECIDED and executed (M2 16.46.0). Trigger: Case Study WellsFargo. |
 | **1.2.0** | 2026-10-11 | Scope extended to the M1_Core combos (Fm2 / Fm1m2), Michel. Rule: a combo with no M1 domain is an Fm2 (Propagation, CascadeAmplification fixed). Drifted formula copies in `parentGenericConcepts` noted. |
@@ -458,6 +522,10 @@ Not yet examined; listed so the worksite has a work front rather than a wish.
 | Gauge: share of formulas using a nominal Gs primitive | ADOPTED, no target (2026-10-10) — measurement to wire |
 | GS-5 `Observer` | DECIDED and EXECUTED (2026-11-28, M2 16.46.0) |
 | GS-6 `Threshold` | DECIDED and EXECUTED (2026-11-28, M2 16.47.0) |
+| GS-7 `Representation` | DECIDED and EXECUTED (2026-12-01, M2 16.48.0) |
+| F9 Ss in `×` segments | Open |
+| F10 `m2:perspective` undefined | Open |
+| Memory / Processor / Transducer | In discussion (§8) |
 | R4 revised: formula collisions are debt | 12 groups open (2026-11-28) — one group at a time, Michel decides each formula |
 
 **Authority reminder**: the only authority is `git show HEAD:<file>`. All figures

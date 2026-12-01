@@ -1,6 +1,6 @@
 ## Appendix C — GenericConcepts Catalogue
 
-*Generated from HEAD `78838893` by `gen_appendix_C.py`; regenerate before publication.*
+*Generated from HEAD `c8eface6` by `gen_appendix_C.py`; regenerate before publication.*
 
 A GenericConcept is a concept described by a structural-grammar formula (§3.1). Formulas are given as they stand at HEAD, **before** the Gs review of worksite WS-3 (§3.6): many predate the Stereopsis monoid, and some distinct concepts share a formula.
 
@@ -66,7 +66,7 @@ A GenericConcept is a concept described by a structural-grammar formula (§3.1).
 | Homeostasis | `A × St × F \| L` |
 | Regulation | `A × St × F` |
 | Scope | `St × It × A \| R + V` |
-| Threshold | `A × It` |
+| Threshold | `A × It × D \| L` |
 | Trade-off | `A × It × F` |
 | TriadicBalance | `A × F × D \| _0` |
 | Trigger | `D × It` |
@@ -79,7 +79,7 @@ A GenericConcept is a concept described by a structural-grammar formula (§3.1).
 | Environment | `F × It` |
 | Gradient | `F × T  or  It × T` |
 | Imbrication | `St × St` |
-| Observer | `It × A` |
+| Observer | `It × A \| O + Im \| K` |
 | Resource | `F × It \| R` |
 | Space | `St \| L` |
 | Substrate | `St × F` |
@@ -93,7 +93,7 @@ A GenericConcept is a concept described by a structural-grammar formula (§3.1).
 | Coding | `It × St × D \| _^ ; It × St × D \| _$` |
 | Language | `Ss × F \| K` |
 | Pattern | `St × It × A \| K \| _^ ; St × It × A \| K \| _$` |
-| Representation | `It × St` |
+| Representation | `It × St \| R \| Ss` |
 | Signal | `It × F` |
 | Signature | `It × Ss \| V` |
 | ValueSpace | `It \| V + O + R + Im` |
