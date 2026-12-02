@@ -348,3 +348,14 @@ Remaining debt seen on the way (not done):
   signatures, 34 concepts in 11 shared groups, 38 stereopsic; Appendices A and C regenerated.
 - Rebase 2026-12-02: the four unpushed commits (check-M2 header, check_m0 1.9.0, score purge, B1/B2)
   rebased on main c8eface6; golden values re-measured, same deltas as on 2026-11-25.
+- B5 (gate not enforced) — Michel, 2026-12-02: text corrected (§6.4: the author's discipline, no
+  automated check on GitHub, hooks check authorship only; reasoner runs by itself on changed files;
+  "Only a pass is pushed"). "Pas de hook 'gate' pour l'instant mais à noter dans les pistes
+  d'amélioration" -> §7.5 "Enforcing the gate". A pre-push hook was written and tested (gate
+  --reasoner, refuses on FAIL / missing reasoner / tree not pushed, then `git lfs pre-push` since the
+  repo uses LFS for *.gif and LFS writes its own pre-push into .githooks/) — withdrawn, not committed;
+  notes kept here for when it is wanted. Gate debt found on the way: in the default mode (automatic
+  reasoner on changed files) a changed instance whose ERROR is already frozen in M0_REASONER
+  (Yggdrasil) fails the gate; --reasoner compares it to the frozen list and passes.
+  §7.5 debt line: "the remaining combos to move to M1" (stale since lot B1) replaced by the M2
+  specialisations and shared signatures under review.

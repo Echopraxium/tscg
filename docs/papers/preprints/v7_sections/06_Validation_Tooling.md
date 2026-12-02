@@ -49,19 +49,22 @@ a falsifiable statement about the corpus, not a description of it.
 
 ### 6.4 The GATE
 
-Nothing enters `main` without passing the acceptance gate,
-`ontology/toolchain/run_all_layers.py`. Its workflow:
+Every lot is checked by the acceptance gate, `ontology/toolchain/run_all_layers.py`,
+before it is pushed to `main`. The rule is kept by the author's discipline, not by the
+repository: no automated check on GitHub runs the gate, and the repository hooks only
+check authorship. Its workflow:
 
 1. **Per-layer checks, M3 → M0.** For each layer, the document plane and the graph
    plane run (errors, warnings, SHACL violations, broken down by code).
 2. **Path check.** File and folder names are checked for case defects that are
    invisible on Windows and broken on GitHub (`PATH_CHECK`).
-3. **Reasoner** (`--reasoner`). The OWL reasoner Pellet (Sirin et al., 2007; via Owlready2 — Lamy, 2017) runs on every
-   M0 instance and on every ontology file changed since `origin/main`; a changed file
-   that is not consistent fails the gate.
+3. **Reasoner.** The OWL reasoner Pellet (Sirin et al., 2007; via Owlready2 — Lamy,
+   2017) runs by itself on every ontology file changed since `origin/main`, and with
+   `--reasoner` on every M0 instance as well; a changed file that is not consistent
+   fails the gate.
 4. **Comparison with the golden values.** Every count is compared with a frozen
    reference (`golden_values.json`), and the match must be **exact**.
-5. **Verdict.** `GATE: PASS` or `GATE: FAIL`. Only a pass allows a commit.
+5. **Verdict.** `GATE: PASS` or `GATE: FAIL`. Only a pass is pushed.
 
 The fourth step is the unusual one. The corpus is not defect-free, and a binary
 "conforms / does not conform" gate would have been red every day — and therefore
@@ -75,7 +78,8 @@ debt, not a traffic light**.
 
 In practice the AI prepares a lot as patches, the author applies them on his machine,
 runs the gate with the reasoner, and pushes only on a pass. Repository hooks refuse a
-commit that breaks the authorship rules.
+commit that breaks the authorship rules; nothing yet refuses a push that fails the gate
+(§7.5).
 
 ---
 

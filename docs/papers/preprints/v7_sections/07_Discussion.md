@@ -208,9 +208,12 @@ apart from the bare-key figures, they are not quantified.
   pieces reads the same structure in all of them, and where the reading breaks.
 - **The simulation engine** of §4.4, which would make the maquettes' laws part of the
   ontology.
-- **Repaying the debt**: the bare-key vocabulary, the remaining combos to move to M1,
-  the score values still read or displayed by some simulations and tools — each
-  tracked in a worksite.
+- **Repaying the debt**: the bare-key vocabulary, the specialisations and shared
+  signatures under review in M2 (§3.1), the score values still read or displayed by
+  some simulations and tools — each tracked in a worksite.
+- **Enforcing the gate** (§6.4): a local `pre-push` hook that runs the gate with the
+  reasoner and refuses a failing push to `main`, or a check run by GitHub on every
+  push — today the rule rests on the author's discipline.
 - **The Epistemic Pivot** (`docs/CoreHypotheses/EpistemicPivot.md`): turning a Kit
   maquette into an object anyone can run and that returns the same behaviour to anyone
   — the bridge from a private model to shared knowledge (§8).
