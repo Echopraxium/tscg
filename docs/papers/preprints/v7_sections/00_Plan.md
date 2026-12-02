@@ -359,3 +359,8 @@ Remaining debt seen on the way (not done):
   (Yggdrasil) fails the gate; --reasoner compares it to the frozen list and passes.
   §7.5 debt line: "the remaining combos to move to M1" (stale since lot B1) replaced by the M2
   specialisations and shared signatures under review.
+- References (Michel, 2026-12-02): "Mentionner Husserl mais mettre plus en valeur Bachelard". Bachelard
+  (1938, Vrin, verified) in §8 (the epistemological kernel: knowledge constructed, errors rectified
+  against epistemological obstacles) and §2.1 (the metaphor guard = his "verbal obstacle"); Husserl
+  (1913, Ideen I — the reference already used by M3_OdinsWisdom for K and by TerritoryMap_Dichotomy.md)
+  kept in the §2.3 table for K. Both added to §9.

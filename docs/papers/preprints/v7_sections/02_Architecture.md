@@ -63,7 +63,8 @@ meant to make thinking more fluid, through the movement between its three poles:
 monoidal register is checked by tools, the epistemological register states what is
 claimed, and the **metaphoric register is a meeting place between imagination and
 formalism**. That meeting place is guarded: a metaphor may suggest, it may never stand
-as evidence — the Narcissus and Icarus safeguards
+as evidence — the familiar image stretched beyond its use is what Bachelard (1938)
+called a *verbal obstacle* — the Narcissus and Icarus safeguards
 (`docs/CoreHypotheses/_01_Narcissus_and_Icarus_as_Safeguards.md`, §5.2).
 
 **Odin's Wisdom, a map of second-order cybernetics.** In a TSCG reading of the Norse
@@ -161,7 +162,7 @@ ASFID nor from REVOI:
 | Type | Question | Grounding |
 |---|---|---|
 | **T** Temporality | *When?* | not derivable from F, D or Im |
-| **K** Knowledge | *What does it mean?* | Maturana & Varela; Husserl; Peirce |
+| **K** Knowledge | *What does it mean?* | Maturana & Varela; Husserl (1913); Peirce |
 | **Ss** Symbol | *What is the sign for?* | Peirce; Saussure; Eco |
 | **L** Localizability | *Is the system converging toward its attractor?* | Wiener; Ashby (ordinal, no metric) |
 | `_^` / `_$` | positive / negative pole | polarity modifiers |

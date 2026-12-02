@@ -13,8 +13,9 @@ instrument (HEAD over memory, the gate, the grammars, the Health Map, the retire
 self-evaluation) that keeps the human in the pilot's seat. These instruments may be the
 part of the project most useful to others — that, too, is for readers to judge.
 
-**Its kernel is a personal and pragmatic rediscovery of epistemology.** The map is not
-the territory; a model is provisional and refutable; a model is not legitimate to
+**Its kernel is a personal and pragmatic rediscovery of epistemology** — in the line,
+above all, of Bachelard (1938): knowledge is constructed, not given, and it advances by
+rectifying its errors against *epistemological obstacles*. The map is not the territory; a model is provisional and refutable; a model is not legitimate to
 evaluate itself; the observer is part of what is observed. None of this is new, and the
 paper claims no innovation on these points. What the project adds is the path: these
 principles were not recited, they were met one by one as practical problems while

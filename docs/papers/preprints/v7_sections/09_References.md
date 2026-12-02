@@ -28,12 +28,18 @@ Machine*. MIT Press.
 Ainsworth, S. (2006). DeFT: A conceptual framework for considering learning with
 multiple representations. *Learning and Instruction*, 16(3), 183–198.
 
+Bachelard, G. (1938). *La formation de l'esprit scientifique : contribution à une
+psychanalyse de la connaissance objective*. Vrin.
+
 Bruner, J. S. (1966). *Toward a Theory of Instruction*. Harvard University Press.
 
 Eco, U. (1976). *A Theory of Semiotics*. Indiana University Press.
 
 Harnad, S. (1990). The symbol grounding problem. *Physica D: Nonlinear Phenomena*,
 42(1–3), 335–346. https://doi.org/10.1016/0167-2789(90)90087-6
+
+Husserl, E. (1913). *Ideen zu einer reinen Phänomenologie und phänomenologischen
+Philosophie. Erstes Buch*. Max Niemeyer.
 
 Korzybski, A. (1933). *Science and Sanity: An Introduction to Non-Aristotelian Systems
 and General Semantics*. International Non-Aristotelian Library.
