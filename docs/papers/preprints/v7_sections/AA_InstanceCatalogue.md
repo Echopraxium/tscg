@@ -1,6 +1,6 @@
 ## Appendix A — Instance Catalogue
 
-*Generated from HEAD `78838893` by `gen_appendix_A.py`; regenerate before publication.*
+*Generated from HEAD `6cf6e4d1` by `gen_appendix_A.py`; regenerate before publication.*
 
 Key concepts are the M2 GenericConcepts and M1 combos referenced in each instance's M0 files, most referenced first (at most 6 shown); "—" means the M0 file declares no concept in a form the generator recognises (the M0 files do not yet share one key for this). M2 formulas are under review (WS-3, §3.6).
 

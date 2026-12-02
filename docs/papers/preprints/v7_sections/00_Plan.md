@@ -339,3 +339,12 @@ Remaining debt seen on the way (not done):
   (legacy Python sims in lib/simulation/FourLegs and their copies, hard-coded epistemicGap badges in
   FireTriangle/ExposureTriangle/TrophicPyramid/ButterflyMetamorphosis, gallery generator, RAG corpus
   builders, API client example, diagnose_scores.py, skill tscg-create-instance-simulation "Scores" tab).
+- B4 (specialisation not readable in formulas) — Michel, 2026-12-02: option (a), text. §3.1 example now
+  Tropism ⊂ Behavior (A × St × D × F ⊂ St × D × F); monomial divisibility stated as a TEST, not a rule:
+  4 of the 9 subClassOf declared inside M2 pass it (Tropism ⊂ Behavior, Step ⊂ Node, Duplication ⊂
+  Process, State ⊂ Node); inverse: Transducer ⊂ Processor, Bifurcation ⊂ Duplication; incomparable:
+  Dissipation ⊂ Transducer, Layer ⊂ Segmentation, Context ⊂ Environment -> WS-3. §3.5: the chain is
+  read in definitions, not formulas. Re-measured at HEAD 6cf6e4d1 (after WS-3 GS-5/GS-6/GS-7): 59 distinct
+  signatures, 34 concepts in 11 shared groups, 38 stereopsic; Appendices A and C regenerated.
+- Rebase 2026-12-02: the four unpushed commits (check-M2 header, check_m0 1.9.0, score purge, B1/B2)
+  rebased on main c8eface6; golden values re-measured, same deltas as on 2026-11-25.

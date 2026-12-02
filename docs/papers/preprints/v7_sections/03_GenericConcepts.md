@@ -12,8 +12,8 @@ formula such as Coherence, `A × St × It | R + O`, fall outside the monomial.)
 
 Like a physical dimension, the signature constrains a concept without identifying it:
 energy and torque share the dimension M·L²·T⁻² and remain two quantities. In the same
-way, 38 of the 82 GenericConcepts share their signature with at least one other —
-57 distinct signatures in all, measured at HEAD `78838893` under commutativity (§3.6).
+way, 34 of the 82 GenericConcepts share their signature with at least one other —
+59 distinct signatures in all, measured at HEAD `6cf6e4d1` under commutativity (§3.6).
 The verbal definition tells such concepts apart; the signature states what they have in
 common.
 
@@ -27,8 +27,12 @@ categories, not a quantity: no type carries a weight, and no formula is evaluate
 
 Two relations organise the concepts among themselves:
 
-- **Specialisation** (`rdfs:subClassOf`): Dissipation (`F × D`) is a Transducer
-  (`F × St × It`), itself a Processor (`St × It × F × D`).
+- **Specialisation** (`rdfs:subClassOf`): a Tropism (`A × St × D × F`) is a Behavior
+  (`St × D × F`) that has an attractor. Read as monomials, a specialisation should show as
+  divisibility — the parent's signature divides the child's. That is a test, not a rule
+  of the ontology: specialisations are *declared*, and only 4 of the 9 declared inside M2
+  pass it at HEAD `6cf6e4d1` (Tropism ⊂ Behavior, Step ⊂ Node, Duplication ⊂ Process,
+  State ⊂ Node); the others are under review with the formulas (WS-3, §3.6).
 - **Polarity**: one formula, two poles. Entropy is `F × It × D | _^` and
   `F × It × D | _$`; Coherence and Incoherence are the two poles of
   `A × St × It | R + O`. A pair of opposites is one concept, not two.
@@ -41,7 +45,7 @@ Fm2, whose results — the GenericConceptCombos — live in M1 (§2.6, §3.4).
 ### 3.2 Nine Families
 
 The atomic concepts are grouped in nine families by their dominant structural role.
-The counts below were measured at HEAD `78838893` (concepts carrying
+The counts below were measured at HEAD `6cf6e4d1` (concepts carrying
 `m2:hasStructuralGrammarFormula`; M2 holds no combo since ontology lot B1); Appendix C is generated from
 HEAD at the time of publication.
 
@@ -65,8 +69,8 @@ a concept mostly plays in the kit, and a concept could be argued into another on
 
 ### 3.3 Stereopsic Concepts
 
-Most concepts are written in the Territory grammar alone. A large minority — 35 of
-the 82 at `78838893` — use the Stereopsis operator `|`: they are **stereopsic
+Most concepts are written in the Territory grammar alone. A large minority — 38 of
+the 82 at `6cf6e4d1` — use the Stereopsis operator `|`: they are **stereopsic
 concepts**, whose meaning needs the two perspectives at once. Three patterns recur:
 
 - **Territory read through a Gs type.** Homeostasis `A × St × F | L` needs
@@ -129,8 +133,11 @@ M1   Fm2(Memory, Entropy)  = Inertia         the system keeps the trace
      Fm2(Stase, Entropy)   = AbsorbingState  a ground state sealed for good
 ```
 
-The atomic concepts carry the structure; the combos in M1 name what emerges when they
-meet. (Inertia and AbsorbingState were moved from an older M2 "Combo" family to M1,
+The chain is read in the concepts' definitions, not in their formulas: Dissipation
+(`F × D`) and Transducer (`F × St × It`) do not divide one another, and Transducer is a
+declared sub-concept of Processor while its signature divides Processor's the other way
+round — two of the specialisations under review (§3.1). The atomic concepts carry the
+structure; the combos in M1 name what emerges when they meet. (Inertia and AbsorbingState were moved from an older M2 "Combo" family to M1,
 where combos belong; M2 now holds no combo.)
 
 ---
@@ -142,7 +149,7 @@ The formulas were developed in human–AI collaboration and are held as **provis
 formulas were written *before* the Stereopsis monoid Gs was introduced, and have never
 been systematically re-examined in its light. Many concepts that should carry a Gs type
 — Knowledge, Symbol, Localizability, Temporality, a pole — are still written in Gt
-alone, and distinct concepts share a formula: 38 of the 82 fall into 13 groups of
+alone, and distinct concepts share a formula: 34 of the 82 fall into 11 groups of
 identical signatures (§3.1) — Hierarchy, Stase, Resilience and Invariant are all
 `A × St`; State, Capacity, Node and Component are all `St × It | L`. A dedicated worksite, **WS-3 "Gs monoid review"**, is scoped to
 review every formula, concept by concept; the formulas quoted in this paper are those
