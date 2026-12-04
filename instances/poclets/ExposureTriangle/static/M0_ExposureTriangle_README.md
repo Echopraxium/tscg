@@ -305,9 +305,9 @@ Extension of the Triangle to a 10-zone tonal mapping system (Zone 0 = pure black
 
 ---
 
-## 12. Simulation (exposure-triangle_sim.py)
+## 12. Simulation
 
-The poclet is accompanied by an interactive Pygame simulation that applies **live photo effects** to a sample image (`photo_sample.jpg`) driven by the three exposure parameter sliders.
+The poclet is accompanied by a standalone HTML simulation (`static/M0_ExposureTriangle.html`) that applies **live photo effects** to a sample image (`photo_sample.jpg`) driven by the three exposure parameter sliders.
 
 ### Sample Image
 
@@ -333,16 +333,9 @@ The poclet is accompanied by an interactive Pygame simulation that applies **liv
 - **V (Verifiability) / REVOI**: Changing any slider immediately verifies the Triangle's prediction. The EV bar and trade-off panel make the Pareto frontier tangible.
 - **A (Attractor)**: The baseline settings form the stable attractor state — the image "wants" to look correctly exposed; any deviation is penalised by a visible artefact.
 
-### Requirements & Usage
+### Usage
 
-```bash
-pip install pygame numpy
-python exposure-triangle_sim.py
-# Optional: explicit poclet path
-python exposure-triangle_sim.py path/to/M0_ExposureTriangle.jsonld
-```
-
-Place `photo_sample.jpg` in the **same folder** as `exposure-triangle_sim.py`.
+Open `static/M0_ExposureTriangle.html` in a browser; `photo_sample.jpg` sits next to it. The earlier Pygame version (`exposure-triangle_sim.py`) was retired on 2026-12-04, when every Python simulation with an HTML counterpart was removed; it remains in the git history.
 
 ---
 

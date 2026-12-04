@@ -159,10 +159,18 @@ NODE_DEFS = {
 }
 
 EDGE_DEFS = [
-    ("TK",  "TPK"), ("PK",  "TPK"),
-    ("TK",  "TCK"), ("CK",  "TCK"),
-    ("PK",  "PCK"), ("CK",  "PCK"),
-    ("TPK", "TPACK"), ("TCK", "TPACK"), ("PCK", "TPACK"),
+    # Hexagon ring — each node connected to its two neighbours
+    ("TK",  "TPK"), ("TPK", "PK"),
+    ("PK",  "PCK"), ("PCK", "CK"),
+    ("CK",  "TCK"), ("TCK", "TK"),
+    # Spokes — intersections to TPACK centre
+    ("TPK", "TPACK"),
+    ("PCK", "TPACK"),
+    ("TCK", "TPACK"),
+    # Primary poles also reach TPACK
+    ("TK",  "TPACK"),
+    ("PK",  "TPACK"),
+    ("CK",  "TPACK"),
 ]
 
 REVOI_SCORES = {"R": 0.98, "E": 0.92, "V": 0.90, "O": 0.95, "I": 0.95}
@@ -308,14 +316,17 @@ class KnowledgeNetwork:
             return (int(cx + r * dist * math.cos(a)),
                     int(cy + r * dist * math.sin(a)))
 
+        # Hexagon: alternating primary poles and intersections
+        # TK(top) → TPK → PK → PCK → CK → TCK → back to TK
+        # Each intersection sits exactly between its two parent poles
         self._pos = {
-            "TK":    pt(-90),
-            "PK":    pt(150),
-            "CK":    pt(30),
-            "TPK":   pt((-90+150)//2, 0.60),
-            "TCK":   pt((-90+30)//2,  0.60),
-            "PCK":   pt((150+30)//2,  0.60),
-            "TPACK": (cx, cy),
+            "TK":    pt(-90),    #  top
+            "TPK":   pt(-30),    #  top-right   (between TK and PK)
+            "PK":    pt(30),     #  bottom-right
+            "PCK":   pt(90),     #  bottom       (between PK and CK)
+            "CK":    pt(150),    #  bottom-left
+            "TCK":   pt(210),    #  top-left     (between CK and TK)
+            "TPACK": (cx, cy),   #  centre
         }
         self._r    = {k: 18.0 for k in self._pos}
         self._vals = {k: 0.0  for k in self._pos}

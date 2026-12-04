@@ -364,3 +364,20 @@ Remaining debt seen on the way (not done):
   against epistemological obstacles) and §2.1 (the metaphor guard = his "verbal obstacle"); Husserl
   (1913, Ideen I — the reference already used by M3_OdinsWisdom for K and by TerritoryMap_Dichotomy.md)
   kept in the §2.3 table for K. Both added to §9.
+
+## D5 — no score left anywhere (Michel, 2026-12-03/04)
+- "D5: plus de scores"; "Plus de scores ASFID/REVOI" -> D5 BEFORE publication (Q5, option b).
+- Q1 (a): the "Scores" tab of the HTML simulations is removed (bars, δ₁ badges, numeric comparisons);
+  a qualitative "Reading" tab may come later through the template and the shared shell.
+- Q2 (a): old copies deleted (Ptoe ok/ src/ok src/protos DeepSeek_* Previous __test + debug session
+  HTML, PlateTectonics _proto_*, Triz static/test, TscgPocletMiner previous/).
+- Q3: "Si on a une simulation en js on peut supprimer celle en python" + "en rangeant les anciennes
+  simulations python sous FourLegs": 9 PyGame scripts with an HTML page deleted (+ copies, launchers,
+  notes, screenshots, poclet_parser.py); kept under lib/simulation/FourLegs: ComplexChemicalSynapse,
+  Tpack (newer instance version, 2026-11-15), TvTestPattern (moved).
+- Q4 (a): the scoring function leaves TscgPocletMiner, TscgOntologyExplorer, TscgOntologyAPIServer;
+  their M0 descriptions updated with them. Open sub-question for lot 3: PocletMiner round 3 —
+  deleted or turned into a qualitative reading.
+- Lots: 1 deletions + FourLegs (done 2026-12-04), 2 HTML simulations, 3 tools, 4 the rest + §5.1.
+- Case Study WellsFargo: NOT cited in the paper until Tei Brown, who submitted the use case, agrees
+  (Michel, 2026-12-03). Appendix A's generator does not scan instances/case-studies/.

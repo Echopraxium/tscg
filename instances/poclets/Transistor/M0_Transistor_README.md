@@ -42,7 +42,7 @@ This document presents the **first electronic validation of the Processor Generi
 10. [Engineering Applications](#10-engineering-applications)
 11. [Transdisciplinary Validation](#11-transdisciplinary-validation)
 12. [Key Insights](#12-key-insights)
-13. [Simulation (transistor_sim.py)](#13-simulation-transistor_simpy)
+13. [Simulation](#13-simulation)
 14. [References](#14-references)
 
 ---
@@ -1365,9 +1365,9 @@ I_out = (V_BE - V_E) / R_E ≈ V_E / R_E  (if V_BE is fixed)
 
 ---
 
-## 13. Simulation (transistor_sim.py) — v2.0
+## 13. Simulation
 
-Interactive Pygame simulation with **device-selector tab** (BJT NPN / MOSFET NMOS). Both devices show their full operating mode table with live highlighting.
+Standalone HTML simulation (`static/M0_Transistor.html`) with **device-selector tab** (BJT NPN / MOSFET NMOS). Both devices show their full operating mode table with live highlighting.
 
 ### Device Selector
 
@@ -1426,13 +1426,9 @@ The shared blue colour for both amplifier modes visually reinforces the function
 - **m2:Amplification** — peaks in the Active / MOSFET-Saturation region; ASFID-A bar drops outside it
 - **m2:Polarity** — the BJT Reverse Active mode demonstrates polarity inversion (B-E ↔ B-C roles swapped)
 
-### Requirements & Usage
+### Usage
 
-```bash
-pip install pygame numpy
-python transistor_sim.py
-python transistor_sim.py path/to/M0_Transistor.jsonld
-```
+Open `static/M0_Transistor.html` in a browser. The earlier Pygame version (`transistor_sim.py`) was retired on 2026-12-04, when every Python simulation with an HTML counterpart was removed; it remains in the git history.
 
 ---
 

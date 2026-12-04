@@ -1,6 +1,6 @@
 # TSCG — Repository File Tree
 
-*Generated from `git ls-files` (1783 tracked files). Directory-level map; backup / `node_modules` / `_sim` / cache folders are collapsed to a count. ★ = live authority file, i.e. the canonical layer ontology under `ontology/` (read it from HEAD). Regenerate with `tscg_generate_filetree.py` after structural changes, then reload it into Project Knowledge.*
+*Generated from `git ls-files` (1705 tracked files). Directory-level map; backup / `node_modules` / `_sim` / cache folders are collapsed to a count. ★ = live authority file, i.e. the canonical layer ontology under `ontology/` (read it from HEAD). Regenerate with `tscg_generate_filetree.py` after structural changes, then reload it into Project Knowledge.*
 
 - **.claude/**
   - **skills/**
@@ -339,6 +339,17 @@
       - TSCG_Session_Handover_2026-09-14_World2DProjection_Step4_Rounds1-2.md
     - **2026_09_16/**
       - TSCG_Session_Handover_2026-09-16_World2DProjection_ThematicMap.md
+  - **case-studies/**
+    - **WellsFargo/**
+      - **query_app_sample/**
+        - README.md
+        - requirements.txt
+        - wellsfargo_sparql_sample.py
+      - **static/**
+        - M0_WellsFargo.html
+      - M0_WellsFargo.jsonld
+      - M0_WellsFargo_analysis.md
+      - M0_WellsFargo_README.md
   - **poclets/**
     - **_00_template/**
       - **src/**
@@ -410,6 +421,8 @@
       - Endocrine Signaling - GeeksforGeeks.url
       - M0_CellSignalingModes.jsonld
       - M0_CellSignalingModes_README.md
+    - **CognitiveBiases/**
+      - M0_CognitiveBiases_analysis.md
     - **ColorSynthesis/**
       - **sim/**
         - index.html
@@ -433,14 +446,8 @@
       - M0_RGB_Additive.jsonld
       - M0_RGB_Additive_README.md
     - **ComplexChemicalSynapse/**
-      - _00_Run_Simulation.bat
-      - _00_setup_notes.txt
-      - _open_cmd_window.bat
-      - complex_chemical_synapse_sim.py
-      - ComplexChemicalSynapse_Simulation.png
       - M0_ComplexChemicalSynapse.jsonld
       - M0_ComplexChemicalSynapse_README.md
-      - requirements.txt
     - **CounterPoint/**
       - **static/**
         - **sounds/**
@@ -492,13 +499,6 @@
       - M0_FireTriangle.jsonld
       - M0_FireTriangle_README.md
     - **FourStrokeEngine/**
-      - **sim/**
-        - _00_Run_Simulation.bat
-        - _00_setup_notes.txt
-        - four_stroke_engine_sim.py
-        - FourStrokeEngine_Simulation.png
-        - poclet_parser.py
-        - requirements.txt
       - **static/**
         - _00_serve_poclet-sim.bat
         - M0_FourStrokeEngine.html
@@ -511,19 +511,11 @@
       - M0_Kidneys_README.md
       - M0_Kidneys_README.pdf
     - **KindlebergerMinsky/**
-      - **sim/**
-        - _00_Run_Simulation.bat
-        - _00_setup_notes.txt
-        - _open_cmd_window.bat
-        - kindleberger_minsky_sim.py
-        - KindlebergMinsky_Simulation.png
-        - requirements.txt
       - **static/**
         - _00_serve_poclet-sim.bat
         - M0_KindlebergerMinsky.html
         - M0_KindlebergerMinsky_README.md
       - 6 Financial Bubbles.md
-      - KindlebergerMinsky_Simulation_README.md
       - M0_KindlebergerMinsky.jsonld
       - M0_KindlebergerMinsky_README.md
     - **MtgColorWheel/**
@@ -533,13 +525,6 @@
         - MTGWheel_3D.js
         - MTGWheel_3D_orient.js
         - MTGWheel_3D_README.md
-      - **sim/**
-        - _00_Run_Simulation.bat
-        - _00_setup_notes.txt
-        - _open_cmd_window.bat
-        - MTG_ColorWheel_Simulation.png
-        - requirements.txt
-        - sim_mtg_color_wheel.py
       - **static/**
         - _00_serve_poclet-sim.bat
         - M0_MtgColorWheel.html
@@ -564,14 +549,6 @@
       - M0_NuclearReactorsTypology.jsonld
       - M0_NuclearReactorsTypology_README.md
     - **PhaseTransition/**
-      - **sim/**
-        - _00_Run_Simulation.bat
-        - _00_setup_notes.txt
-        - _open_cmd_window.bat
-        - phase_transition_sim.py
-        - phase_transition_simulation_README.md
-        - PhaseTransition_Simulation.png
-        - requirements.txt
       - **static/**
         - _00_serve_poclet-sim.bat
         - M0_PhaseTransition.html
@@ -580,12 +557,6 @@
       - M0_PhaseTransition_README.md
     - **PlateTectonics/**
       - **_static/**
-        - **_proto_ChatGPT/**
-          - M0_PlateTectonics.html
-        - **_proto_Claude/**
-          - M0_PlateTectonics.html
-        - **_proto_DeepSeek/**
-          - M0_PlateTectonics.html
         - **src/**
           - buildings.js
           - config.js
@@ -612,47 +583,16 @@
       - M0_PlateTectonics_README.md
     - **Ptoe/**
       - **static/**
-        - **ok/**
-          - **src/**
-            - **DeepSeek_Fix_AspectRatio_But_Flicker/**
-              - M0_Ptoe.html
-              - ptoe.css
-              - ptoe.js
-            - **ok/**
-              - M0_Ptoe.html
-              - ptoe.css
-              - ptoe.js
-            - **protos/**
-              - ptoe.css
-              - ptoe.js
-            - ptoe.css
-            - ptoe.js
-          - M0_Ptoe.html
         - **screenshots/**
           - ResizeBug1.png
           - ResizeBug_Step2_After-Closing-Debug.png
-          - session_2026_05_02.html
-          - traces_2026_05_02.html
           - TransitionMetalsFamily.png
         - **src/**
-          - **DeepSeek_Fix_AspectRatio_But_Flicker/**
-            - M0_Ptoe.html
-            - ptoe.css
-            - ptoe.js
-          - **ok/**
-            - M0_Ptoe.html
-            - ptoe.css
-            - ptoe.js
-          - **protos/**
-            - ptoe.css
-            - ptoe.js
           - ptoe.css
           - ptoe.js
         - _00_Electron Orbital Simulator.url
         - _00_serve_poclet-sim.bat
         - M0_Ptoe.html
-        - M0_Ptoe__test.html
-        - M0_Ptoe_Previous.html
         - Microsoft Word - ov.doc.url
         - README.md
         - The Orbitron- 1s atomic orbital.url
@@ -729,24 +669,11 @@
       - M0_Thermostat_analysis.md
       - M0_Thermostat_README.md
     - **Tpack/**
-      - _00_Run_Simulation.bat
-      - _00_setup_notes.txt
-      - _open_cmd_window.bat
       - M0_TPACK.jsonld
       - M0_TPACK_README.md
-      - requirements.txt
-      - tpack_sim.py
-      - TPACK_Simulation.png
     - **Transistor/**
       - **sim/**
-        - _00_Run_Simulation.bat
-        - _00_setup_notes.txt
-        - _open_cmd_window.bat
-        - poclet_parser.py
-        - requirements.txt
         - Transistor types and modes.md
-        - transistor_sim.py
-        - Transistor_Simulation.png
       - **static/**
         - _00_serve_poclet-sim.bat
         - M0_Transistor.html
@@ -773,27 +700,14 @@
       - M0_TrophicPyramid_README.md
       - TrophicPyramid_Simulation.png
     - **TvTestPattern/**
-      - _00_Run_Simulation.bat
-      - _00_setup_notes.txt
-      - _open_cmd_window.bat
       - M0_TVTestPattern.jsonld
       - M0_TVTestPattern_README.md
-      - requirements.txt
-      - tv_test_pattern_sim.py
     - **Vco/**
-      - **sim/**
-        - _00_Run_Simulation.bat
-        - _00_setup_notes.txt
-        - _open_cmd_window.bat
-        - requirements.txt
-        - vco_sim.py
-        - VCO_Simulation.png
       - **static/**
         - M0_VCO.html
         - M0_VCO_README.md
       - M0_VCO.jsonld
       - M0_VCO_README.md
-      - VCO_Simulation_README.md
     - **World2DProjection/**
       - **static/**
         - **src/**
@@ -1413,8 +1327,6 @@
       - Screenshot.png
     - **Triz/**
       - **static/**
-        - **test/**
-          - M0_Triz.html
         - _00_serve_poclet-sim.bat
         - Aerogel.png
         - Fiberglass Composite.png
@@ -1543,13 +1455,6 @@
       - tscg_poclet_generator.py
       - tscg_rag_augmentor.py
     - **TscgPocletMiner/**
-      - **previous/**
-        - main.js
-        - preload.js
-        - rag_engine.js
-        - rebuild_corpus.js
-        - renderer.js
-        - restore_rag.js
       - **renderer/**
         - index.html
         - renderer.js
@@ -1621,22 +1526,21 @@
 - **lib/**
   - **simulation/**
     - **FourLegs/**
+      - **screenshots/**
+        - ComplexChemicalSynapse_Simulation.png
+        - TPACK_Simulation.png
       - _00_pipeline_from_patterns.txt
       - _00_question_pipeline.txt
+      - _00_Run_ComplexChemicalSynapse.bat
+      - _00_Run_Tpack.bat
+      - _00_Run_TvTestPattern.bat
       - _open_cmd_window.bat
-      - color_synthesis_sim.py
       - complex_chemical_synapse_sim.py
-      - exposure_triangle_sim.py
-      - fire_triangle_sim.py
-      - four_stroke_engine_sim.py
-      - phase_transition_sim.py
-      - photo_sample.jpg
-      - poclet_parser.py
       - README.md
       - requirements.txt
       - setup_notes.txt
       - tpack_sim.py
-      - transistor_sim.py
+      - tv_test_pattern_sim.py
     - **ThreeLegs/**
       - **engine/**
         - sim.js
@@ -1725,6 +1629,13 @@
         - **Next_Conversation_2026-11-15/**
           - TSCG_HandOver_EpistemicGap_2026-11-15.md
           - TSCG_HandOver_EpistemicGap_Feasibility_2026-11-15_start.md
+        - **ScorePurge_2026-11-25/**
+          - m0fmt.py
+          - purge_changelog.py
+          - purge_pass2.py
+          - purge_scores.py
+          - ScorePurge_Pass1_Log.txt
+          - ScorePurge_ReviewTable.md
         - delta1_inventory.py
         - delta1_inventory_5a26560.md
         - EpistemicGap_Feasibility_DecisionRecord_Draft.md

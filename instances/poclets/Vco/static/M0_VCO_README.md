@@ -118,7 +118,7 @@ CV = 1/12 V ≈ 83 mV  →  A#4  (+1 semitone)
 |---|---|
 | `M0_VCO.jsonld` | Ontology (this poclet) |
 | `M0_VCO_README.md` | This document |
-| `vco_sim.py` | Interactive Pygame simulation |
+| `static/M0_VCO.html` | Interactive HTML simulation (the Pygame `vco_sim.py` was retired on 2026-12-04) |
 | `VCO_SIM_README.md` | Simulation user guide |
 
 ---

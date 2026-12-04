@@ -226,10 +226,10 @@ The pygame FSM approach maps directly:
 
 | Simulation | File | Status | Notes |
 |-----------|------|--------|-------|
-| Phase Transition | `phase_transition_sim.py` | 🔄 TO MIGRATE | FSM architecture — direct translation |
-| VCO | `vco_sim.py` | 🔄 TO MIGRATE | Oscilloscope display → P5.js canvas |
-| Color Synthesis | `color_synthesis_sim.py` | 🔄 TO MIGRATE | Color wheel → P5.js ellipses |
-| Kindleberger-Minsky | (Python) | 🔄 TO MIGRATE | Timeline chart → P5.js / Chart.js |
+| Phase Transition | `phase_transition_sim.py` | ✅ HTML page — Pygame retired 2026-12-04 | FSM architecture — direct translation |
+| VCO | `vco_sim.py` | ✅ HTML page — Pygame retired 2026-12-04 | Oscilloscope display → P5.js canvas |
+| Color Synthesis | `color_synthesis_sim.py` | ✅ HTML page — Pygame retired 2026-12-04 | Color wheel → P5.js ellipses |
+| Kindleberger-Minsky | (Python) | ✅ HTML page — Pygame retired 2026-12-04 | Timeline chart → P5.js / Chart.js |
 | TSCG Explorer | `tscg_explorer.py` | 🔄 TO MIGRATE | Network graph — P5.js or D3.js |
 | Trophic Pyramid | `trophic_pyramid_sim/` | ✅ DONE | Template reference |
 

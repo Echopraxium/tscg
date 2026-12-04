@@ -5,7 +5,7 @@
 **Date:** 2026-02-26  
 **Domain:** Physical Chemistry / Thermodynamics  
 **Ontology file:** `M0_PhaseTransition.jsonld`  
-**Simulation:** `phase_transition_sim.py`
+**Simulation:** `static/M0_PhaseTransition.html`
 
 ---
 
@@ -247,45 +247,9 @@ The phase transition model applies universally:
 
 ---
 
-## 10. Simulation: `phase_transition_sim.py`
+## 10. Simulation
 
-### Layout (1280 × 760 px)
-
-```
-┌──────────────────┬────────────────────────────┬──────────────────────┐
-│    LEFT (300px)  │     CENTER (500px)          │    RIGHT (480px)     │
-│                  │                             │                      │
-│  Substance       │  ┌─────────────────────┐   │  ASFID Scores        │
-│  Selector        │  │  PLASMA  (layer 3)  │   │  REVOI Scores        │
-│                  │  │  GAS     (layer 2)  │   │  Epistemic Gap       │
-│  [SOLID] [LIQ]   │  │  LIQUID  (layer 1)  │   │                      │
-│  [GAS]  [PLSM]   │  │  SOLID   (layer 0)  │   │  Ideal Gas Law       │
-│                  │  └─────────────────────┘   │  pV = nRT calc       │
-│  T slider        │                             │                      │
-│  P slider        │  Phase Diagram (P-T plot)  │  Substance data      │
-│                  │                             │                      │
-└──────────────────┴────────────────────────────┴──────────────────────┘
-```
-
-### Controls
-
-| Control | Action |
-|---------|--------|
-| **Temperature slider** | Adjust T (K) in substance-appropriate range |
-| **Pressure slider** | Adjust P (atm) from 0.001 to 500 atm |
-| **[SOLID]** button | Jump T,P to solid region |
-| **[LIQUID]** button | Jump T,P to liquid region |
-| **[GAS]** button | Jump T,P to gas region |
-| **[PLASMA]** button | Jump T,P to plasma region |
-| **Substance selector** | Switch between 7 reference substances |
-| **ESC** | Quit |
-
-### Running the Simulation
-
-```bash
-pip install pygame
-python phase_transition_sim.py
-```
+The interactive simulation is the standalone HTML page `static/M0_PhaseTransition.html` (open it in a browser). The earlier Pygame version (`phase_transition_sim.py`) was retired on 2026-12-04, when every Python simulation with an HTML counterpart was removed; it remains in the git history.
 
 ---
 
@@ -295,5 +259,5 @@ python phase_transition_sim.py
 instances/poclets/PhaseTransition/
 ├── M0_PhaseTransition.jsonld       ← Ontology (this file)
 ├── M0_PhaseTransition_README.md    ← This documentation
-└── phase_transition_sim.py         ← Pygame simulation
+└── static/M0_PhaseTransition.html  ← HTML simulation
 ```

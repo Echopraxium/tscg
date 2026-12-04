@@ -403,5 +403,5 @@ Predicted additions:
 
 **Status**: Complete TSCG analysis of Complex Chemical Synapse — updated to TSCG v15.1.0
 **Quality**: Exceptional poclet (REVOI mean = 0.87, ΔΘ = 0.24)
-**Simulation**: `complex_chemical_synapse_sim.py` — interactive Pygame visualization of the 5-pole cycle
+**Simulation**: `lib/simulation/FourLegs/complex_chemical_synapse_sim.py` — interactive Pygame visualization of the 5-pole cycle
 **Next steps**: Extend to 6-pole model incorporating glial modulation; apply TSCG to multi-scale synaptic analysis
