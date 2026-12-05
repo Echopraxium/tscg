@@ -48,8 +48,9 @@ so that one query can join the Case Study with the generic layer it rests on.
 ## 2. Prerequisites
 
 - **Git**, to clone the repository.
-- **Python 3.10 or newer** (`python --version`). On Windows, use `py` or `python`
-  as installed; the commands below write `python`.
+- **Python 3.10 or newer** (`python --version`). The commands below write `python`:
+  on **macOS** (and some Linux distributions) that command often does not exist — type
+  `python3` instead; on Windows, `py` or `python` as installed.
 - No database to install: the server embeds its own RDF store (pyoxigraph).
 
 ### 2.1 Get the repository
@@ -125,7 +126,8 @@ RDFLib in your own Python process (`python -m pip install rdflib`):
 python instances/case-studies/WellsFargo/query_app_sample/wellsfargo_sparql_sample.py --local
 ```
 
-The two modes must print the same rows (the graph names differ: `file:///…` in local mode).
+The two modes must print the same table, headers included (only the graph names in the
+"Loaded …" lines differ: `file:///…` in local mode).
 If they do not, that is a finding worth reporting.
 
 ### Expected output (abridged)
@@ -229,6 +231,7 @@ Swagger UI and in `instances/tscg-tools/TscgOntologyAPIServer/M0_TscgOntologyAPI
 | `TscgOntologyAPIServer is not reachable at http://127.0.0.1:8000` | The server is not running, or on another port: start it (§3) or pass `--port`. |
 | The server stops with *address already in use* | Port 8000 is taken (often another server instance, e.g. TscgOntologyExplorer). Start this one with `--port 8001` and run the sample with `--port 8001`. |
 | `file not found: .../M0_WellsFargo.jsonld` | The sample finds the files relative to its own location: run it from a clone of the TSCG repository, without moving it out of `query_app_sample/`. |
+| `'python' is not recognized` / `command not found: python` | Use `python3` (macOS, some Linux) or `py` (Windows). |
 | `ModuleNotFoundError: requests` (or `fastapi`, `pyoxigraph`) | The dependencies are installed in another Python: activate the virtual environment, or use `python -m pip install ...` with the same `python` you run the scripts with. |
 | A column is empty in `--local` mode but filled through the server | A `BIND` reading `?g` written inside `GRAPH ?g { ... }`: move it after the brace (§5, point 4). |
 | A query returns `(no result)` | Missing `GRAPH ?g { ... }` (see §5), or a prefix typo: an unknown IRI simply matches nothing. |

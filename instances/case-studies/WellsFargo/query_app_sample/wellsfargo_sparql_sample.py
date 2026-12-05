@@ -155,8 +155,9 @@ def print_table(vars_, rows):
     if not rows:
         print("   (no result)")
         return
-    widths = {v: min(70, max(len(v), *(len(str(r.get(v, ""))) for r in rows))) for v in vars_}
-    print("   " + "  ".join(v.ljust(widths[v]) for v in vars_))
+    widths = {v: min(70, max(len(v.lstrip("?")), *(len(str(r.get(v, ""))) for r in rows))) for v in vars_}
+    # The server names columns "?label", RDFLib "label": print them the same way.
+    print("   " + "  ".join(v.lstrip("?").ljust(widths[v]) for v in vars_))
     print("   " + "  ".join("-" * widths[v] for v in vars_))
     for r in rows:
         cells = []
