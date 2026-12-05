@@ -31,7 +31,7 @@ TSCG organizes knowledge into four hierarchical *meta-levels*, from the most abs
 | **M3** | Genesis Grammar | Structural primitives — type atoms A,S,F,I,D,R,E,V,O,I |
 | **M2** | Generic Concepts | ~80 transdisciplinary concepts with structural formulas |
 | **M1** | Domain Extensions | Biology, Physics, Economics… specializing M2 concepts |
-| **M0** | Instances (Poclets) | Concrete systems with ASFID/REVOI scores |
+| **M0** | Instances (Poclets) | Concrete systems built from M1/M2 concepts |
 
 ```
 M3  →  M2  →  M1  →  M0
@@ -142,19 +142,13 @@ Click the **M1** button in the toolbar. A dropdown appears with `M1_CoreConcepts
 
 ## M0 — Instances (Poclets)
 
-M0 contains concrete system models called **Poclets** (Proof-of-Concept + -let). A Poclet models a real-world system by assigning ASFID and REVOI scores and linking to M1/M2 concepts.
+M0 contains concrete system models called **Poclets** (Proof-of-Concept + -let). A Poclet models a real-world system by linking it to M1/M2 concepts.
 
 ### Epistemic Gap δ₁
 
-The epistemic gap measures how well the Map (REVOI) captures the Territory (ASFID):
+The epistemic gap is the distance between the Map (REVOI) and the Territory (ASFID). It is **not computed** by the model: it is **arbitrated outside the model, by at least one human observer**, who sets the Map against the system and says where they part.
 
-```
-δ₁  =  ‖ ASFID_scores − REVOI_scores ‖  ∈ [0, 1]
-```
-
-A small δ₁ means the model accurately represents the system. A large δ₁ signals modeling gaps.
-
-> δ₁ is computed *per instance* at M0 level. It is NOT a fixed property of M2 Generic Concepts.
+> M0 instances carry no scores and no gap measure: a model is not legitimate to evaluate itself (`docs/CoreHypotheses/LayerCake_Models_The_Kit.md` §6).
 
 ---
 
@@ -287,7 +281,7 @@ The rightmost tab provides a full SPARQL 1.1 query editor against the active ont
 | 🔍 Exploration | List classes, properties, all triples |
 | ⬡ M2 GenericConcepts | By family, structural formulas, dual polarity |
 | 🦅 M3 Dimensions | ASFID and REVOI dimension lists |
-| 📦 M0 Instances | Poclets, ASFID scores |
+| 📦 M0 Instances | Poclets |
 | 🔧 Utilities | Named graphs, imports, ontology metadata |
 
 ### Save As…

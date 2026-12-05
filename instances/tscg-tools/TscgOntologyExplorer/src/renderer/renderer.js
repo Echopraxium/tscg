@@ -1058,15 +1058,6 @@ SELECT ?poclet ?label WHERE {
   OPTIONAL { ?poclet rdfs:label ?label }
 } ORDER BY ?label`,
 
-  asfid_scores: `PREFIX m3: <https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M3_EagleEye.jsonld#>
-SELECT ?attractor ?structure ?flow ?information ?dynamics WHERE {
-  ?instance m3:hasAttractor ?attractor ;
-            m3:hasStructure ?structure ;
-            m3:hasFlow      ?flow ;
-            m3:hasInformation ?information ;
-            m3:hasDynamics  ?dynamics .
-} LIMIT 10`,
-
   // Utilities
   named_graphs: `SELECT DISTINCT ?g WHERE {
   GRAPH ?g { ?s ?p ?o }

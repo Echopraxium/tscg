@@ -28,7 +28,7 @@ TscgOntologyExplorer can load and edit its own `M0_TscgOntologyExplorer.jsonld` 
 
 ```
 ┌─────────────────┬──────────────────────┬───────────────────────────┐
-│  Object         │  Property            │  [Description] [Gap] [↕] │
+│  Object         │  Property            │  [Description] [↕]        │
 │  Explorer       │  Inspector           │                           │
 │                 │                      │  NeighborLayer tab:       │
 │  ▼ M2           │  ▼ Metadata          │  ┌──────────┐            │
@@ -37,12 +37,10 @@ TscgOntologyExplorer can load and edit its own `M0_TscgOntologyExplorer.jsonld` 
 │    ▶ Emergence  │    version: …        │  ┌──────────┐            │
 │    ▶ …          │  ▼ OntologyType      │  │ M1 (↓)   │──────────► │
 │                 │    TscgTool          │  └──────────┘            │
-│  [108 items]    │  ▼ Scores            │                           │
-│                 │    A: 0.85  S: 0.90  │  δ₁ = 0.0316             │
-│                 │    F: 0.80  …        │  ◉ Coherent               │
+│  [108 items]    │                      │                           │
 └─────────────────┴──────────────────────┴───────────────────────────┘
      Left panel        Center panel              Right panel
-  (Blender Outliner)  (Blender Properties)    (tabbed — 3 tabs)
+  (Blender Outliner)  (Blender Properties)    (tabbed — 2 tabs)
 ```
 
 ### Left panel — Object Explorer
@@ -58,18 +56,15 @@ Collapsible drawers for each property group. In **Browse mode** all fields are r
 | `@context` | Namespace prefixes and short-key aliases |
 | Metadata | `rdfs:label`, `rdfs:comment`, `dcterms:creator`, dates, `owl:versionInfo` |
 | OntologyType | `m3:ontologyType`, `m1:domain` |
-| Scores | `m0:asfidScores`, `m0:revoiScores` (inline mini radar) |
 | Changelog | `m2:changelog` entries (rolling 3-entry view) |
 | Imports | `owl:imports` list |
 | Custom | All other properties not covered above |
 
 ### Right panel — Tabbed panel
 
-Three tabs, inspired by TSCG simulation sidebars:
+Two tabs, inspired by TSCG simulation sidebars:
 
 **Description** — label, comment, type, domain, version in human-readable format.
-
-**Epistemic Gap** — full ASFID/REVOI radar chart (Canvas 2D), δ₁ value, SpectralClass badge (Coherent / OnCriticalLine / Liminal / Enigmatic), and gap justification text.
 
 **Neighbor Layer (↕)** — adjacent TSCG layers shown as clickable links. Clicking a layer makes it the new active ontology in the Object Explorer.
 
@@ -91,7 +86,6 @@ Navigation history (Back / Forward) is maintained across all layer switches.
 ### Browse mode (default)
 
 - All ontology properties rendered as formatted, read-only fields
-- ASFID/REVOI radar chart computed live from scores
 - Cross-layer navigation via Neighbor Layer tab
 - No write access to disk
 
@@ -112,8 +106,6 @@ Entry points:
 - `rdfs:label`, `rdfs:comment`
 - `owl:versionInfo`
 - `m1:domain`
-- `m0:asfidScores` (A, S, F, It, D sliders 0.0–1.0)
-- `m0:revoiScores` (R, E, V, O, Im sliders 0.0–1.0)
 - `m2:changelog` (add/edit/remove entries, rolling 3-entry enforcement)
 
 ---
@@ -137,45 +129,6 @@ This loop makes `M0_TscgOntologyExplorer.jsonld` both the **product** (formal sp
 
 ---
 
-## ASFID / REVOI Analysis
-
-### ASFID scores (Territory — Eagle Eye)
-
-| Dim | Score | Justification |
-|-----|-------|---------------|
-| A_score   | 0.85  | Strong dual attractor: Browse mode (navigation) and Edit mode (modification) are clearly defined stable goals |
-| S_score   | 0.90  | Well-defined 3-column architecture with explicit drawer and tab structure |
-| F_score   | 0.80  | Clear flow: Load → Select → Display → (Edit → Validate → Save). Cross-layer navigation adds secondary flow. |
-| It_score  | 0.85  | Rich information: JSON-LD graph, ASFID/REVOI scores, δ₁, SpectralClass, layer relationships |
-| D_score   | 0.70  | Mode switching, cross-layer navigation, SHACL feedback — moderate complexity, not fully stabilized at v1.0 |
-
-**Mean:** 0.82
-
-### REVOI scores (Map — Sphinx Eye)
-
-| Dim | Score | Justification |
-|-----|-------|---------------|
-| R_score   | 0.80  | M0 faithfully represents architecture, UI layout, modes, and bootstrap. Minor gap: dynamic state (current selection, navigation history) not representable statically. |
-| E_score   | 0.90  | Highest score: bootstrap mechanism is the core design — every iteration refines the specification |
-| V_score   | 0.85  | SHACL gate before any save. The tool is itself SHACL-validatable, closing the reflexive loop. |
-| O_score   | 0.80  | Active ontology, selected object, mode, validation status all visible at all times |
-| Im_score  | 0.75  | ElectronJS + JSON-LD (W3C) + SHACL (W3C). Slight reduction: TSCG-specific conventions limit portability. |
-
-**Mean:** 0.82
-
-### Epistemic Gap
-
-```
-δ₁ = √[(0.85-0.80)² + (0.90-0.90)² + (0.80-0.85)² + (0.85-0.80)² + (0.70-0.75)²] / √10
-   = √[0.0025 + 0 + 0.0025 + 0.0025 + 0.0025] / √10
-   = √0.01 / 3.162
-   = 0.0316
-```
-
-**SpectralClass: Coherent** [0, 0.05) — near-perfect Territory/Map alignment. The M0 specification faithfully captures the tool. Residual gap on Dynamics and Interoperability.
-
----
-
 ## Technology Stack
 
 | Layer | Technology |
@@ -183,7 +136,6 @@ This loop makes `M0_TscgOntologyExplorer.jsonld` both the **product** (formal sp
 | Runtime | ElectronJS (vanilla JS, no React/bundlers) |
 | JSON-LD parsing | `jsonld` npm package |
 | SHACL validation | `pyshacl` via `child_process` (Python subprocess) |
-| Radar chart | Canvas 2D (no external chart library) |
 | UI theme | Vanilla HTML/CSS — dark theme consistent with TSCG tools suite |
 
 ---
@@ -204,13 +156,11 @@ instances/tscg-tools/TscgOntologyExplorer/
 ├── core/
 │   ├── OntologyLoader.js            ← JSON-LD load + parse
 │   ├── GraphIndex.js                ← M3→M2→M1→M0 index builder
-│   ├── ShaclValidator.js            ← pyshacl subprocess wrapper
-│   └── EpistemicCalc.js             ← δ₁ computation + SpectralClass
+│   └── ShaclValidator.js            ← pyshacl subprocess wrapper
 ├── views/
 │   ├── ObjectExplorer.js            ← Left panel tree
 │   ├── PropertyInspector.js         ← Center panel drawers
 │   ├── TabDescription.js            ← Right panel — Description tab
-│   ├── TabEpistemicGap.js           ← Right panel — Gap + radar
 │   └── TabNeighborLayer.js          ← Right panel — Cross-layer nav
 └── config/
     └── paths.json                   ← Preconfigured M3/M2/M1 paths
@@ -222,7 +172,7 @@ instances/tscg-tools/TscgOntologyExplorer/
 
 | Phase | Features | Estimated effort |
 |-------|----------|-----------------|
-| MVP (v1.0) | Browse mode, 3-column layout, radar chart, δ₁, Neighbor Layer navigation | ~20h |
+| MVP (v1.0) | Browse mode, 3-column layout, Neighbor Layer navigation | ~20h |
 | v1.1 | Edit mode, SHACL gate, save pipeline, changelog auto-update | ~15h |
 | v1.2 | Bootstrap loop UX, navigation history, cross-instance corpus view | ~10h |
 | v2.0 | SPARQL query panel, D3.js force graph, side-by-side instance comparison | ~20h |

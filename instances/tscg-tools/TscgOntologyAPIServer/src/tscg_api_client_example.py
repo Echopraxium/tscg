@@ -267,33 +267,6 @@ class TscgAPIClient:
                 deduped.append(r)
         return deduped
 
-    def get_scores(self, instance_iri: Optional[str] = None) -> list[dict]:
-        """Return ASFID/REVOI scores for all (or a specific) instance."""
-        filter_clause = f"FILTER(?instance = <{instance_iri}>)" if instance_iri else ""
-        q = f"""
-        PREFIX m0poclet: <https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Poclet#>
-        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-        SELECT ?instance ?label ?A ?S ?F ?It ?D ?R ?E ?V ?O ?Im
-        WHERE {{ GRAPH ?g {{
-            ?instance m0poclet:scoreA ?A ;
-                      m0poclet:scoreS ?S ;
-                      m0poclet:scoreF ?F ;
-                      m0poclet:scoreIt ?It ;
-                      m0poclet:scoreD ?D ;
-                      m0poclet:scoreR ?R ;
-                      m0poclet:scoreE ?E ;
-                      m0poclet:scoreV ?V ;
-                      m0poclet:scoreO ?O ;
-                      m0poclet:scoreIm ?Im .
-            OPTIONAL {{ ?instance rdfs:label ?label }}
-            {filter_clause}
-        }} }}
-        ORDER BY ?label
-        """
-        result = self.sparql(q)
-        return result.get("results", [])
-
     def search_by_domain(self, domain: str) -> list[dict]:
         """Return all instances in a given domain (e.g. 'Biology', 'Physics')."""
         q = f"""
@@ -436,27 +409,9 @@ def demo(client: TscgAPIClient, ontology_dir: Optional[str] = None):
         print(f"  {label:25s} {formula}")
     print(f"  Total: {len(concepts)} GenericConcepts")
 
-    # ── 8. SPARQL — Scores for all instances ────────────────────────────────
+    # ── 8. Search by domain ──────────────────────────────────────────────────
     print(f"\n{sep}")
-    print("8. SPARQL — ASFID/REVOI Scores (top 5 by A_score)")
-    print(sep)
-    scores = client.get_scores()
-    def _to_float(row, key):
-        try: return float(_val(row, key, "0"))
-        except (ValueError, TypeError): return 0.0
-
-    # Filter to rows with numeric A score, then sort
-    scores_numeric = [s for s in scores if _to_float(s, "A") > 0.0]
-    scores_sorted  = sorted(scores_numeric, key=lambda x: _to_float(x, "A"), reverse=True)
-    print(f"  {'Instance':30s} {'A':5s} {'S':5s} {'F':5s} {'It':5s} {'D':5s}")
-    for s in scores_sorted[:5]:
-        label = _val(s, "label", _val(s, "instance", "?").split("/")[-1])
-        vals  = [round(_to_float(s, k), 2) for k in ["A","S","F","It","D"]]
-        print(f"  {label[:30]:30s} {vals[0]:5.2f} {vals[1]:5.2f} {vals[2]:5.2f} {vals[3]:5.2f} {vals[4]:5.2f}")
-
-    # ── 9. Search by domain ──────────────────────────────────────────────────
-    print(f"\n{sep}")
-    print("9. SEARCH — Instances in domain 'Biology'")
+    print("8. SEARCH — Instances in domain 'Biology'")
     print(sep)
     bio = client.search_by_domain("Biology")
     for b in bio:
@@ -464,39 +419,24 @@ def demo(client: TscgAPIClient, ontology_dir: Optional[str] = None):
         itype = _val(b, "type", "?").split("#")[-1]
         print(f"  {label:30s} [{itype}]")
 
-    # ── 10. Raw SPARQL — custom query ────────────────────────────────────────
+    # ── 9. Raw SPARQL — custom query ────────────────────────────────────────
     print(f"\n{sep}")
-    print("10. RAW SPARQL — Instances with δ₁ (epistemicGap)")
+    print("9. RAW SPARQL — Instances per ontology type")
     print(sep)
     q = """
-    PREFIX m0: <https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Poclet#>
-    PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+    PREFIX m3: <https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M3_GenesisGrammar.jsonld#>
 
-    SELECT DISTINCT ?inst ?label ?gap ?spectral
-    WHERE { GRAPH ?g {
-        ?inst ?epistemicPred ?gap .
-        FILTER(CONTAINS(STR(?epistemicPred), "epistemicGap"))
-        FILTER(datatype(?gap) = <http://www.w3.org/2001/XMLSchema#float> ||
-               datatype(?gap) = <http://www.w3.org/2001/XMLSchema#double>)
-        OPTIONAL { ?inst rdfs:label ?label }
-        OPTIONAL { ?inst ?spectralPred ?spectral .
-                   FILTER(CONTAINS(STR(?spectralPred), "spectralClass")) }
-    } }
-    ORDER BY ASC(?gap)
-    LIMIT 8
+    SELECT ?type (COUNT(DISTINCT ?inst) AS ?n)
+    WHERE { GRAPH ?g { ?inst m3:ontologyType ?type } }
+    GROUP BY ?type
+    ORDER BY DESC(?n)
     """
     result = client.sparql(q)
     rows = result.get("results", [])
-    print(f"  {'Label':30s} {'δ₁':8s} {'SpectralClass'}")
+    print(f"  {'Ontology type':30s} {'Instances':>9s}")
     for row in rows:
-        label = _val(row, "label", "")
-        if not label or label == "?":
-            iri = _val(row, "inst", "")
-            label = iri.split("#")[-1].split("/")[-1] or "?"
-        try: gap = float(_val(row, "gap", "0"))
-        except: gap = 0.0
-        spectral = _val(row, "spectral", "—")
-        print(f"  {label[:30]:30s} {gap:8.4f} {spectral}")
+        itype = _val(row, "type", "?").split("#")[-1]
+        print(f"  {itype[:30]:30s} {_val(row, 'n', '0'):>9s}")
 
     print(f"\n{'═' * 55}")
     print("  Demo complete ✅")

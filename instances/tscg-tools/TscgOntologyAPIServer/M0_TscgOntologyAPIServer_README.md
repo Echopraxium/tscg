@@ -3,7 +3,6 @@
 **Type:** `m3:TscgTool`  
 **Version:** 1.1.0  
 **Author:** Echopraxium with the collaboration of Claude AI  
-**ASFID mean:** 0.858 — **REVOI mean:** 0.906 — **δ₁:** 0.0339 (Coherent)
 
 ---
 
@@ -197,17 +196,6 @@ SELECT ?poclet ?label WHERE {
 } ORDER BY ?label
 ```
 
-```sparql
--- All instances with δ₁ < 0.05 (SpectralClass Coherent)
-PREFIX m0: <https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Poclet#>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-SELECT ?label ?gap ?spectral WHERE {
-    ?inst m0:epistemicGap ?gap ; rdfs:label ?label .
-    OPTIONAL { ?inst m0:spectralClass ?spectral }
-    FILTER(?gap < 0.05)
-} ORDER BY ASC(?gap)
-```
-
 ---
 
 ## Python client
@@ -254,26 +242,6 @@ tscg_api_server.py          ← FastAPI + uvicorn
 tscg_api_cli.py             ← CLI: start/stop/restart/status/reload/export
     └── PID file: TscgOntologyAPIServer/tscg_api_server.pid
 ```
-
----
-
-## TSCG Scores
-
-| Dimension | Score | Justification |
-|-----------|-------|---------------|
-| A (Attractor) | 0.82 | Triple attractor: TscgStore state + server lifecycle + persisted .oxg file |
-| S (Structure) | 0.90 | 4-layer architecture (API → TscgStore → Persistence → CLI) + named graph partitioning |
-| F (Flow) | 0.85 | 3 flows: HTTP request/response, persistence (in-memory ↔ .oxg), lifecycle (CLI → process) |
-| It (Information) | 0.90 | Full M3→M0 hierarchy queryable; IRI expander; Swagger auto-documents all endpoints |
-| D (Dynamics) | 0.82 | Async FastAPI handlers; hot-reload; CLI restart = full store rebuild |
-| **ASFID mean** | **0.858** | |
-| R (Representability) | 0.88 | OpenAPI spec + Swagger = formal API contract; .oxg file = diffable state snapshot |
-| E (Evolvability) | 0.90 | New endpoints via @router; SPARQL extensible without code change; backends swappable |
-| V (Verifiability) | 0.92 | 58-test suite (IRI ×18, TscgStore ×20, FastAPI ×20); /health testable by monitors |
-| O (Observability) | 0.88 | Swagger UI; /health + /info; CLI status; all queries logged |
-| Im (Interoperability) | 0.95 | SPARQL 1.1 + REST/HTTP + JSON-LD + OpenAPI 3.0 — all W3C standards |
-| **REVOI mean** | **0.906** | |
-| **δ₁** | **0.0339** | **SpectralClass: Coherent** |
 
 ---
 
