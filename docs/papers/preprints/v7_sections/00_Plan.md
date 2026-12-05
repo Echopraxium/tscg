@@ -381,3 +381,22 @@ Remaining debt seen on the way (not done):
 - Lots: 1 deletions + FourLegs (done 2026-12-04), 2 HTML simulations, 3 tools, 4 the rest + §5.1.
 - Case Study WellsFargo: NOT cited in the paper until Tei Brown, who submitted the use case, agrees
   (Michel, 2026-12-03). Appendix A's generator does not scan instances/case-studies/.
+
+### D5 — decisions of 2026-12-05 (Michel)
+- Lot 2 answers: 1-4 "OK" (ColorSynthesis model comparison and ΔΘ out; live score code out
+  with the display; renderScores removed with its callers, no empty stub; gallery generator
+  fixed, index.html regenerated); 5 "pas d'autoévaluation même sous forme de texte" — no
+  self-evaluation, not even as text (badges, classes, "exceptional alignment", validation
+  summaries). Lot 2 done: 3 commits (shell + template, gallery, pages).
+- "PocletMiner est en standby et sera remplacé par InstanceBuilder": lot 3 = TscgOntologyExplorer
+  and TscgOntologyAPIServer only (the round-3 sub-question of Q4 is void). Lot 3 done.
+- "rattacher [les] 51 README d'instances au lot 4" (instance READMEs still carrying scores;
+  the gallery republishes them). Lot 4 also takes the other instance documents found with δ₁
+  figures (Ptoe analysis / install guide / Step3 summary, Canopy Jetpack note).
+- m0:dominance (ButterflyMetamorphosis, kept by the purge): "je suppose qu'on peut le garder
+  pour l'instant, c'est aussi un poclet en standby".
+- CoreHypotheses: "retirer δ₁ partout"; "si δ₁ est utilisé en tant que concept (sans mesure
+  scalaire) [...] on peut le laisser"; "retirer tous les gaps avec mesure et remplacer par
+  l'arbitrage 'hors modèle' par au moins un observateur humain" (LayerCake_Models_The_Kit.md §6).
+- Open: TriskeleToolchain specification — opcodes IF_EQ / IF_NE on "δ₁ ≈ 0" and COHERE
+  "Compute δ₁": keep, rename or remove?
