@@ -1,8 +1,8 @@
 # TSCG — Technical debt overview (master level)
 
 **Author**: Echopraxium with the collaboration of Claude AI
-**Version**: 1.23.0
-**Date**: 2026-11-28
+**Version**: 1.24.0
+**Date**: 2026-12-05
 **Level**: master — above the worksites, next to `worksite.yaml` and the worksite map
 (`WS-0/_00_TSCG_Worksite_Map.md`). It routes each debt to the worksite that owns it;
 it does not replace the per-worksite notes.
@@ -112,14 +112,15 @@ counts **lines** of the text report, i.e. 344 violations (§5).
 > **2026-11-28 (Michel)**: **identical formulas are debt** (WS-3 R4 revised). Two
 > GenericConcepts whose formulas are equal once normalised (R3: commutative) form a
 > collision group. Measured at HEAD `4ace790`: 13 groups / 33 concepts; **12 after GS-5**
-> (`Observer = It × A | O + Im | K`, M2 16.46.0). Not a gate counter yet: a candidate
+> (`Observer = It × A | O + Im | K`, M2 16.46.0); 11 after GS-7 (`Representation`, M2
+> 16.48.0); **10 groups / 32 concepts after GS-8** (`Workflow = St × D × F | R + V`, M2 16.50.0). Not a gate counter yet: a candidate
 > gauge (it would freeze the count so that no new concept adds a collision). Repair is
-> semantic — one group at a time, formula decided by Michel. Groups still open:
+> semantic — one group at a time, formula decided by Michel. Groups still open (measured at 2026-12-05):
 > `A × It × St` (Cluster, Polarity, Alignment) · `A × St` (Resilience, Hierarchy, Invariant,
-> Stase) · `D × F` (Dissipation, Process) · `D × F × St` (Behavior, Workflow) · `D × It`
+> Stase) · `D × F` (Dissipation, Process) · `D × It`
 > (Event, Trigger, Action) · `D × It × St` (Emergence, Segmentation, Transformation, Path,
 > Step) · `F × It` (Environment, Signal) · `F × It × St` (Network, Link, Transducer) ·
-> `F × St` (System, Substrate, Storage, Hub) · `It × St` (Modularity, Representation) ·
+> `F × St` (System, Substrate, Storage, Hub) ·
 > `It × St | L` (State, Capacity, Node, Component) · `St | L` (Topology, Space).
 >
 > Same day, outside WS-3: `m2:triggers` / `m2:triggeredBy` are declared
@@ -920,6 +921,11 @@ form and is not changed by this decision.
 
 ## Changelog
 
+- **1.24.0 (2026-12-05)** — §4: WS-3 GS-8 `Workflow = St × D × F | R + V` (M2 16.50.0) resolves
+  Behavior / Workflow; the Modularity / Representation group (resolved by GS-7, 2026-12-01)
+  removed from the list. Re-measured: 10 groups / 32 concepts. Guideline 4 of
+  `OntologyModeling_Guidelines.md` reversed to "Identical Formulas Are Debt" (it still said
+  the opposite).
 - **1.23.0 (2026-11-28)** — §4: identical formulas are debt (WS-3 R4 revised, Michel);
   13 collision groups measured, 12 after GS-5 (`m2:Observer`). M2 16.46.0: `m2:produces`
   → `m2:generates` (declared), `m2:implementsProcess` annotation property; gate M2 D1 −7,

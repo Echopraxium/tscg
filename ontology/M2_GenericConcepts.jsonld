@@ -23,7 +23,7 @@
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-01-14",
       "dcterms:modified": "2026-11-22",
-      "owl:versionInfo": "16.49.0",
+      "owl:versionInfo": "16.50.0",
       "owl:imports": [
         { "@id": "M3_GenesisGrammar.jsonld" }
       ],
@@ -87,6 +87,11 @@
       },
       "m3:changelog": [
         {
+          "owl:versionInfo": "16.50.0",
+          "dcterms:date": "2026-12-05",
+          "adms:versionNotes": "WS-3 GS-8, Michel 2026-12-05: m2:Workflow St × D × F → St × D × F | R + V (option b, proposed by Claude, chosen by Michel). Resolves the R4 collision Behavior / Workflow (St × D × F): both are structured networks of Steps, but Behavior DESCRIBES what is observed (Territory, unchanged) while Workflow PRESCRIBES what should occur — the prescription represents the Process (R) and its execution can be verified against it (V: conformance, audit). The Map segment writes into the formula the descriptive / prescriptive distinction that was only in prose. Same move as Scope = Layer + V. m2:isStereopsic true; rdfs:comment extended; perspective dual kept. Collision check over M2 + M1_Core + all M1 extensions (R3): none. R4 groups in M2: 11 → 10. Trigger: Case Study WellsFargo, query 5 (Tei Brown's review)."
+        },
+        {
           "owl:versionInfo": "16.49.0",
           "dcterms:date": "2026-12-01",
           "adms:versionNotes": "WS-3 F10, Michel 2026-12-01: m2:perspective DECLARED (owl:AnnotationProperty, domain m2:GenericConcept, range xsd:string; was a phantom predicate, G8, 82 uses). Definition from Michel's criterion stated for GS-7: the perspective says on which side of the stereopsis the concept IS, not where its raw material comes from — it is not read off the formula. Values in use: territory, map, dual, hybrid; the hybrid / dual distinction is not documented (open, F10). No concept value changed."
@@ -95,11 +100,6 @@
           "owl:versionInfo": "16.48.0",
           "dcterms:date": "2026-12-01",
           "adms:versionNotes": "WS-3 GS-7, Michel 2026-12-01: m2:Representation It × St → It × St | R | Ss — \"a Representation is an information-bearing structure, made encodable (R), which thereby gains a symbolic value (Ss)\"; read as ((It × St) | R) | Ss (equal by associativity of |; stored flat). K considered and removed by Michel: what is represented is not necessarily knowledge. Formula now agrees with the semantic signature (symbol_mapping). m2:isStereopsic true; rdfs:comment rewritten; perspective map kept (Michel: the Territory served as raw material to build the Representation, but the Representation is on the Map side). The R4 collision Modularity / Representation (It × St) disappears. Collision check over M2 + M1_Core + all M1 extensions (R3): none. Trigger: candidate poclet CognitiveBiases."
-        },
-        {
-          "owl:versionInfo": "16.47.0",
-          "dcterms:date": "2026-11-28",
-          "adms:versionNotes": "WS-3 GS-6, Michel 2026-11-28: m2:Threshold A × It → A × It × D | L — a Threshold is a pole (A) whose approach and crossing induce a change of trajectory; It the critical value, D the change of dynamics, L approach vs crossing. m2:isStereopsic true, m3:eagle_eye:Dynamics added to m2:hasDominantM3, perspective territory kept (precedent: Bifurcation, State, Topology). Collision check over M2 + M1_Core + all M1 extensions: none. m1:Hysteresis = Fm2(Threshold, Memory) unaffected."
         }
       ],
       "metadata": {
@@ -5449,7 +5449,7 @@
         "@id": "m2:GenericConcept"
       },
       "rdfs:label": "Workflow",
-      "rdfs:comment": "Structured network implementation of a Process. Prescriptive representation (Map-oriented) of how a Process should be executed, distinct from Behavior (descriptive observation of what occurs). Can be simulated or prescribed.",
+      "rdfs:comment": "Structured network implementation of a Process. Prescriptive representation (Map-oriented) of how a Process should be executed, distinct from Behavior (descriptive observation of what occurs). Can be simulated or prescribed. Formula St × D × F | R + V (WS-3 GS-8, 2026-12-05): the Territory core St × D × F is shared with Behavior; the Map segment carries the prescription — it represents the Process (R) and the execution can be verified against it (V). The gap between a Workflow and the Behavior actually observed is what V makes expressible.",
       "m2:hasFamily": "m2:Structural",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Structure",
@@ -5495,7 +5495,8 @@
       "dcterms:contributor": "Claude AI (Anthropic)",
       "m2:discoveryContext": "Needed to distinguish prescriptive models (Workflow) from descriptive observations (Behavior). Both are structured networks of Steps, but serve different epistemic roles.",
       "m3:semanticSignature": "structured_sequence + dynamic_execution + flow_coordination",
-      "m2:hasStructuralGrammarFormula": "St × D × F"
+      "m2:isStereopsic": true,
+      "m2:hasStructuralGrammarFormula": "St × D × F | R + V"
     },
     {
       "@id": "m2:Step",

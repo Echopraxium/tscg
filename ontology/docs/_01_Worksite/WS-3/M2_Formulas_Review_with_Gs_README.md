@@ -1,8 +1,8 @@
 # M2 Formulas Review with Gs — Worksite README
 
 **Author**: Echopraxium with the collaboration of Claude AI
-**Version**: 1.5.0
-**Date**: 2026-12-01
+**Version**: 1.6.0
+**Date**: 2026-12-05
 **Status**: OPEN — decisions recorded, execution pending
 **Layer**: M2 (`M2_GenericConcepts.jsonld`, v16.17.0 at time of audit)
 **Pipeline phase**: Phase 0 (change request) + Phase 4 (semantic decisions) of
@@ -102,7 +102,7 @@ Normalised as in R3, an identical formula (all segments) for two GenericConcepts
 defect to repair, one group at a time, each new formula decided by Michel (§7 rule 2),
 with the collision check of §7 rule 3. Measured on HEAD `4ace790` (M2 v16.45.0): 92
 formulas, 67 distinct normalised forms, **13 collision groups (33 concepts)**; 12 after
-GS-5. A shared *Territory core* with a different Gs or Map segment is not a collision
+GS-5, 11 after GS-7, **10 after GS-8 (32 concepts, M2 16.50.0)**. A shared *Territory core* with a different Gs or Map segment is not a collision
 (the `Synergy` precedent below stays valid). The superseded text is kept for history:
 
 > *R4 (2026-07-18) — A formula is not an identifier.* 14 collision groups already exist
@@ -347,6 +347,29 @@ reverted: see F10.)
 Consequence noted: `m2:Memory` is not made a subclass of Representation; it shares the core
 `It × St` only (provisional, §8).
 
+### GS-8 — `m2:Workflow` : `St × D × F` → `St × D × F | R + V`
+
+**Status**: DECIDED by Michel (2026-12-05) — executed in M2 16.50.0.
+**Trigger**: Case Study WellsFargo, query 5 of the SPARQL sample (Tei Brown's review)
+printed the two concepts with the same formula.
+
+**Attested residue.** Behavior and Workflow both had `St × D × F` (R4 collision group).
+Their own definitions already separated them on one axis: Behavior *describes* what is
+observed (Territory, implements `m2:Observable`); Workflow *prescribes* what should occur
+(Map-oriented, `sphinxView` PRIMARY, implements a Process). The formula erased that axis.
+
+Decision: option b (proposed by Claude, chosen by Michel) — Behavior keeps `St × D × F`
+(pure Territory; `Tropism ⊂ Behavior` from GS-4 unaffected); Workflow gains the Map segment
+`R + V`: the prescription **represents** the Process (R) and the execution can be
+**verified** against it (V: conformance, audit). Same move as `Scope = Layer + V`.
+Considered and not kept: `| R` alone (option a); a Gs primitive `| Ss` (a prescription
+exists as a written artefact — that describes its medium, not its role towards execution).
+In the WellsFargo maquette the gap between the Reporting workflow and the observed
+Gaming behavior is the Goodhart drift; V is what makes that gap expressible.
+
+Collision check (M2 + M1_Core + all M1 extensions, R3): none. `m2:isStereopsic true`;
+`rdfs:comment` extended; perspective `dual` kept.
+
 ---
 
 ## 6. Flagged findings (not decisions — inputs to the review)
@@ -499,6 +522,7 @@ Not yet examined; listed so the worksite has a work front rather than a wish.
 
 | Version | Date | Changes |
 |---|---|---|
+| **1.6.0** | 2026-12-05 | GS-8 `Workflow = St × D × F \| R + V` DECIDED and executed (M2 16.50.0): Behavior / Workflow collision resolved; R4 count 10 groups / 32 concepts. `OntologyModeling_Guidelines.md` Guideline 4 reversed to "Identical Formulas Are Debt" (1.6.0). Trigger: Case Study WellsFargo (Tei Brown's review). |
 | **1.5.0** | 2026-12-01 | GS-7 `Representation = It × St \| R \| Ss` DECIDED and executed (M2 16.48.0). F9 (Ss in `×` segments: Code, Relation, Signature, Language). F10 (`m2:perspective` undefined). Open front Memory / Processor / Transducer recorded (§8), nothing decided there. Trigger: candidate poclet CognitiveBiases. |
 | **1.4.0** | 2026-11-28 | GS-6 `Threshold = A × It × D \| L` DECIDED and executed (M2 16.47.0). |
 | **1.3.0** | 2026-11-28 | R4 REVISED (Michel): identical formulas are debt — 13 collision groups measured at HEAD `4ace790`, 12 after GS-5. GS-5 `Observer = It × A \| O + Im \| K` DECIDED and executed (M2 16.46.0). Trigger: Case Study WellsFargo. |
@@ -528,10 +552,11 @@ Not yet examined; listed so the worksite has a work front rather than a wish.
 | GS-5 `Observer` | DECIDED and EXECUTED (2026-11-28, M2 16.46.0) |
 | GS-6 `Threshold` | DECIDED and EXECUTED (2026-11-28, M2 16.47.0) |
 | GS-7 `Representation` | DECIDED and EXECUTED (2026-12-01, M2 16.48.0) |
+| GS-8 `Workflow` | DECIDED and EXECUTED (2026-12-05, M2 16.50.0) |
 | F9 Ss in `×` segments | Open |
 | F10 `m2:perspective` | DECLARED (M2 16.49.0); hybrid/dual and the five `map` cases open |
 | Memory / Processor / Transducer | In discussion (§8) |
-| R4 revised: formula collisions are debt | 12 groups open (2026-11-28) — one group at a time, Michel decides each formula |
+| R4 revised: formula collisions are debt | 10 groups open (2026-12-05, after GS-7 and GS-8) — one group at a time, Michel decides each formula |
 
 **Authority reminder**: the only authority is `git show HEAD:<file>`. All figures
 in this document were measured on files supplied during the 2026-07-18 session and

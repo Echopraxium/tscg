@@ -1,7 +1,7 @@
 # TSCG Ontology Modeling Guidelines
 
 **Author**: Echopraxium with the collaboration of Claude AI  
-**Version**: 1.5.0  
+**Version**: 1.6.0  
 **Created**: 2026-05-20  
 **Location**: `ontology/docs/OntologyModeling_Guidelines.md`  
 **Status**: Foundational — applies to all TSCG layers (M3, M2, M1, M0)
@@ -114,29 +114,55 @@ rather than an observable property of it, exclude it.
 
 ---
 
-## Guideline 4 — Identical Formulas Are Acceptable
+## Guideline 4 — Identical Formulas Are Debt
+
+> **Rewritten in 1.6.0 (2026-12-05).** Until then this guideline said the opposite
+> ("Identical Formulas Are Acceptable"). Michel reversed the rule on 2026-11-28
+> (WS-3, R4 revised); the old text is kept at the end of this section for history.
 
 ### Principle
 
-> **Two GenericConcepts can share the same structural formula if their
-> semantic distinction is captured by their definition, comment, and examples.**
+> **Two GenericConcepts that share the same structural formula are a defect to repair.**
 
-Since TSCG uses a **commutative** monoidal grammar (A × B = B × A),
-order does not disambiguate. The distinguishing power lies in:
+TSCG uses a **commutative** grammar (A × B = B × A): order cannot tell two concepts
+apart. When two formulas are equal once normalised, the grammar no longer distinguishes
+the concepts — the distinction survives only in prose (`rdfs:comment`, examples), which
+no tool, query or reasoner can read as structure. The formula must carry the difference.
 
-- `rdfs:comment` — semantic definition
-- `m2:hasExample` — cross-domain instantiations
-- `m2:hasDominantM3` — primary dimension emphasis
+### What counts as a collision
 
-**Known cases of identical formulas:**
+- Normalised as in WS-3 R3: the factors of each segment form a multiset, and the whole
+  formula — every segment — is compared.
+- A **shared Territory core with a different Map or Gs segment is not a collision**:
+  that is the normal way to tell neighbours apart (`Layer = St × It × A | R`,
+  `Scope = St × It × A | R + V`).
+- The two pole variants of one concept (`… | _^` / `… | _$`) are one concept, not a
+  collision.
 
-| GenericConcept A | GenericConcept B | Formula |
-|---|---|---|
-| Layer | Scope | `S × I × A \| R` |
-| Coherence | TopologicalDefect | `A × S × I \| R + O` |
+### How to repair
 
-These are not modeling errors — they reflect that different systemic
-phenomena can share the same structural grammar while differing in meaning.
+One collision group at a time, in the WS-3 worksite. Find the axis on which the
+concepts' own definitions differ, and write it into the formula — usually as a Map
+segment or a Gs primitive. **Michel decides each formula**; the collision check is
+rerun over M2, M1_Core and every M1 extension before the change is executed.
+
+**Repaired cases:**
+
+| Group | Repair (decision) |
+|---|---|
+| Observer / Threshold (`A × It`) | `Observer = It × A \| O + Im \| K` (GS-5), `Threshold = A × It × D \| L` (GS-6) |
+| Modularity / Representation (`It × St`) | `Representation = It × St \| R \| Ss` (GS-7) |
+| Behavior / Workflow (`St × D × F`) | `Workflow = St × D × F \| R + V` (GS-8): Behavior describes, Workflow prescribes |
+
+The groups still open are listed in `ontology/docs/_01_Worksite/TSCG_Debt_Overview.md`
+§4 and measured in the WS-3 README (R4).
+
+### Superseded text (1.0.0 – 1.5.0, for history)
+
+> *Identical Formulas Are Acceptable — two GenericConcepts can share the same structural
+> formula if their semantic distinction is captured by their definition, comment, and
+> examples.* Its two "known cases" no longer hold: Layer / Scope were separated by `+ V`,
+> and TopologicalDefect is no longer an M2 GenericConcept (it lives in `M1_CoreConcepts`).
 
 ---
 
@@ -533,7 +559,8 @@ Full rationale: `StructuralGrammar/Functional_Grammar_Model.md`.
 
 | Version | Date | Changes |
 |---|---|---|
-| **1.5.0** | **2026-07-13** | **Guideline 12 REWRITTEN (SC-1).** `Fm2`/`Fm1m2` are **FUNCTIONS, not morphisms** — v1.4.0 called them "composition morphisms", which was wrong and descended from `m2:morphism_emergence` (now `owl:deprecated`). A morphism composes; an emergence does not. Signature corrected: `Fm1m2 : Domain⁺, GenericConcept⁺ → DomainConceptCombo` — it is **NOT** "the function that crosses the M1/M2 boundary" (`𝕋₁(M1) × 𝕋₁(M2)ⁿ → 𝕋₁`), a definition that had propagated into the corpus. A combo's formula **is** the signature: no monoidal formula, no monoidal expansion. Arguments are named concepts from M2 or M1_CoreConcepts, comma-juxtaposed. `Φ`/`Ψ` remain genuine morphisms — the family is **split, not purged**. |
+| **1.6.0** | **2026-12-05** | **Guideline 4 REVERSED: "Identical Formulas Are Debt"** (Michel's decision of 2026-11-28, WS-3 R4 revised). Principle, what counts as a collision, how to repair, the repaired cases (GS-5, GS-6, GS-7, GS-8); old text kept as history. |
+| 1.5.0 | 2026-07-13 | **Guideline 12 REWRITTEN (SC-1).** `Fm2`/`Fm1m2` are **FUNCTIONS, not morphisms** — v1.4.0 called them "composition morphisms", which was wrong and descended from `m2:morphism_emergence` (now `owl:deprecated`). A morphism composes; an emergence does not. Signature corrected: `Fm1m2 : Domain⁺, GenericConcept⁺ → DomainConceptCombo` — it is **NOT** "the function that crosses the M1/M2 boundary" (`𝕋₁(M1) × 𝕋₁(M2)ⁿ → 𝕋₁`), a definition that had propagated into the corpus. A combo's formula **is** the signature: no monoidal formula, no monoidal expansion. Arguments are named concepts from M2 or M1_CoreConcepts, comma-juxtaposed. `Φ`/`Ψ` remain genuine morphisms — the family is **split, not purged**. |
 | 1.4.0 | 2026-05-20 | Added Guideline 12: Fm2 and Fm1m2 composition morphisms. Replaces ⊗⇒. **SUPERSEDED by 1.5.0 — the "morphism" framing was the error.** |
 | 1.3.0 | 2026-05-20 | Added Guideline 11: one free monoid, multiple named vocabularies. |
 | 1.2.0 | 2026-05-20 | Added Guidelines 9-10: It/Im disambiguation and _^/_$ pole primitives. |
