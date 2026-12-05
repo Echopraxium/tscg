@@ -82,21 +82,6 @@ html,body{height:100%;overflow:hidden;font-family:var(--font);background:var(--b
 .tab-panel{display:none;flex-direction:column;flex:1;overflow-y:auto;padding:12px;gap:9px}
 .tab-panel.active{display:flex}
 
-/* Score rows */
-.score-group{display:flex;flex-direction:column;gap:5px}
-.score-group-label{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--muted);padding-bottom:4px;border-bottom:1px solid var(--border);margin-bottom:2px}
-.score-group-label.eagle{color:var(--eagle)}.score-group-label.sphinx{color:var(--sphinx)}
-.score-row{display:flex;align-items:center;gap:8px;font-size:12px}
-.score-dim{width:20px;font-weight:700;font-family:var(--font-mono);font-size:11px;text-align:center;flex-shrink:0}
-.score-bar-bg{flex:1;height:6px;background:var(--bg-card);border-radius:3px;overflow:hidden}
-.score-bar-fill{height:100%;border-radius:3px;transition:width .6s ease}
-.score-val{width:30px;text-align:right;font-family:var(--font-mono);font-size:11px;color:var(--text-dim);flex-shrink:0}
-.gap-badge{display:flex;align-items:center;gap:10px;background:var(--bg-card);border:1px solid var(--border);
-  border-radius:var(--radius);padding:8px 12px;font-size:12px}
-.gap-label{color:var(--muted)}.gap-val{font-family:var(--font-mono);font-weight:700;font-size:16px;color:var(--accent)}
-.gap-desc{color:var(--text-dim);font-size:11px}
-
 /* GenericConcepts */
 .gc-list{display:flex;flex-direction:column;gap:4px}
 .gc-item{display:flex;align-items:flex-start;gap:8px;padding:6px 8px;background:var(--bg-card);
@@ -156,7 +141,6 @@ html,body{height:100%;overflow:hidden;font-family:var(--font);background:var(--b
   <div class="meta-chips">
     <span class="chip domain">Game / Philosophy</span>
     <span class="chip version">v1.2.0</span>
-    <span class="chip type">Liminal δ=0.17</span>
     <span id="sel-chip"></span>
   </div>
 </div>
@@ -197,9 +181,8 @@ html,body{height:100%;overflow:hidden;font-family:var(--font);background:var(--b
 <div id="sidebar">
   <div class="tab-bar">
     <button class="tab-btn active" onclick="activateTab(0)">Description</button>
-    <button class="tab-btn" onclick="activateTab(1)">Scores</button>
-    <button class="tab-btn" onclick="activateTab(2)">Concepts</button>
-    <button class="tab-btn" onclick="activateTab(3)">Detail</button>
+    <button class="tab-btn" onclick="activateTab(1)">Concepts</button>
+    <button class="tab-btn" onclick="activateTab(2)">Detail</button>
   </div>
 
   <!-- Tab 0: Description -->
@@ -222,31 +205,6 @@ html,body{height:100%;overflow:hidden;font-family:var(--font);background:var(--b
     <div style="font-size:11px;color:var(--text-dim)">Drag to rotate · Scroll to zoom · Click sphere or button to select</div>
   </div>
 
-  <!-- Tab 1: Scores -->
-  <div class="tab-panel" id="tab-scores">
-    <div class="score-group">
-      <div class="score-group-label eagle">ASFID — Territory (Eagle Eye)</div>
-      <div class="score-row"><span class="score-dim" style="color:var(--col-A)">A</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:65%;background:var(--col-A)"></div></div><span class="score-val">0.65</span></div>
-      <div class="score-row"><span class="score-dim" style="color:var(--col-S)">S</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:80%;background:var(--col-S)"></div></div><span class="score-val">0.80</span></div>
-      <div class="score-row"><span class="score-dim" style="color:var(--col-F)">F</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:45%;background:var(--col-F)"></div></div><span class="score-val">0.45</span></div>
-      <div class="score-row"><span class="score-dim" style="color:var(--col-I)">I</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:85%;background:var(--col-I)"></div></div><span class="score-val">0.85</span></div>
-      <div class="score-row"><span class="score-dim" style="color:var(--col-D)">D</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:50%;background:var(--col-D)"></div></div><span class="score-val">0.50</span></div>
-      <div style="font-size:11px;color:var(--muted);text-align:right;font-family:var(--font-mono)">mean = <span style="color:var(--text)">0.65</span></div>
-    </div>
-    <div class="score-group">
-      <div class="score-group-label sphinx">REVOI — Map (Sphinx Eye)</div>
-      <div class="score-row"><span class="score-dim" style="color:var(--col-R)">R</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:90%;background:var(--col-R)"></div></div><span class="score-val">0.90</span></div>
-      <div class="score-row"><span class="score-dim" style="color:var(--col-E)">E</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:85%;background:var(--col-E)"></div></div><span class="score-val">0.85</span></div>
-      <div class="score-row"><span class="score-dim" style="color:var(--col-V)">V</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:70%;background:var(--col-V)"></div></div><span class="score-val">0.70</span></div>
-      <div class="score-row"><span class="score-dim" style="color:var(--col-O)">O</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:75%;background:var(--col-O)"></div></div><span class="score-val">0.75</span></div>
-      <div class="score-row"><span class="score-dim" style="color:var(--col-Im)">I</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:90%;background:var(--col-Im)"></div></div><span class="score-val">0.90</span></div>
-      <div style="font-size:11px;color:var(--muted);text-align:right;font-family:var(--font-mono)">mean = <span style="color:var(--text)">0.82</span></div>
-    </div>
-    <div class="gap-badge">
-      <div><div class="gap-label">Epistemic Gap δ₁</div><div class="gap-val">0.17</div></div>
-      <div><div style="font-size:11px;color:var(--sphinx);font-weight:600">Liminal</div><div class="gap-desc">Map-dominant — REVOI 0.82 &gt; ASFID 0.65<br>Generative conceptual framework</div></div>
-    </div>
-  </div>
 
   <!-- Tab 2: GenericConcepts -->
   <div class="tab-panel" id="tab-concepts">
@@ -275,7 +233,6 @@ html,body{height:100%;overflow:hidden;font-family:var(--font);background:var(--b
       <span id="sec-overview" class="sec-anchor"></span>
       <h1>MTG Color Wheel — TSCG Poclet</h1>
       <p>The <strong>Magic: The Gathering Color Wheel</strong> is one of the most elegant philosophical frameworks in game design: five primary colors, ten bicolor guilds, and the Artifact pseudo-color as colorless neutral substrate. Designed in 1993, stable for 30+ years.</p>
-      <p><code>ASFID (0.65, 0.80, 0.45, 0.85, 0.50)</code> · <code>REVOI (0.90, 0.85, 0.70, 0.75, 0.90)</code> · <code>δ₁ = 0.17 Liminal</code></p>
 
       <!-- PRIMARY COLORS -->
       <h2>Primary Colors</h2>
@@ -911,7 +868,7 @@ function clearSelection() {
 }
 
 function navigateToSection(id) {
-  activateTab(3);
+  activateTab(2);
   setTimeout(function() {
     const el = document.getElementById('sec-'+id) || document.getElementById('sec-overview');
     if (el) el.scrollIntoView({behavior:'smooth', block:'start'});

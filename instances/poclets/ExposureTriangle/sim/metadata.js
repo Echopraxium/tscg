@@ -24,10 +24,6 @@ const POCLET_METADATA = {
     empiricalLaw:     'Reciprocity law: EV = log₂(ISO/f²/t) = constant for a given scene'
   },
 
-  asfid: { A: 0.80, S: 0.85, F: 0.95, I: 0.75, D: 0.60, mean: 0.79 },
-  revoi: { R: 0.90, E: 0.70, V: 0.90, O: 0.85, I: 0.80, mean: 0.83 },
-  epistemicGap:     0.32,
-  epistemicGapDesc: 'Moderate gap — triangle omits scene luminance, metering, diffraction, reciprocity failure',
 
   primaryGenericConcepts: [
     { name: 'm2:Balance',   formula: 'A⊗S⊗F', role: 'Correct exposure: ISO × Aperture_Area × Time = constant (scene-dependent)' },
@@ -61,7 +57,6 @@ const POCLET_METADATA = {
       compMin:      100,    // COMP=0
       compMax:      6400,   // COMP=1
       baselineComp: 0.333,  // ISO 400
-      asfid: { A: 0.75, S: 0.80, F: 0.85, I: 0.90, D: 0.60 }
     },
     {
       id:           'aperture',
@@ -75,7 +70,6 @@ const POCLET_METADATA = {
       compMin:      22,     // COMP=0 → f/22 (narrow, dark)
       compMax:      1.4,    // COMP=1 → f/1.4 (wide, bright)
       baselineComp: 0.497,  // f/5.6
-      asfid: { A: 0.80, S: 0.90, F: 0.95, I: 0.75, D: 0.55 }
     },
     {
       id:           'shutter',
@@ -89,7 +83,6 @@ const POCLET_METADATA = {
       compMin:      1/4000, // COMP=0 → 1/4000s (fast, dark)
       compMax:      30,     // COMP=1 → 30s (slow, bright)
       baselineComp: 0.237,  // 1/250s
-      asfid: { A: 0.80, S: 0.75, F: 0.95, I: 0.70, D: 0.85 }
     }
   ],
 

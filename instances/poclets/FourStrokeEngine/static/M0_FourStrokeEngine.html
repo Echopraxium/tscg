@@ -109,27 +109,6 @@ html, body { height: 100%; overflow: hidden; font-family: var(--font);
 .tab-panel { display:none;flex-direction:column;flex:1;overflow-y:auto;padding:12px;gap:10px; }
 .tab-panel.active { display:flex; }
 
-/* ── Score bars ─────────────────────────────────────────────── */
-.score-group { display:flex;flex-direction:column;gap:5px; }
-.score-group-label { font-size:10px;font-weight:700;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--muted);
-  padding-bottom:4px;border-bottom:1px solid var(--border);margin-bottom:2px; }
-.score-group-label.eagle { color:var(--eagle); }
-.score-group-label.sphinx { color:var(--sphinx); }
-.score-row { display:flex;align-items:center;gap:8px;font-size:12px; }
-.score-dim { width:20px;font-weight:700;font-family:var(--font-mono);font-size:11px;text-align:center;flex-shrink:0; }
-.score-bar-bg { flex:1;height:6px;background:var(--bg-card);border-radius:3px;overflow:hidden; }
-.score-bar-fill { height:100%;border-radius:3px;transition:width .1s linear; }
-.score-val { width:30px;text-align:right;font-family:var(--font-mono);font-size:11px;color:var(--text-dim);flex-shrink:0; }
-.score-mean-row { display:flex;justify-content:space-between;font-size:11px;color:var(--muted);
-  padding-top:2px;font-family:var(--font-mono); }
-.score-mean-row span { color:var(--text);font-weight:600; }
-.gap-badge { display:flex;align-items:center;gap:10px;background:var(--bg-card);
-  border:1px solid var(--border);border-radius:var(--radius);padding:8px 12px;font-size:12px; }
-.gap-badge .gap-label { color:var(--muted); }
-.gap-badge .gap-val { font-family:var(--font-mono);font-weight:700;font-size:16px;color:var(--accent); }
-.gap-badge .gap-desc { color:var(--text-dim);font-size:11px; }
-
 /* ── Concept list ────────────────────────────────────────────── */
 .gc-section-label { font-size:10px;color:var(--muted);text-transform:uppercase;
   letter-spacing:.1em;font-weight:700;margin-bottom:4px; }
@@ -277,7 +256,6 @@ input[type="range"].comp-slider::-webkit-slider-thumb {
       <button class="tab-btn active" data-tab="description">Description</button>
       <button class="tab-btn" data-tab="concepts">Concepts</button>
       <button class="tab-btn" data-tab="synergy">Synergy</button>
-      <button class="tab-btn" data-tab="scores">Scores</button>
     </nav>
 
     <!-- ── Description ── -->
@@ -440,6 +418,18 @@ Heywood J.B. (1988) &mdash; <em>Internal Combustion Engine Fundamentals</em>. Mc
 
     <!-- ── Synergy ── -->
     <div id="panel-synergy" class="tab-panel">
+      <div class="live-status-box">
+        <div class="ls-title">Live State</div>
+        <div class="ls-row"><span class="ls-key">Stroke</span><span class="ls-val" id="ls-stroke" style="color:var(--c-intake)">Intake</span></div>
+        <div class="ls-row"><span class="ls-key">Crank</span><span class="ls-val" id="ls-crank">0°</span></div>
+        <div class="ls-row"><span class="ls-key">RPM</span><span class="ls-val" id="ls-rpm">2000</span></div>
+        <div class="ls-row"><span class="ls-key">r</span><span class="ls-val" id="ls-r">10.0:1</span></div>
+        <div class="ls-row"><span class="ls-key">P_cur</span><span class="ls-val" id="ls-p">1.00 P_atm</span></div>
+        <div class="ls-row"><span class="ls-key">V_cur</span><span class="ls-val" id="ls-v">1.000 V_max</span></div>
+        <div class="ls-row"><span class="ls-key">&eta; ideal</span><span class="ls-val" id="ls-eta" style="color:var(--accent)">60.2%</span></div>
+        <div class="ls-row"><span class="ls-key">P_max</span><span class="ls-val" id="ls-pmax">—</span></div>
+      </div>
+
       <div class="synergy-box">
         <div class="synergy-label">GenericConceptCombo &mdash; CyclicWorkflow</div>
         <div class="synergy-formula">Workflow &otimes; FeedbackLoop</div>
@@ -487,91 +477,6 @@ Heywood J.B. (1988) &mdash; <em>Internal Combustion Engine Fundamentals</em>. Mc
       </div>
     </div>
 
-    <!-- ── Scores ── -->
-    <div id="panel-scores" class="tab-panel">
-      <div class="score-group">
-        <div class="score-group-label eagle">
-          Eagle Eye &mdash; ASFID (Territory)
-          <span style="font-size:9px;color:var(--accent);margin-left:6px">&#9679; LIVE</span>
-        </div>
-        <div class="score-row">
-          <div class="score-dim" style="color:var(--col-A)">A</div>
-          <div class="score-bar-bg"><div id="bar-A" class="score-bar-fill" style="width:85%;background:var(--col-A)"></div></div>
-          <div class="score-val" id="val-A">0.85</div>
-        </div>
-        <div class="score-row">
-          <div class="score-dim" style="color:var(--col-S)">S</div>
-          <div class="score-bar-bg"><div id="bar-S" class="score-bar-fill" style="width:90%;background:var(--col-S)"></div></div>
-          <div class="score-val" id="val-S">0.90</div>
-        </div>
-        <div class="score-row">
-          <div class="score-dim" style="color:var(--col-F)">F</div>
-          <div class="score-bar-bg"><div id="bar-F" class="score-bar-fill" style="width:95%;background:var(--col-F)"></div></div>
-          <div class="score-val" id="val-F">0.95</div>
-        </div>
-        <div class="score-row">
-          <div class="score-dim" style="color:var(--col-I)">I</div>
-          <div class="score-bar-bg"><div id="bar-I" class="score-bar-fill" style="width:80%;background:var(--col-I)"></div></div>
-          <div class="score-val" id="val-I">0.80</div>
-        </div>
-        <div class="score-row">
-          <div class="score-dim" style="color:var(--col-D)">D</div>
-          <div class="score-bar-bg"><div id="bar-D" class="score-bar-fill" style="width:85%;background:var(--col-D)"></div></div>
-          <div class="score-val" id="val-D">0.85</div>
-        </div>
-        <div class="score-mean-row"><span>ASFID mean</span><span id="asfid-mean">0.87</span></div>
-      </div>
-
-      <div class="score-group">
-        <div class="score-group-label sphinx">Sphinx Eye &mdash; REVOI (Map)</div>
-        <div class="score-row">
-          <div class="score-dim" style="color:var(--col-R)">R</div>
-          <div class="score-bar-bg"><div class="score-bar-fill" style="width:90%;background:var(--col-R)"></div></div>
-          <div class="score-val">0.90</div>
-        </div>
-        <div class="score-row">
-          <div class="score-dim" style="color:var(--col-E)">E</div>
-          <div class="score-bar-bg"><div class="score-bar-fill" style="width:85%;background:var(--col-E)"></div></div>
-          <div class="score-val">0.85</div>
-        </div>
-        <div class="score-row">
-          <div class="score-dim" style="color:var(--col-V)">V</div>
-          <div class="score-bar-bg"><div class="score-bar-fill" style="width:90%;background:var(--col-V)"></div></div>
-          <div class="score-val">0.90</div>
-        </div>
-        <div class="score-row">
-          <div class="score-dim" style="color:var(--col-O)">O</div>
-          <div class="score-bar-bg"><div class="score-bar-fill" style="width:90%;background:var(--col-O)"></div></div>
-          <div class="score-val">0.90</div>
-        </div>
-        <div class="score-row">
-          <div class="score-dim" style="color:var(--col-Im)">I</div>
-          <div class="score-bar-bg"><div class="score-bar-fill" style="width:85%;background:var(--col-Im)"></div></div>
-          <div class="score-val">0.85</div>
-        </div>
-        <div class="score-mean-row"><span>REVOI mean</span><span>0.88</span></div>
-      </div>
-
-      <div class="gap-badge">
-        <div>
-          <div class="gap-label">Epistemic Gap &delta;</div>
-          <div class="gap-val">0.132</div>
-        </div>
-        <div class="gap-desc">SpectralClass: <strong>OnCriticalLine</strong> &mdash; excellent Territory&ndash;Map alignment</div>
-      </div>
-
-      <div class="live-status-box">
-        <div class="ls-title">Live State</div>
-        <div class="ls-row"><span class="ls-key">Stroke</span><span class="ls-val" id="ls-stroke" style="color:var(--c-intake)">Intake</span></div>
-        <div class="ls-row"><span class="ls-key">Crank</span><span class="ls-val" id="ls-crank">0°</span></div>
-        <div class="ls-row"><span class="ls-key">RPM</span><span class="ls-val" id="ls-rpm">2000</span></div>
-        <div class="ls-row"><span class="ls-key">r</span><span class="ls-val" id="ls-r">10.0:1</span></div>
-        <div class="ls-row"><span class="ls-key">P_cur</span><span class="ls-val" id="ls-p">1.00 P_atm</span></div>
-        <div class="ls-row"><span class="ls-key">V_cur</span><span class="ls-val" id="ls-v">1.000 V_max</span></div>
-        <div class="ls-row"><span class="ls-key">&eta; ideal</span><span class="ls-val" id="ls-eta" style="color:var(--accent)">60.2%</span></div>
-        <div class="ls-row"><span class="ls-key">P_max</span><span class="ls-val" id="ls-pmax">—</span></div>
-      </div>
-    </div>
   </aside><!-- #sidebar -->
 
   <!-- COMP BAR -->
@@ -646,9 +551,6 @@ Heywood J.B. (1988) &mdash; <em>Internal Combustion Engine Fundamentals</em>. Mc
 const POCLET = {
   label:  'Four-Stroke Engine',
   domain: 'Thermodynamics',
-  asfid:  [0.85, 0.90, 0.95, 0.80, 0.85],
-  revoi:  [0.90, 0.85, 0.90, 0.90, 0.85],
-  gap:    0.132,
   version: '1.2.0'
 };
 
@@ -669,7 +571,6 @@ let speedIdx  = 2;
 let rpm       = 2000;
 let rComp     = 10.0;
 let loadVal   = 0.7;
-let asfidLive = [...POCLET.asfid];
 
 // ── Physics (direct port from four_stroke_engine_sim.py) ────────────────────
 const GAMMA = 1.4;
@@ -715,22 +616,6 @@ function crankToStrokeIdx(cdeg) {
 
 function clamp(v, lo = 0, hi = 1) { return Math.max(lo, Math.min(hi, v)); }
 
-function computeLiveASFID(cdeg, ba, rpmVal, sidx) {
-  const c       = ((cdeg % 720) + 720) % 720;
-  const isPower = sidx === 2;
-  const isInEx  = sidx === 0 || sidx === 3;
-  const rpmNorm = (rpmVal - 600) / (6000 - 600);
-  const fFac    = Math.abs(Math.sin(c * Math.PI / 180));
-  const nearTdc = Math.max(0, 1 - Math.min(c % 180, 180 - c % 180) / 30);
-  return [
-    clamp(ba[0] * (0.3 + 0.7 * (isPower ? 1.0 : 0.4))),
-    ba[1],
-    clamp(ba[2] * (0.1 + 0.9 * (isInEx ? fFac : 0.2))),
-    clamp(ba[3] * (0.3 + 0.7 * nearTdc)),
-    clamp(ba[4] * (0.2 + 0.8 * rpmNorm)),
-  ];
-}
-
 // ── p5.js sketch ────────────────────────────────────────────────────────────
 new p5(function(p) {
   const CZONE_W = 230;
@@ -767,7 +652,6 @@ new p5(function(p) {
     st = ottoStates(rComp, loadVal);
     const sidx  = crankToStrokeIdx(crankDeg);
     const pv    = currentPV(crankDeg, st);
-    asfidLive   = computeLiveASFID(crankDeg, POCLET.asfid, rpm, sidx);
 
     // ── Draw ──────────────────────────────────────────────────────────────
     p.background(...COLORS.bg);
@@ -1121,26 +1005,11 @@ new p5(function(p) {
 
 }, 'canvas-area');
 
-// ── DOM update (called from p5 draw loop via global asfidLive) ──────────────
-const ASFID_DIMS   = ['A','S','F','I','D'];
+// ── DOM update (called from the p5 draw loop) ──────────────
 const STROKE_CSS   = ['intake','compress','power','exhaust'];
 const STROKE_HEXES = ['#3cb4ff','#ffc832','#ff503c','#8cc878'];
 
 function updateDOM(sidx, pv, st) {
-  // ASFID live bars
-  ASFID_DIMS.forEach((d, i) => {
-    const pct = (asfidLive[i] * 100).toFixed(0);
-    const bar = document.getElementById(`bar-${d}`);
-    if (bar) bar.style.width = pct + '%';
-    const val = document.getElementById(`val-${d}`);
-    if (val) val.textContent = asfidLive[i].toFixed(2);
-  });
-
-  // ASFID mean
-  const mean = asfidLive.reduce((a,b) => a+b, 0) / 5;
-  const mEl  = document.getElementById('asfid-mean');
-  if (mEl) mEl.textContent = mean.toFixed(2);
-
   // Live status
   const lsStroke = document.getElementById('ls-stroke');
   if (lsStroke) {

@@ -8,7 +8,7 @@
  *  - Energy/matter flow particles (upward stream + heat sparks)
  *  - Environmental parameters: Light, Water, O2, CO2, Temperature
  *  - Environmental sliders drive pyramid scale and particle intensity
- *  - Tab order: Description | Concepts | Synergy | Scores
+ *  - Tab order: Description | Concepts | Synergy (level info at the top of Synergy)
  */
 
 'use strict';
@@ -519,12 +519,12 @@ function updateMeshes() {
 function selectLevel(rank) {
   SIM.selectedRank = rank;
   if (rank !== null) {
-    // Switch to Scores tab
+    // Switch to Synergy tab
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-    const btn = document.querySelector('[data-tab="scores"]');
+    const btn = document.querySelector('[data-tab="synergy"]');
     if (btn) { btn.classList.add('active');
-               document.getElementById('panel-scores').classList.add('active'); }
+               document.getElementById('panel-synergy').classList.add('active'); }
   }
   updateLevelInfoPanel(rank);
 }
@@ -546,7 +546,6 @@ function updateLevelInfoPanel(rank) {
     <div class="level-title">${lv.label} <span class="level-rank">[Rank ${lv.rank||'⟂'}]</span></div>
     <div style="color:var(--muted);font-size:11px;margin-bottom:4px">${lv.sublabel} · <em>${lv.organisms}</em></div>
     <div style="font-size:11px;color:var(--text-dim);margin-bottom:4px">${lv.info.slice(0,160)}…</div>
-    <div style="font-size:10px;color:var(--muted)">ASFID: A=${lv.asfid.A} S=${lv.asfid.S} F=${lv.asfid.F} I=${lv.asfid.I} D=${lv.asfid.D}</div>
     <div style="font-size:11px;color:${col};margin-top:4px;font-weight:600">${status}</div>
   </div>`;
 }

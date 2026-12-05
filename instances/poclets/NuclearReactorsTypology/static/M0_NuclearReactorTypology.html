@@ -145,21 +145,6 @@ html,body{height:100%;overflow:hidden;font-family:var(--font);background:var(--b
 .tab-panel{display:none;flex-direction:column;flex:1;overflow-y:auto;padding:12px;gap:9px}
 .tab-panel.active{display:flex}
 
-/* Score rows */
-.score-group{display:flex;flex-direction:column;gap:5px}
-.score-group-label{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--muted);padding-bottom:4px;border-bottom:1px solid var(--border);margin-bottom:2px}
-.score-group-label.eagle{color:var(--eagle)}.score-group-label.sphinx{color:var(--sphinx)}
-.score-row{display:flex;align-items:center;gap:8px;font-size:12px}
-.score-dim{width:20px;font-weight:700;font-family:var(--font-mono);font-size:11px;text-align:center;flex-shrink:0}
-.score-bar-bg{flex:1;height:6px;background:var(--bg-card);border-radius:3px;overflow:hidden}
-.score-bar-fill{height:100%;border-radius:3px;transition:width .6s ease}
-.score-val{width:30px;text-align:right;font-family:var(--font-mono);font-size:11px;color:var(--text-dim);flex-shrink:0}
-.gap-badge{display:flex;align-items:center;gap:10px;background:var(--bg-card);border:1px solid var(--border);
-  border-radius:var(--radius);padding:8px 12px;font-size:12px}
-.gap-label{color:var(--muted)}.gap-val{font-family:var(--font-mono);font-weight:700;font-size:16px;color:var(--accent)}
-.gap-desc{color:var(--text-dim);font-size:11px}
-
 /* GenericConcepts */
 .gc-list{display:flex;flex-direction:column;gap:4px}
 .gc-item{display:flex;align-items:flex-start;gap:8px;padding:6px 8px;background:var(--bg-card);
@@ -318,79 +303,12 @@ html,body{height:100%;overflow:hidden;font-family:var(--font);background:var(--b
 <div id="sidebar">
   <div class="tab-bar">
     <button class="tab-btn active" onclick="activateTab(0)">Description</button>
-    <button class="tab-btn" onclick="activateTab(1)">Scores</button>
-    <button class="tab-btn" onclick="activateTab(2)">M2 Concepts</button>
-    <button class="tab-btn" onclick="activateTab(3)">M1 Core</button>
+    <button class="tab-btn" onclick="activateTab(1)">M2 Concepts</button>
+    <button class="tab-btn" onclick="activateTab(2)">M1 Core</button>
   </div>
 
-  <!-- Tab 0: Scores (Button 1 "Scores" → Content panel 0) -->
-  <div class="tab-panel">
-    <div class="score-group">
-      <div class="score-group-label eagle">ASFID — Territory (Eagle Eye)</div>
-      <div class="score-row">
-        <div class="score-dim" style="color:var(--col-A)">A</div>
-        <div class="score-bar-bg"><div class="score-bar-fill" style="width:95%;background:var(--col-A)"></div></div>
-        <div class="score-val">0.95</div>
-      </div>
-      <div class="score-row">
-        <div class="score-dim" style="color:var(--col-S)">S</div>
-        <div class="score-bar-bg"><div class="score-bar-fill" style="width:90%;background:var(--col-S)"></div></div>
-        <div class="score-val">0.90</div>
-      </div>
-      <div class="score-row">
-        <div class="score-dim" style="color:var(--col-F)">F</div>
-        <div class="score-bar-bg"><div class="score-bar-fill" style="width:90%;background:var(--col-F)"></div></div>
-        <div class="score-val">0.90</div>
-      </div>
-      <div class="score-row">
-        <div class="score-dim" style="color:var(--col-I)">I</div>
-        <div class="score-bar-bg"><div class="score-bar-fill" style="width:85%;background:var(--col-I)"></div></div>
-        <div class="score-val">0.85</div>
-      </div>
-      <div class="score-row">
-        <div class="score-dim" style="color:var(--col-D)">D</div>
-        <div class="score-bar-bg"><div class="score-bar-fill" style="width:90%;background:var(--col-D)"></div></div>
-        <div class="score-val">0.90</div>
-      </div>
-    </div>
 
-    <div class="score-group">
-      <div class="score-group-label sphinx">REVOI — Map (Sphinx Eye)</div>
-      <div class="score-row">
-        <div class="score-dim" style="color:var(--col-R)">R</div>
-        <div class="score-bar-bg"><div class="score-bar-fill" style="width:95%;background:var(--col-R)"></div></div>
-        <div class="score-val">0.95</div>
-      </div>
-      <div class="score-row">
-        <div class="score-dim" style="color:var(--col-E)">E</div>
-        <div class="score-bar-bg"><div class="score-bar-fill" style="width:85%;background:var(--col-E)"></div></div>
-        <div class="score-val">0.85</div>
-      </div>
-      <div class="score-row">
-        <div class="score-dim" style="color:var(--col-V)">V</div>
-        <div class="score-bar-bg"><div class="score-bar-fill" style="width:90%;background:var(--col-V)"></div></div>
-        <div class="score-val">0.90</div>
-      </div>
-      <div class="score-row">
-        <div class="score-dim" style="color:var(--col-O)">O</div>
-        <div class="score-bar-bg"><div class="score-bar-fill" style="width:90%;background:var(--col-O)"></div></div>
-        <div class="score-val">0.90</div>
-      </div>
-      <div class="score-row">
-        <div class="score-dim" style="color:var(--col-Im)">I</div>
-        <div class="score-bar-bg"><div class="score-bar-fill" style="width:85%;background:var(--col-Im)"></div></div>
-        <div class="score-val">0.85</div>
-      </div>
-    </div>
-
-    <div class="gap-badge">
-      <div class="gap-label">Epistemic Gap</div>
-      <div class="gap-val">0.01</div>
-    </div>
-    <div class="gap-desc">Exceptional Territory-Map alignment: empirical reactor physics (Territory) perfectly matched by safety models and standards (Map).</div>
-  </div>
-
-  <!-- Tab 1: M2 Concepts (Button 2 "M2 Concepts" → Content panel 1) -->
+  <!-- Tab 0: M2 Concepts (Button 1 "M2 Concepts" → Content panel 0) -->
   <div class="tab-panel">
     <div class="gc-list">
       <div class="gc-item primary">
@@ -436,7 +354,7 @@ html,body{height:100%;overflow:hidden;font-family:var(--font);background:var(--b
     </div>
   </div>
 
-  <!-- Tab 2: M1 Core (Button 3 "M1 Core" → Content panel 2) -->
+  <!-- Tab 1: M1 Core (Button 2 "M1 Core" → Content panel 1) -->
   <div class="tab-panel">
     <div class="gc-list">
       <div class="gc-item primary">
@@ -466,7 +384,7 @@ html,body{height:100%;overflow:hidden;font-family:var(--font);background:var(--b
     </div>
   </div>
 
-  <!-- Tab 3: Description (Button 0 "Description" → Content panel 3) -->
+  <!-- Tab 2: Description (Button 0 "Description" → Content panel 2) -->
   <div class="tab-panel active">
     <div class="detail-panel">
       <h1>Nuclear Reactor Typology</h1>
@@ -477,8 +395,6 @@ html,body{height:100%;overflow:hidden;font-family:var(--font);background:var(--b
       <p><strong>Key Features:</strong></p>
       <ul>
         <li>N=9 Polarity (second validation after Yggdrasil)</li>
-        <li>Complete ASFID coverage (mean: 0.90)</li>
-        <li>Epistemic gap: 0.01 (exceptional alignment)</li>
         <li>6 M1 Core Concepts discovered</li>
         <li>M1_EnergyGenerators extension created</li>
       </ul>
@@ -1942,11 +1858,10 @@ function updateHUDLegend(title, subtitle, description) {
 // ═══════════════════════════════════════════════════════════════════
 function activateTab(idx) {
   // Mapping: Button index → Content index
-  // Button 0 (Description) → Content panel 3
-  // Button 1 (Scores) → Content panel 0
-  // Button 2 (M2 Concepts) → Content panel 1
-  // Button 3 (M1 Core) → Content panel 2
-  const panelMapping = [3, 0, 1, 2];
+  // Button 0 (Description) → Content panel 2
+  // Button 1 (M2 Concepts) → Content panel 0
+  // Button 2 (M1 Core) → Content panel 1
+  const panelMapping = [2, 0, 1];
   const contentIdx = panelMapping[idx];
   
   const tabs   = document.querySelectorAll('.tab-btn');

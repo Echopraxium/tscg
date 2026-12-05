@@ -45,20 +45,6 @@ html,body{height:100%;overflow:hidden;font-family:var(--font);background:var(--b
 .tab-btn:hover{color:var(--text-dim)}.tab-btn.active{color:var(--sphinx);border-bottom-color:var(--sphinx)}
 .tab-panel{display:none;flex-direction:column;flex:1;overflow-y:auto;padding:12px;gap:8px}
 .tab-panel.active{display:flex}
-.score-group{display:flex;flex-direction:column;gap:5px}
-.score-group-label{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-bottom:4px;border-bottom:1px solid var(--border);margin-bottom:2px}
-.score-group-label.eagle{color:var(--eagle)}.score-group-label.sphinx{color:var(--sphinx)}
-.score-row{display:flex;align-items:center;gap:8px;font-size:12px}
-.score-dim{width:20px;font-weight:700;font-family:var(--font-mono);font-size:11px;text-align:center;flex-shrink:0}
-.score-bar-bg{flex:1;height:6px;background:var(--bg-card);border-radius:3px;overflow:hidden}
-.score-bar-fill{height:100%;border-radius:3px}
-.score-val{width:30px;text-align:right;font-family:var(--font-mono);font-size:11px;color:var(--text-dim);flex-shrink:0}
-.score-mean-row{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);padding-top:2px;font-family:var(--font-mono)}
-.score-mean-row span{color:var(--text);font-weight:600}
-.gap-badge{display:flex;align-items:center;gap:10px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:8px 12px;font-size:12px}
-.gap-badge .gap-label{color:var(--muted);font-size:11px}
-.gap-badge .gap-val{font-family:var(--font-mono);font-weight:700;font-size:16px;color:var(--warn)}
-.gap-badge .gap-desc{color:var(--text-dim);font-size:11px}
 .gc-list{display:flex;flex-direction:column;gap:4px}
 .gc-item{display:flex;align-items:flex-start;gap:8px;padding:6px 8px;background:var(--bg-card);border-radius:var(--radius);border:1px solid var(--border);transition:border-color .15s,background .15s}
 .gc-item:hover{background:var(--bg-hover);border-color:var(--border-light)}
@@ -204,7 +190,6 @@ input[type="range"]#speed-slider::-webkit-slider-thumb{-webkit-appearance:none;w
       <button class="tab-btn active" data-tab="description">Description</button>
       <button class="tab-btn" data-tab="concepts">Concepts</button>
       <button class="tab-btn" data-tab="synergy">Synergy</button>
-      <button class="tab-btn" data-tab="scores">Scores</button>
     </nav>
 
     <div id="panel-description" class="tab-panel active">
@@ -269,6 +254,9 @@ Meadows et al. (1972) &mdash; <em>The Limits to Growth</em>, Club of Rome
     </div>
 
     <div id="panel-synergy" class="tab-panel">
+      <div id="level-info">
+        <div class="level-info-box"><span style="color:var(--muted)">Click a trophic level in the 3D view to inspect</span></div>
+      </div>
       <div class="synergy-box">
         <div class="synergy-label">KnowledgeFieldConceptCombo #1</div>
         <div class="synergy-formula">StratifiedDissipation</div>
@@ -297,33 +285,6 @@ AP &asymp; 0.85 &rarr; BAU 2050 (LtG standard run collapse)</div>
       </div>
     </div>
 
-    <div id="panel-scores" class="tab-panel">
-      <div class="score-group">
-        <div class="score-group-label eagle">Eagle Eye &mdash; ASFID (Territory)</div>
-        <div class="score-row"><div class="score-dim" style="color:var(--col-A)">A</div><div class="score-bar-bg"><div class="score-bar-fill" style="width:97%;background:var(--col-A)"></div></div><div class="score-val">0.97</div></div>
-        <div class="score-row"><div class="score-dim" style="color:var(--col-S)">S</div><div class="score-bar-bg"><div class="score-bar-fill" style="width:92%;background:var(--col-S)"></div></div><div class="score-val">0.92</div></div>
-        <div class="score-row"><div class="score-dim" style="color:var(--col-F)">F</div><div class="score-bar-bg"><div class="score-bar-fill" style="width:97%;background:var(--col-F)"></div></div><div class="score-val">0.97</div></div>
-        <div class="score-row"><div class="score-dim" style="color:var(--col-I)">I</div><div class="score-bar-bg"><div class="score-bar-fill" style="width:90%;background:var(--col-I)"></div></div><div class="score-val">0.90</div></div>
-        <div class="score-row"><div class="score-dim" style="color:var(--col-D)">D</div><div class="score-bar-bg"><div class="score-bar-fill" style="width:95%;background:var(--col-D)"></div></div><div class="score-val">0.95</div></div>
-        <div class="score-mean-row"><span>ASFID mean</span><span>0.94</span></div>
-      </div>
-      <div class="score-group">
-        <div class="score-group-label sphinx">Sphinx Eye &mdash; REVOI (Map)</div>
-        <div class="score-row"><div class="score-dim" style="color:var(--col-R)">R</div><div class="score-bar-bg"><div class="score-bar-fill" style="width:85%;background:var(--col-R)"></div></div><div class="score-val">0.85</div></div>
-        <div class="score-row"><div class="score-dim" style="color:var(--col-E)">E</div><div class="score-bar-bg"><div class="score-bar-fill" style="width:80%;background:var(--col-E)"></div></div><div class="score-val">0.80</div></div>
-        <div class="score-row"><div class="score-dim" style="color:var(--col-V)">V</div><div class="score-bar-bg"><div class="score-bar-fill" style="width:85%;background:var(--col-V)"></div></div><div class="score-val">0.85</div></div>
-        <div class="score-row"><div class="score-dim" style="color:var(--col-O)">O</div><div class="score-bar-bg"><div class="score-bar-fill" style="width:90%;background:var(--col-O)"></div></div><div class="score-val">0.90</div></div>
-        <div class="score-row"><div class="score-dim" style="color:var(--col-Im)">I</div><div class="score-bar-bg"><div class="score-bar-fill" style="width:95%;background:var(--col-Im)"></div></div><div class="score-val">0.95</div></div>
-        <div class="score-mean-row"><span>REVOI mean</span><span>0.87</span></div>
-      </div>
-      <div class="gap-badge">
-        <div><div class="gap-label">Epistemic Gap &delta;</div><div class="gap-val">0.07</div></div>
-        <div class="gap-desc">OnCriticalLine [0.05,0.15) &mdash; anthropogenic dimension harder to model than to observe</div>
-      </div>
-      <div id="level-info">
-        <div class="level-info-box"><span style="color:var(--muted)">Click a trophic level in the 3D view to inspect</span></div>
-      </div>
-    </div>
   </aside>
 
   <div id="env-bar">
@@ -403,12 +364,12 @@ const BFN={
 
 /* ── Level metadata ───────────────────────────────────────── */
 const META={
-  L1:   {label:'Producers',     sub:'Primary Producers (Autotrophs)',    emoji:'🌿',energy:'10 000 kJ/m²/yr',rank:1, asfid:{A:.95,S:.95,F:.85,I:.75,D:.70}},
-  L2:   {label:'Herbivores',    sub:'Primary Consumers',                 emoji:'🦌',energy:'1 000 kJ/m²/yr', rank:2, asfid:{A:.80,S:.80,F:.85,I:.75,D:.80}},
-  L3:   {label:'Carnivores',    sub:'Secondary Consumers',               emoji:'🦊',energy:'100 kJ/m²/yr',   rank:3, asfid:{A:.85,S:.75,F:.80,I:.80,D:.85}},
-  L4:   {label:'Apex Predators',sub:'Tertiary Consumers (natural apex)', emoji:'🦅',energy:'10 kJ/m²/yr',    rank:4, asfid:{A:.95,S:.75,F:.75,I:.90,D:.95}},
-  DECO: {label:'Decomposers',   sub:'Detritivores / Saprotrophs (base)',emoji:'🍄',energy:'40-60% of flux',  rank:'⊥',asfid:{A:.80,S:.85,F:.95,I:.85,D:.90}},
-  HUMAN:{label:'Humanity',      sub:'Supra-Trophic Super-Predator',      emoji:'🌍',energy:'~21 000 kJ/m²/yr (fossil)',rank:6,asfid:{A:.99,S:.95,F:.99,I:.99,D:.99}}
+  L1:   {label:'Producers',     sub:'Primary Producers (Autotrophs)',    emoji:'🌿',energy:'10 000 kJ/m²/yr',rank:1},
+  L2:   {label:'Herbivores',    sub:'Primary Consumers',                 emoji:'🦌',energy:'1 000 kJ/m²/yr', rank:2},
+  L3:   {label:'Carnivores',    sub:'Secondary Consumers',               emoji:'🦊',energy:'100 kJ/m²/yr',   rank:3},
+  L4:   {label:'Apex Predators',sub:'Tertiary Consumers (natural apex)', emoji:'🦅',energy:'10 kJ/m²/yr',    rank:4},
+  DECO: {label:'Decomposers',   sub:'Detritivores / Saprotrophs (base)',emoji:'🍄',energy:'40-60% of flux',  rank:'⊥'},
+  HUMAN:{label:'Humanity',      sub:'Supra-Trophic Super-Predator',      emoji:'🌍',energy:'~21 000 kJ/m²/yr (fossil)',rank:6}
 };
 
 /* ── 3D geometry ──────────────────────────────────────────── */
@@ -872,8 +833,8 @@ function selectLevel(key){
   if(key!==null){
     document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
     document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
-    const btn=document.querySelector('[data-tab="scores"]');
-    if(btn){btn.classList.add('active');document.getElementById('panel-scores').classList.add('active');}
+    const btn=document.querySelector('[data-tab="synergy"]');
+    if(btn){btn.classList.add('active');document.getElementById('panel-synergy').classList.add('active');}
   }
   updateInfoPanel(key);
 }
@@ -884,11 +845,10 @@ function updateInfoPanel(key){
   if(!key){box.innerHTML='<div class="level-info-box"><span style="color:var(--muted)">Click a trophic level in the 3D view to inspect</span></div>';return;}
   const m=META[key]; if(!m)return;
   const ap=SIM.ap,bv=(BFN[key]||(_=>1))(ap);
-  const a=m.asfid;
   const casc=SIM.apexRemoved&&key==='HUMAN';
   const sc=casc?'var(--danger)':bv<0.1?'var(--danger)':bv<0.5?'var(--warn)':'var(--accent)';
   const st=casc?'✗ REMOVED — cascade active':`B(AP=${ap.toFixed(2)}) = ${bv.toFixed(3)}`;
-  box.innerHTML=`<div class="level-info-box"><div class="level-title">${m.emoji} ${m.label} <span class="level-rank">[Rank ${m.rank}]</span></div><div style="color:var(--muted);font-size:10px;margin-bottom:4px">${m.sub}</div><div style="font-size:10px;color:var(--text-dim);margin-bottom:4px">${m.energy}</div><div style="font-size:10px;color:var(--muted)">ASFID: A=${a.A} S=${a.S} F=${a.F} I=${a.I} D=${a.D}</div><div style="font-size:11px;color:${sc};margin-top:5px;font-weight:600">${st}</div></div>`;
+  box.innerHTML=`<div class="level-info-box"><div class="level-title">${m.emoji} ${m.label} <span class="level-rank">[Rank ${m.rank}]</span></div><div style="color:var(--muted);font-size:10px;margin-bottom:4px">${m.sub}</div><div style="font-size:10px;color:var(--text-dim);margin-bottom:4px">${m.energy}</div><div style="font-size:11px;color:${sc};margin-top:5px;font-weight:600">${st}</div></div>`;
 }
 
 /* ── Gauge bars update ────────────────────────────────────── */

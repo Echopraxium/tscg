@@ -45,7 +45,7 @@ const BMC_SIMULATION_ONTOLOGY = {
       "dcterms:title":    "TSCG BMC Simulation — M0 Instance",
       "dcterms:creator":  "Echopraxium with the collaboration of Claude AI",
       "dcterms:date":     "2026-06-22",
-      "dcterms:description": "M0 simulation data for the Business Model Canvas SystemicFramework. Extends Osterwalder PhD ontology (2004) with lifecycle phases, transitions, and ASFID/REVOI scores.",
+      "dcterms:description": "M0 simulation data for the Business Model Canvas SystemicFramework. Extends Osterwalder PhD ontology (2004) with lifecycle phases and transitions.",
       "owl:versionInfo":  "1.0.0",
       "rdfs:seeAlso":     "https://github.com/Echopraxium/tscg"
     },

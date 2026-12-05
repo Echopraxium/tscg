@@ -4,10 +4,9 @@
  * TSCG Poclet Simulation — Color Synthesis Federated (Electron renderer)
  * Author: Echopraxium with the collaboration of Claude AI
  *
- * Right panel — 3 tabs:
+ * Right panel — 2 tabs (Description starts with the current colour):
  *   Description → README markdown du modèle actif (RGB/HSL/CMY/CMYK)
  *   Concepts    → GenericConcepts par catégorie du modèle actif
- *   Scores      → ASFID live (dynamique) + REVOI comparaison 4 modèles + ΔΘ
  *
  * Title bar → bouton ⌂ Home pour basculer sur le Poclet Explorer
  */
@@ -48,38 +47,6 @@ It is the canonical model for all light-emitting displays (LCD, OLED, CRT, proje
 
 ---
 
-## TSCG Dual-Space Analysis
-
-### Territory Space — Eagle Eye (ASFID)
-
-\`\`\`
-|Ω_RGB⟩ = 0.75|A⟩ + 0.85|S⟩ + 0.95|F⟩ + 0.95|I⟩ + 0.40|D⟩
-\`\`\`
-
-| Dimension | Score | Justification |
-|---|---|---|
-| A (Attractor) | 0.75 | Strong perceptual attractor (trichromatic vision) |
-| S (Structure) | 0.85 | Well-structured 3-channel architecture |
-| F (Flow) | 0.95 | Dominant photon flux (light emission) |
-| I (Information) | 0.95 | High information content (3 × 8-bit channels) |
-| D (Dynamics) | 0.40 | Low dynamics (static model) |
-
-### Map Space — Sphinx Eye (REVOI)
-
-\`\`\`
-|M_RGB⟩_REVOI = 0.90|R⟩ + 0.95|E⟩ + 0.95|V⟩ + 0.90|O⟩ + 0.95|I⟩
-\`\`\`
-
-| Dimension | Score | Justification |
-|---|---|---|
-| R (Representability) | 0.90 | Excellent — RGB triplet, hex notation, widely understood |
-| E (Evolvability) | 0.95 | Spawned HSL, sRGB, HDR standards |
-| V (Verifiability) | 0.95 | Directly measurable with spectrophotometers |
-| O (Observability) | 0.90 | Directly visible on any screen |
-| I (Interoperability) | 0.95 | Universal standard (CSS, OpenGL, web, cameras) |
-
----
-
 ## Channels (Components)
 
 | Channel | GenericConcept | Wavelength | Biological Target |
@@ -101,17 +68,6 @@ Digital range: \`[0, 255]\` (8-bit) — Analog range: \`[0.0, 1.0]\`
 | Cyan | (0, 255, 255) | M+S cones |
 | Magenta | (255, 0, 255) | L+S cones — non-spectral color |
 | Black | (0, 0, 0) | Absence of light |
-
----
-
-## TSCG Validation
-
-- ✅ All 5 ASFID dimensions present
-- ✅ 15 GenericConcepts (29% coverage)
-- ✅ Minimality (3 channels — irreducible for trichromatic vision)
-- ✅ Emergence (perceived color emerges from signal fusion)
-- ✅ Signal GenericConcept central to model
-- ✅ Fusion GenericConcept explains wave superposition
 
 ---
 
@@ -149,34 +105,6 @@ HSL is a **bijective transformation of RGB** — same Territory (perceived color
 | Poclet type | Composite (Specialized) |
 | Relation to RGB | Bijective transformation (lossless, reversible) |
 | M2 GenericConcepts | 14 |
-
----
-
-## TSCG Dual-Space Analysis
-
-### Territory Space — Eagle Eye (ASFID)
-
-\`\`\`
-|Ω_color⟩ = 0.70|A⟩ + 0.85|S⟩ + 0.90|F⟩ + 0.95|I⟩ + 0.40|D⟩
-\`\`\`
-
-*Identical to RGB Territory — same physical light, same perception.*
-
-### Map Space — Sphinx Eye (REVOI)
-
-\`\`\`
-|M_HSL⟩_REVOI = 0.90|R⟩ + 0.95|E⟩ + 0.85|V⟩ + 0.85|O⟩ + 0.90|I⟩
-\`\`\`
-
-| Dimension | Score | Justification |
-|---|---|---|
-| R (Representability) | 0.90 | (H°, S%, L%) matches human perceptual language |
-| E (Evolvability) | 0.95 | Spawned HSV, HSI, HSB variants; RGB → HSL demonstrates Map evolution |
-| V (Verifiability) | 0.85 | Testable via bijective RGB conversion |
-| O (Observability) | 0.85 | Directly observable in all color pickers (Photoshop, CSS) |
-| I (Interoperability) | 0.90 | CSS3 \`hsl()\`, standard in all design tools |
-
-**Epistemic Gap:** \`ΔΘ ≈ 0.37\` — Small gap; HSL is a good perceptual model.
 
 ---
 
@@ -227,15 +155,6 @@ RGB → HSL:
 
 ---
 
-## TSCG Validation
-
-- ✅ All 5 ASFID dimensions present
-- ✅ 14 GenericConcepts
-- ✅ 3 channels (perceptual triplet)
-- ✅ Bijective lossless HSL ↔ RGB
-
----
-
 ## Changelog
 
 | Version | Date | Change |
@@ -275,33 +194,6 @@ This is the **theoretical model** of pigment/ink mixing: each primary **absorbs*
 
 ---
 
-## TSCG Dual-Space Analysis
-
-### Territory Space — Eagle Eye (ASFID)
-
-\`\`\`
-|Ω_pigment⟩ = 0.65|A⟩ + 0.75|S⟩ + 0.70|F⟩ + 0.80|I⟩ + 0.30|D⟩
-\`\`\`
-
-| Dimension | Score | Justification |
-|---|---|---|
-| A (Attractor) | 0.65 | Moderate (color stability under illumination) |
-| S (Structure) | 0.75 | Pigment particle organization, surface texture |
-| F (Flow) | 0.70 | Incident white light, reflected spectrum |
-| I (Information) | 0.80 | Spectral absorption profile |
-| D (Dynamics) | 0.30 | Low (pigments stable) |
-
-### Map Space — Sphinx Eye (REVOI)
-
-\`\`\`
-|M_CMY⟩_REVOI = 0.85|R⟩ + 0.60|E⟩ + 0.75|V⟩ + 0.70|O⟩ + 0.80|I⟩
-\`\`\`
-
-**REVOI mean ≈ 0.74** — Good theoretical Map, poor practical Map.
-**Epistemic Gap:** \`ΔΘ ≈ 0.28\` — Small gap for ideal pigments; larger for real materials.
-
----
-
 ## Channels (Components)
 
 | Channel | Absorbs | Transmits | Complement |
@@ -333,15 +225,6 @@ This is the **theoretical model** of pigment/ink mixing: each primary **absorbs*
 | \`CMY(100,100,100) ≠ black\` | Real pigments not spectrally pure | Add K (Key/Black) channel |
 | Brown instead of black | Incomplete absorption, scattering | K provides true deep black |
 | High ink cost | Three inks needed for dark areas | K cheaper than C+M+Y |
-
----
-
-## TSCG Validation
-
-- ✅ All 5 ASFID dimensions present
-- ✅ 13 GenericConcepts
-- ✅ Minimality (3 channels — theoretical primaries)
-- ✅ Falsification principle illustrated (CMY → CMYK evolution)
 
 ---
 
@@ -381,33 +264,6 @@ It extends the theoretical CMY model with a fourth **Key (Black)** channel, solv
 | Poclet type | Composite (Specialized, Extended) |
 | Extends | CMY (adds Key channel) |
 | M2 GenericConcepts | 15 |
-
----
-
-## TSCG Dual-Space Analysis
-
-### Territory Space — Eagle Eye (ASFID)
-
-\`\`\`
-|Ω_print⟩ = 0.70|A⟩ + 0.80|S⟩ + 0.65|F⟩ + 0.85|I⟩ + 0.25|D⟩
-\`\`\`
-
-### Map Space — Sphinx Eye (REVOI)
-
-\`\`\`
-|M_CMYK⟩_REVOI = 0.90|R⟩ + 0.85|E⟩ + 0.90|V⟩ + 0.85|O⟩ + 0.95|I⟩
-\`\`\`
-
-| Dimension | Score | Justification |
-|---|---|---|
-| R (Representability) | 0.90 | (C%, M%, Y%, K%) — printer-intuitive notation |
-| E (Evolvability) | 0.85 | CMY→CMYK; spawned hexachrome; GCR/UCR refined |
-| V (Verifiability) | 0.90 | Measured with densitometers; ISO 12647 compliance |
-| O (Observability) | 0.85 | Ubiquitous in printed materials; halftone dots visible under loupe |
-| I (Interoperability) | 0.95 | ISO 12647, SWOP, Fogra — global standards |
-
-**REVOI mean ≈ 0.89** — Excellent Map quality.
-**Epistemic Gap:** \`ΔΘ ≈ 0.27\` — Small gap; CMYK is an excellent practical model.
 
 ---
 
@@ -453,16 +309,6 @@ It extends the theoretical CMY model with a fourth **Key (Black)** channel, solv
 | Pure Black | (0%, 0%, 0%, 100%) | K only — true deep black |
 | Rich Black | (60%, 40%, 40%, 100%) | Dense for large areas |
 | White | (0%, 0%, 0%, 0%) | Paper white — no ink |
-
----
-
-## TSCG Validation
-
-- ✅ All 5 ASFID dimensions present
-- ✅ 15 GenericConcepts
-- ✅ Minimality (4 channels — practical minimum for quality printing)
-- ✅ Optimization GenericConcept: K channel solves CMY failure
-- ✅ Map evolution: CMY (theory) → CMYK (practice)
 
 ---
 
@@ -599,7 +445,7 @@ const CONCEPTS = {
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
-// MODEL DATA  (scores ASFID/REVOI par modèle)
+// MODEL DATA
 // ─────────────────────────────────────────────────────────────────────────────
 
 const MODEL_KEYS    = ['RGB', 'HSL', 'CMY', 'CMYK'];
@@ -607,14 +453,12 @@ const MODEL_RGB_CSS = { RGB: '#ff6464', HSL: '#64c8ff', CMY: '#50dca0', CMYK: '#
 const MODEL_ADDITIVE= { RGB: true, HSL: true, CMY: false, CMYK: false };
 
 const MODEL_DATA = {
-  RGB:  { asfid: { A:0.75, S:0.85, F:0.95, I:0.95, D:0.40 }, revoi: { R:0.90, E:0.95, V:0.95, O:0.90, I:0.95 }, synergy: 'Perceived color (light emission)' },
-  HSL:  { asfid: { A:0.70, S:0.85, F:0.90, I:0.95, D:0.40 }, revoi: { R:0.90, E:0.95, V:0.85, O:0.85, I:0.90 }, synergy: 'Perceived color (perceptual coords)' },
-  CMY:  { asfid: { A:0.65, S:0.75, F:0.70, I:0.80, D:0.30 }, revoi: { R:0.85, E:0.60, V:0.75, O:0.70, I:0.80 }, synergy: 'Perceived color (pigment absorption)' },
-  CMYK: { asfid: { A:0.70, S:0.80, F:0.65, I:0.85, D:0.25 }, revoi: { R:0.90, E:0.85, V:0.90, O:0.85, I:0.95 }, synergy: 'Printed color (ink optimization)' },
+  RGB:  { synergy: 'Perceived color (light emission)' },
+  HSL:  { synergy: 'Perceived color (perceptual coords)' },
+  CMY:  { synergy: 'Perceived color (pigment absorption)' },
+  CMYK: { synergy: 'Printed color (ink optimization)' },
 };
 
-const ASFID_COLORS = { A:'#ffb43c', S:'#64c8ff', F:'#3cc8a0', I:'#c882ff', D:'#ff6464' };
-const REVOI_COLORS = { R:'#64b4ff', E:'#b4ff78', V:'#ffdc50', O:'#ff82c8', I:'#82dcff' };
 
 const SYNTHETIC = [
   // Rangée 1 — spectre chromatique
@@ -640,7 +484,7 @@ const SYNTHETIC = [
 // ─────────────────────────────────────────────────────────────────────────────
 
 let activeModel  = 'RGB';
-let activeRTab   = 'description';   // 'description' | 'concepts' | 'scores'
+let activeRTab   = 'description';   // 'description' | 'concepts'
 let currentRGB   = [180, 80, 220];
 const DEFAULT_AZ = 30.0;   // orientation initiale (correspond au screenshot)
 const DEFAULT_EL = 20.0;
@@ -800,23 +644,6 @@ function rgbToCmyk(r,g,b){
 }
 function cmykToRgb(c,m,y,k){return[clampI(255*(1-c/100)*(1-k/100)),clampI(255*(1-m/100)*(1-k/100)),clampI(255*(1-y/100)*(1-k/100))];}
 
-function computeDynAsfid(r, g, b, base) {
-  const r0=r/255,g0=g/255,b0=b/255, brightness=(r0+g0+b0)/3;
-  const [,s,l]=rgbToHsl(r,g,b);
-  const sorted=[r0,g0,b0].sort((a,b)=>a-b), spread=sorted[2]-sorted[0];
-  const variance=((r0-brightness)**2+(g0-brightness)**2+(b0-brightness)**2)/3;
-  const colorfulness=clamp(Math.sqrt(variance)*Math.sqrt(3));
-  const NAMED=[[0,0,0],[255,255,255],[255,0,0],[0,255,0],[0,0,255],[255,255,0],[0,255,255],[255,0,255],[128,128,128]];
-  const maxD=Math.sqrt(3)*255;
-  const minD=Math.min(...NAMED.map(([nr,ng,nb])=>Math.sqrt((r-nr)**2+(g-ng)**2+(b-nb)**2)));
-  const prox=1-minD/maxD;
-  return {
-    A:clamp(base.A*(0.3+0.7*prox)), S:clamp(base.S*(0.4+0.6*spread)),
-    F:clamp(base.F*(0.1+0.9*brightness)), I:clamp(base.I*(0.3+0.7*colorfulness)),
-    D:clamp(base.D*(0.1+0.9*(s/100)*(1-Math.abs(2*l/100-1)))),
-  };
-}
-function epGapNorm(live,base){return Math.sqrt(['A','S','F','I','D'].reduce((acc,d)=>acc+(live[d]-base[d])**2,0));}
 
 // ─────────────────────────────────────────────────────────────────────────────
 // RGB CUBE
@@ -1040,69 +867,25 @@ function updateConceptsTab() {
   document.getElementById('rtab-concepts').innerHTML = h;
 }
 
-// ── Scores ────────────────────────────────────────────────────────────────────
-function updateScoresTab(r, g, b, hex, live, base, gap) {
+// ── Current colour (top of the Description tab) ─────────────────────────────
+function currentColorHtml(r, g, b, hex) {
   const acol = MODEL_RGB_CSS[activeModel];
-  const gapCol = gap < 0.3 ? '#50d278' : (gap < 0.5 ? '#ffc832' : '#dc3c3c');
-  const gapTxt = gap < 0.3 ? 'Good alignment' : (gap < 0.5 ? 'Moderate gap' : 'Large gap');
-  const prin   = MODEL_ADDITIVE[activeModel] ? 'Additive' : 'Subtractive';
-
-  let h = '';
-
-  // ΔΘ + color identity
-  h += `<div class="scores-section">
+  const prin = MODEL_ADDITIVE[activeModel] ? 'Additive' : 'Subtractive';
+  return `<div class="cc-section">
     <div class="section-title">Current Color</div>
-    <div class="gap-box">
+    <div class="cc-box">
       <div class="st-swatch-row">
         <div class="st-swatch" style="background:rgb(${r},${g},${b})"></div>
         <span class="st-hex" style="color:${(r+g+b)>200?`rgb(${r},${g},${b})`:'#dcdce6'}">${hex}</span>
       </div>
       <div class="st-row"><span class="lbl">Active model: </span><span style="color:${acol};font-weight:bold">${activeModel}</span></div>
-      <div class="st-row" style="margin-bottom:8px"><span class="lbl">Principle: </span><span style="font-weight:bold">${prin}</span></div>
-      <div class="gap-row"><span class="gap-value" style="color:${gapCol}">ΔΘ = ${gap.toFixed(3)}</span></div>
-      <div class="gap-interp">${gapTxt} (Map–Territory epistemic gap)</div>
+      <div class="st-row"><span class="lbl">Principle: </span><span style="font-weight:bold">${prin}</span></div>
     </div>
     <div class="emergent-box">
       <div class="emergent-lbl">Emergent property</div>
       ${MODEL_DATA[activeModel].synergy}
     </div>
   </div>`;
-
-  // ASFID live
-  h += '<div class="scores-section"><div class="section-title">ASFID — Eagle Eye · Territory (live)</div>';
-  for (const d of ['A','S','F','I','D']) {
-    const val=live[d], bval=base[d], col=ASFID_COLORS[d];
-    h += `<div class="abar-row">
-      <span class="abar-dim" style="color:${col}">${d}</span>
-      <div class="abar-track">
-        <div class="abar-fill" style="width:${val*100}%;background:${col}"></div>
-        <div class="abar-base" style="left:${bval*100}%"></div>
-      </div>
-      <span class="abar-val" style="color:${col}">${val.toFixed(2)}</span>
-    </div>`;
-  }
-  h += '<div style="font-size:10px;color:var(--dim);margin-top:3px">│ = base score · bar = live value</div></div>';
-
-  // REVOI comparison
-  h += '<div class="scores-section"><div class="section-title">REVOI — Sphinx Eye · Map (all models)</div>';
-  h += '<div class="revoi-header"><div class="revoi-d-col"></div>';
-  for (const mk of MODEL_KEYS) h += `<div class="revoi-m-col" style="color:${MODEL_RGB_CSS[mk]}">${mk}</div>`;
-  h += '</div>';
-  for (const d of ['R','E','V','O','I']) {
-    const col = REVOI_COLORS[d];
-    h += `<div class="revoi-row"><div class="revoi-dim" style="color:${col}">${d}</div>`;
-    for (const mk of MODEL_KEYS) {
-      const val = MODEL_DATA[mk].revoi[d];
-      h += `<div class="revoi-cell">
-              <div class="revoi-bar-track"><div class="revoi-bar-fill" style="width:${val*100}%;background:${col}"></div></div>
-              <div class="revoi-num">${val.toFixed(2)}</div>
-            </div>`;
-    }
-    h += '</div>';
-  }
-  h += '</div>';
-
-  document.getElementById('rtab-scores').innerHTML = h;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1158,11 +941,6 @@ function updateAll() {
   document.getElementById('principleLbl').textContent =
     `Principle: ${MODEL_ADDITIVE[activeModel]?'Additive (light)':'Subtractive (pigment)'}`;
 
-  // ASFID + gap (needed by Scores tab)
-  const base = MODEL_DATA[activeModel].asfid;
-  const live = computeDynAsfid(r,g,b,base);
-  const gap  = epGapNorm(live, base);
-
   // Named colors
   refreshNamedColors(r,g,b);
 
@@ -1172,7 +950,7 @@ function updateAll() {
   // Right panel tabs (update active only + rebuild all on model change)
   updateDescriptionTab();
   updateConceptsTab();
-  updateScoresTab(r,g,b,hex,live,base,gap);
+  document.getElementById('rtab-description').insertAdjacentHTML('afterbegin', currentColorHtml(r,g,b,hex));
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

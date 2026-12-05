@@ -237,7 +237,7 @@ function runSpectral(){
     `<b style="color:#cfe0ff">${state.spectral.k}</b> clusters found from usage/relational edges only `+
     `(classificatory edges hidden — they'd leak the answer). Match to declared grammar: `+
     `<b style="color:#9fe0b0">${pur}%</b>. <span style="color:var(--dim)">Slide k up to sharpen. `+
-    `High = grammar is real in the topology (Territory); the gap is a δ₁ Map/Territory signal.</span>`;
+    `High = grammar is real in the topology (Territory).</span>`;
 }
 const pos={};
 // CANOPY arrangement: a spanning forest rooted at the observer. Each subtree grows radially

@@ -101,24 +101,6 @@ html, body {
 .tab-panel { display:none; flex-direction:column; flex:1; overflow-y:auto; padding:12px; gap:10px; }
 .tab-panel.active { display:flex; }
 
-/* Score bars */
-.score-group { display:flex; flex-direction:column; gap:5px; }
-.score-group-label { font-size:10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); padding-bottom:4px; border-bottom:1px solid var(--border); margin-bottom:2px; }
-.score-group-label.eagle { color:var(--eagle); }
-.score-group-label.sphinx { color:var(--sphinx); }
-.score-row { display:flex; align-items:center; gap:8px; font-size:12px; }
-.score-dim  { width:20px; font-weight:700; font-family:var(--font-mono); font-size:11px; text-align:center; flex-shrink:0; }
-.score-bar-bg { flex:1; height:6px; background:var(--bg-card); border-radius:3px; overflow:hidden; }
-.score-bar-fill { height:100%; border-radius:3px; transition:width .6s ease; }
-.score-val  { width:30px; text-align:right; font-family:var(--font-mono); font-size:11px; color:var(--text-dim); flex-shrink:0; }
-.score-mean-row { display:flex; justify-content:space-between; font-size:11px; color:var(--muted); padding-top:2px; font-family:var(--font-mono); }
-.score-mean-row span { color:var(--text); font-weight:600; }
-
-.gap-badge { display:flex; align-items:center; gap:10px; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:8px 12px; font-size:12px; }
-.gap-badge .gap-label { color:var(--muted); }
-.gap-badge .gap-val   { font-family:var(--font-mono); font-weight:700; font-size:16px; color:var(--accent); }
-.gap-badge .gap-desc  { color:var(--text-dim); font-size:11px; }
-
 .gc-list { display:flex; flex-direction:column; gap:4px; }
 .gc-item { display:flex; align-items:flex-start; gap:8px; padding:6px 8px; background:var(--bg-card); border-radius:var(--radius); border:1px solid var(--border); cursor:default; transition:border-color .15s,background .15s; }
 .gc-item:hover { background:var(--bg-hover); border-color:var(--border-light); }
@@ -235,7 +217,6 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance:none; width:12px;
       <button class="tab-btn active" data-tab="description">Description</button>
       <button class="tab-btn" data-tab="concepts">Concepts</button>
       <button class="tab-btn" data-tab="synergy">Synergy</button>
-      <button class="tab-btn" data-tab="scores">Scores</button>
     </nav>
 
     <!-- Description -->
@@ -305,6 +286,11 @@ Adams A. (1981) &mdash; <em>The Negative</em>; ISO 12232:2019
 
     <!-- Synergy -->
     <div id="panel-synergy" class="tab-panel">
+      <div id="pole-info">
+        <div class="level-info-box">
+          <span style="color:var(--muted)">Click a vertex in the canvas to inspect its pole</span>
+        </div>
+      </div>
       <div class="synergy-box">
         <div class="synergy-label">KnowledgeFieldConceptCombo</div>
         <div class="synergy-formula">ExposureBalance</div>
@@ -336,36 +322,6 @@ Adams A. (1981) &mdash; <em>The Negative</em>; ISO 12232:2019
       </div>
     </div>
 
-    <!-- Scores -->
-    <div id="panel-scores" class="tab-panel">
-      <div class="score-group">
-        <div class="score-group-label eagle">Eagle Eye &mdash; ASFID (Territory)</div>
-        <div class="score-row"><div class="score-dim" style="color:var(--col-A)">A</div><div class="score-bar-bg"><div class="score-bar-fill" style="width:80%;background:var(--col-A)"></div></div><div class="score-val">0.80</div></div>
-        <div class="score-row"><div class="score-dim" style="color:var(--col-S)">S</div><div class="score-bar-bg"><div class="score-bar-fill" style="width:85%;background:var(--col-S)"></div></div><div class="score-val">0.85</div></div>
-        <div class="score-row"><div class="score-dim" style="color:var(--col-F)">F</div><div class="score-bar-bg"><div class="score-bar-fill" style="width:95%;background:var(--col-F)"></div></div><div class="score-val">0.95</div></div>
-        <div class="score-row"><div class="score-dim" style="color:var(--col-I)">I</div><div class="score-bar-bg"><div class="score-bar-fill" style="width:75%;background:var(--col-I)"></div></div><div class="score-val">0.75</div></div>
-        <div class="score-row"><div class="score-dim" style="color:var(--col-D)">D</div><div class="score-bar-bg"><div class="score-bar-fill" style="width:60%;background:var(--col-D)"></div></div><div class="score-val">0.60</div></div>
-        <div class="score-mean-row"><span>ASFID mean</span><span>0.79</span></div>
-      </div>
-      <div class="score-group">
-        <div class="score-group-label sphinx">Sphinx Eye &mdash; REVOI (Map)</div>
-        <div class="score-row"><div class="score-dim" style="color:var(--col-R)">R</div><div class="score-bar-bg"><div class="score-bar-fill" style="width:90%;background:var(--col-R)"></div></div><div class="score-val">0.90</div></div>
-        <div class="score-row"><div class="score-dim" style="color:var(--col-E)">E</div><div class="score-bar-bg"><div class="score-bar-fill" style="width:70%;background:var(--col-E)"></div></div><div class="score-val">0.70</div></div>
-        <div class="score-row"><div class="score-dim" style="color:var(--col-V)">V</div><div class="score-bar-bg"><div class="score-bar-fill" style="width:90%;background:var(--col-V)"></div></div><div class="score-val">0.90</div></div>
-        <div class="score-row"><div class="score-dim" style="color:var(--col-O)">O</div><div class="score-bar-bg"><div class="score-bar-fill" style="width:85%;background:var(--col-O)"></div></div><div class="score-val">0.85</div></div>
-        <div class="score-row"><div class="score-dim" style="color:var(--col-Im)">I</div><div class="score-bar-bg"><div class="score-bar-fill" style="width:80%;background:var(--col-Im)"></div></div><div class="score-val">0.80</div></div>
-        <div class="score-mean-row"><span>REVOI mean</span><span>0.83</span></div>
-      </div>
-      <div class="gap-badge">
-        <div><div class="gap-label">Epistemic Gap &delta;</div><div class="gap-val">0.32</div></div>
-        <div class="gap-desc">Moderate &mdash; triangle omits scene luminance, metering, diffraction, reciprocity failure</div>
-      </div>
-      <div id="pole-info">
-        <div class="level-info-box">
-          <span style="color:var(--muted)">Click a vertex in the canvas to inspect its pole</span>
-        </div>
-      </div>
-    </div>
   </aside>
 
   <!-- PARAMETERS BAR -->
@@ -437,10 +393,6 @@ const POCLET_METADATA = {
     empiricalLaw:     'Reciprocity law: EV = log\u2082(ISO/f\u00b2/t) = constant for a given scene'
   },
 
-  asfid: { A: 0.80, S: 0.85, F: 0.95, I: 0.75, D: 0.60, mean: 0.79 },
-  revoi: { R: 0.90, E: 0.70, V: 0.90, O: 0.85, I: 0.80, mean: 0.83 },
-  epistemicGap:     0.32,
-  epistemicGapDesc: 'Moderate gap \u2014 triangle omits scene luminance, metering, diffraction, reciprocity failure',
 
   primaryGenericConcepts: [
     { name: 'm2:Balance',   formula: 'A\u2297S\u2297F', role: 'Correct exposure: ISO \u00d7 Aperture_Area \u00d7 Time = constant (scene-dependent)' },
@@ -472,7 +424,6 @@ const POCLET_METADATA = {
       compMin:      100,
       compMax:      6400,
       baselineComp: 0.333,
-      asfid: { A: 0.75, S: 0.80, F: 0.85, I: 0.90, D: 0.60 }
     },
     {
       id:           'aperture',
@@ -486,7 +437,6 @@ const POCLET_METADATA = {
       compMin:      22,
       compMax:      1.4,
       baselineComp: 0.497,
-      asfid: { A: 0.80, S: 0.90, F: 0.95, I: 0.75, D: 0.55 }
     },
     {
       id:           'shutter',
@@ -500,7 +450,6 @@ const POCLET_METADATA = {
       compMin:      1/4000,
       compMax:      30,
       baselineComp: 0.237,
-      asfid: { A: 0.80, S: 0.75, F: 0.95, I: 0.70, D: 0.85 }
     }
   ],
 
@@ -623,15 +572,12 @@ function updatePoleInfoPanel(poleId) {
         \u2696\ufe0f Trade-off: ${pole.tradeoff}
       </div>
       <div style="font-size:10px;color:var(--muted);margin-bottom:4px">${pole.examples}</div>
-      <div style="font-size:10px;color:var(--muted)">
-        ASFID: A=${pole.asfid.A} S=${pole.asfid.S} F=${pole.asfid.F} I=${pole.asfid.I} D=${pole.asfid.D}
-      </div>
       <div style="font-size:11px;color:var(--sphinx);margin-top:4px;font-weight:600">Current: ${dispVal} (${(val*100).toFixed(0)}%)</div>
     </div>`;
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-  const btn = document.querySelector('[data-tab="scores"]');
-  if (btn) { btn.classList.add('active'); document.getElementById('panel-scores').classList.add('active'); }
+  const btn = document.querySelector('[data-tab="synergy"]');
+  if (btn) { btn.classList.add('active'); document.getElementById('panel-synergy').classList.add('active'); }
 }
 
 function wireControls() {

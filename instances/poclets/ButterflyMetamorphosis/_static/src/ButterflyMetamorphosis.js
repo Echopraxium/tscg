@@ -435,23 +435,6 @@
       '<p class="meta"><b>Domain:</b> ' + META.domain + '<br>' +
       '<b>Version:</b> ' + META.version + ' · <b>Status:</b> ' + META.status + '</p>';
 
-    function scoreRows(obj, labels) {
-      return labels.map(function (l) {
-        const v = obj[l[0]];
-        return '<div class="score-row"><span>' + l[1] + '</span>' +
-          '<span class="bar"><i style="width:' + (v * 100) + '%"></i></span>' +
-          '<b>' + v.toFixed(2) + '</b></div>';
-      }).join('');
-    }
-    document.getElementById('tab-scores').innerHTML =
-      '<h4>ASFID · Eagle Eye (Territory)</h4>' +
-      scoreRows(META.asfid, [['A', 'Attractor'], ['S', 'Structure'], ['F', 'Flow'], ['I', 'Information'], ['D', 'Dynamics']]) +
-      '<p class="mean">mean ' + META.asfid.mean.toFixed(2) + '</p>' +
-      '<h4>REVOI · Sphinx Eye (Map)</h4>' +
-      scoreRows(META.revoi, [['R', 'Representability'], ['E', 'Evolvability'], ['V', 'Verifiability'], ['O', 'Observability'], ['Im', 'Interoperability']]) +
-      '<p class="mean">mean ' + META.revoi.mean.toFixed(2) + ' · provisional</p>' +
-      '<div class="gap-badge">Epistemic gap δ₁ = ' + META.epistemicGap.toFixed(2) + ' (provisional)</div>';
-
     document.getElementById('tab-concepts').innerHTML =
       '<p class="meta">M2 GenericConcepts per M2 v16.16.0 (Structural Grammar). ' +
       'Switch / Mode / Cycle / Latency (obsolete) remapped to Behavior · Step · Stase · Activation.</p>' +

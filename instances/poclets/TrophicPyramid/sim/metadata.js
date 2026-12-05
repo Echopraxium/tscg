@@ -25,10 +25,6 @@ const POCLET_METADATA = {
     empiricalLaw: "Lindeman's 10% rule: η ≈ 0.1 at each trophic boundary"
   },
 
-  asfid: { A: 0.95, S: 0.90, F: 0.95, I: 0.80, D: 0.85, mean: 0.89 },
-  revoi: { R: 0.95, E: 0.70, V: 0.90, O: 0.80, I: 0.85, mean: 0.84 },
-  epistemicGap: 0.05,
-  epistemicGapDesc: 'Exceptionally low — one of ecology\'s best-characterised laws',
 
   primaryGenericConcepts: [
     { name: 'm2:Layer',       formula: 'S⊗I⊗A⊗R', role: 'Structural backbone — each trophic level IS a Layer' },
@@ -61,7 +57,6 @@ const POCLET_METADATA = {
       color: '#6e7681',
       colorDark: '#3d444f',
       isDecomposer: true,
-      asfid: { A: 0.80, S: 0.85, F: 0.95, I: 0.85, D: 0.90 },
       role: 'Nutrient recycling — completes biogeochemical cycle',
       info: 'Cross-cutting: receive detritus from ALL levels. Return inorganic nutrients (N, P, K) to soil/water. ~40–60% of all ecosystem energy passes through the decomposer channel.'
     },
@@ -76,7 +71,6 @@ const POCLET_METADATA = {
       color: '#56d364',
       colorDark: '#1f6331',
       isDecomposer: false,
-      asfid: { A: 0.95, S: 0.95, F: 0.85, I: 0.75, D: 0.70 },
       role: 'Solar energy capture (photosynthesis)',
       info: 'Capture ~1–2% of incident solar radiation. Provide the entire energetic base of the pyramid. Biomass ≈ 99% of ecosystem total (terrestrial). Basis of Layer rank = 1.'
     },
@@ -91,7 +85,6 @@ const POCLET_METADATA = {
       color: '#79c0ff',
       colorDark: '#1b3a5c',
       isDecomposer: false,
-      asfid: { A: 0.90, S: 0.85, F: 0.90, I: 0.80, D: 0.85 },
       role: 'Primary biomass consumers',
       info: 'Receive 10% of producer energy. ~90% lost as heat + faeces. Regulated top-down by Level 3 carnivores. Herbivore irruption occurs when Level 3 is removed (trophic cascade).'
     },
@@ -106,7 +99,6 @@ const POCLET_METADATA = {
       color: '#d2a8ff',
       colorDark: '#3d1f6b',
       isDecomposer: false,
-      asfid: { A: 0.90, S: 0.80, F: 0.85, I: 0.85, D: 0.90 },
       role: 'Mesopredator regulation',
       info: 'Receive 10% of herbivore energy. Regulate Level 2 populations via predation pressure. Released from apex control during trophic cascade → irruption → herbivore collapse.'
     },
@@ -121,7 +113,6 @@ const POCLET_METADATA = {
       color: '#f78166',
       colorDark: '#6b1f1f',
       isDecomposer: false,
-      asfid: { A: 0.95, S: 0.75, F: 0.75, I: 0.90, D: 0.95 },
       role: 'Keystone species — top-down ecosystem control',
       info: 'Only 10 kJ/m²/yr available. Smallest biomass — energetically barely sustainable. Removal triggers full trophic cascade. Empirical example: wolves in Yellowstone (1995) — changed river courses.'
     }

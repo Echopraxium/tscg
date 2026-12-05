@@ -86,18 +86,6 @@ html,body{height:100%;overflow:hidden;font-family:var(--font);
 .example-box{background:var(--bg-card);border-left:3px solid var(--accent);
   padding:12px;margin:10px 0;border-radius:4px}
 .example-box strong{color:var(--accent)}
-.score-section{margin-bottom:24px}
-.score-header{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--sphinx);margin-bottom:12px;padding-bottom:6px;border-bottom:1px solid var(--border)}
-.score-grid{display:grid;grid-template-columns:40px 1fr 50px;gap:10px;align-items:center}
-.score-dim{font-family:var(--font-mono);font-size:14px;font-weight:700;text-align:center}
-.score-bar-bg{height:20px;background:rgba(255,255,255,.06);border-radius:10px;overflow:hidden}
-.score-bar-fill{height:100%;border-radius:10px;transition:width .6s ease}
-.score-val{font-family:var(--font-mono);font-size:13px;font-weight:600;text-align:right}
-.gap-section{background:var(--bg-card);padding:16px;border-radius:var(--radius);margin-top:16px}
-.gap-label{font-size:11px;font-weight:600;color:var(--text-dim);text-transform:uppercase;letter-spacing:.05em}
-.gap-value{font-size:24px;font-weight:700;color:var(--accent);font-family:var(--font-mono);margin:8px 0}
-.gap-class{font-size:12px;color:var(--sphinx);font-weight:500}
 .case-info{background:var(--bg-card);padding:16px;border-radius:var(--radius);margin-bottom:16px}
 .case-info h3{font-size:14px;color:var(--warn);margin-bottom:8px}
 .case-info p{font-size:12px;color:var(--text-dim);line-height:1.5}
@@ -129,8 +117,7 @@ html,body{height:100%;overflow:hidden;font-family:var(--font);
   <div id="sidebar">
     <div class="tab-bar">
       <button class="tab-btn active" onclick="activateTab(0)">Description</button>
-      <button class="tab-btn" onclick="activateTab(1)">Scores</button>
-      <button class="tab-btn" onclick="activateTab(2)">Case Study</button>
+      <button class="tab-btn" onclick="activateTab(1)">Case Study</button>
     </div>
     <div class="tab-panel active">
       <div class="desc-container" id="desc-content">
@@ -146,53 +133,6 @@ html,body{height:100%;overflow:hidden;font-family:var(--font);
         <p>• <strong>Click any triangle</strong> to select a principle and view details</p>
         <p>• <strong>Use dropdown</strong> below to select a principle by name</p>
         <p>• <strong>Select Case Study</strong> (20 examples) to see principle combinations in action</p>
-      </div>
-    </div>
-    <div class="tab-panel">
-      <div class="score-section">
-        <div class="score-header">ASFID — Territory (Eagle Eye)</div>
-        <div class="score-grid">
-          <div class="score-dim" style="color:#f78166">A</div>
-          <div class="score-bar-bg"><div class="score-bar-fill" style="width:100%;background:#f78166"></div></div>
-          <div class="score-val">5.0</div>
-          <div class="score-dim" style="color:#56d364">S</div>
-          <div class="score-bar-bg"><div class="score-bar-fill" style="width:100%;background:#56d364"></div></div>
-          <div class="score-val">5.0</div>
-          <div class="score-dim" style="color:#79c0ff">F</div>
-          <div class="score-bar-bg"><div class="score-bar-fill" style="width:80%;background:#79c0ff"></div></div>
-          <div class="score-val">4.0</div>
-          <div class="score-dim" style="color:#d2a8ff">I</div>
-          <div class="score-bar-bg"><div class="score-bar-fill" style="width:100%;background:#d2a8ff"></div></div>
-          <div class="score-val">5.0</div>
-          <div class="score-dim" style="color:#e3b341">D</div>
-          <div class="score-bar-bg"><div class="score-bar-fill" style="width:60%;background:#e3b341"></div></div>
-          <div class="score-val">3.0</div>
-        </div>
-      </div>
-      <div class="score-section">
-        <div class="score-header">REVOI — Map (Sphinx Eye)</div>
-        <div class="score-grid">
-          <div class="score-dim" style="color:#79c0ff">R</div>
-          <div class="score-bar-bg"><div class="score-bar-fill" style="width:100%;background:#79c0ff"></div></div>
-          <div class="score-val">5.0</div>
-          <div class="score-dim" style="color:#56d364">E</div>
-          <div class="score-bar-bg"><div class="score-bar-fill" style="width:80%;background:#56d364"></div></div>
-          <div class="score-val">4.0</div>
-          <div class="score-dim" style="color:#f78166">V</div>
-          <div class="score-bar-bg"><div class="score-bar-fill" style="width:100%;background:#f78166"></div></div>
-          <div class="score-val">5.0</div>
-          <div class="score-dim" style="color:#d2a8ff">O</div>
-          <div class="score-bar-bg"><div class="score-bar-fill" style="width:100%;background:#d2a8ff"></div></div>
-          <div class="score-val">5.0</div>
-          <div class="score-dim" style="color:#e3b341">I</div>
-          <div class="score-bar-bg"><div class="score-bar-fill" style="width:100%;background:#e3b341"></div></div>
-          <div class="score-val">5.0</div>
-        </div>
-      </div>
-      <div class="gap-section">
-        <div class="gap-label">Epistemic Gap (δ₁)</div>
-        <div class="gap-value">0.083</div>
-        <div class="gap-class">OnCriticalLine [0.05, 0.15)</div>
       </div>
     </div>
     <div class="tab-panel">
@@ -959,7 +899,7 @@ function selectRandomCaseStudy() {
     const select = document.getElementById('case-select');
     select.value = caseStudyIndex;
     selectCaseStudy(true);  // true = autoSelect
-    activateTab(2);  // Tab Case Study
+    activateTab(1);  // Tab Case Study
   }
 }
 
@@ -1241,7 +1181,7 @@ function selectCaseStudy(autoSelect = false) {
       <p class="label">Domain: ${cs.domain}</p>
     </div>
   `;
-  activateTab(2);
+  activateTab(1);
 }
 </script>
 </body>

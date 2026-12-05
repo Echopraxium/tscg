@@ -221,36 +221,6 @@ input[type=range]::-webkit-slider-thumb {
   color:var(--text); word-break:break-word; }
 .synergy-note    { font-size:11px; color:var(--text-dim); line-height:1.5; }
 
-/* Scores */
-.score-group { display:flex; flex-direction:column; gap:5px; }
-.score-group-label { font-size:10px; font-weight:700; letter-spacing:.12em;
-  text-transform:uppercase; color:var(--muted); padding-bottom:4px;
-  border-bottom:1px solid var(--border); margin-bottom:2px; }
-.score-group-label.eagle  { color:var(--eagle);  }
-.score-group-label.sphinx { color:var(--sphinx); }
-.score-row { display:flex; align-items:center; gap:8px; }
-.score-dim { width:18px; font-weight:700; font-family:var(--font-mono);
-  font-size:11px; text-align:center; flex-shrink:0; }
-.score-bar-bg { flex:1; height:6px; background:var(--bg-card);
-  border-radius:3px; overflow:hidden; position:relative; }
-.score-bar-fill { height:100%; border-radius:3px; transition:width .3s; }
-.score-bar-base { position:absolute; top:0; bottom:0; width:1.5px;
-  background:rgba(220,220,220,.55); }
-.score-val { width:30px; text-align:right; font-family:var(--font-mono);
-  font-size:11px; color:var(--text-dim); flex-shrink:0; }
-.score-mean-row { display:flex; justify-content:space-between;
-  font-size:11px; color:var(--muted); padding-top:2px;
-  font-family:var(--font-mono); }
-.score-mean-row span { color:var(--text); font-weight:600; }
-
-.gap-badge { display:flex; align-items:center; gap:12px;
-  background:var(--bg-card); border:1px solid var(--border);
-  border-radius:var(--radius); padding:8px 12px; }
-.gap-val  { font-family:var(--font-mono); font-weight:700;
-  font-size:18px; color:var(--accent); }
-.gap-lbl  { font-size:11px; color:var(--muted); }
-.gap-desc { font-size:11px; color:var(--text-dim); }
-
 /* TSCG logo — clickable link + tooltip */
 .tscg-logo-link, .titlebar-logo-link {
   text-decoration: none;
@@ -311,7 +281,7 @@ input[type=range]::-webkit-slider-thumb {
 <div id="left">
   <div id="left-header">
     <div id="device-title">&#9889; <span id="lbl-device">BJT NPN</span></div>
-    <div id="device-subtitle">Domain: Electronics &nbsp;|&nbsp; &#916;&#920; = 0.01</div>
+    <div id="device-subtitle">Domain: Electronics</div>
   </div>
   <div id="controls-section">
     <div class="section-title">Parameter Controls</div>
@@ -357,7 +327,6 @@ input[type=range]::-webkit-slider-thumb {
     <button class="tab-btn active" data-tab="description">Description</button>
     <button class="tab-btn"        data-tab="concepts">Concepts</button>
     <button class="tab-btn"        data-tab="synergy">Synergy</button>
-    <button class="tab-btn"        data-tab="scores">Scores</button>
   </nav>
 
   <!-- Description ──────────────────────────────────────────────── -->
@@ -371,7 +340,6 @@ as minimal complete semiconductor processors demonstrating dual-mode operation
 <ul>
   <li><strong>Ternary inputs</strong> (I_B, V_CE, V_E) &rarr; single output I_C</li>
   <li><strong>Stereopsic ternary hybrid formulas</strong> for Territory and Map</li>
-  <li><strong>Exceptional scores</strong>: ASFID 0.85 &middot; REVOI 0.86 &middot; &delta; 0.01</li>
 </ul>
 
 <h2>BJT NPN &mdash; Four Operating Modes</h2>
@@ -529,63 +497,11 @@ Horowitz &amp; Hill &mdash; <em>The Art of Electronics</em> (3rd ed.)
     </div>
   </div>
 
-  <!-- Scores ───────────────────────────────────────────────────── -->
-  <div id="panel-scores" class="tab-panel">
-    <div class="score-group">
-      <div class="score-group-label eagle">Eagle Eye &mdash; ASFID (Territory) &mdash; live</div>
-      <div id="asfid-bars"></div>
-      <div class="score-mean-row" id="asfid-mean-row">
-        <span>ASFID mean (live)</span><span>0.85</span>
-      </div>
-    </div>
-    <div class="score-group">
-      <div class="score-group-label sphinx">Sphinx Eye &mdash; REVOI (Map)</div>
-      <div class="score-row">
-        <div class="score-dim" style="color:var(--col-R)">R</div>
-        <div class="score-bar-bg"><div class="score-bar-fill" style="width:95%;background:var(--col-R)"></div></div>
-        <div class="score-val">0.95</div>
-      </div>
-      <div class="score-row">
-        <div class="score-dim" style="color:var(--col-E)">E</div>
-        <div class="score-bar-bg"><div class="score-bar-fill" style="width:60%;background:var(--col-E)"></div></div>
-        <div class="score-val">0.60</div>
-      </div>
-      <div class="score-row">
-        <div class="score-dim" style="color:var(--col-V)">V</div>
-        <div class="score-bar-bg"><div class="score-bar-fill" style="width:90%;background:var(--col-V)"></div></div>
-        <div class="score-val">0.90</div>
-      </div>
-      <div class="score-row">
-        <div class="score-dim" style="color:var(--col-O)">O</div>
-        <div class="score-bar-bg"><div class="score-bar-fill" style="width:90%;background:var(--col-O)"></div></div>
-        <div class="score-val">0.90</div>
-      </div>
-      <div class="score-row">
-        <div class="score-dim" style="color:var(--col-Im)">I</div>
-        <div class="score-bar-bg"><div class="score-bar-fill" style="width:95%;background:var(--col-Im)"></div></div>
-        <div class="score-val">0.95</div>
-      </div>
-      <div class="score-mean-row"><span>REVOI mean</span><span>0.86</span></div>
-    </div>
-    <div class="gap-badge">
-      <div>
-        <div class="gap-lbl">Epistemic Gap &delta;</div>
-        <div class="gap-val">0.01</div>
-      </div>
-      <div class="gap-desc">Near-zero &mdash; one of the two best in the framework (with M0_Kidneys). 75+ years of semiconductor theory.</div>
-    </div>
-  </div>
 
 </aside>
 </div><!-- /app -->
 
 <script>
-// ─── Poclet data (M0_Transistor.jsonld v15.2.0) ──────────────────
-const POCLET = {
-  asfid:{ A:0.70, S:0.90, F:0.95, I:0.85, D:0.80 },
-  revoi:{ R:0.95, E:0.60, V:0.90, O:0.90, I:0.95 }
-};
-
 // ─── Physics ─────────────────────────────────────────────────────
 const VCE_SAT=0.2, VCE_MAX=20, IB_MAX=100, BETA_MIN=50, BETA_MAX=500;
 const IB_REFS=[10,20,30,40,60,80,100];
@@ -617,7 +533,6 @@ const C={
   TEXT:'#e6edf3',DIM:'#8b949e'
 };
 const CURVE_PAL=['#ff6464','#ffa53c','#ffdc3c','#82dc82','#50c8dc','#7890ff','#c882ff'];
-const ASFID_COLS={A:'#ffb43c',S:'#64c8ff',F:'#3cc8a0',I:'#c882ff',D:'#ff6464'};
 
 const rCol=(r,dev)=>dev===0
   ?({Cutoff:C.CUTOFF,'Forward Active':C.ACTIVE,Saturation:C.SAT_BJT,'Reverse Active':C.REVERSE}[r]||C.CUTOFF)
@@ -722,45 +637,6 @@ function buildLegend(){
         <div class="legend-dot" style="background:${m.col}"></div>
         <span style="color:${m.col}">${m.lbl}</span>
       </div>`).join('');
-}
-
-// ─── ASFID live ──────────────────────────────────────────────────
-function calcAsfid(region){
-  const ba=POCLET.asfid;
-  if(deviceIdx===0){
-    const amp=(region==='Forward Active');
-    const icN=clamp(bjtIc(state.ib,state.vce,state.beta)/(state.beta*IB_MAX/1000+1e-9));
-    return {A:clamp(ba.A*(.3+.7*(amp?1:.2))),S:ba.S,
-      F:clamp(ba.F*(.1+.9*icN)),
-      I:clamp(ba.I*(.2+.8*(state.beta-BETA_MIN)/(BETA_MAX-BETA_MIN))),
-      D:clamp(ba.D*(.1+.9*state.vce/VCE_MAX))};
-  }
-  const amp=(region==='Saturation');
-  const idMax=.5*KN*Math.pow(VGS_MAX-state.vth,2)+1e-9;
-  const idN=clamp(mosfetId(state.vgs,state.vds,state.vth)/idMax);
-  return {A:clamp(ba.A*(.3+.7*(amp?1:.2))),S:ba.S,
-    F:clamp(ba.F*(.05+.95*idN)),
-    I:clamp(ba.I*(.2+.8*state.vgs/VGS_MAX)),
-    D:clamp(ba.D*(.1+.9*state.vds/VDS_MAX))};
-}
-
-function updateAsfid(live){
-  const c=document.getElementById('asfid-bars'); c.innerHTML='';
-  const ba=POCLET.asfid; let sum=0;
-  Object.entries(live).forEach(([k,lv])=>{
-    sum+=lv; const bv=ba[k]; const col=ASFID_COLS[k];
-    c.insertAdjacentHTML('beforeend',`
-      <div class="score-row">
-        <div class="score-dim" style="color:${col}">${k}</div>
-        <div class="score-bar-bg">
-          <div class="score-bar-fill" style="width:${lv*100}%;background:${col}"></div>
-          <div class="score-bar-base" style="left:${bv*100}%"></div>
-        </div>
-        <div class="score-val" style="color:${col}">${lv.toFixed(2)}</div>
-      </div>`);
-  });
-  document.getElementById('asfid-mean-row').innerHTML=
-    `<span>ASFID mean (live)</span><span>${(sum/5).toFixed(2)}</span>`;
 }
 
 // ─── Live status (left panel) ────────────────────────────────────
@@ -975,7 +851,6 @@ function update(){
       [`P_D  = ${pd.toFixed(1)} mW`,       '#f78166'],
     ],['I_D = k_n/2\u00b7V_ov\u00b2  (sat.)','I_D = k_n\u00b7(V_ov\u00b7V_DS\u2212V_DS\u00b2/2)  (triode)','P_D = V_DS\u00b7I_D']);
   }
-  updateAsfid(calcAsfid(region));
 }
 
 // ─── Device switch ────────────────────────────────────────────────

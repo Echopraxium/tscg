@@ -47,11 +47,6 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);fon
 }
 .hdr-title{font-size:15px;font-weight:700;color:var(--accent);letter-spacing:.06em}
 .hdr-sub{font-size:10px;color:var(--dim);font-family:var(--font-mono)}
-.badges{display:flex;gap:6px;margin-left:auto}
-.badge{padding:2px 7px;border-radius:3px;font-size:10px;font-family:var(--font-mono)}
-.b-asfid{background:rgba(247,129,102,.12);color:var(--eagle);border:1px solid var(--eagle)}
-.b-revoi{background:rgba(121,192,255,.12);color:var(--sphinx);border:1px solid var(--sphinx)}
-.b-gap  {background:rgba(255,208,96,.12);color:var(--accent);border:1px solid var(--accent)}
 
 /* ─── MAIN ─── */
 #wrap{display:flex;height:calc(100vh - 82px)}
@@ -134,19 +129,6 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;heigh
 .crole{font-size:10px;color:var(--dim);line-height:1.4;margin-top:2px}
 .cfam{font-size:9px;color:var(--dim)}
 
-/* Scores */
-.sr{display:flex;align-items:center;gap:7px;margin-bottom:5px}
-.sdim{font-family:var(--font-mono);font-size:11px;width:24px;flex-shrink:0}
-.sname{font-size:9px;color:var(--dim);width:120px;flex-shrink:0}
-.sbg{flex:1;height:5px;background:var(--border);border-radius:3px;overflow:hidden}
-.sfill{height:100%;border-radius:3px;transition:width .5s}
-.sval{font-family:var(--font-mono);font-size:9px;color:var(--dim);width:32px;text-align:right}
-
-.gap-box{background:var(--surface2);border:1px solid var(--border);border-radius:4px;
-         padding:10px;margin-top:12px;text-align:center;font-family:var(--font-mono)}
-.gv{font-size:22px;color:var(--col-S);font-weight:700}
-.gc{font-size:9px;color:var(--dim);margin-top:3px}
-
 /* Synergy table */
 .iso{width:100%;border-collapse:collapse;font-size:10.5px}
 .iso th{padding:5px 8px;text-align:left;border-bottom:1px solid var(--border);
@@ -169,11 +151,6 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;heigh
   <div>
     <div style="font-size:14px;font-weight:600;color:var(--text)">⛓&nbsp; Nakamoto Consensus</div>
     <div class="hdr-sub">TSCG Poclet · M0_Poclet_NakamotoConsensus.jsonld · v15.10.1 · Dissipative Structure (Prigogine/Ginzburg-Landau)</div>
-  </div>
-  <div class="badges">
-    <span class="badge b-asfid">🦅 ASFID 5/5</span>
-    <span class="badge b-revoi">🦁 REVOI 5/5</span>
-    <span class="badge b-gap">δ = 0.030 · Coherent</span>
   </div>
 </div>
 
@@ -209,7 +186,6 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;heigh
       <button class="tb on" data-t="desc">Description</button>
       <button class="tb" data-t="conc">Concepts</button>
       <button class="tb" data-t="syn">Synergy</button>
-      <button class="tb" data-t="sc">Scores</button>
     </div>
 
     <!-- ─── DESCRIPTION ─── -->
@@ -313,30 +289,6 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;heigh
       </div>
     </div>
 
-    <!-- ─── SCORES ─── -->
-    <div class="pane" id="pane-sc">
-      <div class="st">Territory — ASFID (Eagle Eye 🦅)</div>
-      <!-- injected -->
-      <div class="st" style="margin-top:14px" id="st-revoi">Map — REVOI (Sphinx Eye 🦁)</div>
-      <!-- injected -->
-      <div class="gap-box">
-        <div class="gv">δ₁ = 0.030</div>
-        <div class="gc">SpectralClass: <span style="color:var(--col-S)">Coherent</span> [0.00, 0.05)</div>
-        <div style="font-size:9px;color:var(--dim);margin-top:4px;font-family:var(--font-mono)">
-          ASFID mean: 0.920 · REVOI mean: 0.890
-        </div>
-      </div>
-      <div class="st" style="margin-top:14px">Validation Summary</div>
-      <div style="font-size:10px;color:var(--dim);font-family:var(--font-mono);line-height:1.8">
-        ASFID coverage: 5/5 ✓<br>
-        REVOI coverage: 5/5 ✓<br>
-        GenericConcepts M2: 14<br>
-        M2 Combos: 4 (Inertia, Potentialization, Absorbing State, Topological Defect)<br>
-        Falsifiable predictions (Ranaora &amp; Yii §VII.D): 5<br>
-        Transdisciplinary domains: 4<br>
-        M3 architectural discoveries: 3 (F≥0, F_morphic, F_potential/F_active)
-      </div>
-    </div>
   </div><!-- sidebar -->
 </div><!-- wrap -->
 
@@ -363,21 +315,6 @@ const CONCEPTS = [
   {n:'Topological Defect',t:'⊗⇒(Incoherence,Invariant)',f:'Struct. (Combo)',r:'Persistent fork — local incoherence protected by discrete chain invariant (vortex KT)'},
 ];
 
-const ASFID = [
-  {d:'A', n:'Attractor',   s:.92, c:'var(--col-A)'},
-  {d:'S', n:'Structure',   s:.89, c:'var(--col-S)'},
-  {d:'F', n:'Flow',        s:.95, c:'var(--col-F)'},
-  {d:'I', n:'Information', s:.91, c:'var(--col-I)'},
-  {d:'D', n:'Dynamics',    s:.93, c:'var(--col-D)'},
-];
-const REVOI = [
-  {d:'R',  n:'Representability', s:.91, c:'var(--col-R)'},
-  {d:'E',  n:'Evolvability',     s:.83, c:'var(--col-E)'},
-  {d:'V',  n:'Verifiability',    s:.95, c:'var(--col-V)'},
-  {d:'O',  n:'Observability',    s:.89, c:'var(--col-O)'},
-  {d:'Im', n:'Interoperability', s:.85, c:'var(--col-Im)'},
-];
-
 // Populate Concepts pane
 const cpane = document.getElementById('pane-conc');
 CONCEPTS.forEach(c => {
@@ -387,23 +324,6 @@ CONCEPTS.forEach(c => {
     <div class="crole">${c.r}</div></div>`;
   cpane.appendChild(d);
 });
-
-// Populate Scores pane
-function scoreRows(arr, refEl) {
-  arr.forEach(s => {
-    const r = document.createElement('div'); r.className = 'sr';
-    r.innerHTML = `<span class="sdim" style="color:${s.c}">${s.d}</span>
-      <span class="sname">${s.n}</span>
-      <div class="sbg"><div class="sfill" style="width:${s.s*100}%;background:${s.c}"></div></div>
-      <span class="sval">${s.s.toFixed(2)}</span>`;
-    refEl.parentNode.insertBefore(r, refEl.nextSibling);
-    refEl = r;
-  });
-}
-const stAsfid = document.querySelector('#pane-sc .st:first-child');
-const stRevoi  = document.getElementById('st-revoi');
-scoreRows(ASFID, stAsfid);
-scoreRows(REVOI, stRevoi);
 
 // Tabs
 document.querySelectorAll('.tb').forEach(btn => {

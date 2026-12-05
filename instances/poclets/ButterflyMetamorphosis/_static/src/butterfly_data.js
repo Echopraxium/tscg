@@ -124,13 +124,6 @@
       'is not a single state but spans three poles: it forms at the Pre-Pupa, ' +
       'transforms internally at the Pupa (histolysis / histogenesis from imaginal ' +
       'discs), and splits open at Emergence.',
-    asfid: { A: 0.95, S: 0.98, F: 0.92, I: 0.96, D: 0.94, mean: 0.95 },
-    // REVOI (Sphinx Eye / Map) per M2 v16.16.0 = Representability, Evolvability,
-    // Verifiability, Observability, Interoperability. NOTE: values PROVISIONAL —
-    // re-derived onto the new axes (old ORIVE Validity/Expressiveness/Reproducibility
-    // were obsolete), pending Michel's validation (Phase 4).
-    revoi: { R: 0.90, E: 0.74, V: 0.92, O: 0.85, Im: 0.78, mean: 0.84 },
-    epistemicGap: 0.22, // provisional — recompute δ₁ after REVOI values are fixed
     m2: [
       { name: 'Transformation',   formula: 'D × S × I',       dominance: 0.96, note: 'Irreversible change of structure, function and identity.' },
       { name: 'Emergence',        formula: 'I × S × D',       dominance: 0.94, note: 'Adult structures emerge from imaginal discs.' },

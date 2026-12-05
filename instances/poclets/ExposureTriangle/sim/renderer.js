@@ -139,15 +139,12 @@ function updatePoleInfoPanel(poleId) {
         ⚖️ Trade-off: ${pole.tradeoff}
       </div>
       <div style="font-size:10px;color:var(--muted);margin-bottom:4px">${pole.examples}</div>
-      <div style="font-size:10px;color:var(--muted)">
-        ASFID: A=${pole.asfid.A} S=${pole.asfid.S} F=${pole.asfid.F} I=${pole.asfid.I} D=${pole.asfid.D}
-      </div>
       <div style="font-size:11px;color:var(--sphinx);margin-top:4px;font-weight:600">Current: ${dispVal} (${(val*100).toFixed(0)}%)</div>
     </div>`;
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-  const btn = document.querySelector('[data-tab="scores"]');
-  if (btn) { btn.classList.add('active'); document.getElementById('panel-scores').classList.add('active'); }
+  const btn = document.querySelector('[data-tab="synergy"]');
+  if (btn) { btn.classList.add('active'); document.getElementById('panel-synergy').classList.add('active'); }
 }
 
 // ── Controls ───────────────────────────────────────────────────────────────

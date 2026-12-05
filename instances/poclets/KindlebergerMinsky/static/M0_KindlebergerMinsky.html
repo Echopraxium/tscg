@@ -127,27 +127,6 @@ html, body { height: 100%; overflow: hidden; font-family: var(--font);
 .tab-panel { display:none; flex-direction:column; flex:1; overflow-y:auto; padding:12px; gap:10px; }
 .tab-panel.active { display:flex; }
 
-/* ── Score bars ──────────────────────────────────────────────── */
-.score-group { display:flex; flex-direction:column; gap:5px; }
-.score-group-label { font-size:10px; font-weight:700; letter-spacing:.12em;
-  text-transform:uppercase; color:var(--muted);
-  padding-bottom:4px; border-bottom:1px solid var(--border); margin-bottom:2px; }
-.score-group-label.eagle { color:var(--eagle); }
-.score-group-label.sphinx { color:var(--sphinx); }
-.score-row { display:flex; align-items:center; gap:8px; font-size:12px; }
-.score-dim { width:20px; font-weight:700; font-family:var(--font-mono); font-size:11px; text-align:center; flex-shrink:0; }
-.score-bar-bg { flex:1; height:6px; background:var(--bg-card); border-radius:3px; overflow:hidden; }
-.score-bar-fill { height:100%; border-radius:3px; transition:width .25s ease; }
-.score-val { width:30px; text-align:right; font-family:var(--font-mono); font-size:11px; color:var(--text-dim); flex-shrink:0; }
-.score-mean-row { display:flex; justify-content:space-between; font-size:11px; color:var(--muted);
-  padding-top:2px; font-family:var(--font-mono); }
-.score-mean-row span { color:var(--text); font-weight:600; }
-.gap-badge { display:flex; align-items:center; gap:10px; background:var(--bg-card);
-  border:1px solid var(--border); border-radius:var(--radius); padding:8px 12px; font-size:12px; }
-.gap-badge .gap-label { color:var(--muted); }
-.gap-badge .gap-val { font-family:var(--font-mono); font-weight:700; font-size:16px; color:var(--accent); }
-.gap-badge .gap-desc { color:var(--text-dim); font-size:11px; }
-
 /* ── Concept list ─────────────────────────────────────────────── */
 .gc-section-label { font-size:10px; color:var(--muted); text-transform:uppercase;
   letter-spacing:.1em; font-weight:700; margin-bottom:4px; }
@@ -302,7 +281,6 @@ html, body { height: 100%; overflow: hidden; font-family: var(--font);
       <button class="tab-btn active" data-tab="description">Description</button>
       <button class="tab-btn"        data-tab="concepts">Concepts</button>
       <button class="tab-btn"        data-tab="synergy">Synergy</button>
-      <button class="tab-btn"        data-tab="scores">Scores</button>
     </nav>
 
     <!-- ── Description ─────────────────────────────────────────── -->
@@ -397,6 +375,25 @@ html, body { height: 100%; overflow: hidden; font-family: var(--font);
 
     <!-- ── Synergy ────────────────────────────────────────────────── -->
     <div id="panel-synergy" class="tab-panel">
+      <div class="live-status-box">
+        <div class="ls-title">Live Metrics</div>
+        <div class="ls-row"><span class="ls-key">Episode</span><span class="ls-val" id="ls-episode">—</span></div>
+        <div class="ls-row"><span class="ls-key">Phase</span><span class="ls-val" id="ls-phase">—</span></div>
+        <div class="ls-row"><span class="ls-key">Formula</span><span class="ls-val" id="ls-formula">—</span></div>
+        <div class="ls-row"><span class="ls-key">R&#8320; panic</span><span class="ls-val" id="ls-r0p">—</span></div>
+        <div class="ls-row"><span class="ls-key">R&#8320; narrative</span><span class="ls-val" id="ls-r0n">—</span></div>
+        <div class="ls-row"><span class="ls-key">Regime</span><span class="ls-val" id="ls-regime" style="font-size:10px">—</span></div>
+      </div>
+
+      <div class="live-status-box">
+        <div class="ls-title">Cycle Statistics</div>
+        <div class="ls-row"><span class="ls-key">Asset</span><span class="ls-val" id="ls-asset" style="font-size:10px">—</span></div>
+        <div class="ls-row"><span class="ls-key">Peak</span><span class="ls-val" id="ls-peak">—</span></div>
+        <div class="ls-row"><span class="ls-key">Trough</span><span class="ls-val" id="ls-trough">—</span></div>
+        <div class="ls-row"><span class="ls-key">Drawdown</span><span class="ls-val" id="ls-drawdown" style="color:var(--ph-3)">—</span></div>
+        <div class="ls-row"><span class="ls-key">Multiplier</span><span class="ls-val" id="ls-mult" style="color:var(--accent)">—</span></div>
+      </div>
+
       <div class="synergy-box">
         <div class="synergy-label">Primary Pattern &mdash; m2:Propagation</div>
         <div class="synergy-formula">S &otimes; I &otimes; A &otimes; D &otimes; F &otimes; V &otimes; Im</div>
@@ -445,98 +442,6 @@ html, body { height: 100%; overflow: hidden; font-family: var(--font);
       </div>
     </div>
 
-    <!-- ── Scores ─────────────────────────────────────────────────── -->
-    <div id="panel-scores" class="tab-panel">
-      <div class="score-group">
-        <div class="score-group-label eagle">
-          Eagle Eye &mdash; ASFID (Territory)
-          <span style="font-size:9px;color:var(--accent);margin-left:6px">&#9679; LIVE</span>
-        </div>
-        <div class="score-row">
-          <div class="score-dim" style="color:var(--col-A)">A</div>
-          <div class="score-bar-bg"><div id="bar-A" class="score-bar-fill" style="background:var(--col-A)"></div></div>
-          <div class="score-val" id="val-A">—</div>
-        </div>
-        <div class="score-row">
-          <div class="score-dim" style="color:var(--col-S)">S</div>
-          <div class="score-bar-bg"><div id="bar-S" class="score-bar-fill" style="background:var(--col-S)"></div></div>
-          <div class="score-val" id="val-S">—</div>
-        </div>
-        <div class="score-row">
-          <div class="score-dim" style="color:var(--col-F)">F</div>
-          <div class="score-bar-bg"><div id="bar-F" class="score-bar-fill" style="background:var(--col-F)"></div></div>
-          <div class="score-val" id="val-F">—</div>
-        </div>
-        <div class="score-row">
-          <div class="score-dim" style="color:var(--col-I)">I</div>
-          <div class="score-bar-bg"><div id="bar-I" class="score-bar-fill" style="background:var(--col-I)"></div></div>
-          <div class="score-val" id="val-I">—</div>
-        </div>
-        <div class="score-row">
-          <div class="score-dim" style="color:var(--col-D)">D</div>
-          <div class="score-bar-bg"><div id="bar-D" class="score-bar-fill" style="background:var(--col-D)"></div></div>
-          <div class="score-val" id="val-D">—</div>
-        </div>
-        <div class="score-mean-row"><span>ASFID mean</span><span id="asfid-mean">—</span></div>
-      </div>
-
-      <div class="score-group">
-        <div class="score-group-label sphinx">Sphinx Eye &mdash; REVOI (Map, global)</div>
-        <div class="score-row">
-          <div class="score-dim" style="color:var(--col-R)">R</div>
-          <div class="score-bar-bg"><div class="score-bar-fill" style="width:85%;background:var(--col-R)"></div></div>
-          <div class="score-val">0.85</div>
-        </div>
-        <div class="score-row">
-          <div class="score-dim" style="color:var(--col-E)">E</div>
-          <div class="score-bar-bg"><div class="score-bar-fill" style="width:78%;background:var(--col-E)"></div></div>
-          <div class="score-val">0.78</div>
-        </div>
-        <div class="score-row">
-          <div class="score-dim" style="color:var(--col-V)">V</div>
-          <div class="score-bar-bg"><div class="score-bar-fill" style="width:75%;background:var(--col-V)"></div></div>
-          <div class="score-val">0.75</div>
-        </div>
-        <div class="score-row">
-          <div class="score-dim" style="color:var(--col-O)">O</div>
-          <div class="score-bar-bg"><div class="score-bar-fill" style="width:82%;background:var(--col-O)"></div></div>
-          <div class="score-val">0.82</div>
-        </div>
-        <div class="score-row">
-          <div class="score-dim" style="color:var(--col-Im)">Im</div>
-          <div class="score-bar-bg"><div class="score-bar-fill" style="width:88%;background:var(--col-Im)"></div></div>
-          <div class="score-val">0.88</div>
-        </div>
-        <div class="score-mean-row"><span>REVOI mean</span><span>0.82</span></div>
-      </div>
-
-      <div class="gap-badge">
-        <div>
-          <div class="gap-label">Epistemic Gap &delta;&Theta;</div>
-          <div class="gap-val">0.09</div>
-        </div>
-        <div class="gap-desc">SpectralClass: <strong>Coherent</strong> &mdash; Legitimate Eagle-dominant gap. V=0.75 reflects fundamental forecasting opacity.</div>
-      </div>
-
-      <div class="live-status-box">
-        <div class="ls-title">Live Metrics</div>
-        <div class="ls-row"><span class="ls-key">Episode</span><span class="ls-val" id="ls-episode">—</span></div>
-        <div class="ls-row"><span class="ls-key">Phase</span><span class="ls-val" id="ls-phase">—</span></div>
-        <div class="ls-row"><span class="ls-key">Formula</span><span class="ls-val" id="ls-formula">—</span></div>
-        <div class="ls-row"><span class="ls-key">R&#8320; panic</span><span class="ls-val" id="ls-r0p">—</span></div>
-        <div class="ls-row"><span class="ls-key">R&#8320; narrative</span><span class="ls-val" id="ls-r0n">—</span></div>
-        <div class="ls-row"><span class="ls-key">Regime</span><span class="ls-val" id="ls-regime" style="font-size:10px">—</span></div>
-      </div>
-
-      <div class="live-status-box">
-        <div class="ls-title">Cycle Statistics</div>
-        <div class="ls-row"><span class="ls-key">Asset</span><span class="ls-val" id="ls-asset" style="font-size:10px">—</span></div>
-        <div class="ls-row"><span class="ls-key">Peak</span><span class="ls-val" id="ls-peak">—</span></div>
-        <div class="ls-row"><span class="ls-key">Trough</span><span class="ls-val" id="ls-trough">—</span></div>
-        <div class="ls-row"><span class="ls-key">Drawdown</span><span class="ls-val" id="ls-drawdown" style="color:var(--ph-3)">—</span></div>
-        <div class="ls-row"><span class="ls-key">Multiplier</span><span class="ls-val" id="ls-mult" style="color:var(--accent)">—</span></div>
-      </div>
-    </div>
   </aside><!-- #sidebar -->
 
   <!-- COMPBAR: bubble selector + phase jumps -->
@@ -608,31 +513,31 @@ const BUBBLES = [
       { date:'1711 – Jan 1719', months:96,  v_pct:0.3,  vol_norm:1.0,  volatility:0,
         formula:'I ⊗ D', primary_m2:'m2:Event', secondary_m2:['m2:Trigger','m2:Narration'],
         narrative:'"Colonial trade monopoly — guaranteed returns"',
-        asfid:{A:0.65,S:0.60,F:0.70,I:0.90,D:0.85}, r0_panic:0.05, r0_narr:0.5, r0_regime:'SubThreshold',
+        r0_panic:0.05, r0_narr:0.5, r0_regime:'SubThreshold',
         force:'Parliamentary monopoly grant on South American trade',
         events:[[0,'Company chartered 1711'],[60,'Debt conversion talks begin']] },
       { date:'Jan 1719 – Mar 1720', months:15, v_pct:10, vol_norm:5.0,  volatility:1,
         formula:'F ⊗ D ⊗ A', primary_m2:'m2:Amplification', secondary_m2:['m2:Cascade','m2:Network','m2:Propagation'],
         narrative:'"National debt will be absorbed — guaranteed profit"',
-        asfid:{A:0.82,S:0.78,F:0.92,I:0.85,D:0.90}, r0_panic:0.1, r0_narr:1.8, r0_regime:'Supercritical (narrative)',
+        r0_panic:0.1, r0_narr:1.8, r0_regime:'Supercritical (narrative)',
         force:'Installment purchase plan + director insider buying',
         events:[[0,'Debt conversion plan announced'],[8,'King George I as governor']] },
       { date:'Apr – Jun 24, 1720', months:3, v_pct:60, vol_norm:10.0, volatility:2,
         formula:'A ⊗ S', primary_m2:'m2:Narration', secondary_m2:['m2:Oscillator','m2:Emergence','m2:Identity'],
         narrative:'"This is the greatest investment of the century"',
-        asfid:{A:0.96,S:0.90,F:0.85,I:0.87,D:0.88}, r0_panic:0.1, r0_narr:5.0, r0_regime:'Supercritical — peak',
+        r0_panic:0.1, r0_narr:5.0, r0_regime:'Supercritical — peak',
         force:'Aristocracy publicly invested; bubble companies proliferate',
         events:[[0,'300→1050 in 3 months'],[2.5,'Peak: £1050, Jun 24']] },
       { date:'Jun 24 – Sep 1720', months:3, v_pct:-15, vol_norm:5.0, volatility:2,
         formula:'I ⊗ D ⊗ A', primary_m2:'m2:Bifurcation', secondary_m2:['m2:Trigger','m2:Threshold','m2:Propagation'],
         narrative:'"Insider selling — something is wrong"',
-        asfid:{A:0.93,S:0.85,F:0.88,I:0.94,D:0.96}, r0_panic:2.0, r0_narr:0.3, r0_regime:'Supercritical (panic)',
+        r0_panic:2.0, r0_narr:0.3, r0_regime:'Supercritical (panic)',
         force:'Bubble Act (Jun 1720) triggers capital repatriation',
         events:[[0,'Bubble Act restricts competitors'],[1,'Director selling revealed']] },
       { date:'Sep – Dec 1720', months:4, v_pct:-30, vol_norm:0.1, volatility:2,
         formula:'F ⊗ D', primary_m2:'m2:Propagation', secondary_m2:['m2:Cascade','m2:Dissipation','m2:Regulation'],
         narrative:'"Fraud — Parliament to investigate"',
-        asfid:{A:0.86,S:0.82,F:0.96,I:0.87,D:0.97}, r0_panic:0.3, r0_narr:0.05, r0_regime:'Saturated → SubThreshold',
+        r0_panic:0.3, r0_narr:0.05, r0_regime:'Saturated → SubThreshold',
         force:'Parliamentary inquiry; directors flee; Newton loses £20K',
         events:[[0,'Directors flee country'],[2,'Parliamentary inquiry opens']] },
     ]
@@ -653,31 +558,31 @@ const BUBBLES = [
       { date:'1895 – 1904', months:108, v_pct:1.0, vol_norm:1.0, volatility:0,
         formula:'I ⊗ D', primary_m2:'m2:Event', secondary_m2:['m2:Trigger','m2:Narration','m2:Information'],
         narrative:'"Amazon rubber — the empire of the tyre age"',
-        asfid:{A:0.68,S:0.62,F:0.72,I:0.90,D:0.85}, r0_panic:0.05, r0_narr:0.6, r0_regime:'SubThreshold',
+        r0_panic:0.05, r0_narr:0.6, r0_regime:'SubThreshold',
         force:'Bicycle + automobile tyre demand creates global rubber shortage',
         events:[[0,'Dunlop pneumatic tyre 1888'],[48,'Benz mass production 1901'],[96,'Manaus opera house 1896']] },
       { date:'1905 – 1909', months:60, v_pct:3.5, vol_norm:4.0, volatility:1,
         formula:'F ⊗ D ⊗ A', primary_m2:'m2:Amplification', secondary_m2:['m2:Cascade','m2:Network','m2:Propagation','m2:Narration'],
         narrative:'"Brazilian monopoly — no alternative source possible"',
-        asfid:{A:0.82,S:0.76,F:0.90,I:0.84,D:0.90}, r0_panic:0.08, r0_narr:1.8, r0_regime:'Supercritical (narrative)',
+        r0_panic:0.08, r0_narr:1.8, r0_regime:'Supercritical (narrative)',
         force:'Seringalistas debt-bond indigenous tappers; Ford investment',
         events:[[0,'Rubber prices double 1905'],[36,'Ford Motor buys Amazon concession'],[48,'London rubber futures opens']] },
       { date:'1910 – mid 1912', months:30, v_pct:8, vol_norm:10.0, volatility:1,
         formula:'A ⊗ S', primary_m2:'m2:Narration', secondary_m2:['m2:Oscillator','m2:Emergence','m2:Identity'],
         narrative:'"Amazon rubber is irreplaceable — monopoly forever"',
-        asfid:{A:0.95,S:0.88,F:0.84,I:0.86,D:0.83}, r0_panic:0.1, r0_narr:4.0, r0_regime:'Supercritical — peak',
+        r0_panic:0.1, r0_narr:4.0, r0_regime:'Supercritical — peak',
         force:'Peak price £12/long ton; London exchange speculation; Manaus luxury peak',
         events:[[0,'Peak £12/ton 1910'],[18,'Malayan plantations reach full production 1912']] },
       { date:'Jul – Dec 1912', months:6, v_pct:-25, vol_norm:8.0, volatility:2,
         formula:'I ⊗ D ⊗ A', primary_m2:'m2:Bifurcation', secondary_m2:['m2:Trigger','m2:Threshold','m2:Propagation'],
         narrative:'"Asian supply flooding market — Amazon cannot compete"',
-        asfid:{A:0.90,S:0.82,F:0.85,I:0.92,D:0.93}, r0_panic:3.5, r0_narr:0.1, r0_regime:'MINSKY MOMENT — R₀>1',
+        r0_panic:3.5, r0_narr:0.1, r0_regime:'MINSKY MOMENT — R₀>1',
         force:'Malayan plantation rubber at 1/10th Amazon cost hits London exchange',
         events:[[0,'Malayan rubber undercuts Amazon Jul 1912'],[4,'London exchange panic selling Nov 1912']] },
       { date:'1913 – 1915', months:24, v_pct:-15, vol_norm:0.5, volatility:1,
         formula:'F ⊗ D', primary_m2:'m2:Propagation', secondary_m2:['m2:Cascade','m2:Dissipation'],
         narrative:'"Amazon rubber is finished — Manaus is a ghost city"',
-        asfid:{A:0.85,S:0.80,F:0.94,I:0.85,D:0.95}, r0_panic:0.2, r0_narr:0.05, r0_regime:'Saturated → SubThreshold',
+        r0_panic:0.2, r0_narr:0.05, r0_regime:'Saturated → SubThreshold',
         force:'Prices collapse to £0.45/ton; seringalistas bankrupt; indigenous debt-slaves released',
         events:[[0,'Seringalistas mass bankruptcy 1913'],[12,'Manaus luxury economy collapses 1914']] },
     ]
@@ -698,31 +603,31 @@ const BUBBLES = [
       { date:'1922 – 1925', months:48, v_pct:1.2, vol_norm:1.0, volatility:0,
         formula:'I ⊗ D', primary_m2:'m2:Event', secondary_m2:['m2:Trigger','m2:Narration','m2:Amplification'],
         narrative:'"Industrial revolution — prosperity for all"',
-        asfid:{A:0.70,S:0.65,F:0.75,I:0.95,D:0.90}, r0_panic:0.05, r0_narr:0.7, r0_regime:'SubThreshold',
+        r0_panic:0.05, r0_narr:0.7, r0_regime:'SubThreshold',
         force:'Post-WWI boom: Ford, electrification, Fed easy money',
         events:[[0,'Fed eases post-WWI'],[24,'Radio stocks surge']] },
       { date:'1926 – 1928', months:36, v_pct:2.0, vol_norm:2.5, volatility:1,
         formula:'F ⊗ D ⊗ A', primary_m2:'m2:Amplification', secondary_m2:['m2:Cascade','m2:Network','m2:Propagation'],
         narrative:'"Margin accounts for everyone — stocks only go up"',
-        asfid:{A:0.85,S:0.80,F:0.95,I:0.85,D:0.95}, r0_panic:0.1, r0_narr:2.0, r0_regime:'Supercritical (narrative)',
+        r0_panic:0.1, r0_narr:2.0, r0_regime:'Supercritical (narrative)',
         force:'10:1 margin accounts; investment trusts; broker call money',
         events:[[0,'NYSE volume doubles'],[18,'Investment trusts proliferate']] },
       { date:'Jan – Sep 3, 1929', months:8, v_pct:1.5, vol_norm:4.0, volatility:1,
         formula:'A ⊗ S', primary_m2:'m2:Narration', secondary_m2:['m2:Oscillator','m2:Emergence','m2:Memory'],
         narrative:'"Permanently high plateau" — Irving Fisher, Sep 1929',
-        asfid:{A:0.98,S:0.92,F:0.85,I:0.88,D:0.85}, r0_panic:0.1, r0_narr:4.0, r0_regime:'Supercritical — peak',
+        r0_panic:0.1, r0_narr:4.0, r0_regime:'Supercritical — peak',
         force:'DJIA peak Sep 3 at 381.17 pts; margin debt at record high',
         events:[[0,'DJIA 300 pts'],[7,'Peak: Sep 3, 381.17 pts']] },
       { date:'Sep 4 – Oct 24, 1929', months:2, v_pct:-4.0, vol_norm:6.0, volatility:2,
         formula:'I ⊗ D ⊗ A', primary_m2:'m2:Bifurcation', secondary_m2:['m2:Trigger','m2:Threshold','m2:Propagation'],
         narrative:'"Margin calls — forced liquidations cascade"',
-        asfid:{A:0.95,S:0.85,F:0.88,I:0.95,D:0.98}, r0_panic:3.0, r0_narr:0.2, r0_regime:'MINSKY MOMENT — R₀>1',
+        r0_panic:3.0, r0_narr:0.2, r0_regime:'MINSKY MOMENT — R₀>1',
         force:'Margin calls → broker loan recalls → bank strain',
         events:[[0,'Selling pressure starts'],[1.7,'Black Thursday Oct 24: 12.9M shares']] },
       { date:'Oct 1929 – Jul 1932', months:33, v_pct:-3.0, vol_norm:0.5, volatility:2,
         formula:'F ⊗ D', primary_m2:'m2:Propagation', secondary_m2:['m2:Cascade','m2:Dissipation'],
         narrative:'"Banks collapsing — Great Depression"',
-        asfid:{A:0.88,S:0.82,F:0.98,I:0.88,D:0.98}, r0_panic:0.3, r0_narr:0.05, r0_regime:'Saturated → SubThreshold',
+        r0_panic:0.3, r0_narr:0.05, r0_regime:'Saturated → SubThreshold',
         force:'9000 bank failures; Smoot-Hawley tariffs; debt deflation spiral',
         events:[[0,'Black Mon-Tue: -25% in 2 days'],[6,"Hoover: 'Prosperity is near'"],[33,'DJIA trough: 41.22 pts']] },
     ]
@@ -743,31 +648,31 @@ const BUBBLES = [
       { date:'1984 – 1986', months:36, v_pct:1.8, vol_norm:1.0, volatility:0,
         formula:'I ⊗ D', primary_m2:'m2:Event', secondary_m2:['m2:Trigger','m2:Narration','m2:Information'],
         narrative:'"Japan Inc. — world champion exporter, unstoppable economy"',
-        asfid:{A:0.70,S:0.65,F:0.74,I:0.92,D:0.87}, r0_panic:0.05, r0_narr:0.7, r0_regime:'SubThreshold',
+        r0_panic:0.05, r0_narr:0.7, r0_regime:'SubThreshold',
         force:'Plaza Accord 1985: yen doubles vs USD; BoJ cuts rates to offset',
         events:[[0,'Plaza Accord Sep 1985'],[12,'BoJ cuts to 2.5% 1986'],[24,'Zaitech speculation begins']] },
       { date:'1987 – mid 1988', months:18, v_pct:3.5, vol_norm:3.5, volatility:1,
         formula:'F ⊗ D ⊗ A', primary_m2:'m2:Amplification', secondary_m2:['m2:Cascade','m2:Network','m2:Propagation'],
         narrative:'"Japanese banks and real estate — permanently appreciating"',
-        asfid:{A:0.84,S:0.80,F:0.93,I:0.85,D:0.92}, r0_panic:0.08, r0_narr:2.0, r0_regime:'Supercritical (narrative)',
+        r0_panic:0.08, r0_narr:2.0, r0_regime:'Supercritical (narrative)',
         force:'Zaitech: corporations use equity as collateral to buy more equity',
         events:[[0,'Black Monday 1987: Japan barely affected'],[12,'Imperial Palace > California value']] },
       { date:'mid 1988 – Dec 29, 1989', months:18, v_pct:4.5, vol_norm:8.0, volatility:1,
         formula:'A ⊗ S', primary_m2:'m2:Narration', secondary_m2:['m2:Oscillator','m2:Emergence','m2:Identity','m2:Memory'],
         narrative:'"Japan will overtake America — the 21st century belongs to Japan"',
-        asfid:{A:0.96,S:0.91,F:0.84,I:0.87,D:0.83}, r0_panic:0.1, r0_narr:4.5, r0_regime:'Supercritical — peak',
+        r0_panic:0.1, r0_narr:4.5, r0_regime:'Supercritical — peak',
         force:'Nikkei: 10K→38,915; Tokyo land = 4× all US land; golf club memberships $3M',
         events:[[0,'Nikkei crosses 30,000 pts'],[15,'Peak: Nikkei 38,915 Dec 29, 1989']] },
       { date:'Jan 1990 – Dec 1990', months:12, v_pct:-4.5, vol_norm:6.0, volatility:2,
         formula:'I ⊗ D ⊗ A', primary_m2:'m2:Bifurcation', secondary_m2:['m2:Trigger','m2:Threshold','m2:Propagation'],
         narrative:'"BoJ hiking — land prices falling — bank collateral worthless"',
-        asfid:{A:0.93,S:0.84,F:0.87,I:0.94,D:0.96}, r0_panic:3.0, r0_narr:0.15, r0_regime:'MINSKY MOMENT — R₀>1',
+        r0_panic:3.0, r0_narr:0.15, r0_regime:'MINSKY MOMENT — R₀>1',
         force:'BoJ raises rates 5 times in 15 months (2.5%→6%); real estate lending capped',
         events:[[0,'BoJ raises rates Jan 1990'],[6,'Nikkei -30% by Jun 1990'],[10,'Real estate crash begins']] },
       { date:'1991 – 1992', months:24, v_pct:-5.0, vol_norm:1.5, volatility:2,
         formula:'F ⊗ D', primary_m2:'m2:Propagation', secondary_m2:['m2:Cascade','m2:Dissipation','m2:Regulation'],
         narrative:'"Zombie banks — bad loans impossible to write off — Lost Decade"',
-        asfid:{A:0.86,S:0.81,F:0.96,I:0.86,D:0.97}, r0_panic:0.25, r0_narr:0.05, r0_regime:'Saturated → SubThreshold',
+        r0_panic:0.25, r0_narr:0.05, r0_regime:'Saturated → SubThreshold',
         force:'¥87T non-performing loans; zombie banks; Jusen housing lenders collapse',
         events:[[0,'Nikkei trough 14,309 Aug 1992'],[12,'Jusen scandal 1992']] },
     ]
@@ -788,31 +693,31 @@ const BUBBLES = [
       { date:'1993 – 1996', months:48, v_pct:1.5, vol_norm:1.0, volatility:0,
         formula:'I ⊗ D', primary_m2:'m2:Event', secondary_m2:['m2:Trigger','m2:Narration','m2:Information'],
         narrative:'"Internet will transform commerce"',
-        asfid:{A:0.68,S:0.62,F:0.72,I:0.95,D:0.88}, r0_panic:0.05, r0_narr:0.6, r0_regime:'SubThreshold',
+        r0_panic:0.05, r0_narr:0.6, r0_regime:'SubThreshold',
         force:'Netscape IPO Aug 1995 — $2.9B for unprofitable browser company',
         events:[[0,'Mosaic browser released 1993'],[24,'Netscape IPO Aug 1995'],[36,'Amazon IPO May 1997']] },
       { date:'1997 – 1998', months:24, v_pct:3.5, vol_norm:10.0, volatility:1,
         formula:'F ⊗ D ⊗ A', primary_m2:'m2:Amplification', secondary_m2:['m2:Cascade','m2:Network','m2:Propagation','m2:Narration'],
         narrative:'"New economy — eyeballs replace revenue"',
-        asfid:{A:0.83,S:0.79,F:0.94,I:0.84,D:0.93}, r0_panic:0.1, r0_narr:2.2, r0_regime:'Supercritical (narrative)',
+        r0_panic:0.1, r0_narr:2.2, r0_regime:'Supercritical (narrative)',
         force:'Day trading platforms; VC money floods .com companies',
         events:[[0,'Yahoo! IPO Apr 1996'],[12,'Asian financial crisis barely impacts tech']] },
       { date:'1999 – Mar 10, 2000', months:15, v_pct:6.0, vol_norm:25.0, volatility:2,
         formula:'A ⊗ S', primary_m2:'m2:Narration', secondary_m2:['m2:Oscillator','m2:Emergence','m2:Identity','m2:Memory'],
         narrative:'"Traditional metrics are obsolete — revenue doesn\'t matter"',
-        asfid:{A:0.98,S:0.93,F:0.86,I:0.89,D:0.87}, r0_panic:0.1, r0_narr:5.0, r0_regime:'Supercritical — peak',
+        r0_panic:0.1, r0_narr:5.0, r0_regime:'Supercritical — peak',
         force:'AOL-Time Warner $165B merger (Jan 2000); NASDAQ 2.5B shares/day',
         events:[[0,'NASDAQ 2500→4000'],[12,'AOL-Time Warner Jan 2000'],[14,'Peak Mar 10: 5132']] },
       { date:'Mar 11 – Jun 2000', months:4, v_pct:-8.0, vol_norm:20.0, volatility:2,
         formula:'I ⊗ D ⊗ A', primary_m2:'m2:Bifurcation', secondary_m2:['m2:Trigger','m2:Threshold','m2:Propagation'],
         narrative:'"Earnings misses — these companies have no future"',
-        asfid:{A:0.94,S:0.84,F:0.87,I:0.94,D:0.97}, r0_panic:3.5, r0_narr:0.2, r0_regime:'MINSKY MOMENT — R₀>1',
+        r0_panic:3.5, r0_narr:0.2, r0_regime:'MINSKY MOMENT — R₀>1',
         force:'Institutional sell orders Mar 13; Microsoft antitrust ruling',
         events:[[0,'Mar 13: massive institutional sell'],[2,'Microsoft antitrust Apr 2000']] },
       { date:'Jul 2000 – Oct 9, 2002', months:28, v_pct:-3.0, vol_norm:8.0, volatility:2,
         formula:'F ⊗ D', primary_m2:'m2:Propagation', secondary_m2:['m2:Cascade','m2:Dissipation'],
         narrative:'"Fraud and bankruptcy — dot-com is dead"',
-        asfid:{A:0.87,S:0.81,F:0.97,I:0.87,D:0.97}, r0_panic:0.3, r0_narr:0.05, r0_regime:'Saturated → SubThreshold',
+        r0_panic:0.3, r0_narr:0.05, r0_regime:'Saturated → SubThreshold',
         force:'Pets.com, Webvan, Kozmo bankrupt; WorldCom/Enron frauds; 9/11',
         events:[[2,'Pets.com bankrupt Jul 2000'],[8,'9/11 Sep 2001'],[14,'WorldCom fraud Jun 2002'],[28,'Trough Oct 9, 2002: 1114']] },
     ]
@@ -833,31 +738,31 @@ const BUBBLES = [
       { date:'2001 – 2004', months:48, v_pct:0.6, vol_norm:1.0, volatility:0,
         formula:'I ⊗ D', primary_m2:'m2:Event', secondary_m2:['m2:Trigger','m2:Narration','m2:Information'],
         narrative:'"Housing always appreciates — safe as houses"',
-        asfid:{A:0.68,S:0.62,F:0.73,I:0.92,D:0.88}, r0_panic:0.05, r0_narr:0.6, r0_regime:'SubThreshold',
+        r0_panic:0.05, r0_narr:0.6, r0_regime:'SubThreshold',
         force:'Fed Funds Rate at 1% (2003-04); FSMA 1999; MBS innovation',
         events:[[0,'Fed cuts to 1% after 9/11'],[36,'Subprime lending explodes']] },
       { date:'2005 – 2006', months:24, v_pct:1.1, vol_norm:2.5, volatility:0,
         formula:'F ⊗ D ⊗ A', primary_m2:'m2:Amplification', secondary_m2:['m2:Cascade','m2:Network','m2:Propagation'],
         narrative:'"CDOs rated AAA — risk has been eliminated"',
-        asfid:{A:0.82,S:0.78,F:0.93,I:0.83,D:0.92}, r0_panic:0.08, r0_narr:1.7, r0_regime:'Supercritical (narrative)',
+        r0_panic:0.08, r0_narr:1.7, r0_regime:'Supercritical (narrative)',
         force:'MBS/CDO $2.5T/yr issuance; shadow banking leverage 30:1',
         events:[[0,'CDO-squared invented'],[20,'Case-Shiller index peaks']] },
       { date:'Jan – Jul 2007', months:7, v_pct:0.3, vol_norm:1.3, volatility:0,
         formula:'A ⊗ S', primary_m2:'m2:Narration', secondary_m2:['m2:Oscillator','m2:Emergence','m2:Memory'],
         narrative:'"Subprime is contained" — Bernanke, Mar 2007',
-        asfid:{A:0.97,S:0.91,F:0.84,I:0.87,D:0.84}, r0_panic:0.2, r0_narr:2.5, r0_regime:'Supercritical — peak',
+        r0_panic:0.2, r0_narr:2.5, r0_regime:'Supercritical — peak',
         force:'S&P 500 peak Oct 2007 at 1565; VIX deceptively low (<15)',
         events:[[0,'Case-Shiller peaks Jul 2007'],[5,'Bear Stearns hedge funds collapse']] },
       { date:'Aug 2007 – Sep 15, 2008', months:14, v_pct:-2.0, vol_norm:2.0, volatility:2,
         formula:'I ⊗ D ⊗ A', primary_m2:'m2:Bifurcation', secondary_m2:['m2:Trigger','m2:Threshold','m2:Propagation'],
         narrative:'"Counterparty risk unknown — who is solvent?"',
-        asfid:{A:0.94,S:0.84,F:0.87,I:0.95,D:0.97}, r0_panic:4.0, r0_narr:0.1, r0_regime:'MINSKY MOMENT — R₀>1',
+        r0_panic:4.0, r0_narr:0.1, r0_regime:'MINSKY MOMENT — R₀>1',
         force:'BNP Paribas freeze → Bear Stearns → Fannie/Freddie → Lehman',
         events:[[0,'BNP freezes funds Aug 9, 2007'],[7,'Bear Stearns rescued Mar 2008'],[14,'LEHMAN Sep 15, 2008']] },
       { date:'Sep 2008 – Mar 9, 2009', months:6, v_pct:-8.0, vol_norm:0.3, volatility:3,
         formula:'F ⊗ D', primary_m2:'m2:Propagation', secondary_m2:['m2:Cascade','m2:Dissipation','m2:Regulation'],
         narrative:'"Global recession — Great Recession"',
-        asfid:{A:0.87,S:0.81,F:0.98,I:0.87,D:0.98}, r0_panic:0.3, r0_narr:0.05, r0_regime:'Saturated → SubThreshold',
+        r0_panic:0.3, r0_narr:0.05, r0_regime:'Saturated → SubThreshold',
         force:'VIX: 89.53; TARP $700B; Fed QE1 Nov 2008; 8.7M jobs lost',
         events:[[0,"Money market 'breaks buck'"],[1,'TARP $700B approved'],[6,"S&P trough Mar 9: 666"]] },
     ]
@@ -878,31 +783,31 @@ const BUBBLES = [
       { date:'Jan 2019 – Oct 2020', months:22, v_pct:7, vol_norm:1.0, volatility:1,
         formula:'I ⊗ D', primary_m2:'m2:Event', secondary_m2:['m2:Trigger','m2:Narration','m2:Information'],
         narrative:'"DeFi will replace traditional finance"',
-        asfid:{A:0.71,S:0.66,F:0.76,I:0.92,D:0.91}, r0_panic:0.1, r0_narr:0.8, r0_regime:'SubThreshold',
+        r0_panic:0.1, r0_narr:0.8, r0_regime:'SubThreshold',
         force:'DeFi protocols launch; Bitcoin halving May 2020; PayPal crypto',
         events:[[0,'Uniswap V1 launch'],[12,'Bitcoin halving May 2020'],[18,'PayPal crypto support Oct 2020']] },
       { date:'Nov 2020 – Mar 2021', months:5, v_pct:50, vol_norm:5.0, volatility:2,
         formula:'F ⊗ D ⊗ A', primary_m2:'m2:Amplification', secondary_m2:['m2:Cascade','m2:Network','m2:Propagation','m2:Narration'],
         narrative:'"Institutional adoption — BTC is digital gold"',
-        asfid:{A:0.84,S:0.80,F:0.95,I:0.86,D:0.94}, r0_panic:0.1, r0_narr:2.5, r0_regime:'Supercritical (narrative)',
+        r0_panic:0.1, r0_narr:2.5, r0_regime:'Supercritical (narrative)',
         force:'MicroStrategy $1B BTC; Tesla $1.5B; Coinbase IPO April 2021',
         events:[[0,'MicroStrategy buys $1B BTC'],[3,'Tesla $1.5B BTC Feb 2021'],[5,'BTC first peak: $64K Apr 2021']] },
       { date:'Apr – Nov 10, 2021', months:8, v_pct:4, vol_norm:20.0, volatility:3,
         formula:'A ⊗ S', primary_m2:'m2:Narration', secondary_m2:['m2:Oscillator','m2:Emergence','m2:Duplication','m2:Identity'],
         narrative:'"Crypto is the future — HODL everything"',
-        asfid:{A:0.97,S:0.90,F:0.84,I:0.87,D:0.85}, r0_panic:0.1, r0_narr:5.0, r0_regime:'Supercritical — peak',
+        r0_panic:0.1, r0_narr:5.0, r0_regime:'Supercritical — peak',
         force:'Beeple NFT $69M; El Salvador legal tender; meme coins',
         events:[[0,'Beeple NFT $69M Mar 2021'],[2,'Coinbase IPO Apr 2021'],[4,'El Salvador legal tender'],[8,'Peak: $69,044, Nov 10, 2021']] },
       { date:'Nov 2021 – May 12, 2022', months:6, v_pct:-10, vol_norm:10.0, volatility:3,
         formula:'I ⊗ D ⊗ A', primary_m2:'m2:Bifurcation', secondary_m2:['m2:Trigger','m2:Threshold','m2:Propagation'],
         narrative:'"Stablecoin depeg — systemic contagion"',
-        asfid:{A:0.94,S:0.84,F:0.87,I:0.95,D:0.97}, r0_panic:5.0, r0_narr:0.1, r0_regime:'MINSKY MOMENT — R₀>>1',
+        r0_panic:5.0, r0_narr:0.1, r0_regime:'MINSKY MOMENT — R₀>>1',
         force:'Terra/LUNA collapse May 9-12 2022: $40B destroyed in 72h',
         events:[[0,'Fed begins rate hikes Mar 2022'],[5,'LUNA/UST collapse May 9-12: $40B']] },
       { date:'May – Nov 2022', months:6, v_pct:-8, vol_norm:2.0, volatility:3,
         formula:'F ⊗ D', primary_m2:'m2:Propagation', secondary_m2:['m2:Cascade','m2:Dissipation'],
         narrative:'"FTX fraud — the whole industry is rotten"',
-        asfid:{A:0.87,S:0.81,F:0.97,I:0.87,D:0.97}, r0_panic:0.3, r0_narr:0.05, r0_regime:'Saturated → SubThreshold',
+        r0_panic:0.3, r0_narr:0.05, r0_regime:'Saturated → SubThreshold',
         force:'Celsius freeze Jun; 3AC insolvency; Voyager Jul; FTX collapse Nov 8-11: $32B→$0',
         events:[[0,'Celsius Network freezes Jun 2022'],[1,'3 Arrows Capital insolvent'],[5,'FTX collapse Nov 8-11'],[6,'BTC trough: $15,599']] },
     ]
@@ -1113,7 +1018,6 @@ function onPhaseChange() {
   const ph = b.phases[currentPhaseIdx];
   updateDescription(b, ph, currentPhaseIdx);
   updateConceptsTab(currentPhaseIdx);
-  updateScores(ph);
   updateLiveState(b, ph);
   updateCycleStats(b);
 }
@@ -1173,18 +1077,6 @@ function updateConceptsTab(pi) {
       el.style.background = '';
     }
   });
-}
-
-function updateScores(ph) {
-  const asfid = ph.asfid;
-  const dims = ['A','S','F','I','D'];
-  dims.forEach(d => {
-    const v = asfid[d];
-    document.getElementById('bar-'+d).style.width = (v*100)+'%';
-    document.getElementById('val-'+d).textContent = v.toFixed(2);
-  });
-  const mean = dims.reduce((s,d) => s + asfid[d], 0) / 5;
-  document.getElementById('asfid-mean').textContent = mean.toFixed(2);
 }
 
 function updateLiveState(b, ph) {

@@ -108,18 +108,6 @@ canvas#pianoRoll{display:block;}
 .s-head{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
   padding-bottom:4px;border-bottom:1px solid var(--border);margin-bottom:2px;}
 .s-head.eagle{color:var(--eagle);}  .s-head.sphinx{color:var(--sphinx);}
-.score-group{display:flex;flex-direction:column;gap:5px;}
-.score-row{display:flex;align-items:center;gap:8px;font-size:12px;}
-.score-dim{width:20px;font-weight:700;font-family:var(--mono);font-size:11px;text-align:center;flex-shrink:0;}
-.score-bar-bg{flex:1;height:6px;background:var(--bg-card);border-radius:3px;overflow:hidden;}
-.score-bar-fill{height:100%;border-radius:3px;transition:width .6s ease;}
-.score-val{width:30px;text-align:right;font-family:var(--mono);font-size:11px;color:var(--text-dim);flex-shrink:0;}
-.score-mean-row{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);padding-top:2px;font-family:var(--mono);}
-.score-mean-row span{color:var(--text);font-weight:600;}
-.gap-badge{display:flex;align-items:flex-start;gap:10px;background:var(--bg-card);
-  border:1px solid var(--border);border-radius:var(--radius);padding:8px 12px;font-size:12px;}
-.gap-label{color:var(--muted);font-size:11px;} .gap-val{font-family:var(--mono);font-weight:700;font-size:16px;color:var(--accent);}
-.gap-desc{color:var(--text-dim);font-size:11px;line-height:1.5;}
 .gc-list{display:flex;flex-direction:column;gap:4px;}
 .gc-item{display:flex;align-items:flex-start;gap:8px;padding:6px 8px;
   background:var(--bg-card);border-radius:var(--radius);border:1px solid var(--border);}
@@ -261,7 +249,6 @@ canvas#pianoRoll{display:block;}
     <button class="tab-btn active" data-tab="description">Description</button>
     <button class="tab-btn" data-tab="concepts">Concepts</button>
     <button class="tab-btn" data-tab="synergy">Synergy</button>
-    <button class="tab-btn" data-tab="scores">Scores</button>
   </div>
 
   <div class="tab-panel active" id="panel-description">
@@ -330,18 +317,6 @@ canvas#pianoRoll{display:block;}
     </div>
   </div>
 
-  <div class="tab-panel" id="panel-scores">
-    <div class="s-head eagle">Eagle Eye — ASFID (Territory)</div>
-    <div class="score-group" id="asfid-scores"></div>
-    <div class="score-mean-row"><span>Mean</span><span>0.886</span></div>
-    <div class="s-head sphinx" style="margin-top:6px">Sphinx Eye — REVOI (Map)</div>
-    <div class="score-group" id="revoi-scores"></div>
-    <div class="score-mean-row"><span>Mean</span><span>0.870</span></div>
-    <div class="gap-badge" style="margin-top:8px">
-      <div><div class="gap-label">Epistemic Gap δ₁</div><div class="gap-val">0.016</div></div>
-      <div class="gap-desc">SpectralClass: <strong>Coherent</strong> [0, 0.05)<br>Main gap: O = 0.78 (perceptual fusion for untrained listeners). Piano Roll compensates.</div>
-    </div>
-  </div>
 </div>
 
 <div id="controls">
@@ -397,20 +372,6 @@ const MANIFEST = [
   { id:'jazz-modal',    icon:'🎺', name:'Jazz Modal — Miles Davis',  sub:'Herbie Hancock, Ron Carter, 1965',badge:'Jazz'    }
 ];
 
-const ASFID_DEF = [
-  {dim:'A',name:'Attractor',        score:0.87,col:'var(--col-A)'},
-  {dim:'S',name:'Structure',        score:0.90,col:'var(--col-S)'},
-  {dim:'F',name:'Flow',             score:0.85,col:'var(--col-F)'},
-  {dim:'I',name:'Information',      score:0.93,col:'var(--col-I)'},
-  {dim:'D',name:'Dynamics',         score:0.88,col:'var(--col-D)'}
-];
-const REVOI_DEF = [
-  {dim:'R',name:'Representability', score:0.95,col:'var(--col-R)'},
-  {dim:'E',name:'Evolvability',     score:0.88,col:'var(--col-E)'},
-  {dim:'V',name:'Verifiability',    score:0.92,col:'var(--col-V)'},
-  {dim:'O',name:'Observability',    score:0.78,col:'var(--col-O)'},
-  {dim:'I',name:'Interoperability', score:0.82,col:'var(--col-Im)'}
-];
 const ASFID_FULL = {A:'Attractor',S:'Structure',F:'Flow',I:'Information',D:'Dynamics'};
 
 // ── Runtime state ─────────────────────────────────────────────
@@ -421,18 +382,6 @@ let synths    = [];
 let audioOK   = false;
 let rafId     = null;
 let staticImg = null;
-
-// ── Scores ────────────────────────────────────────────────────
-function buildScoreRows(defs, id) {
-  document.getElementById(id).innerHTML = defs.map(s =>
-    `<div class="score-row">
-       <div class="score-dim" style="color:${s.col}">${s.dim}</div>
-       <div class="score-bar-bg"><div class="score-bar-fill" style="width:${s.score*100}%;background:${s.col}"></div></div>
-       <div class="score-val">${s.score.toFixed(2)}</div>
-     </div>`).join('');
-}
-buildScoreRows(ASFID_DEF, 'asfid-scores');
-buildScoreRows(REVOI_DEF, 'revoi-scores');
 
 // ── Explorer ──────────────────────────────────────────────────
 function buildExplorer() {

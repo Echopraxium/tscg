@@ -156,38 +156,6 @@ html, body {
 .tab-panel.active { display: flex; }
 
 /* ── Sidebar Components ──────────────────────────────────── */
-.score-group { display: flex; flex-direction: column; gap: 5px; }
-.score-group-label {
-  font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--muted);
-  padding-bottom: 4px; border-bottom: 1px solid var(--border); margin-bottom: 2px;
-}
-.score-group-label.eagle { color: var(--eagle); }
-.score-group-label.sphinx { color: var(--sphinx); }
-.score-row { display: flex; align-items: center; gap: 8px; font-size: 12px; }
-.score-dim {
-  width: 20px; font-weight: 700; font-family: var(--font-mono);
-  font-size: 11px; text-align: center; flex-shrink: 0;
-}
-.score-bar-bg { flex: 1; height: 6px; background: var(--bg-card); border-radius: 3px; overflow: hidden; }
-.score-bar-fill { height: 100%; border-radius: 3px; transition: width 0.6s ease; }
-.score-val {
-  width: 30px; text-align: right; font-family: var(--font-mono);
-  font-size: 11px; color: var(--text-dim); flex-shrink: 0;
-}
-.score-mean-row {
-  display: flex; justify-content: space-between;
-  font-size: 11px; color: var(--muted); padding-top: 2px; font-family: var(--font-mono);
-}
-.score-mean-row span { color: var(--text); font-weight: 600; }
-.gap-badge {
-  display: flex; align-items: center; gap: 10px;
-  background: var(--bg-card); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 8px 12px; font-size: 12px;
-}
-.gap-badge .gap-label { color: var(--muted); }
-.gap-badge .gap-val { font-family: var(--font-mono); font-weight: 700; font-size: 16px; color: var(--accent); }
-.gap-badge .gap-desc { color: var(--text-dim); font-size: 11px; }
 
 .gc-list { display: flex; flex-direction: column; gap: 4px; }
 .gc-item {
@@ -389,7 +357,6 @@ input[type="range"]#speed-slider::-webkit-slider-thumb {
       <button class="tab-btn active" data-tab="description">Description</button>
       <button class="tab-btn" data-tab="concepts">Concepts</button>
       <button class="tab-btn" data-tab="synergy">Synergy</button>
-      <button class="tab-btn" data-tab="scores">Scores</button>
     </nav>
 
     <!-- ── Description ── -->
@@ -547,35 +514,6 @@ Used to compute T<sub>b</sub>(P) from the reference boiling point at 1 atm.
           &bull; <strong>Ecology</strong> &mdash; regime shifts and tipping points<br>
           &bull; <strong>Materials</strong> &mdash; amorphous &harr; crystalline (glass transition)
         </div>
-      </div>
-    </div>
-
-    <!-- ── Scores ── -->
-    <div id="panel-scores" class="tab-panel">
-      <div class="score-group">
-        <div class="score-group-label eagle">Eagle Eye &mdash; ASFID (Territory)</div>
-        <div class="score-row"><div class="score-dim" style="color:var(--col-A)">A</div><div class="score-bar-bg"><div class="score-bar-fill" style="width:90%;background:var(--col-A)"></div></div><div class="score-val">0.90</div></div>
-        <div class="score-row"><div class="score-dim" style="color:var(--col-S)">S</div><div class="score-bar-bg"><div class="score-bar-fill" style="width:88%;background:var(--col-S)"></div></div><div class="score-val">0.88</div></div>
-        <div class="score-row"><div class="score-dim" style="color:var(--col-F)">F</div><div class="score-bar-bg"><div class="score-bar-fill" style="width:85%;background:var(--col-F)"></div></div><div class="score-val">0.85</div></div>
-        <div class="score-row"><div class="score-dim" style="color:var(--col-I)">I</div><div class="score-bar-bg"><div class="score-bar-fill" style="width:82%;background:var(--col-I)"></div></div><div class="score-val">0.82</div></div>
-        <div class="score-row"><div class="score-dim" style="color:var(--col-D)">D</div><div class="score-bar-bg"><div class="score-bar-fill" style="width:87%;background:var(--col-D)"></div></div><div class="score-val">0.87</div></div>
-        <div class="score-mean-row"><span>ASFID mean</span><span>0.864</span></div>
-      </div>
-      <div class="score-group">
-        <div class="score-group-label sphinx">Sphinx Eye &mdash; REVOI (Map)</div>
-        <div class="score-row"><div class="score-dim" style="color:var(--col-R)">R</div><div class="score-bar-bg"><div class="score-bar-fill" style="width:92%;background:var(--col-R)"></div></div><div class="score-val">0.92</div></div>
-        <div class="score-row"><div class="score-dim" style="color:var(--col-E)">E</div><div class="score-bar-bg"><div class="score-bar-fill" style="width:78%;background:var(--col-E)"></div></div><div class="score-val">0.78</div></div>
-        <div class="score-row"><div class="score-dim" style="color:var(--col-V)">V</div><div class="score-bar-bg"><div class="score-bar-fill" style="width:95%;background:var(--col-V)"></div></div><div class="score-val">0.95</div></div>
-        <div class="score-row"><div class="score-dim" style="color:var(--col-O)">O</div><div class="score-bar-bg"><div class="score-bar-fill" style="width:90%;background:var(--col-O)"></div></div><div class="score-val">0.90</div></div>
-        <div class="score-row"><div class="score-dim" style="color:var(--col-Im)">I</div><div class="score-bar-bg"><div class="score-bar-fill" style="width:85%;background:var(--col-Im)"></div></div><div class="score-val">0.85</div></div>
-        <div class="score-mean-row"><span>REVOI mean</span><span>0.880</span></div>
-      </div>
-      <div class="gap-badge">
-        <div>
-          <div class="gap-label">Epistemic Gap &delta;&#x2081;</div>
-          <div class="gap-val">0.12</div>
-        </div>
-        <div class="gap-desc">Very low &mdash; well-constrained, analytically solved system. SpectralClass: <strong>Coherent</strong></div>
       </div>
     </div>
   </aside>
