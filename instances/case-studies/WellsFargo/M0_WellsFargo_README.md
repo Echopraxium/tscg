@@ -1,12 +1,12 @@
 # Wells Fargo sales-quota scandal — TSCG Case Study
 
 **Author**: Echopraxium with the collaboration of Claude AI
-**Version**: 1.0.0 — 2026-11-28
+**Version**: 1.1.0 — 2026-12-05
 **Type**: `m3:CaseStudy` (first instance of this type)
 **File**: `instances/case-studies/WellsFargo/M0_WellsFargo.jsonld`
 **Analysis**: `M0_WellsFargo_analysis.md` (Step 2)
 **Simulation**: `static/M0_WellsFargo.html` (p5.js, 2D — first draft, Step 4)
-**Origin**: case proposed by Tei Brown (AEGIS) in an exchange with Michel.
+**Origin**: case proposed by Tei Brown (AEGIS) in an exchange with Michel. TSCG and AEGIS are separate projects: this attribution implies no integration, endorsement or transfer of rights between them.
 
 ---
 
@@ -26,9 +26,9 @@ It is not a history of the scandal. What the maquette does not reproduce is list
 A bank measures sales performance by the number of accounts and products per customer,
 sets goals on that number and pays according to it. The figures are produced by the
 employees who are measured. Under pressure they open accounts without customer consent;
-the count rises while what it stood for does not. The only route by which customers'
-reality could reach the organisation independently — routine customer surveys — is
-blocked. The system becomes very good at reinforcing a picture that is no longer valid,
+the count rises while what it stood for does not. Routine customer surveys, a route by
+which customers' reality could reach the organisation independently, are interfered with.
+(The maquette keeps this single independent channel by simplification; see § Validation.) The system becomes very good at reinforcing a picture that is no longer valid,
 until an observer **outside** the loop (press, regulators, courts) breaks it.
 
 ## TSCG Analysis
@@ -45,7 +45,7 @@ until an observer **outside** the loop (press, regulators, courts) breaks it.
 
 - **R** — the count represents customer relationships less and less (the stereotype itself).
 - **O** — management keeps observing, but only through figures the agents produce.
-- **V** — the survey channel was the only verification route; its inhibition removed verifiability from inside.
+- **V** — the survey channel stands for independent verification (one channel, by simplification); its inhibition removes verifiability from inside the loop.
 - **Im** — the public "needs-based" narrative and the volume model actually run do not interoperate.
 - **E** — the indicator was never revised from inside; the model changed only under outside pressure.
 
@@ -62,7 +62,7 @@ No score: the evaluation of a maquette belongs to its observers, outside the mod
 | Reporting workflow | `m2:Workflow` | The process through which management observes (`m2:implementsProcess`) |
 | Branch employees | `m2:Agent` | The measured agents |
 | Customers | `m2:Environment` | What the indicator was meant to describe |
-| Customer survey channel | `m2:Channel` | The only independent route; inhibited during lock-in (Activation, negative pole) |
+| Customer survey channel | `m2:Channel` | The modeled independent route (single channel by simplification); inhibited during lock-in (Activation, negative pole) |
 | Quota loop | `m2:FeedbackLoop`, `m2:Amplification` | goals → pressure → gaming → good figures → higher goals |
 | Gaming | `m2:Behavior` | Producing the measure instead of the value |
 | Lock-in | `m1:Inertia` | Resistance to reversal from inside (not AbsorbingState: it was reversed, from outside) |
@@ -100,7 +100,7 @@ Formulas as read at HEAD on 2026-11-28 — re-read them at HEAD.
    (a Pattern); the stereotype is that Pattern collapsing onto the bare quota. Before
    WS-3 GS-5, the grammar itself collapsed them (Observer and Threshold had the same
    formula); the maquette now *shows* the collapse instead of inheriting it.
-3. **The correction comes from outside.** Inside, the only independent channel was
+3. **The correction comes from outside.** Inside, the modeled independent channel was
    cut; the break and the correction came from observers outside the loop. A model is
    not legitimate to evaluate itself — the same holds for an organisation reading its
    own figures.
@@ -124,6 +124,9 @@ its outcome per party; the amounts and their yearly breakdown; the internal hier
 below branch level; individual responsibilities (contested, kept out); the customer-side
 harm in detail. Guidance (a draft for reflection, not a procedure):
 `ontology/docs/_02_EpistemicReview/MockupValidation_Heuristics_Draft.md`.
+
+**Modeling simplification (added 1.1.0, after Tei Brown's review).** Modeling simplification: the record documents interference with customer surveys, not that surveys were the organisation's only independent verification mechanism; the maquette keeps one channel to make the stereotype readable. The
+historical claim and the model's choice are kept apart on purpose.
 
 ## References
 

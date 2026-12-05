@@ -2,7 +2,7 @@
 
 **Date**: 2026-11-28 · **Author**: Echopraxium with the collaboration of Claude AI
 **Type**: `m3:CaseStudy` (first instance of this type) · **Step**: 2 of the instance pipeline
-**Origin**: case proposed by Tei Brown (AEGIS) in a LinkedIn exchange with Michel.
+**Origin**: case proposed by Tei Brown (AEGIS) in a LinkedIn exchange with Michel. TSCG and AEGIS are separate projects: this attribution implies no integration, endorsement or transfer of rights between them.
 Every formula below was read in `M2_GenericConcepts.jsonld` / `M1_CoreConcepts.jsonld`
 at HEAD `4ace790`, except Observer, revised the same day (WS-3 GS-5, M2 16.46.0);
 re-read them at Step 3.
@@ -59,7 +59,7 @@ All five dimensions are active.
 - **Threshold** (`A × It × D | L`, revised 2026-11-28) — the quota: a pole whose approach
   and crossing change the trajectory of the branches.
 - **Signal** (`It × F`) — the reported account figures.
-- **Channel** (`St × F | Ss`) — the customer-survey route, the only independent conduit.
+- **Channel** (`St × F | Ss`) — the customer-survey route, the independent conduit kept by the maquette (a simplification: the record documents interference with surveys, not that they were the only one).
 - **Agent** (`St × It × D | K`) — employees (and, at the end, regulators).
 - **Regulation** (`A × St × F`) — the management control loop, here corrupted.
 - **FeedbackLoop** (`m2:Process × m2:Align | …`) — goals → pressure → gaming → good

@@ -1,18 +1,22 @@
 # Querying the Wells Fargo Case Study with SPARQL
 
-**Author**: Echopraxium with the collaboration of Claude AI — 2026-11-29
+**Author**: Echopraxium with the collaboration of Claude AI — 2026-11-29 (revised 2026-12-05)
 **Folder**: `instances/case-studies/WellsFargo/query_app_sample/`
 **For**: Tei Brown, who proposed this use case, and anyone who wants to query a TSCG
 maquette without reading JSON-LD by hand.
 
 This folder holds a small Python program that asks SPARQL questions to the TSCG
 **Case Study "Wells Fargo — metric capture"** (`../M0_WellsFargo.jsonld`), through
-**TscgOntologyAPIServer**, the REST/SPARQL server of the TSCG repository.
+**TscgOntologyAPIServer**, the REST/SPARQL server of the TSCG repository — or, with
+`--local`, without any server (RDFLib in-process), to reproduce the results independently.
+
+TSCG and AEGIS are separate projects: crediting Tei Brown (AEGIS) for proposing this case
+implies no integration, endorsement or transfer of rights between them.
 
 | File | Role |
 |---|---|
 | `wellsfargo_sparql_sample.py` | Loads the Case Study into the server, runs 6 SPARQL queries + 1 ASK, prints the results |
-| `requirements.txt` | Python dependency of the sample (`requests`) |
+| `requirements.txt` | Python dependencies of the sample (`requests`; `rdflib` for `--local` only) |
 | `README.md` | This guide |
 
 ---
@@ -114,6 +118,16 @@ python instances/case-studies/WellsFargo/query_app_sample/wellsfargo_sparql_samp
 
 Options: `--host` (default `127.0.0.1`) and `--port` (default `8000`).
 
+**Without the server** — same files, one named graph per file, same queries, run with
+RDFLib in your own Python process (`python -m pip install rdflib`):
+
+```bash
+python instances/case-studies/WellsFargo/query_app_sample/wellsfargo_sparql_sample.py --local
+```
+
+The two modes must print the same rows (the graph names differ: `file:///…` in local mode).
+If they do not, that is a finding worth reporting.
+
 ### Expected output (abridged)
 
 ```
@@ -177,6 +191,10 @@ edit one, rerun, and see. Three things to know:
 3. **Prefixes**: the sample declares them once (`PREFIXES`). The Case Study's own terms
    use `wf:` (its namespace ends with `M0_WellsFargo.jsonld#`), e.g. `wf:Phase`,
    `wf:CustomerSurveyChannel`.
+4. **Scope of `?g`.** `GRAPH ?g { ... }` binds `?g`, but in SPARQL 1.1 `?g` is not yet in
+   scope *inside* that group. A `BIND` that reads `?g` goes **after** the closing brace —
+   see query 4. Placed inside, Oxigraph (the server) still fills it, but RDFLib, which
+   follows the specification, leaves it unbound. (Found by Tei Brown, 2026-12-05.)
 
 ### Try it in the browser
 
@@ -212,6 +230,7 @@ Swagger UI and in `instances/tscg-tools/TscgOntologyAPIServer/M0_TscgOntologyAPI
 | The server stops with *address already in use* | Port 8000 is taken (often another server instance, e.g. TscgOntologyExplorer). Start this one with `--port 8001` and run the sample with `--port 8001`. |
 | `file not found: .../M0_WellsFargo.jsonld` | The sample finds the files relative to its own location: run it from a clone of the TSCG repository, without moving it out of `query_app_sample/`. |
 | `ModuleNotFoundError: requests` (or `fastapi`, `pyoxigraph`) | The dependencies are installed in another Python: activate the virtual environment, or use `python -m pip install ...` with the same `python` you run the scripts with. |
+| A column is empty in `--local` mode but filled through the server | A `BIND` reading `?g` written inside `GRAPH ?g { ... }`: move it after the brace (§5, point 4). |
 | A query returns `(no result)` | Missing `GRAPH ?g { ... }` (see §5), or a prefix typo: an unknown IRI simply matches nothing. |
 
 ---

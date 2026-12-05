@@ -5,7 +5,12 @@ wellsfargo_sparql_sample.py
 SPARQL queries on the TSCG Case Study "Wells Fargo — metric capture"
 (M0_WellsFargo.jsonld), through the TscgOntologyAPIServer REST API.
 
-What it does:
+Two modes:
+  * server (default): through TscgOntologyAPIServer, as described below;
+  * --local: no server — the same files and queries with RDFLib, in-process
+    (python -m pip install rdflib). Useful to reproduce the results independently.
+
+What it does (server mode):
   1. checks that TscgOntologyAPIServer is running (GET /health);
   2. loads the Case Study and the M2 GenericConcepts into the server
      (POST /corpus/load — one named graph per file);
@@ -16,6 +21,7 @@ Each named graph holds one file, so the queries use GRAPH ?g { ... }.
 Requirements:   python -m pip install -r requirements.txt   (just "requests")
 Server:         see README.md (start TscgOntologyAPIServer first)
 Usage:          python wellsfargo_sparql_sample.py [--host 127.0.0.1] [--port 8000]
+                python wellsfargo_sparql_sample.py --local
 
 Author: Echopraxium with the collaboration of Claude AI — 2026-11-29
 """
@@ -23,8 +29,6 @@ Author: Echopraxium with the collaboration of Claude AI — 2026-11-29
 import argparse
 import sys
 from pathlib import Path
-
-import requests
 
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parents[3]   # query_app_sample -> WellsFargo -> case-studies -> instances -> repo
@@ -81,8 +85,11 @@ WHERE { GRAPH ?g {
   ?o rdfs:label ?object .
   VALUES ?rel { m2:implementsProcess m2:generates }
   BIND(REPLACE(STR(?rel), "^.*#", "") AS ?relation)
+  }
   BIND(IF(CONTAINS(STR(?g), "/instances/"), "M0 (Case Study)", "M2 (GenericConcepts)") AS ?layer)
-} }
+  # ?g is bound by GRAPH ?g, but in SPARQL 1.1 it is not in scope INSIDE that group:
+  # a BIND that reads ?g must come after the closing brace (otherwise RDFLib leaves ?layer unbound).
+}
 ORDER BY DESC(?layer) ?subject ?relation
 """),
     ("5. Cross-graph: the structural-grammar formula of each concept used (from M2)",
@@ -106,7 +113,38 @@ ASK = ("7. ASK: is the customer survey channel an m2:Channel?",
        """ASK { GRAPH ?g { wf:CustomerSurveyChannel a m2:Channel . } }""")
 
 
+def run_local():
+    """Same files, one named graph per file, same queries — with RDFLib, no server."""
+    try:
+        from rdflib import Dataset, URIRef
+    except ImportError:
+        sys.exit("[error] --local needs RDFLib:  python -m pip install rdflib")
+    ds = Dataset()
+    for f in FILES:
+        if not f.exists():
+            sys.exit(f"[error] file not found: {f}  (run the sample from inside a clone of the TSCG repository)")
+        g = ds.graph(URIRef(f.as_uri()))
+        g.parse(f, format="json-ld")
+        print(f"Loaded {f.name}: {len(g)} triples -> graph <{f.as_uri()}>")
+    print()
+
+    def cell(v):
+        return "" if v is None else str(v)
+
+    for title, q in QUERIES:
+        print(title)
+        res = ds.query(PREFIXES + q)
+        vars_ = [str(v) for v in res.vars]
+        rows = [{v: cell(row[v]) for v in vars_} for row in res]
+        print_table(vars_, rows)
+        print()
+
+    title, q = ASK
+    print(title, "->", bool(ds.query(PREFIXES + q).askAnswer))
+
+
 def post(base, path, payload):
+    import requests
     r = requests.post(base + path, json=payload, timeout=60)
     if r.status_code >= 400:
         sys.exit(f"[error] {path} -> HTTP {r.status_code}: {r.text[:400]}")
@@ -132,7 +170,12 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8000)
+    ap.add_argument("--local", action="store_true",
+                    help="no server: run the same queries in-process with RDFLib")
     args = ap.parse_args()
+    if args.local:
+        return run_local()
+    import requests
     base = f"http://{args.host}:{args.port}"
 
     try:
