@@ -2,7 +2,7 @@
 <!-- ═══════════════════════════════════════════════════════════════════════
      TSCG POCLET SIMULATION — TEMPLATE
      Author: Echopraxium with the collaboration of Claude AI
-     Version: 1.0.0
+     Version: 1.1.0  (1.1.0: ASFID · REVOI tab removed — no scores, D5)
 
      This is the missing HTML entry point for instances/poclets/_00_template/.
      It provides the standard chrome (header / left-panel / canvas / splitter /
@@ -13,13 +13,12 @@
      1. Copy this whole _00_template/ folder to instances/poclets/<PocletName>/static/
         (or keep src/ shared — adjust the two src="..." / href="..." paths below).
      2. Replace every {{PLACEHOLDER}} token.
-     3. Fill the ASFID/REVOI scores from your M0_<PocletName>.jsonld (territorySpace
-        + mapSpace), and the GenericConcepts from GenericConceptsMobilized.
+     3. Fill the GenericConcepts from GenericConceptsMobilized in your
+        M0_<PocletName>.jsonld.
      4. Replace the placeholder BabylonJS scene with the poclet's own 3D content
         (use p5.js instead if the poclet is 2D — then drop babylon.js and the
         screenshot button, which relies on BABYLON.Tools).
 
-     The scores object uses SC-2 notation: A,S,F,It,D  +  R,E,V,O,Im  (never bare S/I).
      ═══════════════════════════════════════════════════════════════════════ -->
 <html lang="en">
 <head>
@@ -88,13 +87,12 @@
     <!-- SPLITTER (wired by TSCG.initSplitter) -->
     <div id="splitter"></div>
 
-    <!-- SIDEBAR with 4 standard tabs -->
+    <!-- SIDEBAR with 3 standard tabs -->
     <div id="sidebar">
       <div class="tab-bar">
         <button class="tab-btn active" onclick="activateTab(0)">Description</button>
-        <button class="tab-btn"        onclick="activateTab(1)">ASFID · REVOI</button>
-        <button class="tab-btn"        onclick="activateTab(2)">Concepts</button>
-        <button class="tab-btn"        onclick="activateTab(3)">README</button>
+        <button class="tab-btn"        onclick="activateTab(1)">Concepts</button>
+        <button class="tab-btn"        onclick="activateTab(2)">README</button>
       </div>
       <div class="tab-content">
 
@@ -110,19 +108,13 @@
           </ul>
         </div>
 
-        <!-- 1 — ASFID / REVOI SCORES (rendered by the shell) -->
-        <div class="tab-panel">
-          <h3>Territory &amp; Map</h3>
-          <div id="scores-host"></div>
-        </div>
-
-        <!-- 2 — GENERIC CONCEPTS (rendered by the shell) -->
+        <!-- 1 — GENERIC CONCEPTS (rendered by the shell) -->
         <div class="tab-panel">
           <h3>GenericConcepts mobilised</h3>
           <div id="concepts-host"></div>
         </div>
 
-        <!-- 3 — README -->
+        <!-- 2 — README -->
         <div class="tab-panel">
           <h3>About this poclet</h3>
           <p>{{Short README excerpt or a link to M0_{{PocletName}}_README.md.}}</p>
@@ -166,13 +158,6 @@
 
     // Working splitter between canvas and sidebar
     TSCG.initSplitter();
-
-    // ── Scores — FILL FROM M0_{{PocletName}}.jsonld ──────────────────────
-    // territorySpace.stateVector → A,S,F,It,D   mapSpace.reviStateVector → R,E,V,O,Im
-    TSCG.renderScores('scores-host', {
-      A: 0.00, S: 0.00, F: 0.00, It: 0.00, D: 0.00,
-      R: 0.00, E: 0.00, V: 0.00, O: 0.00, Im: 0.00
-    });
 
     // ── GenericConcepts — FILL FROM GenericConceptsMobilized ─────────────
     TSCG.renderConcepts('concepts-host', [

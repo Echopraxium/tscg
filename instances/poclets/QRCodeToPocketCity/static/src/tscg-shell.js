@@ -1,7 +1,7 @@
 /* ══════════════════════════════════════════════════════════════
    TSCG POCLET SIMULATION SHELL — reusable behaviour
    Author: Echopraxium with the collaboration of Claude AI
-   Version: 1.0.0
+   Version: 1.1.0  (1.1.0: score rendering removed — no scores, D5)
 
    Chrome behaviour shared by every poclet simulation:
      • tab switching
@@ -9,7 +9,7 @@
        CSS but never wired it up)
      • an on-screen diagnostic console
      • BabylonJS screenshot export
-     • score bar rendering from a scores object
+     • M2 concept list rendering
 
    Load BEFORE the poclet's own script. Exposes window.TSCG.
    The poclet script must set TSCG.engine / TSCG.camera for the
@@ -120,52 +120,6 @@ window.TSCG = (function () {
       a.download = api.pocletId + '_' + Date.now() + '.png';
       a.click();
     });
-  };
-
-  // ── Score bars ─────────────────────────────────
-  // scores = { A,S,F,It,D, R,E,V,O,Im } in [0,1]
-  const DIM_COLOR = {
-    A:'#f78166', S:'#56d364', F:'#79c0ff', It:'#d2a8ff', D:'#e3b341',
-    R:'#79c0ff', E:'#56d364', V:'#f78166', O:'#d2a8ff', Im:'#e3b341'
-  };
-  const GAP_CLASS = g =>
-    g < 0.05 ? ['Coherent',       'Map and Territory tightly aligned'] :
-    g < 0.15 ? ['OnCriticalLine', 'Map and Territory balanced'] :
-    g < 0.30 ? ['Divergent',      'Map and Territory pulling apart'] :
-               ['Enigmatic',      'Map and Territory in tension'];
-
-  api.renderScores = function (hostId, scores) {
-    const host = document.getElementById(hostId);
-    if (!host) return;
-    const row = (d, v) =>
-      `<div class="score-row">
-         <span class="score-dim" style="color:${DIM_COLOR[d]}">${d}</span>
-         <div class="score-bar-bg"><div class="score-bar-fill"
-              style="width:${(v*100).toFixed(0)}%;background:${DIM_COLOR[d]}"></div></div>
-         <span class="score-val">${v.toFixed(2)}</span>
-       </div>`;
-
-    const asfid = ['A','S','F','It','D'], revoi = ['R','E','V','O','Im'];
-    const mean = ks => ks.reduce((a,k) => a + scores[k], 0) / ks.length;
-    const mA = mean(asfid), mR = mean(revoi), gap = Math.abs(mR - mA);
-    const [cls, desc] = GAP_CLASS(gap);
-
-    host.innerHTML =
-      `<div class="score-group">
-         <div class="score-group-label eagle">ASFID — Territory (Eagle Eye)</div>
-         ${asfid.map(d => row(d, scores[d])).join('')}
-         <div class="score-mean">mean = <b>${mA.toFixed(2)}</b></div>
-       </div>
-       <div class="score-group">
-         <div class="score-group-label sphinx">REVOI — Map (Sphinx Eye)</div>
-         ${revoi.map(d => row(d, scores[d])).join('')}
-         <div class="score-mean">mean = <b>${mR.toFixed(2)}</b></div>
-       </div>
-       <div class="gap-badge">
-         <div class="gap-label">Epistemic Gap δ₁</div>
-         <div class="gap-val">${gap.toFixed(3)}</div>
-         <div class="gap-desc">${cls} — REVOI ${mR.toFixed(2)} vs ASFID ${mA.toFixed(2)}<br>${desc}</div>
-       </div>`;
   };
 
   // ── M2 concept list ────────────────────────────

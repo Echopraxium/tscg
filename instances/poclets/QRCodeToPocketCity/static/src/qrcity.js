@@ -1796,10 +1796,6 @@ window.addEventListener('DOMContentLoaded', async () => {
   window.addEventListener('blur', () => { for (const k in MV) MV[k] = false; });
 
   /* ── Sidebar content from the ontology ── */
-  TSCG.renderScores('scores-host', {
-    A:0.85, S:0.92, F:0.70, It:0.88, D:0.72,
-    R:0.95, E:0.88, V:0.92, O:0.90, Im:0.82
-  });
   TSCG.renderConcepts('concepts-host', M2_CONCEPTS);
 });
 

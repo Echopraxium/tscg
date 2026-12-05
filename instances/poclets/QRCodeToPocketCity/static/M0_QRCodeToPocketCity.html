@@ -20,11 +20,11 @@
 /* ══════════════════════════════════════════════════════════════
    TSCG POCLET SIMULATION SHELL — reusable chrome
    Author: Echopraxium with the collaboration of Claude AI
-   Version: 1.0.0
+   Version: 1.1.0  (1.1.0: score widgets removed — no scores, D5)
 
    Extracted from the PTOE simulation so every poclet simulation
    shares one chrome: header, splitter, tab sidebar, bottom bar,
-   score widgets.
+   concept list.
 
    A poclet stylesheet may override the --accent-* variables and
    add its own rules in a separate file loaded AFTER this one.
@@ -172,47 +172,6 @@ canvas { display:block; width:100%; height:100%; touch-action:none; }
 }
 .tab-panel strong { color:#fff; }
 .tab-panel em { color:var(--text-dim); }
-
-/* ── SCORES (ASFID / REVOI) ── */
-.score-group { margin-bottom:20px; }
-.score-group-label {
-  font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
-  margin-bottom:10px; padding-bottom:6px; border-bottom:1px solid var(--line-soft);
-}
-.score-group-label.eagle  { color:var(--eagle); }
-.score-group-label.sphinx { color:var(--sphinx); }
-.score-row { display:flex; align-items:center; gap:8px; margin:6px 0; }
-.score-dim {
-  font-family:var(--font-mono); font-size:11px; font-weight:700;
-  width:22px; text-align:center;
-}
-.score-bar-bg {
-  flex:1; height:8px; background:rgba(30,50,120,0.30);
-  border-radius:4px; overflow:hidden;
-}
-.score-bar-fill { height:100%; transition:width .3s ease; }
-.score-val {
-  font-family:var(--font-mono); font-size:11px;
-  color:rgba(255,255,255,0.90); min-width:36px; text-align:right;
-}
-.score-mean {
-  font-size:11px; color:rgba(139,148,158,0.8);
-  text-align:right; margin-top:8px;
-}
-.score-mean b { color:rgba(230,237,243,0.9); font-weight:600; }
-.gap-badge {
-  margin-top:16px; padding:12px; background:rgba(30,50,120,0.20);
-  border:1px solid rgba(70,110,200,0.30); border-radius:8px;
-}
-.gap-label {
-  font-size:10px; font-weight:700; letter-spacing:.1em;
-  text-transform:uppercase; color:rgba(170,200,255,0.6);
-}
-.gap-val {
-  font-family:var(--font-mono); font-size:20px; font-weight:700;
-  color:var(--eagle); margin:4px 0 8px;
-}
-.gap-desc { font-size:11px; line-height:1.5; color:var(--text-dim); }
 
 /* ── CONCEPT LIST (M2) ── */
 .concept-family { margin-bottom:20px; }
@@ -506,7 +465,15 @@ canvas { display:block; width:100%; height:100%; touch-action:none; }
 .concept-desc      { font-size: 14.5px; line-height: 1.55; }
 .concept-role      { font-size: 13px; }
 .concept-formula   { font-size: 12px; }
-.gap-desc          { font-size: 13px; }
+.note-box {
+  margin-top:16px; padding:12px; background:rgba(30,50,120,0.20);
+  border:1px solid rgba(70,110,200,0.30); border-radius:8px;
+}
+.note-label {
+  font-size:10px; font-weight:700; letter-spacing:.1em;
+  text-transform:uppercase; color:rgba(170,200,255,0.6);
+}
+.note-desc         { font-size: 13px; line-height:1.5; color:var(--text-dim); }
 
 /* +20% and brighter — bottom bar actions */
 .bbtn {
@@ -753,9 +720,8 @@ canvas { display:block; width:100%; height:100%; touch-action:none; }
   <div id="sidebar">
     <div class="tab-bar">
       <button class="tab-btn active" onclick="activateTab(0)">Description</button>
-      <button class="tab-btn" onclick="activateTab(1)">Scores</button>
-      <button class="tab-btn" onclick="activateTab(2)">Concepts</button>
-      <button class="tab-btn" onclick="activateTab(3)">User's Guide</button>
+      <button class="tab-btn" onclick="activateTab(1)">Concepts</button>
+      <button class="tab-btn" onclick="activateTab(2)">User's Guide</button>
     </div>
 
     <div class="tab-content">
@@ -800,24 +766,15 @@ canvas { display:block; width:100%; height:100%; touch-action:none; }
       </div>
 
       <!-- Tab 1 -->
-      <div class="tab-panel"><div id="scores-host"></div>
-        <p style="font-size:11px;color:rgba(200,220,255,0.6);line-height:1.6;margin-top:14px">
-        V is exceptionally high because the model carries its own empirical
-        test: point a scanner at the Bird's-eye view and it either decodes or
-        it does not. F is lowest — flow exists (the scanner's reading path, the
-        explorer's traversal) but is not the system's centre of gravity.</p>
-      </div>
-
-      <!-- Tab 2 -->
       <div class="tab-panel">
         <h3>M2 GenericConcepts Mobilized</h3>
         <p style="font-size:12px;color:rgba(200,220,255,0.7);margin-bottom:14px">
           14 concepts across 6 families.
         </p>
         <div id="concepts-host"></div>
-        <div class="gap-badge" style="margin-top:8px">
-          <div class="gap-label">Honest gap</div>
-          <div class="gap-desc" style="margin-top:6px">
+        <div class="note-box" style="margin-top:8px">
+          <div class="note-label">Honest gap</div>
+          <div class="note-desc" style="margin-top:6px">
             Reed-Solomon error correction has <strong>no clean M2 representative</strong>
             — <code>m2:Redundancy</code> does not exist in M2 v16.x. Either error
             correction is a specialisation of <code>m2:Code</code>, or structural
@@ -826,7 +783,7 @@ canvas { display:block; width:100%; height:100%; touch-action:none; }
         </div>
       </div>
 
-      <!-- Tab 3 -->
+      <!-- Tab 2 -->
       <div class="tab-panel">
         <h3>Interactive Controls</h3>
         <h4>Auto walk</h4>
@@ -3202,7 +3159,7 @@ var qrcode = function() {
 /* ══════════════════════════════════════════════════════════════
    TSCG POCLET SIMULATION SHELL — reusable behaviour
    Author: Echopraxium with the collaboration of Claude AI
-   Version: 1.0.0
+   Version: 1.1.0  (1.1.0: score rendering removed — no scores, D5)
 
    Chrome behaviour shared by every poclet simulation:
      • tab switching
@@ -3210,7 +3167,7 @@ var qrcode = function() {
        CSS but never wired it up)
      • an on-screen diagnostic console
      • BabylonJS screenshot export
-     • score bar rendering from a scores object
+     • M2 concept list rendering
 
    Load BEFORE the poclet's own script. Exposes window.TSCG.
    The poclet script must set TSCG.engine / TSCG.camera for the
@@ -3321,52 +3278,6 @@ window.TSCG = (function () {
       a.download = api.pocletId + '_' + Date.now() + '.png';
       a.click();
     });
-  };
-
-  // ── Score bars ─────────────────────────────────
-  // scores = { A,S,F,It,D, R,E,V,O,Im } in [0,1]
-  const DIM_COLOR = {
-    A:'#f78166', S:'#56d364', F:'#79c0ff', It:'#d2a8ff', D:'#e3b341',
-    R:'#79c0ff', E:'#56d364', V:'#f78166', O:'#d2a8ff', Im:'#e3b341'
-  };
-  const GAP_CLASS = g =>
-    g < 0.05 ? ['Coherent',       'Map and Territory tightly aligned'] :
-    g < 0.15 ? ['OnCriticalLine', 'Map and Territory balanced'] :
-    g < 0.30 ? ['Divergent',      'Map and Territory pulling apart'] :
-               ['Enigmatic',      'Map and Territory in tension'];
-
-  api.renderScores = function (hostId, scores) {
-    const host = document.getElementById(hostId);
-    if (!host) return;
-    const row = (d, v) =>
-      `<div class="score-row">
-         <span class="score-dim" style="color:${DIM_COLOR[d]}">${d}</span>
-         <div class="score-bar-bg"><div class="score-bar-fill"
-              style="width:${(v*100).toFixed(0)}%;background:${DIM_COLOR[d]}"></div></div>
-         <span class="score-val">${v.toFixed(2)}</span>
-       </div>`;
-
-    const asfid = ['A','S','F','It','D'], revoi = ['R','E','V','O','Im'];
-    const mean = ks => ks.reduce((a,k) => a + scores[k], 0) / ks.length;
-    const mA = mean(asfid), mR = mean(revoi), gap = Math.abs(mR - mA);
-    const [cls, desc] = GAP_CLASS(gap);
-
-    host.innerHTML =
-      `<div class="score-group">
-         <div class="score-group-label eagle">ASFID — Territory (Eagle Eye)</div>
-         ${asfid.map(d => row(d, scores[d])).join('')}
-         <div class="score-mean">mean = <b>${mA.toFixed(2)}</b></div>
-       </div>
-       <div class="score-group">
-         <div class="score-group-label sphinx">REVOI — Map (Sphinx Eye)</div>
-         ${revoi.map(d => row(d, scores[d])).join('')}
-         <div class="score-mean">mean = <b>${mR.toFixed(2)}</b></div>
-       </div>
-       <div class="gap-badge">
-         <div class="gap-label">Epistemic Gap δ₁</div>
-         <div class="gap-val">${gap.toFixed(3)}</div>
-         <div class="gap-desc">${cls} — REVOI ${mR.toFixed(2)} vs ASFID ${mA.toFixed(2)}<br>${desc}</div>
-       </div>`;
   };
 
   // ── M2 concept list ────────────────────────────
@@ -5602,10 +5513,6 @@ window.addEventListener('DOMContentLoaded', async () => {
   window.addEventListener('blur', () => { for (const k in MV) MV[k] = false; });
 
   /* ── Sidebar content from the ontology ── */
-  TSCG.renderScores('scores-host', {
-    A:0.85, S:0.92, F:0.70, It:0.88, D:0.72,
-    R:0.95, E:0.88, V:0.92, O:0.90, Im:0.82
-  });
   TSCG.renderConcepts('concepts-host', M2_CONCEPTS);
 });
 

@@ -15,24 +15,14 @@
    Selection is by ZONE (continent or polar cap), not by point — click the globe.
    Distortion notation of GenericConcept formulas: × (Territory) · + (Map) · | (Stereopsis).
 
-   Authority: CLIENT of M0_World2DProjection.jsonld (HEAD). Scores, facet values
-   and the canonical epistemic gap come from that M0; projection MATHS lives here.
+   Authority: CLIENT of M0_World2DProjection.jsonld (HEAD). Facet values come
+   from that M0; projection MATHS lives here.
    ══════════════════════════════════════════════════════════════ */
 'use strict';
 
 (function () {
 
   const DEG = Math.PI / 180;
-
-  // ── Constants read from M0 ──────────────────────────────────
-  const M0_SCORES = {
-    A: 0.55, S: 0.90, F: 0.35, It: 0.85, D: 0.45,
-    R: 0.95, E: 0.70, V: 0.90, O: 0.90, Im: 0.85
-  };
-  const M0_ASFID_MEAN = 0.62;
-  const M0_REVOI_MEAN = 0.86;
-  const M0_EPISTEMIC_GAP = 0.17;
-  const M0_SPECTRAL_CLASS = 'Liminal';
 
   // ── Rendering tunables ──────────────────────────────────────
   const SEL_CONTOUR_RADIUS = 0.0045;   // globe selection-contour thickness (× globe.R). Item 1 (Round 3).
@@ -775,28 +765,8 @@
   }
 
   // ════════════════════════════════════════════════════════════
-  // 10. Sidebar — canonical scores (M0) + M2 concepts
+  // 10. Sidebar — M2 concepts
   // ════════════════════════════════════════════════════════════
-  const DIM_COLOR = { A: '#f78166', S: '#56d364', F: '#79c0ff', It: '#d2a8ff', D: '#e3b341', R: '#79c0ff', E: '#56d364', V: '#f78166', O: '#d2a8ff', Im: '#e3b341' };
-
-  function renderCanonicalScores(hostId) {
-    const host = document.getElementById(hostId); if (!host) return;
-    const row = (d, v) =>
-      '<div class="score-row"><span class="score-dim" style="color:' + DIM_COLOR[d] + '">' + d + '</span>' +
-      '<div class="score-bar-bg"><div class="score-bar-fill" style="width:' + (v * 100).toFixed(0) + '%;background:' + DIM_COLOR[d] + '"></div></div>' +
-      '<span class="score-val">' + v.toFixed(2) + '</span></div>';
-    const asfid = ['A', 'S', 'F', 'It', 'D'], revoi = ['R', 'E', 'V', 'O', 'Im'];
-    host.innerHTML =
-      '<div class="score-group"><div class="score-group-label eagle">ASFID — Territory (Eagle Eye)</div>' +
-      asfid.map(d => row(d, M0_SCORES[d])).join('') + '<div class="score-mean">mean = <b>' + M0_ASFID_MEAN.toFixed(2) + '</b></div></div>' +
-      '<div class="score-group"><div class="score-group-label sphinx">REVOI — Map (Sphinx Eye)</div>' +
-      revoi.map(d => row(d, M0_SCORES[d])).join('') + '<div class="score-mean">mean = <b>' + M0_REVOI_MEAN.toFixed(2) + '</b></div></div>' +
-      '<div class="gap-badge"><div class="gap-label">Epistemic Gap δ₁ (canonical, from M0)</div>' +
-      '<div class="gap-val">' + M0_EPISTEMIC_GAP.toFixed(2) + '</div>' +
-      '<div class="gap-desc"><b>' + M0_SPECTRAL_CLASS + '</b> — |ASFID − REVOI| / √2. ' +
-      'Not a defect: the gap is a <b>theorem</b> (Gauss, Theorema Egregium) — no flat map can equal the sphere.</div></div>';
-  }
-
   function renderConceptsList() {
     TSCG.renderConcepts('concepts-host', [
       { name: 'Representation', formula: 'It × St', family: 'Epistemics', familyColor: '#d2a8ff', desc: 'A projection is a representation of the globe.', role: 'The map itself.' },
@@ -824,7 +794,6 @@
       buildGlobe();
       p5map = new p5(mapSketch);
       wireControls();
-      renderCanonicalScores('scores-host');
       renderConceptsList();
       updateLegend();
       const host = document.getElementById('panel-map');
