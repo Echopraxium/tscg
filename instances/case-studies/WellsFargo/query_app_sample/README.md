@@ -126,6 +126,9 @@ RDFLib in your own Python process (`python -m pip install rdflib`):
 python instances/case-studies/WellsFargo/query_app_sample/wellsfargo_sparql_sample.py --local
 ```
 
+`--local` also works with **the script alone**, outside a clone of the repository: it
+then reads the two files from the public GitHub repository (network needed).
+
 The two modes must print the same table, headers included (only the graph names in the
 "Loaded …" lines differ: `file:///…` in local mode).
 If they do not, that is a finding worth reporting.

@@ -9,6 +9,8 @@ Two modes:
   * server (default): through TscgOntologyAPIServer, as described below;
   * --local: no server — the same files and queries with RDFLib, in-process
     (python -m pip install rdflib). Useful to reproduce the results independently.
+    Inside a clone it reads the local files; used alone (script downloaded on its
+    own), it reads them from the public GitHub repository.
 
 What it does (server mode):
   1. checks that TscgOntologyAPIServer is running (GET /health);
@@ -31,7 +33,10 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-REPO_ROOT = HERE.parents[3]   # query_app_sample -> WellsFargo -> case-studies -> instances -> repo
+# query_app_sample -> WellsFargo -> case-studies -> instances -> repo
+# (if the script was copied elsewhere, the files are simply not found locally)
+REPO_ROOT = HERE.parents[3] if len(HERE.parents) > 3 else HERE
+RAW = "https://raw.githubusercontent.com/Echopraxium/tscg/main/"
 FILES = [
     REPO_ROOT / "instances" / "case-studies" / "WellsFargo" / "M0_WellsFargo.jsonld",
     REPO_ROOT / "ontology" / "M2_GenericConcepts.jsonld",   # labels and formulas of the concepts
@@ -121,11 +126,17 @@ def run_local():
         sys.exit("[error] --local needs RDFLib:  python -m pip install rdflib")
     ds = Dataset()
     for f in FILES:
-        if not f.exists():
-            sys.exit(f"[error] file not found: {f}  (run the sample from inside a clone of the TSCG repository)")
-        g = ds.graph(URIRef(f.as_uri()))
-        g.parse(f, format="json-ld")
-        print(f"Loaded {f.name}: {len(g)} triples -> graph <{f.as_uri()}>")
+        if f.exists():
+            source, name = f, f.as_uri()          # inside a clone: the local file
+        else:
+            # Script used outside a clone: read the same file from the public repository.
+            source = name = RAW + f.relative_to(REPO_ROOT).as_posix()
+        g = ds.graph(URIRef(name))
+        try:
+            g.parse(source, format="json-ld")
+        except Exception as exc:
+            sys.exit(f"[error] cannot read {source}: {exc}")
+        print(f"Loaded {f.name}: {len(g)} triples -> graph <{name}>")
     print()
 
     def cell(v):
