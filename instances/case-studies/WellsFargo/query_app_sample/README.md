@@ -126,6 +126,14 @@ RDFLib in your own Python process (`python -m pip install rdflib`):
 python instances/case-studies/WellsFargo/query_app_sample/wellsfargo_sparql_sample.py --local
 ```
 
+**Against a fixed revision** — `raw.githubusercontent.com` caches `main` for a few
+minutes; to reproduce against a pinned commit, take the script at that commit and pass
+the same hash to `--rev` (the ontology files are then read at that commit too):
+
+```bash
+python wellsfargo_sparql_sample.py --local --rev <commit-hash>
+```
+
 `--local` also works with **the script alone**, outside a clone of the repository: it
 then reads the two files from the public GitHub repository (network needed).
 

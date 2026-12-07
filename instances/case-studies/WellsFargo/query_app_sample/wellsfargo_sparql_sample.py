@@ -11,6 +11,8 @@ Two modes:
     (python -m pip install rdflib). Useful to reproduce the results independently.
     Inside a clone it reads the local files; used alone (script downloaded on its
     own), it reads them from the public GitHub repository.
+  * --local --rev <commit>: read the files from GitHub at that fixed commit,
+    to reproduce the results against a pinned revision (no cache of "main").
 
 What it does (server mode):
   1. checks that TscgOntologyAPIServer is running (GET /health);
@@ -36,7 +38,7 @@ HERE = Path(__file__).resolve().parent
 # query_app_sample -> WellsFargo -> case-studies -> instances -> repo
 # (if the script was copied elsewhere, the files are simply not found locally)
 REPO_ROOT = HERE.parents[3] if len(HERE.parents) > 3 else HERE
-RAW = "https://raw.githubusercontent.com/Echopraxium/tscg/main/"
+RAW = "https://raw.githubusercontent.com/Echopraxium/tscg/{rev}/"
 FILES = [
     REPO_ROOT / "instances" / "case-studies" / "WellsFargo" / "M0_WellsFargo.jsonld",
     REPO_ROOT / "ontology" / "M2_GenericConcepts.jsonld",   # labels and formulas of the concepts
@@ -118,7 +120,7 @@ ASK = ("7. ASK: is the customer survey channel an m2:Channel?",
        """ASK { GRAPH ?g { wf:CustomerSurveyChannel a m2:Channel . } }""")
 
 
-def run_local():
+def run_local(rev=None):
     """Same files, one named graph per file, same queries — with RDFLib, no server."""
     try:
         from rdflib import Dataset, URIRef
@@ -126,11 +128,12 @@ def run_local():
         sys.exit("[error] --local needs RDFLib:  python -m pip install rdflib")
     ds = Dataset()
     for f in FILES:
-        if f.exists():
+        if f.exists() and rev is None:
             source, name = f, f.as_uri()          # inside a clone: the local file
         else:
             # Script used outside a clone: read the same file from the public repository.
-            source = name = RAW + f.relative_to(REPO_ROOT).as_posix()
+            # With --rev, always from GitHub at that fixed revision (a commit hash).
+            source = name = RAW.format(rev=rev or "main") + f.relative_to(REPO_ROOT).as_posix()
         g = ds.graph(URIRef(name))
         try:
             g.parse(source, format="json-ld")
@@ -184,9 +187,13 @@ def main():
     ap.add_argument("--port", type=int, default=8000)
     ap.add_argument("--local", action="store_true",
                     help="no server: run the same queries in-process with RDFLib")
+    ap.add_argument("--rev", metavar="COMMIT",
+                    help="with --local: read the ontology files from GitHub at this commit")
     args = ap.parse_args()
     if args.local:
-        return run_local()
+        return run_local(args.rev)
+    if args.rev:
+        sys.exit("[error] --rev works with --local only")
     import requests
     base = f"http://{args.host}:{args.port}"
 
