@@ -1,6 +1,6 @@
 # TSCG Analysis — PietStep
 
-**Version**: 0.1.0
+**Version**: 0.1.1
 **Date**: 2026-12-09
 **Author**: Echopraxium with the collaboration of Claude AI
 **Pipeline step**: 2 — Analysis (`tscg-instance-pipeline`)
@@ -124,15 +124,24 @@ wants to pursue it.
 
 ## Open decisions for Step 3
 
+> 0.1.1 (2026-12-09) — decision 4 taken: "Hello World" as the demo program.
+
 1. Confirm `m1:domain` free text (Finding 1).
 2. Confirm Stack = `Storage` and the Path / Trajectory pairing.
 3. Instruction subset shown in the simulation: full 17-entry table displayed, but a demo
    program using a small subset (e.g. push, add, multiply, duplicate, out(char), pointer).
-4. Demo program: a short output ("Hi" or "TSCG") rather than "Hello World" (much larger image).
+4. **Decided (Michel, 2026-12-09): "Hello World"**, the reference program of the genre.
+   Consequences for Step 4:
+   - the image is produced by our own Piet generator (text → image, the `Coding _^` side),
+     not copied from a third-party Hello World image — no licence question, and it
+     demonstrates Coding;
+   - the run is long (hundreds of steps): the simulation needs a speed control and a
+     "run to next output" button, so the viewer sees each letter appear;
+   - the global-rotation Invariant is shown on this same image (recoloured, same output).
 
 ## Recommended Decision
 
-**Continue** to Step 3 (Modeling) once decisions 1–4 are taken.
+**Continue** to Step 3 (Modeling) once decisions 1–3 are taken.
 
 ## References
 
