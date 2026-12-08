@@ -1,10 +1,10 @@
 # TSCG Analysis — PietStep
 
-**Version**: 0.1.1
+**Version**: 0.2.0
 **Date**: 2026-12-09
 **Author**: Echopraxium with the collaboration of Claude AI
 **Pipeline step**: 2 — Analysis (`tscg-instance-pipeline`)
-**Status**: DRAFT — pending Michel's decision before Step 3 (Modeling)
+**Status**: DECIDED — all Step 2 decisions taken by Michel (2026-12-09); ready for Step 3 (Modeling)
 **Read at HEAD**: `ccd23b2` (2026-12-08) — `M2_GenericConcepts.jsonld`, `M1_CoreConcepts.jsonld`,
 `instances/`, `ontology/M1_extensions/`
 
@@ -67,14 +67,14 @@ Formulas read on `M2_GenericConcepts.jsonld` at HEAD `ccd23b2`.
 
 M1 Core combo also relevant: `m1:AbsorbingState` (the halt is a state that is never left).
 
-### Modeling choices to confirm (Michel)
+### Modeling choices (decided by Michel, 2026-12-09)
 
-- **Stack = `Storage`, not `Memory`.** `Memory` at HEAD is `∫(D−F)dτ`, a *temporal integration*
-  of past states influencing behaviour. A LIFO stack is a discrete accumulator, closer to
-  `Storage` (`St × F`). Proposal: Storage only.
-- **Path vs Trajectory.** Both apply, and their contrast is the poclet's Map/Territory
-  lesson: the Path is the route the programmer *drew*; the Trajectory is the one the
-  interpreter *followed*. A bug is the gap between them.
+- **Stack = `Storage` only, not `Memory`.** A LIFO stack is a discrete accumulator through
+  which values are exchanged (`Storage` = `St × F`). `Memory` is not mobilized; its current
+  formula is itself under review (Finding 3).
+- **Path and Trajectory, both.** Their contrast is the poclet's Map/Territory lesson: the
+  Path is the route the programmer *drew*; the Trajectory is the one the interpreter
+  *followed*. A bug is the gap between them. The simulation overlays the two.
 - **Transducer not used.** At HEAD it converts a flow of one *physical* type into another;
   Piet stays in the informational register. `Processor` is sufficient.
 
@@ -122,14 +122,22 @@ It decomposes into existing M2 concepts (`Code` + `Relation` + `Invariant`), so 
 M1 CorePattern (combo). Not needed to model PietStep — to be filtered separately if Michel
 wants to pursue it.
 
-## Open decisions for Step 3
+### Finding 3 — `m2:Memory` formula outside the grammar (non-blocking, routed to WS-3)
 
-> 0.1.1 (2026-12-09) — decision 4 taken: "Hello World" as the demo program.
+`m2:Memory` = `∫(D−F)dτ` at HEAD: neither `∫` nor `−` belongs to a monoid. This is already an
+open front in `ontology/docs/_01_Worksite/WS-3/M2_Formulas_Review_with_Gs_README.md` (§8,
+opened 2026-12-01, trigger CognitiveBiases; provisional candidate `St × It | T`, not decided).
+PietStep adds one piece of evidence: a stack is `Storage` (`St × F`, values are exchanged),
+whereas a memory is inert until read — supporting a Memory formula without `F`.
+Michel (2026-12-09): the formula is unorthodox and must be revised. To be handled in WS-3,
+through `tscg-ontology-diagnosis-pipeline`, not inside this poclet.
 
-1. Confirm `m1:domain` free text (Finding 1).
-2. Confirm Stack = `Storage` and the Path / Trajectory pairing.
-3. Instruction subset shown in the simulation: full 17-entry table displayed, but a demo
-   program using a small subset (e.g. push, add, multiply, duplicate, out(char), pointer).
+## Step 3 decisions (all taken by Michel, 2026-12-09)
+
+1. **`m1:domain` = "Esoteric Programming Languages"** (free text, no new M1 extension).
+2. **Stack = `Storage` only**; **Path and Trajectory** both mobilized.
+3. Instruction subset: the full 17-entry table is displayed; which instructions the demo
+   uses follows from the generated Hello World image.
 4. **Decided (Michel, 2026-12-09): "Hello World"**, the reference program of the genre.
    Consequences for Step 4:
    - the image is produced by our own Piet generator (text → image, the `Coding _^` side),
@@ -141,7 +149,7 @@ wants to pursue it.
 
 ## Recommended Decision
 
-**Continue** to Step 3 (Modeling) once decisions 1–3 are taken.
+**Continue** to Step 3 (Modeling).
 
 ## References
 
