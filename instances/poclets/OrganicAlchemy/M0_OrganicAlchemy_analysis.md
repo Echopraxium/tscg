@@ -200,6 +200,13 @@ builds it).
 
 ## Step 3.1 / 3.2 — draft identification (to validate)
 
+> **Update 2026-12-08 — placement decided**, see
+> `ontology/docs/_01_Worksite/M1_ChainedExtensions_Decision.md`: filter session run (ten
+> candidates, all M1, no M2 change); no promotion to `M1_CoreConcepts` (Michel); chained
+> extensions `M1_Mathematics` ← `M1_Geometry` ← `M1_Chemistry` ← `M1_Biochemistry`;
+> `Chirality` inherits from a geometric `Chirality`; `MolecularGraph` and `Isomerism`
+> rest on `LabelledGraph`, `GraphIsomorphism` and `Multiset` (mathematics).
+
 Every M2 formula and definition below was read in `M2_GenericConcepts.jsonld` at
 `768a799`. Combos are written in the `m1:comboOf` form (`Fm2(…)`) used by
 `M1_CoreConcepts` and `M1_SystemicModeling` — not the older
