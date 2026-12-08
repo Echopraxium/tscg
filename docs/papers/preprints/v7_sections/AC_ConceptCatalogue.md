@@ -61,14 +61,14 @@ A GenericConcept is a concept described by a structural-grammar formula (§3.1).
 | Concept | Formula |
 |---|---|
 | Activation | `A × D \| _^ ; A × D \| _$` |
-| Balance | `A × St × F \| _0` |
+| Balance | `A × St × F \| _=` |
 | Constraint | `St × A × D \| O + V` |
 | Homeostasis | `A × St × F \| L` |
 | Regulation | `A × St × F` |
 | Scope | `St × It × A \| R + V` |
 | Threshold | `A × It × D \| L` |
 | Trade-off | `A × It × F` |
-| TriadicBalance | `A × F × D \| _0` |
+| TriadicBalance | `A × F × D \| _=` |
 | Trigger | `D × It` |
 
 ### Ontological (9)

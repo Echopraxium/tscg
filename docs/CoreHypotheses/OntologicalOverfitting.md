@@ -250,7 +250,7 @@ UnderConstrained (_^):
   M2 too vague — concepts cover everything but predict nothing
   Example: a single concept "Change" covering all dynamics
 
-BalancedConstraint (_0):
+BalancedConstraint (_=):
   M2 correctly calibrated — ~80 atomic concepts, composable, generative
   Each concept validated ≥6 domains, irréductible, accessible
 
@@ -260,7 +260,7 @@ OverConstrained (_$):  ← Ontological Overfitting lives here
   as separate M2 concepts instead of composing from Gradient+Dissipation
 ```
 
-The optimal point `_0` is not a number — it is the quality of
+The optimal point `_=` is not a number — it is the quality of
 **generative compositionality**: can the M2 layer model new phenomena
 it has never explicitly seen, using only existing concepts?
 

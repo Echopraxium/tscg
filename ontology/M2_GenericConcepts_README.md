@@ -37,7 +37,7 @@ M2 formulas draw from all three M3 alphabets, **16 primitives total (Base16)**:
 **Derived Gs elements (v16.14.0)** — not primitives, Base16 preserved:
 
 ```
-_0  =  _^ | _$   (EquilibriumPole — see M3_OdinsWisdom v1.3.0)
+_=  =  _^ | _$   (EquilibriumPole — see M3_OdinsWisdom v1.3.0)
 ```
 
 **Notation convention — hybrid formulas (with `|`):**
@@ -148,8 +148,8 @@ F × T                  =  Gradient      (Territory × Gs primitive T)
 D × F | L              =  Bifurcation   (Gs primitive L)
 It × Ss                =  Code          (Gs primitive Ss)
 Ss × F | K             =  Language      (Gs primitives Ss + K)
-A × S × F | _0         =  Balance       (DerivedGsElement _0)      ← v16.14.0
-A × F × D | _0         =  TriadicBalance (DerivedGsElement _0)     ← v16.14.0
+A × S × F | _=         =  Balance       (DerivedGsElement _=)      ← v16.14.0
+A × F × D | _=         =  TriadicBalance (DerivedGsElement _=)     ← v16.14.0
 D × F × It | R + V + E =  Modelisation  (functionally stereopsic)  ← v16.14.0
 St × A × D | O + V     =  Constraint    (Gs)                        ← v16.16.0
 ```
@@ -180,17 +180,17 @@ is stored as a **2-element array** `[formula | _^, formula | _$]`:
 
 **Note Entropy:** `_^` = Entropy (natural disorder increase) / `_$` = Negentropy (artificial order).
 
-## ⊕◎⊖ Ternary-Polarity — `_^`, `_0`, `_$`
+## ⊕◎⊖ Ternary-Polarity — `_^`, `_=`, `_$`
 
-**1 GenericConcept** (v16.14.0) uses the **DerivedGsElement `_0 = _^ | _$`** as its
+**1 GenericConcept** (v16.14.0) uses the **DerivedGsElement `_= = _^ | _$`** as its
 equilibrium pole, producing a **ternary** polarity structure:
 
-| Concept | `_^` pole | `_0` pole | `_$` pole |
+| Concept | `_^` pole | `_=` pole | `_$` pole |
 |---|---|---|---|
 | TriadicBalance | UnderConstrained (excess openness) | BalancedConstraint (optimal) | OverConstrained (excess rigidity) |
 
 **Note Balance revision (v16.14.0):** `m2:Balance` formula revised from `A × S × F`
-(Territory pure) to `A × S × F | _0` (stereopsic) — equilibrium is intrinsically
+(Territory pure) to `A × S × F | _=` (stereopsic) — equilibrium is intrinsically
 a Territory/Map correspondence phenomenon. `isStereopsic` updated to `true`.
 
 ---
@@ -201,14 +201,14 @@ a Territory/Map correspondence phenomenon. `isStereopsic` updated to `true`.
 
 ```
 Formula (old): A × S × F
-Formula (new): A × S × F | _0
+Formula (new): A × S × F | _=
 isStereopsic:  false → true
 hasPolarity:   neutral → dual
 ```
 
 **Rationale**: Equilibrium is intrinsically a Territory/Map correspondence
 phenomenon — the static equilibrium IS the point where Territory and Map
-optimally correspond (`_0 = _^ | _$`). The Exposure Triangle poclet
+optimally correspond (`_= = _^ | _$`). The Exposure Triangle poclet
 (Balance's discovery context) confirms this: ISO/Aperture/Speed balance
 exists only when the photographer's Map matches the Territory light conditions.
 
@@ -251,34 +251,34 @@ Law, Medicine, Urbanism.
 ### m2:TriadicBalance (NEW)
 
 ```
-Formula     : A × F × D | _0
+Formula     : A × F × D | _=
 Family      : Regulatory
 isStereopsic: true
-Polarity    : ternary (_^, _0, _$)
+Polarity    : ternary (_^, _=, _$)
 ```
 
 A system organisation pattern with three qualitatively distinct states:
-two opposed excess poles and a central optimal state (`_0`) that is not
+two opposed excess poles and a central optimal state (`_=`) that is not
 the absence of both poles but their **qualitative synthesis**.
 
 ```
 _^   UnderConstrained  — insufficient constraint, excess openness
-_0   BalancedConstraint — optimal calibration (_^ | _$ synthesis)
+_=   BalancedConstraint — optimal calibration (_^ | _$ synthesis)
 _$   OverConstrained   — excessive constraint, excess rigidity
 ```
 
-The central state `_0` is an **Attractor** (`A`) — the system tends toward it
+The central state `_=` is an **Attractor** (`A`) — the system tends toward it
 from both extremes via its own dynamic (`D`).
 
 **Distinct from:**
-- `m2:Balance` (A×S×F|_0) — static equilibrium STATE reached
+- `m2:Balance` (A×S×F|_=) — static equilibrium STATE reached
 - `m2:Homeostasis` (A×St×F|L) — actively maintained equilibrium via regulator
 - `m2:Convergence` (F×D|_^) — geometric focusing, not 3-state topology
 
-**Open question**: Does `_0` require a new Gs primitive (C=Calibration,
+**Open question**: Does `_=` require a new Gs primitive (C=Calibration,
 As=Adjustment, N=Normativity) for the degree of Territory/Map fit?
 Deferred — Base16 preserved. Revisit when ≥3 M0 poclets demonstrate
-insufficiency of `_0` as DerivedGsElement.
+insufficiency of `_=` as DerivedGsElement.
 
 **Validated ≥7 domains**: Machine Learning, Mechanics, Management,
 Immunology, TSCG Ontology, Ecology, Chemistry.
@@ -363,10 +363,10 @@ Both ASFID and REVOI have an "I" type — M2 distinguishes them explicitly:
 | GenericConcept combos | 4 |
 | GenericConcept families | 9 |
 | Gs formulas (`\|`) | 39 |
-| Gs primitives used | 6 + _0 (derived) |
+| Gs primitives used | 6 + _= (derived) |
 | `isStereopsic=true` | 39 GenericConcepts |
 | Dual-polarity pairs (`[f\|_^, f\|_$]`) | 11 |
-| Ternary-polarity (`_^`, `_0`, `_$`) | 1 (TriadicBalance) |
+| Ternary-polarity (`_^`, `_=`, `_$`) | 1 (TriadicBalance) |
 | M3 primitives available | 16 — Base16 (𝕋₀) |
 | Functionally stereopsic | 1 (Modelisation) |
 | Bare `S`/`I` in monoidal formulas (NOT-1) | **0** (was 43 pre-SC-2) |
@@ -379,10 +379,10 @@ Both ASFID and REVOI have an "I" type — M2 distinguishes them explicitly:
 ## 🔭 m2:isStereopsic — Stereopsic Flag
 
 **`m2:isStereopsic`** marks GenericConcepts whose structural formula uses
-`|` or any Gs primitive (T, K, Ss, L, _^, _$, _0):
+`|` or any Gs primitive (T, K, Ss, L, _^, _$, _=):
 
 ```
-m2:isStereopsic = true   →  formula contains | or any of {T, K, Ss, L, _^, _$, _0}
+m2:isStereopsic = true   →  formula contains | or any of {T, K, Ss, L, _^, _$, _=}
 m2:isStereopsic = false  →  formula is purely Territory (×) or Map (+)
 ```
 
@@ -464,9 +464,9 @@ via M3_GenesisGrammar — no direct import of M3_OdinsWisdom needed.
 5. **Notation convention** — `S`/`I` always subscripted (`St`/`It`/`Ss`/`Im`) in every monoidal formula; `A`/`F`/`D` bare (v16.19.0, SC-2)
 6. **38 stereopsic GenericConcepts** use `|` or a Gs primitive
 7. **11 dual-polarity pairs** — `hasStructuralGrammarFormula` is a 2-element array
-8. **1 ternary-polarity** — TriadicBalance with `_^/_0/_$` (v16.14.0)
+8. **1 ternary-polarity** — TriadicBalance with `_^/_=/_$` (v16.14.0)
 9. **1 functionally stereopsic** — Modelisation reifies Φ: Gt→Gm (v16.14.0)
-10. **_0 = _^ | _$** — DerivedGsElement, Base16 preserved (v16.14.0)
+10. **_= = _^ | _$** — DerivedGsElement, Base16 preserved (v16.14.0)
 11. **Triple Filter** guards M2 against Ontological Overfitting
 12. **Atoms carry monoidal formulas; combos carry function signatures** — never both (v16.17.0)
 13. **Fm2 / Fm1m2 are functions, not functors** — emergence is non-compositional, so a combo has **no** monoidal expansion (v16.17.0)

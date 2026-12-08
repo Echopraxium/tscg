@@ -276,7 +276,7 @@ paper absorbing oil, the cell membrane gating, the market opening to capital.
 
 ```
 Impermeability      (_$)  ←  regime: closed
-SelectivePermeability(_0) ←  selective — neither fully open nor closed
+SelectivePermeability(_=) ←  selective — neither fully open nor closed
 Permeability        (_^)  →  regime: open
 ```
 
@@ -296,8 +296,8 @@ Computing (API/firewall), Geology (aquifers, petroleum reservoirs).
 
 ```
 Formula  : Fm2(TriadicBalance, Constraint)
-Expanded : A × F × D × St | _0
-Polarity : ternary (_^, _0, _$)
+Expanded : A × F × D × St | _=
+Polarity : ternary (_^, _=, _$)
 ```
 
 Instance of `m2:TriadicBalance` in the context of system design and
@@ -306,7 +306,7 @@ ontological modelling. Three qualitatively distinct states:
 | State | Symbol | Semantics | Examples |
 |---|---|---|---|
 | UnderConstrained | `_^` | Too open — loses precision | ML underfitting, legal vacuum, M2 concept too vague |
-| BalancedConstraint | `_0` | Optimal — generalizes AND is precise | Good ML model, clear law, validated M2 concept |
+| BalancedConstraint | `_=` | Optimal — generalizes AND is precise | Good ML model, clear law, validated M2 concept |
 | OverConstrained | `_$` | Too rigid — loses generalizability | ML overfitting, hyper-legalism, **Ontological Overfitting** |
 
 **Ontological Overfitting** is the instance of `OverConstrained (_$)` applied
@@ -472,7 +472,7 @@ Full rationale: `StructuralGrammar/Functional_Grammar_Model.md`.
 
 - `M2_GenericConcepts.jsonld` — M2 atomic concepts (source of Fm2 parents)
 - `M2_GenericConcepts_README.md` — M2 formulas reference
-- `M3_OdinsWisdom.jsonld` — DerivedGsElement _0 = _^ | _$
+- `M3_OdinsWisdom.jsonld` — DerivedGsElement _= = _^ | _$
 - `M1_Domains.jsonld` — Domain registry
 - `docs/CoreHypotheses/OntologicalOverfitting.md` — anti-pattern documentation
 - `skills/tscg-m2-candidate-filter/SKILL.md` — candidate evaluation pipeline

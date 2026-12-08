@@ -53,7 +53,7 @@ HEAD at the time of publication.
 |---|---|---|
 | **Structural** | 24 | Network `St × It × F` · Coherence `A × St × It \| R + O \| _^` |
 | **Dynamic** | 17 | Process `D × F` · Bifurcation `D × F \| L` · Modelisation `D × F × It \| R + V + E` |
-| **Regulatory** | 10 | Homeostasis `A × St × F \| L` · Threshold `A × It × D \| L` · TriadicBalance `A × F × D \| _0` |
+| **Regulatory** | 10 | Homeostasis `A × St × F \| L` · Threshold `A × It × D \| L` · TriadicBalance `A × F × D \| _=` |
 | **Ontological** | 9 | Context `O + R + Im + E` · Observer `It × A \| O + Im \| K` |
 | **Informational** | 8 | Signal `It × F` · Language `Ss × F \| K` |
 | **Relational** | 5 | Mediator `F × It \| K` · Agent `St × It × D \| K` · Role `Ss \| K` |
@@ -81,7 +81,7 @@ concepts**, whose meaning needs the two perspectives at once. Three patterns rec
   and observed (Map). Modelisation `D × F × It | R + V + E` is both a structural
   operation and an act of knowing; it is the concept TSCG applies to itself.
 - **A pole.** Entropy, Coherence, Convergence, Amplification and six others take
-  their two forms through `_^` and `_$`; TriadicBalance uses the EquilibriumPole `_0`.
+  their two forms through `_^` and `_$`; TriadicBalance uses the EquilibriumPole `_=`.
 
 Stereopsic concepts are where the architecture earns its name: a concept like
 Coherence cannot be stated in Gt alone or in Gm alone.

@@ -258,7 +258,7 @@ File structure:
 
 #### 3.1 — M2 Identification (GenericConcepts)
 - List relevant **existing GenericConcepts** with their structural grammar formula
-  (e.g., `Process = D × F`, `Trigger = D × It`, `Balance = A × St × F | _0`) —
+  (e.g., `Process = D × F`, `Trigger = D × It`, `Balance = A × St × F | _=`) —
   verify each against `M2_GenericConcepts.jsonld` at HEAD; do not recite from memory
 - Identify **new candidates** if a necessary concept doesn't exist yet
 - Response format for new candidate:

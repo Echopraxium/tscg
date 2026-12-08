@@ -72,7 +72,7 @@ Session context : <brief note on the session that produced this candidate>
 Attempt a structural grammar formula using ASFID × REVOI | Gs primitives:
 
 ```
-Proposed formula  : <e.g. A × F × D | _0>
+Proposed formula  : <e.g. A × F × D | _=>
 Dimensions used   : <list each and justify>
 ```
 
@@ -202,7 +202,7 @@ S          |           |     ✓     |     ✓     |
 F          |     ✓     |     ✓     |     ✓     |     ✓
 I          |     ✓     |           |     ✓     |
 D          |     ✓     |           |           |     ✓
-_0         |     ✓     |           |           |
+_=         |     ✓     |           |           |
 ```
 
 ### 4.2 Unique dimensional combination
@@ -210,7 +210,7 @@ _0         |     ✓     |           |           |
 Identify what the candidate adds that no existing M2 concept has:
 
 ```
-Unique combination : <e.g. "A × F × D | _0 — no existing M2 encodes
+Unique combination : <e.g. "A × F × D | _= — no existing M2 encodes
                       3-state topology with qualitative central optimum">
 Absent from        : <list related concepts and why they don't capture it>
 ```
@@ -410,7 +410,7 @@ At the end of each candidate evaluation session, produce a log entry:
 | Cohesion | FAIL | — | — | Rejected | Reduces to Resilience |
 | Permeability | FAIL→M1 | ≥7 | — | M1_Core | Fm2(Channel,Interface,Gradient) |
 | TopologicalDefect | FAIL | — | — | M1_Core (migrated from M2) | Too specialized |
-| TriadicBalance | PASS | ≥7 | PASS | M2 ✓ | _0=_^|_$ as DerivedGsElement |
+| TriadicBalance | PASS | ≥7 | PASS | M2 ✓ | _==_^|_$ as DerivedGsElement |
 | Modelisation | PASS | ≥7 | PASS | M2 ✓ | Functionally stereopsic |
 
 **M2 net change**: +2 atomic (TriadicBalance, Modelisation), -1 combo (TopologicalDefect migrated)

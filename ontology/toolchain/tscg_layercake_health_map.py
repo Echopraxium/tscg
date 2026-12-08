@@ -350,7 +350,7 @@ def collect_m0(src: Source, files: List[str]) -> List[Node]:
 USES_KEYS = ("m2:mobilizes", "m1:comboOf", "m1:instantiatesGenericConcept")
 GRAMMAR_ALPHABET = {"Gt": {"A", "St", "F", "It", "D"},
                     "Gm": {"R", "E", "V", "O", "Im"},
-                    "Gs": {"T", "K", "Ss", "L", "_^", "_$", "_0"}}
+                    "Gs": {"T", "K", "Ss", "L", "_^", "_$", "_="}}
 EYE_OF = {"Gt": "Eagle Eye · Gt", "Gm": "Sphinx Eye · Gm", "Gs": "Odin's Wisdom · Gs"}
 
 
@@ -377,7 +377,7 @@ def compute_edges(src: Source, by_layer: Dict[str, List[str]]) -> List[Tuple[tup
     for fam, fs in formulas.items():
         c: collections.Counter = collections.Counter()
         for f in fs:
-            for tok in re.findall(r"_\^|_\$|_0|[A-Z][a-z]?", f):
+            for tok in re.findall(r"_\^|_\$|_=|[A-Z][a-z]?", f):
                 if tok in tok2g:
                     c[tok2g[tok]] += 1
         tot = sum(c.values())

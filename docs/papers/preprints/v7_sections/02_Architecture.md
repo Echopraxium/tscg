@@ -169,7 +169,7 @@ ASFID nor from REVOI:
 
 The poles turn one formula into a pair of opposite concepts: `A × St × It | R + O | _^`
 is Coherence, `… | _$` is Incoherence. Their fusion is a **derived** element, the
-**EquilibriumPole** `_0 = _^ | _$` — neither excess nor deficit; Base16 is preserved.
+**EquilibriumPole** `_= = _^ | _$` — neither excess nor deficit; Base16 is preserved.
 **Gs is an algebra, not a feedback loop**: it
 names where the two perspectives fuse; it runs, measures and regulates nothing. (Its
 limit configurations and the hybrid notation are detailed in Appendix D.)

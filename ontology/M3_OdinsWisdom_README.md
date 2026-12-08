@@ -64,8 +64,8 @@ St × It | L                =  Node/Component  (structure+info, converging)
 It × Ss                    =  Code            (information encoded as symbol)
 Ss × F | K                 =  Language        (symbol-flow in knowledge context)
 A × St × F | L             =  Homeostasis     (attractor+structure+flow, converging)
-A × St × F | _0            =  Balance         (equilibrium — _0 = _^ | _$)
-A × F × D | _0             =  TriadicBalance  (3-state optimum)
+A × St × F | _=            =  Balance         (equilibrium — _= = _^ | _$)
+A × F × D | _=             =  TriadicBalance  (3-state optimum)
 ```
 
 **Neutral element:** `m3:odins_wisdom.StereopsisEmptySet = EmptyTerritory | EmptyMap`
@@ -85,20 +85,20 @@ DerivedGsElement  ≠  new primitive
                   =  named expression in 𝕋₀(|)
 
 Analogy in Gt:  F × D  names  m2:Process   (derived expression, not new primitive)
-Analogy in Gs:  _^ | _$  names  _0         (derived element, not new primitive)
+Analogy in Gs:  _^ | _$  names  _=         (derived element, not new primitive)
 ```
 
 Base16 is **preserved** when adding DerivedGsElements.
 
-### _0 — EquilibriumPole
+### _= — EquilibriumPole
 
 ```
-_0  =  _^ | _$   (EquilibriumPole)
+_=  =  _^ | _$   (EquilibriumPole)
 ```
 
 | Property | Value |
 |---|---|
-| Symbol | `_0` |
+| Symbol | `_=` |
 | Name | EquilibriumPole |
 | Definition | `_^ | _$` |
 | Type | `m3:DerivedGsElement` |
@@ -107,24 +107,24 @@ _0  =  _^ | _$   (EquilibriumPole)
 **Semantics**: The stereopsic fusion of the two poles produces their synthesis —
 not their average (quantitative) but their qualitative resolution.
 The PositivePole (_^) encodes excess / onset; the NegativePole (_$) encodes
-deficit / terminus. Their fusion `_0` encodes the **optimal calibration** between
+deficit / terminus. Their fusion `_=` encodes the **optimal calibration** between
 Territory and Map — the point where neither excess nor deficit dominates.
 
 **Triadic pattern** — the three states of any system with a qualitative optimum:
 
 ```
 _^   →  Under-pole   (insufficient constraint, excess openness)
-_0   →  Equilibrium  (_^ | _$  — qualitative optimum, emergent from tension)
+_=   →  Equilibrium  (_^ | _$  — qualitative optimum, emergent from tension)
 _$   →  Over-pole    (excessive constraint, excess closure)
 ```
 
 **Usage in M2:**
-- `m2:Balance = A × St × F | _0` — static equilibrium state (Territory/Map optimal correspondence)
-- `m2:TriadicBalance = A × F × D | _0` — structural topology with intrinsic 3-state optimum
+- `m2:Balance = A × St × F | _=` — static equilibrium state (Territory/Map optimal correspondence)
+- `m2:TriadicBalance = A × F × D | _=` — structural topology with intrinsic 3-state optimum
 
-**Open question (deferred)**: Does _0 require a new Gs primitive (C=Calibration,
+**Open question (deferred)**: Does _= require a new Gs primitive (C=Calibration,
 As=Adjustment, N=Normativity) to fully encode the *degree* of Territory/Map fit?
-Current solution (_0 as DerivedGsElement) is sufficient for the current M0 corpus.
+Current solution (_= as DerivedGsElement) is sufficient for the current M0 corpus.
 Base16→Base17 transition requires ≥3 M0 poclets demonstrating insufficiency.
 
 ---
@@ -162,7 +162,7 @@ expr | _$   →  negative/attenuating/terminus pole
 mediators answering a transcendental question — they are **polarity discriminators**
 applied to an already-complete expression. Hence excluded from TKSL acronym.
 
-**Derived element**: `_0 = _^ | _$` — the equilibrium pole (v1.3.0).
+**Derived element**: `_= = _^ | _$` — the equilibrium pole (v1.3.0).
 
 ---
 
@@ -256,10 +256,10 @@ StereopsisUniversalSet | a  =  StereopsisUniversalSet
 *Convergent Strabismus* — degenerate limit: everything is said, nothing means
 anything (Borges 1:1 map paradox). NOT a semantic ideal.
 
-### DerivedGsElement — EquilibriumPole _0 (v1.3.0)
+### DerivedGsElement — EquilibriumPole _= (v1.3.0)
 
 ```
-_0  =  _^ | _$   (EquilibriumPole — named derived constant)
+_=  =  _^ | _$   (EquilibriumPole — named derived constant)
 ```
 
 See [v1.3.0 section](#-v130--derived-gs-elements) above.
@@ -325,7 +325,7 @@ This reading of the myth is an interpretation, in the metaphoric vocabulary.
    (`St`/`Ss`, `It`/`Im`); `A`/`F`/`D` bare; ASFID/REVOI scoring unaffected
 7. **| is universal** — operates across all three grammars, always produces Gs types
 8. **DerivedGsElement** (v1.3.0) — named Gs constants derived from primitives;
-   Base16 preserved. First instance: `_0 = _^ | _$` (EquilibriumPole)
+   Base16 preserved. First instance: `_= = _^ | _$` (EquilibriumPole)
 9. **Divergent/Convergent Strabismus** — documentation metaphors for Empty/Universal
 
 **Stereopsis is where Territory and Map fuse into something neither is alone.** 🔭

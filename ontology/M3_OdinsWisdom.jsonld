@@ -15,9 +15,9 @@
     {
       "@id": "m3:odins_wisdom.OdinsWisdom",
       "@type": "owl:Ontology",
-      "owl:versionInfo": "1.15.0",
+      "owl:versionInfo": "1.16.0",
       "dcterms:created": "2026-05-18",
-      "dcterms:modified": "2026-11-22",
+      "dcterms:modified": "2026-12-09",
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
       "owl:imports": [
@@ -26,7 +26,7 @@
         }
       ],
       "dcterms:title": "TSCG M3 Stereopsis Grammar — Odin's Wisdom",
-      "dcterms:description": "Stereopsis Grammar Gs — the Stereopsis perspective of TSCG (the synergy of Territory and Map; metaphoric name: Odin's Wisdom), reified as a third grammar with operator |. Base16 Gs alphabet: 6 primitives — T (Temporality), _^ (PositivePole), _$ (NegativePole), K (Knowledge), Ss (Symbol/Stereopsic), L (Localizability); TKSL names the 4 nominal ones, the two poles are polarity modifiers. Each Gs primitive is an irreducible inter-grammar mediator, derivable neither from ASFID (Gt) nor from REVOI (Gm). Derived element: EquilibriumPole _0 = _^ | _$ (m3:DerivedGsElement, not a primitive; Base16 preserved).",
+      "dcterms:description": "Stereopsis Grammar Gs — the Stereopsis perspective of TSCG (the synergy of Territory and Map; metaphoric name: Odin's Wisdom), reified as a third grammar with operator |. Base16 Gs alphabet: 6 primitives — T (Temporality), _^ (PositivePole), _$ (NegativePole), K (Knowledge), Ss (Symbol/Stereopsic), L (Localizability); TKSL names the 4 nominal ones, the two poles are polarity modifiers. Each Gs primitive is an irreducible inter-grammar mediator, derivable neither from ASFID (Gt) nor from REVOI (Gm). Derived element: EquilibriumPole _= = _^ | _$ (m3:DerivedGsElement, not a primitive; Base16 preserved).",
       "rdfs:label": "Odin's Wisdom — Stereopsis Grammar Gs",
       "m3:ontologyType": {
         "@id": "m3:GenesisExtension"
@@ -69,12 +69,12 @@
           "dcterms:description": "Named derived elements of Gs — not primitives, Base16 preserved",
           "elements": [
             {
-              "symbol": "_0",
+              "symbol": "_=",
               "rdfs:label": "EquilibriumPole",
               "skos:definition": "_^ | _$",
               "semantics": "The optimal central state — fusion of PositivePole and NegativePole. Encodes the equilibrium optimum in a triadic balance.",
-              "analogy": "As StereopsisEmptySet = EmptyTerritory | EmptyMap is the neutral element, _0 = _^ | _$ is the equilibrium element",
-              "usage": "TriadicBalance | _0 (optimal state), Balance | _0 (equilibrium point)"
+              "analogy": "As StereopsisEmptySet = EmptyTerritory | EmptyMap is the neutral element, _= = _^ | _$ is the equilibrium element",
+              "usage": "TriadicBalance | _= (optimal state), Balance | _= (equilibrium point)"
             }
           ]
         }
@@ -102,6 +102,11 @@
         "architecture": "TSCG = three perspectives: Gt and Gm, and Gs, the reification of their synergy"
       },
       "m3:changelog": [
+        {
+          "owl:versionInfo": "1.16.0",
+          "dcterms:date": "2026-12-09",
+          "adms:versionNotes": "Named constants lot, step 1 (Michel 2026-12-05, delivered 2026-12-09): the equilibrium element _^ | _$ (EquilibriumPole) is now written _= — it was _0. _0 is freed for EmptyMap, the neutral element of + (step 2: _1 for EmptyTerritory, _0 for EmptyMap, _{} for StereopsisEmptySet, _* for StereopsisUniversalSet). Notation only: no formula changes meaning; older versionNotes keep _0 in its former sense."
+        },
         {
           "owl:versionInfo": "1.15.0",
           "dcterms:date": "2026-11-22",
@@ -131,11 +136,6 @@
           "owl:versionInfo": "1.10.0",
           "dcterms:date": "2026-10-08",
           "adms:versionNotes": "WS-5 DEBT LOT (A), decision Michel 2026-10-08 (Debt Overview §8.0): m3:ontologyType m3:GenesisExtension (one of the three perspectives of Genesis) and m3:metaphoricLabel \"Odin's Wisdom\", both declared in the apex M3_GrammarFoundation. owl:imports M3_GrammarFoundation added (it imported nothing). Also: Gs declared free_commutative_monoidal (was free_monoidal, which contradicted M3_GrammarFoundation 'All three are associative and commutative'); Formalism named precisely (Michel, 2026-10-10): the COMMUTATIVE Lambek calculus — Lambek's 1958 calculus is non-commutative; the three TSCG operators ×, +, | are commutative on the types of their monoid, primitive or derived. Precedence unchanged: × (Gt) > + (Gm) > | (Gs)."
-        },
-        {
-          "owl:versionInfo": "1.9.0",
-          "dcterms:date": "2026-09-30",
-          "adms:versionNotes": "WS-1 VOCABULARY CONSOLIDATION, lot 1g (Family A). Bare keys (dropped on JSON-LD expansion) replaced: alternative_names -> skos:altLabel, comment -> dcterms:description (consistent with lot 1b), note -> skos:note, definition -> skos:definition, label -> rdfs:label, title -> dcterms:title, id -> dcterms:identifier, rationale -> m3:rationale (declared in M3_GrammarFoundation, rdfs:subPropertyOf skos:note). In this file: definition 1, rationale 1. Triage: ontology/docs/_01_Worksite/WS-1/WS-1_FamilyA_Triage.md. Side fix: bogus owl:<key> terms minted by this file's @vocab (owl#) removed."
         }
       ]
     },
@@ -358,9 +358,9 @@
         "owl:NamedIndividual",
         "m3:odins_wisdom.DerivedGsElement"
       ],
-      "rdfs:label": "Equilibrium Pole (_0)",
+      "rdfs:label": "Equilibrium Pole (_=)",
       "rdfs:comment": "Named derived element of Gs — the equilibrium pole, fusion of PositivePole and NegativePole. Encodes the optimal central state in a triadic balance: neither excess (_^) nor deficit (_$) but their stereopsic fusion. Not a primitive of 𝕋₀(|) — Base16 is preserved.",
-      "m3:symbol": "_0",
+      "m3:symbol": "_=",
       "m3:grammar": "Gs",
       "m3:role": "derived_equilibrium_constant",
       "m3:definition": "_^ | _$",
@@ -370,26 +370,26 @@
           "_^  (PositivePole)",
           "_$  (NegativePole)"
         ],
-        "result": "_0  (EquilibriumPole)",
+        "result": "_=  (EquilibriumPole)",
         "algebraic_note": "Associativity of | ensures (_^ | _$) is well-defined in the free monoide Gs"
       },
-      "m3:semantics": "The stereopsic fusion of the two poles produces their synthesis — not their average (quantitative) but their qualitative resolution (optimal calibration). Territory excess (_^) and Territory deficit (_$) fuse into Map-Territory correspondence (_0).",
-      "m3:analogyInGs": "As StereopsisEmptySet = EmptyTerritory | EmptyMap is the neutral element of |, _0 = _^ | _$ is the equilibrium element — the point of optimal Territory/Map calibration.",
-      "m3:analogyInGt": "As F × D names m2:Process (a frequently used derived expression in Gt), _^ | _$ names _0 (a frequently used derived expression in Gs).",
+      "m3:semantics": "The stereopsic fusion of the two poles produces their synthesis — not their average (quantitative) but their qualitative resolution (optimal calibration). Territory excess (_^) and Territory deficit (_$) fuse into Map-Territory correspondence (_=).",
+      "m3:analogyInGs": "As StereopsisEmptySet = EmptyTerritory | EmptyMap is the neutral element of |, _= = _^ | _$ is the equilibrium element — the point of optimal Territory/Map calibration.",
+      "m3:analogyInGt": "As F × D names m2:Process (a frequently used derived expression in Gt), _^ | _$ names _= (a frequently used derived expression in Gs).",
       "m3:usage": [
-        "m2:Balance = A × St × F | _0  (static equilibrium state)",
-        "m2:TriadicBalance | _0  (optimal central state of a triadic system)",
-        "m1:ConstraintBalance | _0  (BalancedConstraint — neither over nor under)"
+        "m2:Balance = A × St × F | _=  (static equilibrium state)",
+        "m2:TriadicBalance | _=  (optimal central state of a triadic system)",
+        "m1:ConstraintBalance | _=  (BalancedConstraint — neither over nor under)"
       ],
       "m3:triadicPattern": {
         "underPole": "_^  — excess of openness / under-constraint",
-        "equilibriumPole": "_0  — optimal calibration (_^ | _$)",
+        "equilibriumPole": "_=  — optimal calibration (_^ | _$)",
         "overPole": "_$  — excess of closure / over-constraint"
       },
       "m3:openQuestion": {
-        "question": "Does _0 require a new Gs primitive (C=Calibration, As=Adjustment, N=Normativity) to fully encode the degree of Territory/Map fit?",
-        "status": "Deferred — _0 as derived element is sufficient for current corpus. Base16→Base17 transition requires broader validation.",
-        "resolution": "Best current answer — revisit when ≥3 M0 poclets demonstrate insufficiency of _0 as derived element."
+        "question": "Does _= require a new Gs primitive (C=Calibration, As=Adjustment, N=Normativity) to fully encode the degree of Territory/Map fit?",
+        "status": "Deferred — _= as derived element is sufficient for current corpus. Base16→Base17 transition requires broader validation.",
+        "resolution": "Best current answer — revisit when ≥3 M0 poclets demonstrate insufficiency of _= as derived element."
       },
       "dcterms:created": "2026-06-23",
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
@@ -413,7 +413,7 @@
       "@id": "m3:symbol",
       "@type": "owl:AnnotationProperty",
       "rdfs:label": "symbol",
-      "rdfs:comment": "The string notation of a primitive or derived element as it appears in formula values (e.g. '_0'). Notation only — never an OWL/RDF URI (see notation_note).",
+      "rdfs:comment": "The string notation of a primitive or derived element as it appears in formula values (e.g. '_='). Notation only — never an OWL/RDF URI (see notation_note).",
       "dcterms:created": "2026-07-22"
     },
     {
@@ -434,7 +434,7 @@
       "@id": "m3:usage",
       "@type": "owl:AnnotationProperty",
       "rdfs:label": "usage",
-      "rdfs:comment": "List of attested formula-level usages of an element across the corpus (e.g. 'm2:Balance = A × St × F | _0').",
+      "rdfs:comment": "List of attested formula-level usages of an element across the corpus (e.g. 'm2:Balance = A × St × F | _=').",
       "dcterms:created": "2026-07-22"
     },
     {

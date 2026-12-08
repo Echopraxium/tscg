@@ -56,7 +56,7 @@ exists as a playable, tested scale model (the kit), which is unusual for a pocle
 | Whole loop | `m2:FeedbackLoop` | `m2:Process × m2:Alignment × m2:Homeostasis` | negative loop |
 | Whole loop | `m2:Regulation` | `A × St × F` | keeps the room within a range |
 | Whole loop | `m2:Homeostasis` | `A × St × F \| L` | stable temperature despite perturbations |
-| Mean regime | `m2:Balance` | `A × St × F \| _0` | on average, heating compensates the losses |
+| Mean regime | `m2:Balance` | `A × St × F \| _=` | on average, heating compensates the losses |
 | Curve | `m2:Trajectory` | `A × D × F` | the temperature path, the sawtooth |
 | Thermometers, panel | `m2:Observer` | `It × A` | measurement and reading |
 

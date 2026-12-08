@@ -55,7 +55,7 @@ A signature has four coordinates:
 | 7 | Decoy effect | Decision | `Context` | World | an irrelevant option re-scales the comparison |
 | 8 | Bias blind spot | Interpretation | `Observer` (It × A \| O + Im \| K) | Self | observer exempts itself from observation |
 | 9 | Clustering illusion | Interpretation | `Pattern` (Recognition) _^ | World | pattern found in noise |
-| 10 | Gambler's fallacy | Interpretation | `Balance` (A × St × F \| _0) | Time | return-to-equilibrium imposed on independent events |
+| 10 | Gambler's fallacy | Interpretation | `Balance` (A × St × F \| _=) | Time | return-to-equilibrium imposed on independent events |
 | 11 | Illusory correlation | Interpretation | `Pattern` _^ / `Link` | World | link imagined between unrelated events |
 | 12 | Halo effect | Interpretation | `Coherence` _^ | World | one trait propagates to the whole judgment |
 | 13 | Stereotyping | Interpretation | `Pattern` (Reuse) _$ | Group | category applied to the individual |

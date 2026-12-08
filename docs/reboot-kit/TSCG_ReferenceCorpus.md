@@ -37,7 +37,7 @@ the three specialised files**, not the aggregator.
 
 **= 5 + 5 + 6 = 16.** Notes: Gm's 5th is `Im`, never a bare `I` (the `{R,E,V,O,I}`
 form was a corrected defect). Gs's 6 = 4 nominal (TKSL) + 2 poles (`_^`/`_$`, polarity
-modifiers); `_0` (EquilibriumPole) `= _^ | _$` is a **derived** element, not a primitive.
+modifiers); `_=` (EquilibriumPole) `= _^ | _$` is a **derived** element, not a primitive.
 
 ---
 
