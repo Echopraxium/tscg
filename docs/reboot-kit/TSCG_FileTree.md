@@ -1,6 +1,6 @@
 # TSCG — Repository File Tree
 
-*Generated from `git ls-files` (1706 tracked files). Directory-level map; backup / `node_modules` / `_sim` / cache folders are collapsed to a count. ★ = live authority file, i.e. the canonical layer ontology under `ontology/` (read it from HEAD). Regenerate with `tscg_generate_filetree.py` after structural changes, then reload it into Project Knowledge.*
+*Generated from `git ls-files` (1711 tracked files). Directory-level map; backup / `node_modules` / `_sim` / cache folders are collapsed to a count. ★ = live authority file, i.e. the canonical layer ontology under `ontology/` (read it from HEAD). Regenerate with `tscg_generate_filetree.py` after structural changes, then reload it into Project Knowledge.*
 
 - **.claude/**
   - **skills/**
@@ -550,6 +550,8 @@
         - Screenshot.png
       - M0_NuclearReactorsTypology.jsonld
       - M0_NuclearReactorsTypology_README.md
+    - **OrganicAlchemy/**
+      - M0_OrganicAlchemy_analysis.md
     - **PhaseTransition/**
       - **static/**
         - _00_serve_poclet-sim.bat
@@ -557,6 +559,8 @@
         - M0_PhaseTransition_README.md
       - M0_PhaseTransition.jsonld
       - M0_PhaseTransition_README.md
+    - **PietStep/**
+      - M0_PietStep_analysis.md
     - **PlateTectonics/**
       - **_static/**
         - **src/**
@@ -1646,6 +1650,8 @@
       - **WS-16/**
         - worksite.yaml
       - **WS-3/**
+        - **Next_Conversation_2026-12-09/**
+          - TSCG_HandOver_2026-12-09_named-constants_WS3-processor-cluster.md
         - M2_Formulas_Review_with_Gs_README.md
       - **WS-5/**
         - **Next_Conversation_2026-10-03/**
@@ -1691,6 +1697,8 @@
         - worksite.yaml
       - _00_open_cmd_window.bat
       - _open_cmd_window.bat
+      - Application_Type_and_ArtifactKind_Facet_Proposal.md
+      - M1_ChainedExtensions_Decision.md
       - TSCG_Debt_Overview.md
       - TSCG_HandOver_FireTriangle.md
       - TSCG_OntologyValidator_Worksite_README.md
