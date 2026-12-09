@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-TSCG M0 Instance Checker — v1.9.0 (C16 sees @context aliases of deprecated terms)
+TSCG M0 Instance Checker — v1.10.0 (C12 (c) skips the m3:changelog history)
 Author: Echopraxium with the collaboration of Claude AI
 Date: 2026-06-26
 
@@ -26,7 +26,8 @@ Checks performed (each reported as PASS / WARN / FAIL):
   C12  No tensor formula remnants:
          (a) m2:hasTensorFormula absent in ALL graph nodes
          (b) "tensorFormula" key absent in nested objects (NakamotoConsensus pattern)
-         (c) "U+2297" (tensor-product) operator absent from all formula values
+         (c) "U+2297" (tensor-product) operator absent from every string of @graph,
+             the m3:changelog history excepted (1.10.0)
   C13  m3:ontologyType absent from sub-nodes (@graph[1+])
   C14  m3:changelog <= 3 entries (m2:changelog retired: FAIL)
   C15  SHACL v1.5 validation (optional — requires pyshacl)
@@ -39,6 +40,11 @@ Checks performed (each reported as PASS / WARN / FAIL):
        or full "<M0_Common>#scoreA") is a use, and so is every key of the graph that
        is such an alias ("A_score" -> m0:scoreA). The alias hid 74 uses from 1.8.
 
+Changes vs v1.9.0 (2026-12-09, WS-0 / SC-9a):
+  C12 (c) no longer scans the m3:changelog entries: a ⊗ quoted in history is not a
+  remnant (Michel, 2026-11-16; two such false positives had already left with the
+  3-entry rule). At 2ae1fc88 no changelog holds a ⊗: C12 does not move (21). The
+  occurrence count lives in tensor_check.py (gate section TENSOR_CHECK).
 Changes vs v1.8.1 (2026-11-25):
   C16 sees aliases: an @context term mapped to a deprecated M0_Common IRI, and its
   uses as keys in @graph. Found by the preprint v7 cold review (6 instances used
@@ -376,8 +382,15 @@ class InstanceChecker:
         for i, node in enumerate(graph):
             _scan_tensor_key(node, f"@graph[{i}]")
 
-        # (c) "U+2297" tensor product operator in any formula value
-        raw_str = json.dumps(graph, ensure_ascii=False)
+        # (c) "U+2297" tensor product operator in any string, history excepted (1.10.0):
+        # the m3:changelog entries are history, not formulas (Michel, 2026-11-16).
+        def _strip_log(obj):
+            if isinstance(obj, dict):
+                return {k: _strip_log(v) for k, v in obj.items() if k != "m3:changelog"}
+            if isinstance(obj, list):
+                return [_strip_log(x) for x in obj]
+            return obj
+        raw_str = json.dumps(_strip_log(graph), ensure_ascii=False)
         if "\u2297" in raw_str:  # U+2297 tensor-product operator
             count = raw_str.count("\u2297")
             tensor_issues.append(f"\u2297 operator found ({count} occurrence(s)) — migrate to \u00d7/+/|")
@@ -586,7 +599,7 @@ def write_json_report(reports, path):
 # ============================================================================
 
 def main():
-    parser = argparse.ArgumentParser(description="TSCG M0 Instance Checker v1.9.0")
+    parser = argparse.ArgumentParser(description="TSCG M0 Instance Checker v1.10.0")
     parser.add_argument("--instance",    metavar="NAME")
     parser.add_argument("--verbose",     action="store_true")
     parser.add_argument("--fails",       action="store_true")
@@ -599,7 +612,7 @@ def main():
     run_shacl    = not args.no_shacl
 
     print("=" * 70)
-    print("TSCG M0 INSTANCE CHECKER — v1.9.0")
+    print("TSCG M0 INSTANCE CHECKER — v1.10.0")
     print("=" * 70)
 
     deprecated = load_deprecated_terms()   # C16: read from M0_Common, never hardcoded
