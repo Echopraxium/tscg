@@ -1,6 +1,6 @@
 ## Appendix C — GenericConcepts Catalogue
 
-*Generated from HEAD `8d1a01fd` by `gen_appendix_C.py`; regenerate before publication.*
+*Generated from HEAD `e06273d9` by `gen_appendix_C.py`; regenerate before publication.*
 
 A GenericConcept is a concept described by a structural-grammar formula (§3.1). Formulas are given as they stand at HEAD, **before** the Gs review of worksite WS-3 (§3.6): many predate the Stereopsis monoid, and some distinct concepts share a formula.
 
@@ -108,23 +108,23 @@ A GenericConcept is a concept described by a structural-grammar formula (§3.1).
 | Relation | `St × Ss` |
 | Role | `Ss \| K` |
 
-### Adaptive (4)
-
-| Concept | Formula |
-|---|---|
-| Adaptation | `It × F × D` |
-| Emergence | `It × St × D` |
-| Memory | `∫(D−F)dτ` |
-| Resilience | `A × St` |
-
-### Energetic (4)
+### Thermodynamic (5)
 
 | Concept | Formula |
 |---|---|
 | Dissipation | `F × D` |
 | Entropy | `F × It × D \| _^ ; F × It × D \| _$` |
+| Memory | `It × St \| R + Im \| Ss \| T` |
 | Storage | `St × F` |
 | Transducer | `F × St × It` |
+
+### Adaptive (3)
+
+| Concept | Formula |
+|---|---|
+| Adaptation | `It × F × D` |
+| Emergence | `It × St × D` |
+| Resilience | `A × St` |
 
 ### Teleonomic (1)
 
@@ -146,8 +146,8 @@ Named by the producing function Fm2 in `M1_CoreConcepts` (§2.6).
 | Cascade | `Fm2(Process, Step, Trajectory)` |
 | CascadeAmplification | `Fm2(Cascade, Amplification)` |
 | ConstraintBalance | `Fm2(TriadicBalance, Constraint)` |
-| Hysteresis | `Fm2(Threshold, Memory)` |
-| Inertia | `Fm2(Memory, Entropy)` |
+| Hysteresis | `Fm2(Threshold, State, Trajectory { properties: [shape: Piecewise] })` |
+| Inertia | `Fm2(Storage, Entropy)` |
 | LocalActivationLateralInhibition | `Fm2(Amplification, Regulation { constraints: [range(Amplification.F) << range(F)] })` |
 | Narration | `Fm2(Transformation, Representation, Relation)` |
 | Oscillator | `Fm2(Component, Process, Trajectory { properties: [shape: Circular, final: true] })` |

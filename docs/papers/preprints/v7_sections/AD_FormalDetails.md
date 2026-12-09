@@ -32,8 +32,8 @@ TSCG separates the **Φ/Ψ coupling** (projection and grounding between Territor
 Map, §2.5 — directed passages, not morphisms in the category-theoretic sense) from
 **producing functions**, which name an emergence and are **not** morphisms either:
 emergence is non-compositional, whereas a morphism must preserve composition. They are
-**Fm2** : `GenericConcept²⁺ → GenericConceptCombo` (e.g. `Fm2(Threshold, Memory) =
-Hysteresis`) and **Fm1m2** : `Domain⁺, GenericConcept⁺ → DomainConceptCombo` (e.g.
+**Fm2** : `GenericConcept²⁺ → GenericConceptCombo` (e.g. `Fm2(Cascade, Amplification) =
+CascadeAmplification`) and **Fm1m2** : `Domain⁺, GenericConcept⁺ → DomainConceptCombo` (e.g.
 `Fm1m2(Physics, Coherence) = LaserCoherence`).
 
 ### D.4 Encoding

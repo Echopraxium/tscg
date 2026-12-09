@@ -400,3 +400,17 @@ Remaining debt seen on the way (not done):
   l'arbitrage 'hors modèle' par au moins un observateur humain" (LayerCake_Models_The_Kit.md §6).
 - Open: TriskeleToolchain specification — opcodes IF_EQ / IF_NE on "δ₁ ≈ 0" and COHERE
   "Compute δ₁": keep, rename or remove?
+
+## §3 after WS-3 GS-8/9/10 and the R4 reversal (2026-12-09)
+- Michel, 2026-12-09: "je confirme — une signature partagée deviendrait une dette mesurée, en voie
+  de résorption par WS-3" (WS-3 R4 revised 2026-11-28, Guideline 4 "Identical Formulas Are Debt").
+  §3.1: the monomial reading stays; the dimension analogy becomes a contrast (a TSCG signature is
+  meant to tell its concept apart); shared signatures stated as measured debt. §3.6 likewise, with
+  WS-3 under way (GS-1 … GS-10, collision groups 13 at the end of November -> 10).
+- Re-measured at HEAD e06273d9: 60 distinct signatures, 32 concepts in 10 shared groups (= WS-3's
+  own count after GS-8), 40 stereopsic; 10 subClassOf inside M2, 5 pass divisibility (+ Memory ⊂
+  Representation). Out-of-alphabet examples now Gradient and FeedbackLoop (Memory left with GS-9).
+- Stale combo examples replaced: Hysteresis is Fm2(Threshold, State, Trajectory {…}) since GS-10 ->
+  §3.4 and Appendix D use AbsorbingState / CascadeAmplification; Inertia is Fm2(Storage, Entropy)
+  (§3.5 chain). Appendices A and C regenerated.
+- D5 status at e06273d9: lots 1-3 done (lot 2 and 3 by the conversation of 2026-12-05); lot 4 next.

@@ -10,12 +10,13 @@ may recur (Imbrication is `St × St`, that is St²). It is a monomial as a *form
 coefficient, no evaluation, no quantity. (The pole, `| _^`, and the Map part of a
 formula such as Coherence, `A × St × It | R + O`, fall outside the monomial.)
 
-Like a physical dimension, the signature constrains a concept without identifying it:
-energy and torque share the dimension M·L²·T⁻² and remain two quantities. In the same
-way, 34 of the 82 GenericConcepts share their signature with at least one other —
-59 distinct signatures in all, measured at HEAD `6cf6e4d1` under commutativity (§3.6).
-The verbal definition tells such concepts apart; the signature states what they have in
-common.
+Unlike a physical dimension — energy and torque share M·L²·T⁻² and remain two
+quantities — a TSCG signature is meant to tell its concept apart: two concepts that share
+a signature are **debt** (rule R4 of the formula review WS-3, revised in November 2026).
+That debt is measured: at HEAD `e06273d9`, 32 of the 82 GenericConcepts still share their
+signature with at least one other, in 10 groups (60 distinct signatures in all, under
+commutativity), and WS-3 resolves them decision by decision (§3.6). Until it does, the
+verbal definition tells such concepts apart.
 
 The formula claims the **co-presence** of its types, with multiplicity, not a sum of
 parts. Homeostasis,
@@ -30,9 +31,10 @@ Two relations organise the concepts among themselves:
 - **Specialisation** (`rdfs:subClassOf`): a Tropism (`A × St × D × F`) is a Behavior
   (`St × D × F`) that has an attractor. Read as monomials, a specialisation should show as
   divisibility — the parent's signature divides the child's. That is a test, not a rule
-  of the ontology: specialisations are *declared*, and only 4 of the 9 declared inside M2
-  pass it at HEAD `6cf6e4d1` (Tropism ⊂ Behavior, Step ⊂ Node, Duplication ⊂ Process,
-  State ⊂ Node); the others are under review with the formulas (WS-3, §3.6).
+  of the ontology: specialisations are *declared*, and only 5 of the 10 declared inside M2
+  pass it at HEAD `e06273d9` (Tropism ⊂ Behavior, Step ⊂ Node, Duplication ⊂ Process,
+  State ⊂ Node, Memory ⊂ Representation); the others are under review with the formulas
+  (WS-3, §3.6).
 - **Polarity**: one formula, two poles. Entropy is `F × It × D | _^` and
   `F × It × D | _$`; Coherence and Incoherence are the two poles of
   `A × St × It | R + O`. A pair of opposites is one concept, not two.
@@ -45,7 +47,7 @@ Fm2, whose results — the GenericConceptCombos — live in M1 (§2.6, §3.4).
 ### 3.2 Nine Families
 
 The atomic concepts are grouped in nine families by their dominant structural role.
-The counts below were measured at HEAD `6cf6e4d1` (concepts carrying
+The counts below were measured at HEAD `e06273d9` (concepts carrying
 `m2:hasStructuralGrammarFormula`; M2 holds no combo since ontology lot B1); Appendix C is generated from
 HEAD at the time of publication.
 
@@ -69,8 +71,8 @@ a concept mostly plays in the kit, and a concept could be argued into another on
 
 ### 3.3 Stereopsic Concepts
 
-Most concepts are written in the Territory grammar alone. A large minority — 38 of
-the 82 at `6cf6e4d1` — use the Stereopsis operator `|`: they are **stereopsic
+Most concepts are written in the Territory grammar alone. A large minority — 40 of
+the 82 at `e06273d9` — use the Stereopsis operator `|`: they are **stereopsic
 concepts**, whose meaning needs the two perspectives at once. Three patterns recur:
 
 - **Territory read through a Gs type.** Homeostasis `A × St × F | L` needs
@@ -99,7 +101,7 @@ the territory. Three instruments keep M2 compact:
    their opposites are not added as separate entries.
 2. **Combos go down to M1.** An emergent pattern built from named concepts is a
    GenericConceptCombo, named by Fm2 in `M1_CoreConcepts` — e.g.
-   `Fm2(Threshold, Memory) = Hysteresis`, `Fm2(Cascade, Amplification) =
+   `Fm2(Stase, Entropy) = AbsorbingState`, `Fm2(Cascade, Amplification) =
    CascadeAmplification`. A pattern bound to one discipline is a DomainConceptCombo,
    named by Fm1m2 in that discipline's M1 extension, in the form the apex prescribes —
    e.g. `Fm1m2(Physics, Coherence) = LaserCoherence`. (Many DomainConceptCombos in the
@@ -129,7 +131,7 @@ M2   Processor (St × It × F × D)
        └─ Transducer (F × St × It)          converts one kind of flux into another
             └─ Dissipation (F × D)          the flux degrades
                  └─ produces Entropy (F × It × D | _^)     irreversibility appears
-M1   Fm2(Memory, Entropy)  = Inertia         the system keeps the trace
+M1   Fm2(Storage, Entropy) = Inertia         the system keeps the trace
      Fm2(Stase, Entropy)   = AbsorbingState  a ground state sealed for good
 ```
 
@@ -149,15 +151,18 @@ The formulas were developed in human–AI collaboration and are held as **provis
 formulas were written *before* the Stereopsis monoid Gs was introduced, and have never
 been systematically re-examined in its light. Many concepts that should carry a Gs type
 — Knowledge, Symbol, Localizability, Temporality, a pole — are still written in Gt
-alone, and distinct concepts share a formula: 34 of the 82 fall into 11 groups of
-identical signatures (§3.1) — Hierarchy, Stase, Resilience and Invariant are all
-`A × St`; State, Capacity, Node and Component are all `St × It | L`. A dedicated worksite, **WS-3 "Gs monoid review"**, is scoped to
-review every formula, concept by concept; the formulas quoted in this paper are those
-at HEAD before that review. Two kinds of check apply today. The acceptance gate (§6) runs two
+alone, and distinct concepts share a formula, which is debt (§3.1): 32 of the 82 fall
+into 10 groups of identical signatures — Hierarchy, Stase, Resilience and Invariant are
+all `A × St`; State, Capacity, Node and Component are all `It × St | L`. A dedicated
+worksite, **WS-3 "Gs monoid review"**, reviews every formula, concept by concept; it has
+taken ten decisions so far (Memory, Representation, Workflow, Observer and Threshold among
+them) and brought the collision groups from 13, measured at the end of November 2026, to
+10. The formulas quoted in this paper are those at HEAD `e06273d9`, while that review is
+under way. Two kinds of check apply today. The acceptance gate (§6) runs two
 targeted constraints on M2 formulas
 (`ontology/toolchain/check-M2/M2_MonoidalFormula_Schema_shacl.ttl`: no bare `S` or `I`,
 no TeX serialisation); it does **not** yet verify that a formula stays within the M3
-alphabet and operators — some formulas at HEAD do not (Memory, `∫(D−F)dτ`). Whether a formula is *apt* — whether `A × St × F | L` really captures
+alphabet and operators — two formulas at HEAD do not (Gradient, `F × T or It × T`; FeedbackLoop, written with named concepts). Whether a formula is *apt* — whether `A × St × F | L` really captures
 Homeostasis — no tool can say: it is judged by people, through the maquettes that use
 the concept (§5). The notation is inspired by monoidal categories (§2.2); whether it
 satisfies their axioms in the strict sense has not been reviewed by a mathematician,

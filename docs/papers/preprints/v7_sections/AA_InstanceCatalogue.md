@@ -1,6 +1,6 @@
 ## Appendix A — Instance Catalogue
 
-*Generated from HEAD `6cf6e4d1` by `gen_appendix_A.py`; regenerate before publication.*
+*Generated from HEAD `e06273d9` by `gen_appendix_A.py`; regenerate before publication.*
 
 Key concepts are the M2 GenericConcepts and M1 combos referenced in each instance's M0 files, most referenced first (at most 6 shown); "—" means the M0 file declares no concept in a form the generator recognises (the M0 files do not yet share one key for this). M2 formulas are under review (WS-3, §3.6).
 
@@ -11,13 +11,13 @@ Key concepts are the M2 GenericConcepts and M1 combos referenced in each instanc
 |---|---|---|
 | AdaptativeImmuneResponse | Biology | Mediator, Trigger, System, Network, Environment |
 | BloodPressureControl | Physiology | Homeostasis, Emergence, Network, Signal, Hierarchy, Convergence (+1) |
-| ButterflyMetamorphosis | DevelopmentalBiology | Activation, Threshold, Transformation, Layer, Emergence, Behavior (+8) |
+| ButterflyMetamorphosis | DevelopmentalBiology | Memory, State, Activation, Threshold, Transformation, Layer (+9) |
 | CanopyGraphVizProto *(functional prototype; ergonomics still buggy)* | TSCG | — |
-| CellSignalingModes | Endocrinology | Component, Balance, Trade-off, Gradient, Signal, Channel (+14) |
+| CellSignalingModes | Endocrinology | Component, Balance, Trade-off, State, Gradient, Signal (+15) |
 | ColorSynthesis | Printing / Commercial Graphics | Signal, Channel, Fusion, Transformation, Code, Constraint (+12) |
 | ComplexChemicalSynapse | Neurobiology | Process, Synergy, Homeostasis, Balance, Storage, Threshold (+2) |
 | CounterPoint | Music | Constraint, Emergence, Layer, Pattern, Threshold |
-| ExposureTriangle | Photography | Component, Balance, Trade-off, Process, Amplification, FeedbackLoop (+19) |
+| ExposureTriangle | Photography | Component, Balance, Trade-off, Process, Memory, Amplification (+19) |
 | FireTriangle | Chemistry | Component, Trigger, Synergy, Composition, Process |
 | FourStrokeEngine | Thermodynamics | Workflow, Trade-off, Channel, Alignment, FeedbackLoop, Trigger (+16) |
 | Kidneys | Biology | Homeostasis, Processor, Transformation, Resource, Interoperability, Regulation (+5) |
@@ -30,7 +30,7 @@ Key concepts are the M2 GenericConcepts and M1 combos referenced in each instanc
 | Ptoe | Chemistry | Component, Hierarchy, Signature, Gradient, Threshold, Constraint (+13) |
 | QRCodeToPocketCity | Procedural Generation | Symmetry, Code, Segmentation, Invariant, Role, Constraint (+10) |
 | Raas | Biology | Regulation, Amplification, Homeostasis, Process, Convergence, Trajectory (+6) |
-| Thermostat | Cybernetics | Inertia (M1), Storage, Dissipation, Signal, Trajectory, Hysteresis (M1) (+13) |
+| Thermostat | Cybernetics | Inertia (M1), Hysteresis (M1), Storage, Dissipation, Signal, Trajectory (+14) |
 | Tpack | Education | Component, Synergy, Transformation, Balance, Trade-off, Constraint (+1) |
 | Transistor | Electronics | Threshold, Amplification, Signal, Processor, Transformation, Interoperability (+6) |
 | TrophicPyramid | Ecology | Layer, Entropy, Dissipation, Transducer, Regulation, Context (+8) |
