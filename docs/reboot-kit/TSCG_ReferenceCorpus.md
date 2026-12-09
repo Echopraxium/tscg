@@ -1,6 +1,6 @@
 # TSCG — Reference Corpus (Complete)
 
-**Author**: Echopraxium with the collaboration of Claude AI · **Date**: 2026-10-06 (routing tables re-verified on HEAD `7e23f9d`; created 2026-08-11)
+**Author**: Echopraxium with the collaboration of Claude AI · **Date**: 2026-12-09 (routing tables re-verified on HEAD `eb0478db`; created 2026-08-11)
 
 > **This file is a router, not a content store.** It maps *where authority lives*
 > so that live facts are read from HEAD, never recited from the corpus. It carries
@@ -43,18 +43,19 @@ modifiers); `_=` (EquilibriumPole) `= _^ | _$` is a **derived** element, not a p
 
 ## Layer routing — where each layer's authority lives
 
-| Layer | Path `[✓ HEAD 2026-10-06]` |
+| Layer | Path `[✓ HEAD 2026-12-09]` |
 |---|---|
 | M3 aggregator | `ontology/M3_GenesisGrammar.jsonld` |
 | M3 grammars | `ontology/M3_EagleEye.jsonld`, `M3_SphinxEye.jsonld`, `M3_OdinsWisdom.jsonld`, `M3_GrammarFoundation.jsonld` |
 | M2 | `ontology/M2_GenericConcepts.jsonld` |
 | M1 core | `ontology/M1_CoreConcepts.jsonld` |
+| M1 domains | `ontology/M1_Domains.jsonld` (domain classes, SC-5) |
 | M1 extensions | `ontology/M1_extensions/<domain>/M1_<Domain>.jsonld` (e.g. `M1_extensions/biology/M1_Biology.jsonld`) |
 | M0 shared | `ontology/M0_Common.jsonld` (`m0:` resolves here) |
 
 ## Tooling routing
 
-| Purpose | Path `[✓ HEAD 2026-10-06]` |
+| Purpose | Path `[✓ HEAD 2026-12-09]` |
 |---|---|
 | Prerequisites | `ontology/toolchain/requirements.txt` (`python -m pip install -r …`) |
 | Acceptance gate (M3→M0) | `ontology/toolchain/run_all_layers.py` |
@@ -69,6 +70,8 @@ modifiers); `_=` (EquilibriumPole) `= _^ | _$` is a **derived** element, not a p
 | M1 SHACL | `ontology/toolchain/check-M1/M1_Schema_shacl.ttl` |
 | M0 checker | `ontology/toolchain/check-M0/check_m0_instances.py` |
 | M0 SHACL | `ontology/toolchain/check-M0/M0_Instances_Schema_shacl.ttl` |
+| Instance compartments ↔ `m3:ontologyType` | `ontology/toolchain/tscg_paths.py` (`INSTANCE_DIRS`) |
+| Path / case check (gate section PATH_CHECK) | `ontology/toolchain/path_check.py` |
 | Linter · OWL reasoning | `ontology/toolchain/ontology-linter/` · `ontology/toolchain/owl_reasoning_test/` |
 | LayerCake Health Map generator | `ontology/toolchain/tscg_layercake_health_map.py` |
 | Compendium (incl. tab "LayerCake Health") | `cli_tools/compendium/build_compendium.py` |
@@ -77,7 +80,7 @@ modifiers); `_=` (EquilibriumPole) `= _^ | _$` is a **derived** element, not a p
 Watch the separator — the **folder** is `check-M1` (hyphen), the **file** is
 `check_M1.py` (underscore); mixing them gives a 404.*
 
-## Debt & worksites routing — `[✓ HEAD 2026-10-06]`
+## Debt & worksites routing — `[✓ HEAD 2026-12-09]`
 
 | Purpose | Path |
 |---|---|
@@ -85,7 +88,7 @@ Watch the separator — the **folder** is `check-M1` (hyphen), the **file** is
 | LayerCake Health Map snapshots (dated, named after a `main` commit) | `ontology/docs/_01_Worksite/LayerCakeHealthMap/` |
 | Worksite registry | `ontology/docs/_01_Worksite/worksite.yaml` (+ `WS-n/worksite.yaml`) |
 | Worksite map | `ontology/docs/_01_Worksite/WS-0/_00_TSCG_Worksite_Map.md` |
-| Latest HandOver (WS-5) | `ontology/docs/_01_Worksite/WS-5/Next_Conversation_2026-10-06/` |
+| Session HandOvers | `ontology/docs/_01_Worksite/WS-n/Next_Conversation_<date>/` — the latest is the most recent date across all `WS-n` (housekeeping sessions: `_02_housekeeping/<date>/`). A pointer to "the latest" goes stale: list the folders at HEAD. |
 
 ## M0 instances routing
 
@@ -98,13 +101,14 @@ Watch the separator — the **folder** is `check-M1` (hyphen), the **file** is
 | `instances/systemic-frameworks/` | `[✓ HEAD]` | `instances/systemic-frameworks/Triz/M0_Triz.jsonld` |
 | `instances/tscg-tools/` | `[✓ HEAD]` | `instances/tscg-tools/TscgOntologyAPIServer/M0_TscgOntologyAPIServer.jsonld` |
 | `instances/symbolic-system-grammars/` | `[✓ HEAD]` | `instances/symbolic-system-grammars/TriskeleToolchain/M0_TriskeleToolchain.jsonld` |
+| `instances/case-studies/` | `[✓ HEAD]` | `instances/case-studies/WellsFargo/M0_WellsFargo.jsonld` |
 | `instances/transdisclet/` | `[· absent]` | not in the tree (empty/reserved — git tracks no empty dir) |
 
-**Casing is inconsistent across the repo — verify per instance, don't assume.**
-Some folders are CamelCase (`FireTriangle`, `Triz`), others lowercase (`vsm`,
-`iching`), and a folder's case need not match its file's (`vsm/M0_VSM.jsonld`).
+**Instance folders start with a capital letter** (naming norm PC1, checked by
+`path_check.py` in the gate since 2026-11-15) — but a folder's case need not match its
+file's (`Vsm/M0_VSM.jsonld`, `Iching/M0_IChing.jsonld`): verify per instance, don't assume.
 
-## Other key folders — `[✓ HEAD 2026-10-06]`
+## Other key folders — `[✓ HEAD 2026-12-09]`
 
 - `ontology/docs/_01_Worksite/` — worksite READMEs, `WS-n/` sub-folders, and dated
   session HandOvers (e.g. `WS-0/.../TSCG_Session_Handover_2026-08-11.md`). This is
