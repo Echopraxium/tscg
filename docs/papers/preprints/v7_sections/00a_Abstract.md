@@ -12,7 +12,8 @@
 ## Abstract
 
 TSCG (Transdisciplinary System Construction Game) is a toolkit for building *maquettes*
-— playable scale models — of systems drawn from any field: a thermostat, a synapse, an
+— playable scale models — of systems drawn from a subset of knowledge fields (scope yet to be determined by
+potential users and contributors): a thermostat, a synapse, an
 economic cycle, a myth. It is not a Grand Unifying Framework and makes no claim about
 reality. Its working hypothesis is that many systems share recurring structural patterns
 that a small common vocabulary can help people recognise across disciplines —
