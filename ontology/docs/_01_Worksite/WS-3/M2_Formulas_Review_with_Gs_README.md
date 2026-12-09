@@ -1,8 +1,8 @@
 # M2 Formulas Review with Gs — Worksite README
 
 **Author**: Echopraxium with the collaboration of Claude AI
-**Version**: 1.6.0
-**Date**: 2026-12-05
+**Version**: 1.7.0
+**Date**: 2026-12-09
 **Status**: OPEN — decisions recorded, execution pending
 **Layer**: M2 (`M2_GenericConcepts.jsonld`, v16.17.0 at time of audit)
 **Pipeline phase**: Phase 0 (change request) + Phase 4 (semantic decisions) of
@@ -370,6 +370,72 @@ Gaming behavior is the Goodhart drift; V is what makes that gap expressible.
 Collision check (M2 + M1_Core + all M1 extensions, R3): none. `m2:isStereopsic true`;
 `rdfs:comment` extended; perspective `dual` kept.
 
+### GS-9 — `m2:Memory` : `∫(D−F)dτ` → `It × St | R + Im | Ss | T`
+
+**Status**: DECIDED by Michel (2026-12-09) — executed in M2 16.52.0 and M1_CoreConcepts 2.31.0.
+**Trigger**: poclet CognitiveBiases (bias family "what to remember"); evidence: poclet PietStep
+(a stack is `Storage`, a memory is inert until read).
+
+**Attested residue.** `∫(D−F)dτ` is outside the grammar (neither `∫` nor `−` belongs to a
+monoid). It read Memory as an *accumulation* over time — which is what `Storage` does.
+
+**Michel's reading.** *"Memory is the encoding of a Map (with loss) and allows the observed
+Territory to be restored"* — a performance recorded as MIDI restores the melody without all
+of the performer's nuances. What is restored is not the original, but it is statistically
+reliable enough to identify which part of the Territory was restored; the loss of detail is
+traded for a gain in restitution capacity (an identifiable and interoperable part of the
+Territory). Examples: digitisation of sound / image; patterns and symbols; sensory and
+sensorimotor memory (waggle dance, taste of a fruit, conjuring trick).
+
+| Component | Role |
+|---|---|
+| `It × St` | an information-bearing structure (inherited from Representation) |
+| `\| R` | made encodable |
+| `+ Im` | interoperable: readable by other systems (Michel: "identifiable et interopérable") |
+| `\| Ss` | symbolic nature of what is retained (notes, events, Patterns) |
+| `\| T` | gives a past back later |
+
+Not in the formula: F (nothing is exchanged), D (inert until read), poles (writing `_^` /
+reading `_$` belong to `m2:Coding`), the loss (the Map is not the Territory: it is produced
+by `m2:Dissipation`, and what is lost — typically the Signature — is an instance property),
+V (a Memory is not necessarily verified; integrity is carried by an `m2:Signature` when it
+is needed — composition, not a wider formula).
+
+Decisions in the same lot (all Michel, 2026-12-09):
+- `Memory ⊂ Representation` (rule A, WS-13 D1: every parent factor present); perspective
+  `territory` → `map`; `m2:isStereopsic true`.
+- **New ConceptContract `m2:Restorable`** ("contract extracted from Storage"), implemented by
+  Storage and Memory: what is retained can be given back; restitution may be lossy but must
+  identify what was retained; the loss is produced by Dissipation → Entropy (a loss of
+  quantity for Storage, of detail for Memory); integrity is checked through a Signature
+  (MD5 of an ISO image, telecom checksum, read-after-write). Two grades: identification /
+  integrity.
+- **`m2:Stateful` kept, rewritten per WS-13 D3** (state variables, Markovian, no history —
+  "avec état"); its history clause moved to Restorable; Memory and Storage no longer
+  implement it (State, Homeostasis do). The T of D3 is left to WS-13 L4.
+- **Family `m2:Energetic` renamed `m2:Thermodynamic`** (second law: conservation and
+  degradation of what a system holds or converts); old IRI deprecated; Memory joins
+  Dissipation, Entropy, Storage, Transducer. The old definition ("High F, high D") excluded
+  Storage and Memory.
+- **`m1:Inertia` = `Fm2(Memory, Entropy)` → `Fm2(Storage, Entropy)`**: Inertia accumulates
+  Entropy. In Memory the past can be restored; in Inertia the past weighs, but cannot be
+  restored. `m2:Entropy` `generativeChain` `→[Memory]→ Inertia` becomes `→[Storage]→`
+  (removes a loop: Memory degraded by Entropy, and Entropy passing through Memory).
+
+Collision check (M2 + M1_Core + all M1 extensions, R3): none — no formula carried `| T`
+before; nearest is Representation (differs by `+ Im` and `| T`). Gate: M2 D1 1330 → 1327
+(the three bare keys of Memory's Territory `eagleView` deleted with it; G8 / G2 unchanged).
+Reasoner (Java 25, VM): M2 and M1_CoreConcepts PASSED.
+
+**Residues left for the next lots**: `m1:Hysteresis` = `Fm2(Threshold, Memory)` (a B-H loop
+or a Schmitt trigger encodes no Map: candidates `Fm2(Threshold, State)`, `Fm2(Threshold,
+Storage)`, or Hysteresis as the physical substrate of a Memory — Michel decides); the 3
+instances copying `∫(D−F)dτ` (ButterflyMetamorphosis, ExposureTriangle, CellSignalingModes);
+instances typed through Memory / Hysteresis (Thermostat, KindlebergerMinsky);
+`M1_Education` mapping "m2:Memory - persistent state"; "Energetic" as bare-key family labels
+in Ptoe, FireTriangle, CMY_Subtractive, FourStrokeEngine (WS-9 campaign); M2 header
+decision `m2:time_external` still says Memory requires integration.
+
 ---
 
 ## 6. Flagged findings (not decisions — inputs to the review)
@@ -505,9 +571,10 @@ Not yet examined; listed so the worksite has a work front rather than a wish.
     CellSignalingModes — F5-like debt). Michel's readings so far: Memory is a system, not a
     function (write / read are functions — `m2:Coding` Encoding / Decoding); Memory is the
     **output or input of a Transducer** (the MIDI file between two transductions), not a
-    subclass of it. Provisional candidate, NOT decided: `St × It | T` (no F: nothing is
-    exchanged; no D: inert until read — reversible, cf. R2). Relation Memory → Transducer
-    input has no declared property yet (`m2:generates` covers the write side).
+    subclass of it. **DECIDED and EXECUTED 2026-12-09: see GS-9**
+    (`It × St | R + Im | Ss | T`, ⊂ Representation, contract `m2:Restorable`). Relation
+    Memory → Transducer input still has no declared property (`m2:generates` covers the
+    write side).
   - `m2:Processor` — Michel: D (intra-system: change of state variables) and F (inter-system:
     transfer between systems) are both needed, coupled (input F → D → output F). `| T` under
     discussion (grain of processing), not decided.
@@ -522,6 +589,7 @@ Not yet examined; listed so the worksite has a work front rather than a wish.
 
 | Version | Date | Changes |
 |---|---|---|
+| **1.7.0** | 2026-12-09 | GS-9 `Memory = It × St \| R + Im \| Ss \| T` DECIDED and executed (M2 16.52.0, M1_CoreConcepts 2.31.0): Memory ⊂ Representation, perspective map; new contract `m2:Restorable` (Storage, Memory); `m2:Stateful` rewritten per WS-13 D3; family Energetic → Thermodynamic; `m1:Inertia = Fm2(Storage, Entropy)`; Entropy generativeChain fixed. Trigger: poclet CognitiveBiases; evidence PietStep. |
 | **1.6.0** | 2026-12-05 | GS-8 `Workflow = St × D × F \| R + V` DECIDED and executed (M2 16.50.0): Behavior / Workflow collision resolved; R4 count 10 groups / 32 concepts. `OntologyModeling_Guidelines.md` Guideline 4 reversed to "Identical Formulas Are Debt" (1.6.0). Trigger: Case Study WellsFargo (Tei Brown's review). |
 | **1.5.0** | 2026-12-01 | GS-7 `Representation = It × St \| R \| Ss` DECIDED and executed (M2 16.48.0). F9 (Ss in `×` segments: Code, Relation, Signature, Language). F10 (`m2:perspective` undefined). Open front Memory / Processor / Transducer recorded (§8), nothing decided there. Trigger: candidate poclet CognitiveBiases. |
 | **1.4.0** | 2026-11-28 | GS-6 `Threshold = A × It × D \| L` DECIDED and executed (M2 16.47.0). |
@@ -555,7 +623,8 @@ Not yet examined; listed so the worksite has a work front rather than a wish.
 | GS-8 `Workflow` | DECIDED and EXECUTED (2026-12-05, M2 16.50.0) |
 | F9 Ss in `×` segments | Open |
 | F10 `m2:perspective` | DECLARED (M2 16.49.0); hybrid/dual and the five `map` cases open |
-| Memory / Processor / Transducer | In discussion (§8) |
+| GS-9 `Memory` | DECIDED and EXECUTED (2026-12-09, M2 16.52.0) — residues: Hysteresis, 3 instances (GS-9) |
+| Processor / Transducer | In discussion (§8) |
 | R4 revised: formula collisions are debt | 10 groups open (2026-12-05, after GS-7 and GS-8) — one group at a time, Michel decides each formula |
 
 **Authority reminder**: the only authority is `git show HEAD:<file>`. All figures

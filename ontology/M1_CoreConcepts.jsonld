@@ -31,7 +31,7 @@
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-01-22",
       "dcterms:modified": "2026-12-09",
-      "owl:versionInfo": "2.30.0",
+      "owl:versionInfo": "2.31.0",
       "m3:ontologyType": {
         "@id": "m3:DomainExtension"
       },
@@ -257,6 +257,11 @@
       },
       "m3:changelog": [
         {
+          "owl:versionInfo": "2.31.0",
+          "dcterms:date": "2026-12-09",
+          "adms:versionNotes": "WS-3, Memory (Michel 2026-12-09): m1:Inertia = Fm2(Memory, Entropy) → Fm2(Storage, Entropy). Inertia accumulates Entropy — an accumulation through flows, which is Storage, not Memory (now It × St | R + Im | Ss | T in M2 16.52.0, a readable encoded trace). comboOf / parentGenericConcepts / rdfs:comment (\"Thermodynamic memory\" → \"Stored Entropy\") / distinction vs_Memory rewritten: in Memory the past can be restored; in Inertia the past weighs, but cannot be restored. Consistent with m2:Entropy generativeChain →[Storage]→ Inertia. m1:Hysteresis (Fm2(Threshold, Memory)) left for the next lot."
+        },
+        {
           "owl:versionInfo": "2.30.0",
           "dcterms:date": "2026-12-09",
           "adms:versionNotes": "Named constants lot, step 1 (Michel 2026-12-05, delivered 2026-12-09): the equilibrium element _^ | _$ (EquilibriumPole) is now written _= — it was _0. _0 is freed for EmptyMap, the neutral element of + (step 2: _1 for EmptyTerritory, _0 for EmptyMap, _{} for StereopsisEmptySet, _* for StereopsisUniversalSet). Notation only: no formula changes meaning; older versionNotes keep _0 in its former sense."
@@ -265,11 +270,6 @@
           "owl:versionInfo": "2.29.0",
           "dcterms:date": "2026-11-22",
           "adms:versionNotes": "m1:AbsorbingState: 'Potentialization' → 'reactivation' (m2:Potentialization removed from M2, Michel 2026-11-22, until further notice)."
-        },
-        {
-          "owl:versionInfo": "2.28.0",
-          "dcterms:date": "2026-11-22",
-          "adms:versionNotes": "Preprint v7 ontology lot B (Michel, 2026-11-22: combos belong to M1). NEW m1:Inertia = Fm2(Memory, Entropy) and m1:AbsorbingState = Fm2(Stase, Entropy), moved from the M2 Combo family with their Fm2 signature only (M2 monoidal formula and comboExpansion removed). m1:Processor DELETED: duplicate of the atomic m2:Processor (St × It × F × D), and its formula 'Fm2(Process, Structure, Information) | V + R' carried a monoidal suffix the Fm2 grammar forbids (SC-6). validationStatus: 16 concepts, 14 combos."
         }
       ]
     },
@@ -1770,16 +1770,16 @@
       "@type": "owl:Class",
       "rdfs:subClassOf": "m2:GenericConceptCombo",
       "rdfs:label": "Inertia",
-      "rdfs:comment": "Structural resistance to state reversal, emerging from temporal integration of accumulated Entropy. Thermodynamic memory: the more Entropy a system has produced, the greater its resistance to inversion. Instance blockchain: M_eff^(phen) = S_PoW/e_ref = ∫Pnet·dt/e_ref.",
+      "rdfs:comment": "Structural resistance to state reversal, emerging from temporal integration of accumulated Entropy. Stored Entropy: the more Entropy a system has produced, the greater its resistance to inversion. Instance blockchain: M_eff^(phen) = S_PoW/e_ref = ∫Pnet·dt/e_ref.",
       "m1:comboOf": [
-        "m2:Memory",
+        "m2:Storage",
         "m2:Entropy"
       ],
-      "m1:structuralGrammarFormula": "Fm2(Memory, Entropy)",
+      "m1:structuralGrammarFormula": "Fm2(Storage, Entropy)",
       "m1:parentGenericConcepts": [
         {
-          "@id": "m2:Memory",
-          "role": "temporal integration operator"
+          "@id": "m2:Storage",
+          "role": "accumulation through flows"
         },
         {
           "@id": "m2:Entropy",
@@ -1789,7 +1789,7 @@
       "m1:hasPolarity": "neutral",
       "m1:perspective": "territory",
       "m1:distinctionFromRelated": {
-        "vs_Memory": "Memory stores any past state; Inertia specifically integrates Entropy — thermodynamic resistance, not informational retention",
+        "vs_Memory": "Memory keeps a readable trace of the past: an encoded Map from which part of the Territory can be restored. Inertia keeps nothing readable: it is the resistance to reversal a system builds up as Entropy accumulates in it (Storage). In Memory the past can be restored; in Inertia the past weighs, but cannot be restored.",
         "vs_Constraint": "Constraint bounds accessible states statically; Inertia resists trajectory reversal dynamically and historically",
         "vs_Dissipation": "Dissipation is the instantaneous mechanism; Inertia is its temporally accumulated structural effect"
       },

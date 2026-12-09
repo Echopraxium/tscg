@@ -23,7 +23,7 @@
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-01-14",
       "dcterms:modified": "2026-12-09",
-      "owl:versionInfo": "16.51.0",
+      "owl:versionInfo": "16.52.0",
       "owl:imports": [
         { "@id": "M3_GenesisGrammar.jsonld" }
       ],
@@ -52,7 +52,7 @@
       "m2:polarityPrinciple": "N-ary polarity framework: neutral (N=1), dual (N=2), ternary (N=3), quaternary (N=4), pentagonal (N=5), or general N-ary (N>5). Binary dual is most common case but not exclusive. Hybrid polarity: simultaneous fusion of ASFID (Territory) and REVOI (Map) in single genericConcept through structural composition coupling. Polarity describes intrinsic multiplicity of genericConcept manifestation.",
       "m2:criticalDecisions": {
         "m2:time_external": "Time is parameter in M3, not a 6th primitive type. Temporal genericConcepts (Memory, Process) require integration → M2",
-        "m2:memory_is_m2": "M(t) = ∫(D - F)dρ requires temporal integration, hence M2 not M3",
+        "m2:memory_is_m2": "Memory = It × St | R + Im | Ss | T (Michel, 2026-12-09): a composition of M3 primitives across the three grammars, hence M2 not M3. Replaces the former justification M(t) = ∫(D - F)dρ (outside the grammar).",
         "m2:regulation_is_m2": "A → S → F coupling required, hence M2 not M3",
         "m2:flow_is_m3": "F is 3rd ASFID type (not a M2 GenericConcept) — axiom: F ≠ 0 (universal openness)",
         "m2:axes_removed_v8": "Triple axes framework (Model/Reality, Analytical/Constructive, Composition/Decomposition) removed. Replaced by: Map-Territory distinction documented as theoretical foundation (see TSCG_Map_Territory_Theoretical_Foundation.md). Composition/Decomposition promoted to dual genericConcepts.",
@@ -87,6 +87,11 @@
       },
       "m3:changelog": [
         {
+          "owl:versionInfo": "16.52.0",
+          "dcterms:date": "2026-12-09",
+          "adms:versionNotes": "WS-3, Memory (Michel 2026-12-09, trigger: poclet CognitiveBiases, evidence PietStep). m2:Memory ∫(D−F)dτ (outside the grammar) → It × St | R + Im | Ss | T, rdfs:subClassOf m2:Representation (rule A, WS-13 D1), perspective territory → map, m2:isStereopsic true: encoding of a Map, with loss, that allows the observed Territory to be restored; the loss of detail is traded for an identifiable and interoperable restitution. New ConceptContract m2:Restorable (extracted from Storage): implemented by Storage and Memory; loss produced by Dissipation → Entropy; integrity checked through an m2:Signature. m2:Stateful kept, rewritten per WS-13 D3 (state variables, Markovian, no history); Memory and Storage no longer implement it. Family m2:Energetic renamed m2:Thermodynamic (old IRI deprecated); its 4 members and Memory moved there; m2:Adaptive count 4 → 3. m2:Entropy generativeChain →[Memory]→ Inertia becomes →[Storage]→ (with It, generates), consistent with m1:Inertia = Fm2(Storage, Entropy). Header decision m2:memory_is_m2 rewritten. Collision check (M2 + M1_Core + all M1 extensions): none."
+        },
+        {
           "owl:versionInfo": "16.51.0",
           "dcterms:date": "2026-12-09",
           "adms:versionNotes": "Named constants lot, step 1 (Michel 2026-12-05, delivered 2026-12-09): the equilibrium element _^ | _$ (EquilibriumPole) is now written _= — it was _0. _0 is freed for EmptyMap, the neutral element of + (step 2: _1 for EmptyTerritory, _0 for EmptyMap, _{} for StereopsisEmptySet, _* for StereopsisUniversalSet). Notation only: no formula changes meaning; older versionNotes keep _0 in its former sense."
@@ -95,11 +100,6 @@
           "owl:versionInfo": "16.50.0",
           "dcterms:date": "2026-12-05",
           "adms:versionNotes": "WS-3 GS-8, Michel 2026-12-05: m2:Workflow St × D × F → St × D × F | R + V (option b, proposed by Claude, chosen by Michel). Resolves the R4 collision Behavior / Workflow (St × D × F): both are structured networks of Steps, but Behavior DESCRIBES what is observed (Territory, unchanged) while Workflow PRESCRIBES what should occur — the prescription represents the Process (R) and its execution can be verified against it (V: conformance, audit). The Map segment writes into the formula the descriptive / prescriptive distinction that was only in prose. Same move as Scope = Layer + V. m2:isStereopsic true; rdfs:comment extended; perspective dual kept. Collision check over M2 + M1_Core + all M1 extensions (R3): none. R4 groups in M2: 11 → 10. Trigger: Case Study WellsFargo, query 5 (Tei Brown's review)."
-        },
-        {
-          "owl:versionInfo": "16.49.0",
-          "dcterms:date": "2026-12-01",
-          "adms:versionNotes": "WS-3 F10, Michel 2026-12-01: m2:perspective DECLARED (owl:AnnotationProperty, domain m2:GenericConcept, range xsd:string; was a phantom predicate, G8, 82 uses). Definition from Michel's criterion stated for GS-7: the perspective says on which side of the stereopsis the concept IS, not where its raw material comes from — it is not read off the formula. Values in use: territory, map, dual, hybrid; the hybrid / dual distinction is not documented (open, F10). No concept value changed."
         }
       ],
       "metadata": {
@@ -506,7 +506,7 @@
       },
       "rdfs:label": "Adaptive Family",
       "rdfs:comment": "Learning, evolution, environmental response. High I, medium F.",
-      "m2:genericConceptCount": 4
+      "m2:genericConceptCount": 3
     },
     {
       "@id": "m2:Energetic",
@@ -515,8 +515,17 @@
         "@id": "m2:GenericConceptFamily"
       },
       "rdfs:label": "Energetic Family",
-      "rdfs:comment": "Energy, matter, information flows. High F, high D.",
-      "m2:genericConceptCount": 2
+      "rdfs:comment": "DEPRECATED 2026-12-09 (Michel): renamed m2:Thermodynamic. Former definition \"Energy, matter, information flows. High F, high D.\" excluded Storage (no D) and Memory (no F, no D). Kept for IRI stability; do not use.",
+      "owl:deprecated": true
+    },
+    {
+      "@id": "m2:Thermodynamic",
+      "@type": "owl:Class",
+      "rdfs:subClassOf": {
+        "@id": "m2:GenericConceptFamily"
+      },
+      "rdfs:label": "Thermodynamic Family",
+      "rdfs:comment": "Concepts governed by the conservation and the degradation of what a system holds or converts — energy, matter or information (second law): flows that degrade (Dissipation, Entropy), contents retained and restored with loss (Storage, Memory), conversions between forms (Transducer). Replaces m2:Energetic (Michel, 2026-12-09)."
     },
     {
       "@id": "m2:Informational",
@@ -993,13 +1002,29 @@
         "@id": "m2:ConceptContract"
       },
       "rdfs:label": "Stateful",
-      "rdfs:comment": "ConceptContract: the implementing GenericConcept maintains a persistent internal state that evolves over time and influences future behavior. Implies: (1) has an internal State (m2:State) that persists between interactions, (2) state transitions are governed by Dynamics (D) and Attractors (A), (3) current state depends on history (memory effect). Implementors: State (IS the state — self-referential), Memory (encodes past state), Storage (persists accumulated state), Homeostasis (maintains target state via regulation).",
+      "rdfs:comment": "ConceptContract: the implementing GenericConcept has state variables — a present configuration that suffices to describe where it stands, without its history (Markovian; e.g. a Rubik's Cube configuration, an SR latch) (WS-13 D3, Michel 2026-10-10; rewritten 2026-12-09). Distinct from m2:Restorable: Stateful has a present; Restorable retains a past and gives it back. The former clause \"current state depends on history\" moved to Restorable. Implementors: State, Homeostasis.",
       "m2:contractCapabilities": [
-        "Persistent internal state — survives between interactions",
-        "State history — current state influenced by past transitions",
-        "State transitions — governed by Dynamics (D) and Attractor (A)"
+        "State variables — a present configuration describes where the implementor stands",
+        "Markovian — the present configuration suffices, no history is needed"
       ],
       "dcterms:created": "2026-02-24",
+      "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
+      "dcterms:contributor": "Claude AI (Anthropic)"
+    },
+    {
+      "@id": "m2:Restorable",
+      "@type": "owl:Class",
+      "rdfs:subClassOf": {
+        "@id": "m2:ConceptContract"
+      },
+      "rdfs:label": "Restorable",
+      "rdfs:comment": "ConceptContract: what the implementing GenericConcept retains can be given back later. The restitution need not be the original — it may be lossy — but it must be reliable enough to identify what was retained (Michel, 2026-12-09). Implies: (1) a content is retained between an entry and a restitution; (2) the loss is produced by m2:Dissipation acting on what is retained (which m2:generates m2:Entropy): a loss of quantity for Storage (leak, self-discharge: less of the same comes back), a loss of detail for Memory (the m2:Signature fades first, the m2:Pattern lasts longer); restitution stays identifiable as long as that Entropy has not erased the Pattern; (3) what is retained, and how, is carried by the implementor's own formula — the contract adds no dimension; (4) restitution is not infallible: where exactness is required, its integrity is checked by comparing an m2:Signature (hash, checksum, parity — carrying V) computed at entry with the one recomputed at restitution (e.g. the MD5 of a downloaded ISO image, a telecom checksum, read-after-write on a physical medium). Two grades follow: identification (the Pattern is kept — lossy restitution) and integrity (the Signature of the stored content matches — exact restitution). Implementors: Storage (St × F), Memory (It × St | R + Im | Ss | T). Extracted from Storage; replaces m2:Stateful for these two concepts.",
+      "m2:contractCapabilities": [
+        "Retention — a content is held between an entry and a restitution",
+        "Identifiable restitution — what is given back may be lossy but identifies what was retained",
+        "Integrity check — where exactness is required, an m2:Signature compared at entry and at restitution"
+      ],
+      "dcterms:created": "2026-12-09",
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)"
     },
@@ -1248,7 +1273,7 @@
       },
       "rdfs:label": "Dissipation",
       "rdfs:comment": "Degrading Transducer that channels an active flow (F_active) toward a lower-energy state — the physical mechanism of energy degradation. Dissipation is the PRODUCER of Entropy (F × I × D), not Entropy itself. FEYNMAN NOTE: Dissipation's governing equations are time-reversible; irreversibility emerges only through the Entropy it generates, not from Dissipation itself. Dissipation is the morphism F_active → F_degraded; Entropy is its cumulative irreversibility measure.",
-      "m2:hasFamily": "m2:Energetic",
+      "m2:hasFamily": "m2:Thermodynamic",
       "m2:ontologicalNature": "entity_and_morphism",
       "m2:morphicRole": {
         "dcterms:description": "Dissipation as morphism: channels F_active → Entropy production",
@@ -1507,31 +1532,28 @@
       "@id": "m2:Memory",
       "@type": "owl:Class",
       "rdfs:subClassOf": {
-        "@id": "m2:GenericConcept"
+        "@id": "m2:Representation"
       },
       "rdfs:label": "Memory",
-      "rdfs:comment": "Retention of past states influencing current behavior through temporal integration.",
-      "m2:hasFamily": "m2:Adaptive",
+      "rdfs:comment": "Encoding of a Map, with loss, that allows the observed Territory to be restored (Michel, 2026-12-09). A Memory is a Representation (It × St | R | Ss) to which Im and T are added: what it retains is symbolic in nature (Ss — e.g. the notes and events of a MIDI file, Patterns), interoperable (Im — readable by other systems), and it gives a past back later (T). What is restored is not the original Territory, but it is statistically reliable enough to identify which part of the Territory was restored — a performance recorded as MIDI restores a recognisable melody (its m2:Pattern) without all of the performer's nuances (its m2:Signature). The loss of detail is traded for a gain in restitution capacity: an identifiable and interoperable part of the Territory. Memory is a system, not a function: writing and reading are carried by m2:Coding (_^ encoding, _$ decoding). The loss is not written in the formula (the Map is not the Territory): it is produced by m2:Dissipation acting on what is retained (see m2:Restorable), and what is lost is a property of the instance. Inert between writing and reading: no F, no D.",
+      "m2:hasFamily": "m2:Thermodynamic",
       "m2:hasDominantM3": [
-        "m3:eagle_eye:Dynamics",
-        "m3:eagle_eye:Flow"
+        "m3:eagle_eye:Information",
+        "m3:eagle_eye:Structure"
       ],
       "m2:hasPolarity": "neutral",
       "m2:hasExample": [
-        "Neural synaptic weights",
-        "Material hysteresis"
+        "Digitisation of sound or image (analog → digital)",
+        "Patterns and symbols",
+        "Sensory and sensorimotor memory: the honeybee waggle dance, the taste of a fruit, a conjuring trick"
       ],
-      "m2:perspective": "territory",
-      "m2:eagleView": {
-        "basis": "ASFID",
-        "role": "Measure observable phenomenon",
-        "status": "IMMUTABLE"
-      },
-      "m3:semanticSignature": "temporal_integration + persistence_over_time(dynamics_minus_flow)",
+      "m2:perspective": "map",
+      "m3:semanticSignature": "encoded_map + symbolic_retention + interoperable_restitution + deferred_past",
       "m2:implements": {
-        "@id": "m2:Stateful"
+        "@id": "m2:Restorable"
       },
-      "m2:hasStructuralGrammarFormula": "∫(D−F)dτ"
+      "m2:isStereopsic": true,
+      "m2:hasStructuralGrammarFormula": "It × St | R + Im | Ss | T"
     },
     {
       "@id": "m2:Constraint",
@@ -4281,7 +4303,7 @@
       },
       "rdfs:label": "Storage",
       "rdfs:comment": "Function of retaining and accumulating matter, energy, or information.",
-      "m2:hasFamily": "m2:Energetic",
+      "m2:hasFamily": "m2:Thermodynamic",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Structure",
         "m3:eagle_eye:Flow"
@@ -4301,7 +4323,7 @@
       },
       "m3:semanticSignature": "structural_container + flow_accumulation",
       "m2:implements": {
-        "@id": "m2:Stateful"
+        "@id": "m2:Restorable"
       },
       "m2:hasStructuralGrammarFormula": "St × F"
     },
@@ -6190,7 +6212,7 @@
       },
       "rdfs:label": "Transducer",
       "rdfs:comment": "Processor specialized in converting a flow of one physical type into a flow of another type, via a coupling structure (S) and a conversion specification (I). The conversion is a-temporal (D absent — instantaneous or steady-state). Dissipation is a further specialization (degrading Transducer). Inherits entity_and_morphism nature from F.",
-      "m2:hasFamily": "m2:Energetic",
+      "m2:hasFamily": "m2:Thermodynamic",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Flow",
         "m3:eagle_eye:Structure",
@@ -6230,7 +6252,7 @@
       },
       "rdfs:label": "Entropy (Entropy/Negentropy)",
       "rdfs:comment": "Measure of disorder, uncertainty, or irreversibility produced by a degrading flow. Entropy is the OUTPUT of Dissipation — it is the quantity that confers irreversibility on physical phenomena (Feynman: the equations of Dissipation are time-reversible; it is Entropy that makes processes effectively irreversible). Encompasses both thermodynamic entropy (Boltzmann: S=kB·lnΩ) and information entropy (Shannon: H=-Σp·logp). Pivot concept of the irreversibility chain: Dissipation→Entropy→Inertia→AbsorbingState.",
-      "m2:hasFamily": "m2:Energetic",
+      "m2:hasFamily": "m2:Thermodynamic",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Flow",
         "m3:eagle_eye:Information",
@@ -6267,7 +6289,7 @@
       },
       "m2:feynmanNote": "Dissipation equations are time-reversible. Irreversibility is NOT intrinsic to Dissipation — it emerges from the Entropy it produces. Entropy is the quantity that breaks time-reversal symmetry at the macroscopic level.",
       "m2:reconciliationNote": "v6.5.0 noted 'Coherence^op = Entropy' — INCORRECT. Correct relations: Coherence^op = Incoherence (structural dual); Entropy^op = Negentropy (thermodynamic dual). Incoherence →[Dissipation]→ Entropy is a causal morphism, not a categorical duality.",
-      "m2:generativeChain": "Dissipation(F × D) →produces→ Entropy(F × I × D) →[Memory]→ Inertia →[max]→ AbsorbingState",
+      "m2:generativeChain": "Dissipation(F × D) →generates→ Entropy(F × It × D) →[Storage]→ Inertia →[max]→ AbsorbingState",
       "m2:hasExample": [
         "Thermodynamic entropy: S = kB·ln(Ω) — Boltzmann",
         "Information entropy: H = -Σ p·log(p) — Shannon",
