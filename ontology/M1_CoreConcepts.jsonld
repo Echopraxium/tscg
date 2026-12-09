@@ -31,7 +31,7 @@
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-01-22",
       "dcterms:modified": "2026-12-09",
-      "owl:versionInfo": "2.31.0",
+      "owl:versionInfo": "2.32.0",
       "m3:ontologyType": {
         "@id": "m3:DomainExtension"
       },
@@ -257,6 +257,11 @@
       },
       "m3:changelog": [
         {
+          "owl:versionInfo": "2.32.0",
+          "dcterms:date": "2026-12-09",
+          "adms:versionNotes": "WS-3 GS-10, Hysteresis (Michel 2026-12-09): m1:Hysteresis = Fm2(Threshold, Memory) → Fm2(Threshold, State, Trajectory { properties: [shape: Piecewise] }). After GS-9 (Memory = an encoded, readable Map) a B-H loop or a Schmitt trigger encodes nothing: what is retained is the present state (State, Markovian, WS-13 D3); the loop is a Trajectory. Like m1:Oscillator but driven, not autonomous: no final: true (two attractors). shape: Piecewise until further notice (no closed-loop value in Trajectory.shape; none added for a single phenomenon). rdfs:comment rewritten (Oscillator distinction; hysteresis as the physical substrate of a Memory); example added: shape-memory alloys (NiTi)."
+        },
+        {
           "owl:versionInfo": "2.31.0",
           "dcterms:date": "2026-12-09",
           "adms:versionNotes": "WS-3, Memory (Michel 2026-12-09): m1:Inertia = Fm2(Memory, Entropy) → Fm2(Storage, Entropy). Inertia accumulates Entropy — an accumulation through flows, which is Storage, not Memory (now It × St | R + Im | Ss | T in M2 16.52.0, a readable encoded trace). comboOf / parentGenericConcepts / rdfs:comment (\"Thermodynamic memory\" → \"Stored Entropy\") / distinction vs_Memory rewritten: in Memory the past can be restored; in Inertia the past weighs, but cannot be restored. Consistent with m2:Entropy generativeChain →[Storage]→ Inertia. m1:Hysteresis (Fm2(Threshold, Memory)) left for the next lot."
@@ -265,11 +270,6 @@
           "owl:versionInfo": "2.30.0",
           "dcterms:date": "2026-12-09",
           "adms:versionNotes": "Named constants lot, step 1 (Michel 2026-12-05, delivered 2026-12-09): the equilibrium element _^ | _$ (EquilibriumPole) is now written _= — it was _0. _0 is freed for EmptyMap, the neutral element of + (step 2: _1 for EmptyTerritory, _0 for EmptyMap, _{} for StereopsisEmptySet, _* for StereopsisUniversalSet). Notation only: no formula changes meaning; older versionNotes keep _0 in its former sense."
-        },
-        {
-          "owl:versionInfo": "2.29.0",
-          "dcterms:date": "2026-11-22",
-          "adms:versionNotes": "m1:AbsorbingState: 'Potentialization' → 'reactivation' (m2:Potentialization removed from M2, Michel 2026-11-22, until further notice)."
         }
       ]
     },
@@ -1595,8 +1595,8 @@
         "@id": "m2:GenericConceptCombo"
       },
       "rdfs:label": "Hysteresis",
-      "rdfs:comment": "A switching threshold whose crossing value depends on the direction of travel, because the system retains the state it is in: it switches up at one value and back down at another, and between the two edges (the dead band) both states are stable. Combination of m2:Threshold (a critical value triggering a qualitative change) and m2:Memory (retention of past states influencing current behaviour). Emergent property, absent from both parents: the dead band and the bistability inside it, with path dependence (the output depends on where the input came from). A threshold alone switches at the same value both ways; a memory alone does not switch. Dual polarity: the up branch and the down branch, i.e. the two stable states. Distinct from the value 'Hysteretic' of the m2:Threshold attribute threshold_behavior, which describes the observed behaviour of a threshold; this combo is the concept built from Threshold and Memory (Michel, 2026-11-08: Fm2(Threshold, Memory), without a restriction on Threshold, so that the memory is not counted twice).",
-      "m1:structuralGrammarFormula": "Fm2(Threshold, Memory)",
+      "rdfs:comment": "A switching threshold whose crossing value depends on the direction of travel: it switches up at one value and back down at another, and between the two edges (the dead band) both states are stable. Combination of m2:Threshold (a critical value triggering a qualitative change), m2:State (the present configuration the system is in — history matters only through it: Markovian, WS-13 D3) and m2:Trajectory with shape Piecewise (the loop: two branches and two jumps, closed). Emergent property, absent from the parents: the dead band and the bistability inside it, with path dependence. A threshold alone switches at the same value both ways; a state alone does not switch. Distinct from m1:Oscillator: an oscillator loops on its own (its cycle is its final regime, around one attractor); a hysteresis loops only when its driving input goes back and forth (two attractors, the two stable states) — hence no final: true. Not a m2:Memory (GS-9, 2026-12-09): nothing is encoded and nothing can be read back; but hysteresis is the physical substrate that makes many memories possible (magnetic tape through the B-H loop, a latch retaining one bit). Dual polarity: the up branch and the down branch. Distinct from the value 'Hysteretic' of the m2:Threshold attribute threshold_behavior, which describes the observed behaviour of a threshold. shape: Piecewise is kept until further notice (Michel, 2026-12-09): Trajectory.shape has no closed-loop value, and one is not added for a single phenomenon.",
+      "m1:structuralGrammarFormula": "Fm2(Threshold, State, Trajectory { properties: [shape: Piecewise] })",
       "skos:example": [
         "Physics — ferromagnetic B-H loop",
         "Electronics — Schmitt trigger (different thresholds up and down)",
@@ -1604,7 +1604,8 @@
         "Mechanics — latch, ratchet, stick-slip friction",
         "Biology — bistable gene switch (lambda phage)",
         "Ecology — regime shifts with different tipping points forward and back",
-        "Economics — unemployment hysteresis"
+        "Economics — unemployment hysteresis",
+        "Materials — shape-memory alloys (NiTi): the phase transformation temperatures differ on heating and on cooling"
       ],
       "dcterms:created": "2026-11-08",
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },

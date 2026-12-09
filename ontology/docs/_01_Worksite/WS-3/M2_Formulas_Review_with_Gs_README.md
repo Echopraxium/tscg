@@ -1,7 +1,7 @@
 # M2 Formulas Review with Gs — Worksite README
 
 **Author**: Echopraxium with the collaboration of Claude AI
-**Version**: 1.7.0
+**Version**: 1.8.0
 **Date**: 2026-12-09
 **Status**: OPEN — decisions recorded, execution pending
 **Layer**: M2 (`M2_GenericConcepts.jsonld`, v16.17.0 at time of audit)
@@ -427,14 +427,43 @@ before; nearest is Representation (differs by `+ Im` and `| T`). Gate: M2 D1 133
 (the three bare keys of Memory's Territory `eagleView` deleted with it; G8 / G2 unchanged).
 Reasoner (Java 25, VM): M2 and M1_CoreConcepts PASSED.
 
-**Residues left for the next lots**: `m1:Hysteresis` = `Fm2(Threshold, Memory)` (a B-H loop
-or a Schmitt trigger encodes no Map: candidates `Fm2(Threshold, State)`, `Fm2(Threshold,
-Storage)`, or Hysteresis as the physical substrate of a Memory — Michel decides); the 3
+**Residues left for the next lots**: `m1:Hysteresis` = `Fm2(Threshold, Memory)` — resolved
+by GS-10 (2026-12-09); the 3
 instances copying `∫(D−F)dτ` (ButterflyMetamorphosis, ExposureTriangle, CellSignalingModes);
 instances typed through Memory / Hysteresis (Thermostat, KindlebergerMinsky);
 `M1_Education` mapping "m2:Memory - persistent state"; "Energetic" as bare-key family labels
 in Ptoe, FireTriangle, CMY_Subtractive, FourStrokeEngine (WS-9 campaign); M2 header
 decision `m2:time_external` still says Memory requires integration.
+
+### GS-10 — `m1:Hysteresis` : `Fm2(Threshold, Memory)` → `Fm2(Threshold, State, Trajectory { properties: [shape: Piecewise] })`
+
+**Status**: DECIDED by Michel (2026-12-09) — executed in M1_CoreConcepts 2.32.0.
+`shape: Piecewise` is decided **until further notice** (WS-8 commitment: a revisable
+decision, stated as such).
+**Trigger**: GS-9 residue — after GS-9, Memory is an encoded, readable Map.
+
+**Attested residue.** The combo justified Memory by "the system retains the state it is
+in". A B-H loop or a Schmitt trigger encodes nothing and nothing can be read back: the
+history matters only through the present state (Markovian — WS-13 D3).
+
+**Decision.** Threshold (the switch) + State (the present configuration, two stable states
+in the dead band) + Trajectory (the loop). Michel's analogy: like `m1:Oscillator`
+(`Fm2(Component, Process, Trajectory { properties: [shape: Circular, final: true] })`),
+but driven, not autonomous — a hysteresis loops only when its driving input goes back and
+forth (two attractors), hence no `final: true`. `Circular` (periodic, constant distance
+from a centre) does not fit; `Piecewise` (two branches, two jumps) does, except for the
+closure. Considered and not kept: a new `Trajectory.shape` value `Loop` (one value for a
+single phenomenon — Ontological Overfitting).
+
+Comment rewritten: Oscillator distinction; hysteresis is not a Memory but the physical
+substrate of many (magnetic tape, a latch retaining one bit). Example added (Michel):
+shape-memory alloys (NiTi) — transformation temperatures differ on heating and cooling.
+Noted, not acted on: a shape-memory alloy retains a shape and restores it (identifiable,
+degraded by fatigue) without being a Storage or a Memory — a test case for `m2:Restorable`.
+
+Formula parsed by `fm2_notation.py`; collision check (M1_Core: Cascade, Oscillator,
+ButterflyEffect are the only other combos using Trajectory): none. Gate: PASS, no count
+moved. Reasoner (Java 25, VM): M1_CoreConcepts PASSED.
 
 ---
 
@@ -589,6 +618,7 @@ Not yet examined; listed so the worksite has a work front rather than a wish.
 
 | Version | Date | Changes |
 |---|---|---|
+| **1.8.0** | 2026-12-09 | GS-10 `m1:Hysteresis = Fm2(Threshold, State, Trajectory { properties: [shape: Piecewise] })` DECIDED and executed (M1_CoreConcepts 2.32.0); `shape: Piecewise` until further notice; driven loop vs `m1:Oscillator`; example shape-memory alloys. |
 | **1.7.0** | 2026-12-09 | GS-9 `Memory = It × St \| R + Im \| Ss \| T` DECIDED and executed (M2 16.52.0, M1_CoreConcepts 2.31.0): Memory ⊂ Representation, perspective map; new contract `m2:Restorable` (Storage, Memory); `m2:Stateful` rewritten per WS-13 D3; family Energetic → Thermodynamic; `m1:Inertia = Fm2(Storage, Entropy)`; Entropy generativeChain fixed. Trigger: poclet CognitiveBiases; evidence PietStep. |
 | **1.6.0** | 2026-12-05 | GS-8 `Workflow = St × D × F \| R + V` DECIDED and executed (M2 16.50.0): Behavior / Workflow collision resolved; R4 count 10 groups / 32 concepts. `OntologyModeling_Guidelines.md` Guideline 4 reversed to "Identical Formulas Are Debt" (1.6.0). Trigger: Case Study WellsFargo (Tei Brown's review). |
 | **1.5.0** | 2026-12-01 | GS-7 `Representation = It × St \| R \| Ss` DECIDED and executed (M2 16.48.0). F9 (Ss in `×` segments: Code, Relation, Signature, Language). F10 (`m2:perspective` undefined). Open front Memory / Processor / Transducer recorded (§8), nothing decided there. Trigger: candidate poclet CognitiveBiases. |
@@ -623,7 +653,8 @@ Not yet examined; listed so the worksite has a work front rather than a wish.
 | GS-8 `Workflow` | DECIDED and EXECUTED (2026-12-05, M2 16.50.0) |
 | F9 Ss in `×` segments | Open |
 | F10 `m2:perspective` | DECLARED (M2 16.49.0); hybrid/dual and the five `map` cases open |
-| GS-9 `Memory` | DECIDED and EXECUTED (2026-12-09, M2 16.52.0) — residues: Hysteresis, 3 instances (GS-9) |
+| GS-9 `Memory` | DECIDED and EXECUTED (2026-12-09, M2 16.52.0) — residue left: instances (GS-9) |
+| GS-10 `Hysteresis` | DECIDED and EXECUTED (2026-12-09, M1_Core 2.32.0) — `shape: Piecewise` until further notice |
 | Processor / Transducer | In discussion (§8) |
 | R4 revised: formula collisions are debt | 10 groups open (2026-12-05, after GS-7 and GS-8) — one group at a time, Michel decides each formula |
 
