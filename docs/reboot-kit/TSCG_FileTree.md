@@ -1,6 +1,6 @@
 # TSCG — Repository File Tree
 
-*Generated from `git ls-files` (1712 tracked files). Directory-level map; backup / `node_modules` / `_sim` / cache folders are collapsed to a count. ★ = live authority file, i.e. the canonical layer ontology under `ontology/` (read it from HEAD). Regenerate with `tscg_generate_filetree.py` after structural changes, then reload it into Project Knowledge.*
+*Generated from `git ls-files` (1715 tracked files). Directory-level map; backup / `node_modules` / `_sim` / cache folders are collapsed to a count. ★ = live authority file, i.e. the canonical layer ontology under `ontology/` (read it from HEAD). Regenerate with `tscg_generate_filetree.py` after structural changes, then reload it into Project Knowledge.*
 
 - **.claude/**
   - **skills/**
@@ -153,6 +153,7 @@
   - **2026_12_05/**
     - TSCG_HandOver_2026-12-05_D5-no-scores.md
   - **2026_12_09/**
+    - TSCG_HandOver_2026-12-09_D5-lot4_SC-9.md
     - TSCG_HandOver_2026-12-09_preprint-v7_D5-lot4.md
 - **_03_SerendipCrates/**
   - **EpistemologyMaquette/**
@@ -1794,6 +1795,7 @@
       - check_m0_instances.py
       - M0_Instances_Schema_shacl.ttl
       - migrate_m0_to_v1_5.py
+      - test_check_m0_c12.py
       - test_check_m0_c16.py
     - **check-M1/**
       - _open_cmd_window.bat
@@ -1859,6 +1861,7 @@
     - README.md
     - requirements.txt
     - run_all_layers.py
+    - tensor_check.py
     - test_path_check.py
     - tscg_layercake_health_map.py
     - tscg_metrics.py
