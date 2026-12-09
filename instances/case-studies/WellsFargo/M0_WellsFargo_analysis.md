@@ -73,7 +73,7 @@ All five dimensions are active.
 
 M1 combos: **Narration** (`Fm2(Transformation, Representation, Relation)`) for the
 public "needs-based" story that contradicted the volume model, used sparingly;
-**Inertia** (`Fm2(Memory, Entropy)`) for the lock-in of phase 4.
+**Inertia** (`Fm2(Storage, Entropy)`) for the lock-in of phase 4.
 **Not AbsorbingState** (`Fm2(Stase, Entropy)`): it is defined as a terminal state from
 which reactivation is structurally impossible, and the system *was* corrected from
 outside. (This corrects an earlier suggestion in conversation.)

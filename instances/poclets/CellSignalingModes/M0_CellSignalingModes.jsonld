@@ -34,7 +34,7 @@
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-01-20",
-      "owl:versionInfo": "1.5.0",
+      "owl:versionInfo": "1.5.1",
       "m1:domain": [
         "Endocrinology",
         "Cell Biology",
@@ -381,8 +381,8 @@
             "instantiation": "LH surge (ovulation). Cortisol awakening response. Oxytocin pulses (labor contractions)."
           },
           {
-            "GenericConcept": "m2:Memory",
-            "formula": "∫(D - F)dτ",
+            "GenericConcept": "m2:State",
+            "formula": "St × It | L",
             "role": "Long-term hormonal effects (gene expression changes, receptor desensitization)",
             "instantiation": "Puberty (permanent developmental changes via sex steroids). Receptor downregulation after chronic stimulation."
           },
@@ -418,7 +418,7 @@
             "Process",
             "Event",
             "Transformation",
-            "Memory"
+            "State"
           ],
           "Relational": [
             "Synergy"
@@ -629,8 +629,13 @@
         "m0:NeuroendocrineSignaling",
         "m0:EndocrineSignaling"
       ],
-      "dcterms:modified": "2026-11-16",
+      "dcterms:modified": "2026-12-09",
       "m3:changelog": [
+        {
+          "owl:versionInfo": "1.5.1",
+          "dcterms:date": "2026-12-09",
+          "adms:versionNotes": "WS-3 GS-9 (2026-12-09): long-term hormonal effects (puberty, receptor desensitization) retyped m2:Memory → m2:State (a modified state persisting after the signal; nothing is encoded or restored — Michel, option b); the copied formula ∫(D - F)dτ (outside the grammar) replaced by State's St × It | L."
+        },
         {
           "owl:versionInfo": "1.5.0",
           "dcterms:date": "2026-11-25",
@@ -640,11 +645,6 @@
           "owl:versionInfo": "1.4.0",
           "dcterms:date": "2026-11-16",
           "adms:versionNotes": "Lot D1 of the Ontology Encoding Review (WS-15 SF-7), decided by Michel 2026-11-16: dcterms:creator is now an IRI, <https://github.com/Echopraxium> (a dcterms:Agent declared in the apex), as DCMI recommends; the collaboration is kept, separately, as dcterms:contributor \"Claude AI (Anthropic)\" (1 node(s))."
-        },
-        {
-          "owl:versionInfo": "1.3.0",
-          "dcterms:date": "2026-09-30",
-          "adms:versionNotes": "WS-1 VOCABULARY CONSOLIDATION, lot 1i. owl:imports written as plain strings (JSON-LD literals: no reasoner followed them, so this file was reasoned in isolation and the apex declarations of M3_GrammarFoundation were invisible to it) rewritten as IRIs {\"@id\": ...}: 4 import(s). Target = the imported file's document URL, resolved by @base (Michel, 2026-09-30: aligning ontology IRIs with document URLs is recorded as a later lot). Triage: ontology/docs/_01_Worksite/WS-1/WS-1_FamilyA_Triage.md."
         }
       ]
     },

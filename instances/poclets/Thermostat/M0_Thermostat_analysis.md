@@ -44,7 +44,7 @@ exists as a playable, tested scale model (the kit), which is unusual for a pocle
 | Kit element | GenericConcept | Formula | Role |
 |---|---|---|---|
 | Room, Radiator | `m2:Storage` | `St × F` | accumulate heat |
-| Room, Radiator | `m1:Inertia` | `Fm2(Memory, Entropy)` | thermal inertia; the radiator's delay causes overshoot |
+| Room, Radiator | `m1:Inertia` | `Fm2(Storage, Entropy)` (was `Fm2(Memory, Entropy)` before WS-3 GS-9) | thermal inertia; the radiator's delay causes overshoot |
 | Heater | `m2:Transducer` | `F × St × It` | converts electric power (or gas) into heat |
 | Heater on/off | `m2:Activation` | `A × D \| _^` / `_$` | the command enables or blocks the heat flow |
 | Wall (losses) | `m2:Dissipation` | `F × D` | heat degraded toward the outside |
@@ -81,7 +81,7 @@ for the sawtooth — see Gap G3. Domain: Physics (thermodynamics); `M1_Physics` 
   known phantom (WS-5 lot-NSRESOLVE, WS-13 D9 / Addendum A DA3). The window is
   `m1:Permeability`, whose formula still uses the phantom `m2:Interface`.
 - **G2 — No concept for hysteresis.** *(Closed 2026-11-08: `m1:Hysteresis =
-  Fm2(Threshold, Memory)` in M1_CoreConcepts 2.25.0; M0 1.1.0 uses it.)* A threshold whose switching value depends on
+  Fm2(Threshold, Memory)` in M1_CoreConcepts 2.25.0; M0 1.1.0 uses it. Re-formulated 2026-12-09, WS-3 GS-10: `Fm2(Threshold, State, Trajectory { properties: [shape: Piecewise] })`.)* A threshold whose switching value depends on
   the direction of travel is `Threshold` + `Memory`. Candidate M1 combo:
   `m1:Hysteresis = Fm2(Threshold, Memory)` — transdisciplinary (magnetism, thermostats,
   Schmitt triggers, the drinking bird's tilt, labour markets). To go through

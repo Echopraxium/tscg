@@ -89,7 +89,7 @@ Pattern, Workflow (`St × D × F`), Channel (`St × F | Ss`), Agent (`St × It �
 Regulation (`A × St × F`), FeedbackLoop, Amplification, Alignment (in failure),
 Activation (negative pole, on the survey channel), Trajectory (`A × D × F`),
 Bifurcation (`D × F | L`), Behavior, Environment, Constraint.
-M1: Inertia (`Fm2(Memory, Entropy)`), Narration (`Fm2(Transformation, Representation, Relation)`).
+M1: Inertia (`Fm2(Storage, Entropy)`), Narration (`Fm2(Transformation, Representation, Relation)`).
 Formulas as read at HEAD on 2026-11-28 — re-read them at HEAD.
 
 ## Key Insights

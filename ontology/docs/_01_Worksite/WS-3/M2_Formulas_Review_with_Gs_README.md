@@ -1,7 +1,7 @@
 # M2 Formulas Review with Gs — Worksite README
 
 **Author**: Echopraxium with the collaboration of Claude AI
-**Version**: 1.8.0
+**Version**: 1.9.0
 **Date**: 2026-12-09
 **Status**: OPEN — decisions recorded, execution pending
 **Layer**: M2 (`M2_GenericConcepts.jsonld`, v16.17.0 at time of audit)
@@ -427,13 +427,21 @@ before; nearest is Representation (differs by `+ Im` and `| T`). Gate: M2 D1 133
 (the three bare keys of Memory's Territory `eagleView` deleted with it; G8 / G2 unchanged).
 Reasoner (Java 25, VM): M2 and M1_CoreConcepts PASSED.
 
-**Residues left for the next lots**: `m1:Hysteresis` = `Fm2(Threshold, Memory)` — resolved
-by GS-10 (2026-12-09); the 3
-instances copying `∫(D−F)dτ` (ButterflyMetamorphosis, ExposureTriangle, CellSignalingModes);
-instances typed through Memory / Hysteresis (Thermostat, KindlebergerMinsky);
-`M1_Education` mapping "m2:Memory - persistent state"; "Energetic" as bare-key family labels
-in Ptoe, FireTriangle, CMY_Subtractive, FourStrokeEngine (WS-9 campaign); M2 header
-decision `m2:time_external` still says Memory requires integration.
+**Residues left for the next lots**: `m1:Hysteresis` — resolved by GS-10. Instances —
+resolved 2026-12-09 (lot 3, Michel's decisions): ExposureTriangle (Memory kept: sensorimotor
+memory, copied formula updated); KindlebergerMinsky (Memory kept: institutional forgetting —
+a Memory degraded by Dissipation; nothing to change); Thermostat (Memory → State, Hysteresis
+texts updated); ButterflyMetamorphosis (option a: Memory narrowed to larval learning; imaginal
+discs and epigenetic states read as State); CellSignalingModes (option b: Memory → State);
+`M1_Education` Prior Knowledge mapping reworded; copies of `Fm2(Memory, Entropy)` in the
+Thermostat and WellsFargo folders updated. **Still open**: live documentation that uses the
+old formulas as examples — `M3_GrammarFoundation.jsonld` (two Fm2 examples),
+`M1_CoreConcepts_README.md`, `OntologyModeling_Guidelines.md`, `Functional_Grammar_Model.md`,
+`Fm2_notation.ebnf` (comment); copied M2 formulas in instances as a practice (a copy always
+goes stale — WS-9); "Energetic" as bare-key family labels in Ptoe, FireTriangle,
+CMY_Subtractive, FourStrokeEngine (WS-9); M2 header decision `m2:time_external` still says
+Memory requires integration. History left untouched (changelogs, HandOvers, preprint drafts
+v4 / v6 / v7, session READMEs, the tensor-era NakamotoConsensus README).
 
 ### GS-10 — `m1:Hysteresis` : `Fm2(Threshold, Memory)` → `Fm2(Threshold, State, Trajectory { properties: [shape: Piecewise] })`
 
@@ -618,6 +626,7 @@ Not yet examined; listed so the worksite has a work front rather than a wish.
 
 | Version | Date | Changes |
 |---|---|---|
+| **1.9.0** | 2026-12-09 | GS-9 lot 3: instances aligned with GS-9 / GS-10 (ExposureTriangle, Thermostat, ButterflyMetamorphosis, CellSignalingModes, M1_Education; Thermostat and WellsFargo docs); residues still open listed in GS-9. |
 | **1.8.0** | 2026-12-09 | GS-10 `m1:Hysteresis = Fm2(Threshold, State, Trajectory { properties: [shape: Piecewise] })` DECIDED and executed (M1_CoreConcepts 2.32.0); `shape: Piecewise` until further notice; driven loop vs `m1:Oscillator`; example shape-memory alloys. |
 | **1.7.0** | 2026-12-09 | GS-9 `Memory = It × St \| R + Im \| Ss \| T` DECIDED and executed (M2 16.52.0, M1_CoreConcepts 2.31.0): Memory ⊂ Representation, perspective map; new contract `m2:Restorable` (Storage, Memory); `m2:Stateful` rewritten per WS-13 D3; family Energetic → Thermodynamic; `m1:Inertia = Fm2(Storage, Entropy)`; Entropy generativeChain fixed. Trigger: poclet CognitiveBiases; evidence PietStep. |
 | **1.6.0** | 2026-12-05 | GS-8 `Workflow = St × D × F \| R + V` DECIDED and executed (M2 16.50.0): Behavior / Workflow collision resolved; R4 count 10 groups / 32 concepts. `OntologyModeling_Guidelines.md` Guideline 4 reversed to "Identical Formulas Are Debt" (1.6.0). Trigger: Case Study WellsFargo (Tei Brown's review). |
@@ -653,7 +662,7 @@ Not yet examined; listed so the worksite has a work front rather than a wish.
 | GS-8 `Workflow` | DECIDED and EXECUTED (2026-12-05, M2 16.50.0) |
 | F9 Ss in `×` segments | Open |
 | F10 `m2:perspective` | DECLARED (M2 16.49.0); hybrid/dual and the five `map` cases open |
-| GS-9 `Memory` | DECIDED and EXECUTED (2026-12-09, M2 16.52.0) — residue left: instances (GS-9) |
+| GS-9 `Memory` | DECIDED and EXECUTED (2026-12-09, M2 16.52.0); instances aligned (lot 3) — live-doc examples still open (GS-9) |
 | GS-10 `Hysteresis` | DECIDED and EXECUTED (2026-12-09, M1_Core 2.32.0) — `shape: Piecewise` until further notice |
 | Processor / Transducer | In discussion (§8) |
 | R4 revised: formula collisions are debt | 10 groups open (2026-12-05, after GS-7 and GS-8) — one group at a time, Michel decides each formula |
