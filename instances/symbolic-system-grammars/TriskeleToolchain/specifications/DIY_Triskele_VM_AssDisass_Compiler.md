@@ -1,3 +1,13 @@
+> **Historical design transcript (kept as a record).** The opcodes IF_EQ / IF_NE ("δ₁ ≈ 0")
+> and COHERE ("Compute δ₁") below were never implemented: the ISA in force is
+> `specifications/TriskeleVM_ISA_Reference_v020.md` (`crates/triskele-common/src/isa.rs`),
+> where 0x30 / 0x31 / 0x42 are It_DEF_FLAG / It_DEF_STATE / D_MOV_I64. The 16-symbol
+> alphabet shown here is also an earlier notation. δ₁ as a measure is retired from TSCG
+> (preprint v7, D5): evaluation belongs to the observers, outside the model
+> (`docs/CoreHypotheses/LayerCake_Models_The_Kit.md` §6).
+
+---
+
 Seulement a partir du moment ou j'ai choisi l'alphabet avec 16 symboles.
 Avec:
 1. la VM réécrite en utilisant ces 16 codes d'instructions

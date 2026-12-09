@@ -1,3 +1,11 @@
+> **Historical AI conversation transcript (kept as a record).** Its use of the epistemic
+> gap δ as a measured execution metric reflects an earlier stage of TSCG: δ₁ as a measure is
+> retired (preprint v7, D5); evaluation belongs to the observers, outside the model
+> (`docs/CoreHypotheses/LayerCake_Models_The_Kit.md` §6). No δ computation exists in the
+> TriskeleToolchain code.
+
+---
+
 j'ai commencé le développement d'un VM basée sur le projet TSCG
 Qu'en penses tu ?
 Hmm, the user has shared two documents: the main TSCG framework README and a detailed spec for a new project called TriskeleToolchain. They say they've started developing a VM based on TSCG and ask "Qu'en penses-tu?" (What do you think?).
