@@ -240,7 +240,7 @@ Conant & Ashby (good regulator theorem), Powers (perceptual control theory).
 ### Neutral element — StereopsisEmptySet `_{}`
 
 ```
-EmptyStereopsis  =  EmptyTerritory | EmptyMap   (neutral of |, δ₁ = max)
+EmptyStereopsis  =  EmptyTerritory | EmptyMap   (neutral of |)
 x | EmptyStereopsis  =  x  for all x       (x | _{} = x)
 ```
 
