@@ -16,9 +16,9 @@
     {
       "@id": "m3:grammar_foundation:GrammarFoundation",
       "@type": "owl:Ontology",
-      "owl:versionInfo": "2.24.0",
+      "owl:versionInfo": "2.25.0",
       "dcterms:created": "2026-05-12",
-      "dcterms:modified": "2026-11-22",
+      "dcterms:modified": "2026-12-09",
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:title": "TSCG M3 Grammar Foundation",
@@ -55,6 +55,11 @@
       },
       "m3:changelog": [
         {
+          "owl:versionInfo": "2.25.0",
+          "dcterms:date": "2026-12-09",
+          "adms:versionNotes": "Named constants lot, step 2 (Michel 2026-12-05: \"je veux nommer les 3\", \"ok pour StereopsisUniversalSet = _*\"; confirmed 2026-12-09): the special elements get a symbol (m3:symbol, notation only) — EmptyTerritory _1 (neutral of ×, as 1 for multiplication), EmptyMap _0 (neutral of +; _0 was freed in step 1, the equilibrium element being now _=), StereopsisEmptySet _{} (neutral of |), StereopsisUniversalSet _* (pseudo-absorbent of |)."
+        },
+        {
           "owl:versionInfo": "2.24.0",
           "dcterms:date": "2026-11-22",
           "adms:versionNotes": "Preprint v7 ontology lot F: Φ = projection (observation) and Ψ = grounding (interpretation), no longer called morphisms (the category-theory apparatus of M3_GenesisGrammar is removed, 4.23.0). The argument that Fm2/Fm1m2 are not morphisms (emergence does not compose) is unchanged."
@@ -83,11 +88,6 @@
           "owl:versionInfo": "2.19.0",
           "dcterms:date": "2026-11-16",
           "adms:versionNotes": "Lot E1 of the Ontology Encoding Review (WS-15 SF-7), decision Michel 2026-11-16: in m3:TscgOntologyTypeScheme, skos:related removed where it contradicted the hierarchy (SKOS Reference: skos:related is disjoint with skos:broaderTransitive). m3:GenesisExtension loses related m3:Genesis (its broader); m3:TransDisclet loses related m3:Poclet (its broader) and related m3:DomainExtension (broader of m3:Poclet, hence in its transitive hierarchy). skos:broader unchanged: it is read on the child (m3:Genesis is broader than m3:GenesisExtension; an extension is a specialization). Deferred, Michel's call: 9 concepts with a skos:broader are still skos:topConceptOf the scheme."
-        },
-        {
-          "owl:versionInfo": "2.18.0",
-          "dcterms:date": "2026-11-08",
-          "adms:versionNotes": "m3:grammar_foundation:Fm2: the argument block { properties: [...], constraints: [...] } added to the definition of the signature (Michel, 2026-11-08; resolves D11). Grammar: ontology/toolchain/grammars/Fm2_notation.ebnf."
         }
       ],
       "three_alphabets": {
@@ -760,6 +760,7 @@
       "EmptyTerritory": {
         "@id": "m3:grammar_foundation:EmptyTerritory",
         "rdfs:label": "Empty Territory",
+        "m3:symbol": "_1",
         "rdfs:comment": "Neutral element of ×. Absence of all ASFID types. A × EmptyTerritory = A for all A ∈ 𝕋₀(×).",
         "m3:grammar_foundation:grammar": "Gt",
         "m3:grammar_foundation:operator": "×",
@@ -769,6 +770,7 @@
       "EmptyMap": {
         "@id": "m3:grammar_foundation:EmptyMap",
         "rdfs:label": "Empty Map",
+        "m3:symbol": "_0",
         "rdfs:comment": "Neutral element of +. Absence of all REVOI types. R + EmptyMap = R for all R ∈ 𝕋₀(+).",
         "m3:grammar_foundation:grammar": "Gm",
         "m3:grammar_foundation:operator": "+",
@@ -778,6 +780,7 @@
       "StereopsisEmptySet": {
         "@id": "m3:odins_wisdom.StereopsisEmptySet",
         "rdfs:label": "Stereopsis Empty Set",
+        "m3:symbol": "_{}",
         "rdfs:comment": "Neutral element of |. Defined as EmptyTerritory | EmptyMap. Divergent Strabismus. x | StereopsisEmptySet = x for all x.",
         "m3:grammar_foundation:grammar": "Gs",
         "m3:grammar_foundation:operator": "|",
@@ -789,6 +792,7 @@
       "StereopsisUniversalSet": {
         "@id": "m3:odins_wisdom.StereopsisUniversalSet",
         "rdfs:label": "Stereopsis Universal Set",
+        "m3:symbol": "_*",
         "rdfs:comment": "Pseudo-absorbent of |. Defined as 𝕋₀(×) ∪ 𝕋₀(+) ∪ 𝕋₀(|) = 𝕋₀ (16 primitives — Base16). StereopsisUniversalSet | a = StereopsisUniversalSet for all a. Degenerate limit — Borges 1:1 map paradox.",
         "m3:grammar_foundation:grammar": "Gs",
         "m3:grammar_foundation:operator": "|",

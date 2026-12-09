@@ -68,7 +68,7 @@ A × St × F | _=            =  Balance         (equilibrium — _= = _^ | _$)
 A × F × D | _=             =  TriadicBalance  (3-state optimum)
 ```
 
-**Neutral element:** `m3:odins_wisdom.StereopsisEmptySet = EmptyTerritory | EmptyMap`
+**Neutral element:** `m3:odins_wisdom.StereopsisEmptySet` = `_{}` = EmptyTerritory | EmptyMap (`_1 | _0`)
 
 ---
 
@@ -237,20 +237,20 @@ Conant & Ashby (good regulator theorem), Powers (perceptual control theory).
 
 ## 🔵 Special Elements
 
-### Neutral element — StereopsisEmptySet
+### Neutral element — StereopsisEmptySet `_{}`
 
 ```
 EmptyStereopsis  =  EmptyTerritory | EmptyMap   (neutral of |, δ₁ = max)
-x | EmptyStereopsis  =  x  for all x
+x | EmptyStereopsis  =  x  for all x       (x | _{} = x)
 ```
 
 *Divergent Strabismus* — Territory and Map share nothing. Opposite of Universal.
 
-### Pseudo-absorbent — StereopsisUniversalSet
+### Pseudo-absorbent — StereopsisUniversalSet `_*`
 
 ```
 StereopsisUniversalSet  =  𝕋₀(×) ∪ 𝕋₀(+) ∪ 𝕋₀(|)  =  all 16 Base16 primitives
-StereopsisUniversalSet | a  =  StereopsisUniversalSet
+StereopsisUniversalSet | a  =  StereopsisUniversalSet     (_* | a = _*)
 ```
 
 *Convergent Strabismus* — degenerate limit: everything is said, nothing means

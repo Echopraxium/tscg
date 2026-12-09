@@ -49,7 +49,7 @@ V + E          =  Invariant      (verifiable and evolvable property)
 ```
 (R + E) + V  =  R + (E + V)    associativity
 R + E        =  E + R           commutativity
-R + EmptyMap  =  R              neutral element (Empty pentagon)
+R + _0  =  R                    neutral element EmptyMap, _0 (Empty pentagon)
 ```
 
 ---
@@ -121,7 +121,7 @@ The Sphinx poses riddles at the crossroads, constructing understanding:
 1. **Map Grammar Gm** — epistemic/representational perspective
 2. **REVOI primitives** — 5 irreducible generators 𝕋₀(+)
 3. **+ operator** — structural sum (replaces former ⊗ᵐ notation)
-4. **EmptyMap** — neutral element of + (Empty pentagon in symbolic grammar)
+4. **EmptyMap** (`_0`) — neutral element of + (Empty pentagon in symbolic grammar)
 5. **Ψ coupling** — grounding in Territory Grammar (interpretation)
 6. **R = Representability** — never Reproducibility (critical invariant)
 

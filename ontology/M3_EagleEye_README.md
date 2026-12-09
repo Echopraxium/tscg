@@ -48,7 +48,7 @@ F × T      =  Gradient       (× with Gs primitive T)
 ```
 (A × B) × C  =  A × (B × C)   associativity
 A × B        =  B × A          commutativity
-A × EmptyTerritory  =  A       neutral element (Black)
+A × _1  =  A                   neutral element EmptyTerritory, _1 (Black)
 ```
 
 ---
@@ -114,7 +114,7 @@ The eagle flies high above the territory, seeing vast landscapes with clarity:
 2. **ASFID primitives** — 5 irreducible generators 𝕋₀(×) = {A, St, F, It, D}
    (SC-2: `S`/`I` always subscripted; `A`/`F`/`D` bare)
 3. **× operator** — structural product (replaces former ⊗ᵗ notation)
-4. **EmptyTerritory** — neutral element of × (Black in symbolic grammar)
+4. **EmptyTerritory** (`_1`) — neutral element of × (Black in symbolic grammar)
 5. **Φ coupling** — projection to Map Grammar (observation)
 6. **F relational** — only type that requires a source and a target
 

@@ -87,9 +87,9 @@ TSCG defines **three alphabets** — one per monoidal operator, **16 primitives 
 
 | Alphabet | Operator | Neutral | Acronym | Perspective |
 |---|---|---|---|---|
-| 𝕋₀(×) | `×` | EmptyTerritory | **ASFID** | What systems ARE |
-| 𝕋₀(+) | `+` | EmptyMap | **REVOI** | How models QUALIFY |
-| 𝕋₀(\|) | `\|` | EmptyStereopsis | **TKSL** (+ poles _^/_$) | How Territory and Map CORRESPOND |
+| 𝕋₀(×) | `×` | EmptyTerritory `_1` | **ASFID** | What systems ARE |
+| 𝕋₀(+) | `+` | EmptyMap `_0` | **REVOI** | How models QUALIFY |
+| 𝕋₀(\|) | `\|` | EmptyStereopsis `_{}` | **TKSL** (+ poles _^/_$) | How Territory and Map CORRESPOND |
 
 **Why 5-5-6 asymmetry?** Gs carries 6 primitives because the inter-grammar axis encodes
 convergence discrimination (L) that presupposes both Gt and Gm to make sense.
@@ -124,7 +124,7 @@ A × S × F = Homeostasis
 ```
 (A × B) × C  =  A × (B × C)    associativity
 A × B        =  B × A           commutativity
-A × EmptyTerritory  =  A        neutral element
+A × _1  =  A                    neutral element EmptyTerritory (_1)
 ```
 
 ### + — Map structural sum (intra-REVOI)
@@ -146,7 +146,7 @@ F × T         = Gradient     (Territory × Gs)
 **Asymmetric:** left side = Territory/Bicephalous expression,
 right side = Map/Bicephalous expression.
 
-**Neutral element:** EmptyStereopsis = EmptyTerritory | EmptyMap
+**Neutral element:** EmptyStereopsis `_{}` = EmptyTerritory | EmptyMap (`_1 | _0`)
 
 ### _(removed — see PotentialRefinements_MonoidalOperators.md)_
 
@@ -190,12 +190,12 @@ This convention is **backward-compatible** — only hybrid formulas are affected
 
 ## 🌀 Special Elements
 
-| Element | Role | Visual |
-|---|---|---|
-| `EmptyTerritory` | Neutral of × | Black (no color) |
-| `EmptyMap` | Neutral of + | Empty pentagon |
-| `EmptyStereopsis` | Neutral of \| | Black + Empty pentagon |
-| `StereopsisUniversalSet` | Pseudo-absorbent of \| | White + Full pentagon |
+| Element | Symbol | Role | Visual |
+|---|---|---|---|
+| `EmptyTerritory` | `_1` | Neutral of × | Black (no color) |
+| `EmptyMap` | `_0` | Neutral of + | Empty pentagon |
+| `EmptyStereopsis` | `_{}` | Neutral of \| | Black + Empty pentagon |
+| `StereopsisUniversalSet` | `_*` | Pseudo-absorbent of \| | White + Full pentagon |
 
 ```
 EmptyStereopsis        =  EmptyTerritory | EmptyMap          (neutral of |)
