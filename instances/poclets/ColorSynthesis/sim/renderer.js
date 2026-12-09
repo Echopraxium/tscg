@@ -331,29 +331,29 @@ const CONCEPTS = {
     pattern: 'Signal × Fusion → emergent Synergy\nR_wave ⊕ G_wave ⊕ B_wave → Perceived Color',
     categories: [
       { name: 'Structural', concepts: [
-        { name: 'm2:Component',    formula: 'S⊗I',     role: 'R, G, B as elementary parts' },
-        { name: 'm2:Space',        formula: 'S⊗I',     role: 'RGB color space (unit cube ℝ³)' },
-        { name: 'm2:Topology',     formula: 'S⊗I',     role: 'Compact, connected, simply-connected' },
-        { name: 'm2:Symmetry',     formula: 'S',        role: 'Octahedral symmetry group of RGB cube' },
-        { name: 'm2:Invariant',    formula: 'S⊗A',     role: 'Cube topology, achromatic diagonal, complementary pairs' },
+        { name: 'm2:Component',    role: 'R, G, B as elementary parts' },
+        { name: 'm2:Space',        role: 'RGB color space (unit cube ℝ³)' },
+        { name: 'm2:Topology',     role: 'Compact, connected, simply-connected' },
+        { name: 'm2:Symmetry',     role: 'Octahedral symmetry group of RGB cube' },
+        { name: 'm2:Invariant',    role: 'Cube topology, achromatic diagonal, complementary pairs' },
       ]},
       { name: 'Informational', concepts: [
-        { name: 'm2:Signal',       formula: 'I⊗F',     role: 'R, G, B channels as intensity information carriers' },
-        { name: 'm2:Code',         formula: 'I⊗S⊗D',  role: 'Color percept encoded as (R,G,B) triplet — hex, decimal' },
-        { name: 'm2:Representation',formula:'I⊗S',    role: 'RGB cube as geometric representation of color space' },
-        { name: 'm2:Language',     formula: 'I⊗S⊗F',  role: 'Color naming — #FF5733, named colors, CSS notation' },
-        { name: 'm2:Signature',    formula: 'I⊗A',     role: 'Unique color identity (brand colors)' },
+        { name: 'm2:Signal',       role: 'R, G, B channels as intensity information carriers' },
+        { name: 'm2:Code',         role: 'Color percept encoded as (R,G,B) triplet — hex, decimal' },
+        { name: 'm2:Representation',role: 'RGB cube as geometric representation of color space' },
+        { name: 'm2:Language',     role: 'Color naming — #FF5733, named colors, CSS notation' },
+        { name: 'm2:Signature',    role: 'Unique color identity (brand colors)' },
       ]},
       { name: 'Regulatory', concepts: [
-        { name: 'm2:Constraint',   formula: 'S⊗I',     role: '0 ≤ R,G,B ≤ 255; overflow clipping' },
-        { name: 'm2:Threshold',    formula: 'A⊗I',     role: 'JND — Just Noticeable Difference (~2-3 levels)' },
+        { name: 'm2:Constraint',   role: '0 ≤ R,G,B ≤ 255; overflow clipping' },
+        { name: 'm2:Threshold',    role: 'JND — Just Noticeable Difference (~2-3 levels)' },
       ]},
       { name: 'Dynamic', concepts: [
-        { name: 'm2:Transformation',formula:'D⊗I⊗S',  role: 'Color space conversions: RGB ↔ HSL, RGB ↔ CMYK' },
-        { name: 'm2:Fusion',       formula: 'S⊗F⊗D',  role: 'Three light waves fuse into perceived color (+ fission)' },
+        { name: 'm2:Transformation',role: 'Color space conversions: RGB ↔ HSL, RGB ↔ CMYK' },
+        { name: 'm2:Fusion',       role: 'Three light waves fuse into perceived color (+ fission)' },
       ]},
       { name: 'Relational', concepts: [
-        { name: 'm2:Synergy',      formula: 'A⊗S⊗I',  role: 'Trichromatic integration → emergent color (yellow from R+G!)' },
+        { name: 'm2:Synergy',      role: 'Trichromatic integration → emergent color (yellow from R+G!)' },
       ]},
     ],
   },
@@ -363,26 +363,26 @@ const CONCEPTS = {
     pattern: 'Channel × Transformation(HSL↔RGB) × Fusion → emergent Color\nHSL Cylinder = S¹ × [0,1] × [0,1]',
     categories: [
       { name: 'Structural', concepts: [
-        { name: 'm2:Space',        formula: 'S⊗I',     role: 'HSL cylindrical color space' },
-        { name: 'm2:Topology',     formula: 'S⊗I',     role: 'Cylindrical topology (circular Hue axis)' },
-        { name: 'm2:Symmetry',     formula: 'S',        role: 'Rotational symmetry around L axis' },
-        { name: 'm2:Invariant',    formula: 'S⊗A',     role: 'Bijection invariant — same Territory as RGB' },
+        { name: 'm2:Space',        role: 'HSL cylindrical color space' },
+        { name: 'm2:Topology',     role: 'Cylindrical topology (circular Hue axis)' },
+        { name: 'm2:Symmetry',     role: 'Rotational symmetry around L axis' },
+        { name: 'm2:Invariant',    role: 'Bijection invariant — same Territory as RGB' },
       ]},
       { name: 'Informational', concepts: [
-        { name: 'm2:Channel',      formula: 'S⊗I⊗F',  role: 'H, S, L as independent perceptual channels' },
-        { name: 'm2:Signal',       formula: 'I⊗F',     role: 'Perceptual dimensions as information carriers' },
-        { name: 'm2:Code',         formula: 'I⊗S⊗D',  role: 'hsl(H°, S%, L%) notation' },
-        { name: 'm2:Representation',formula:'I⊗S',    role: 'Cylindrical map vs cubic RGB — different Map, same Territory' },
+        { name: 'm2:Channel',      role: 'H, S, L as independent perceptual channels' },
+        { name: 'm2:Signal',       role: 'Perceptual dimensions as information carriers' },
+        { name: 'm2:Code',         role: 'hsl(H°, S%, L%) notation' },
+        { name: 'm2:Representation',role: 'Cylindrical map vs cubic RGB — different Map, same Territory' },
       ]},
       { name: 'Regulatory', concepts: [
-        { name: 'm2:Constraint',   formula: 'S⊗I',     role: 'H: [0°,360°); S,L: [0%,100%]; singularity at S=0' },
+        { name: 'm2:Constraint',   role: 'H: [0°,360°); S,L: [0%,100%]; singularity at S=0' },
       ]},
       { name: 'Dynamic', concepts: [
-        { name: 'm2:Transformation',formula:'D⊗I⊗S',  role: 'Bijective lossless conversion RGB ↔ HSL' },
-        { name: 'm2:Fusion',       formula: 'S⊗F⊗D',  role: 'Channel fusion → perceived color' },
+        { name: 'm2:Transformation',role: 'Bijective lossless conversion RGB ↔ HSL' },
+        { name: 'm2:Fusion',       role: 'Channel fusion → perceived color' },
       ]},
       { name: 'Relational', concepts: [
-        { name: 'm2:Synergy',      formula: 'A⊗S⊗I',  role: 'Emergent color from perceptual channel combination' },
+        { name: 'm2:Synergy',      role: 'Emergent color from perceptual channel combination' },
       ]},
     ],
   },
@@ -392,26 +392,26 @@ const CONCEPTS = {
     pattern: 'Channel(Filter) × Fusion(spectral absorption) → emergent Synergy\nC_pigment ⊗ M_pigment ⊗ Y_pigment → Perceived Color (subtractive)',
     categories: [
       { name: 'Structural', concepts: [
-        { name: 'm2:Space',        formula: 'S⊗I',     role: 'CMY color space (unit cube, subtractive)' },
+        { name: 'm2:Space',        role: 'CMY color space (unit cube, subtractive)' },
       ]},
       { name: 'Informational', concepts: [
-        { name: 'm2:Channel',      formula: 'S⊗I⊗F',  role: 'C, M, Y as spectral absorption channels' },
-        { name: 'm2:Signal',       formula: 'I⊗F',     role: 'Reflected/transmitted spectrum as information' },
-        { name: 'm2:Representation',formula:'I⊗S',    role: '(C%, M%, Y%) encoding of pigment mixture' },
+        { name: 'm2:Channel',      role: 'C, M, Y as spectral absorption channels' },
+        { name: 'm2:Signal',       role: 'Reflected/transmitted spectrum as information' },
+        { name: 'm2:Representation',role: '(C%, M%, Y%) encoding of pigment mixture' },
       ]},
       { name: 'Regulatory', concepts: [
-        { name: 'm2:Constraint',   formula: 'S⊗I',     role: '0% ≤ C,M,Y ≤ 100%; C+M+Y ≤ 300%' },
-        { name: 'm2:Filter',       formula: 'S⊗I⊗F',  role: 'Each pigment filters specific wavelengths' },
+        { name: 'm2:Constraint',   role: '0% ≤ C,M,Y ≤ 100%; C+M+Y ≤ 300%' },
+        { name: 'm2:Filter',       role: 'Each pigment filters specific wavelengths' },
       ]},
       { name: 'Dynamic', concepts: [
-        { name: 'm2:Transformation',formula:'D⊗I⊗S',  role: 'C = 1−R, M = 1−G, Y = 1−B (ideal pigments)' },
-        { name: 'm2:Fusion',       formula: 'S⊗F⊗D',  role: 'Spectral absorption stacking → color' },
+        { name: 'm2:Transformation',role: 'C = 1−R, M = 1−G, Y = 1−B (ideal pigments)' },
+        { name: 'm2:Fusion',       role: 'Spectral absorption stacking → color' },
       ]},
       { name: 'Energetic', concepts: [
-        { name: 'm2:Dissipation',  formula: 'F⊗D',     role: 'Light energy dissipated by absorption; heat from dark pigments' },
+        { name: 'm2:Dissipation',  role: 'Light energy dissipated by absorption; heat from dark pigments' },
       ]},
       { name: 'Relational', concepts: [
-        { name: 'm2:Synergy',      formula: 'A⊗S⊗I',  role: 'Color emerges from combined spectral filtering' },
+        { name: 'm2:Synergy',      role: 'Color emerges from combined spectral filtering' },
       ]},
     ],
   },
@@ -421,24 +421,24 @@ const CONCEPTS = {
     pattern: 'Channel × Optimization(K) × Fusion → practical printed Color\nK = 1 − max(C,M,Y)  [GCR strategy]',
     categories: [
       { name: 'Structural', concepts: [
-        { name: 'm2:Space',        formula: 'S⊗I',     role: 'CMYK color space (4D ink gamut)' },
+        { name: 'm2:Space',        role: 'CMYK color space (4D ink gamut)' },
       ]},
       { name: 'Informational', concepts: [
-        { name: 'm2:Channel',      formula: 'S⊗I⊗F',  role: 'C, M, Y, K as ink deposition channels' },
-        { name: 'm2:Signal',       formula: 'I⊗F',     role: 'Ink percentage as absorption signal' },
-        { name: 'm2:Representation',formula:'I⊗S',    role: '(C%, M%, Y%, K%) printer-native encoding' },
-        { name: 'm2:Code',         formula: 'I⊗S⊗D',  role: 'ICC profiles, CMYK color codes for print' },
+        { name: 'm2:Channel',      role: 'C, M, Y, K as ink deposition channels' },
+        { name: 'm2:Signal',       role: 'Ink percentage as absorption signal' },
+        { name: 'm2:Representation',role: '(C%, M%, Y%, K%) printer-native encoding' },
+        { name: 'm2:Code',         role: 'ICC profiles, CMYK color codes for print' },
       ]},
       { name: 'Regulatory', concepts: [
-        { name: 'm2:Constraint',   formula: 'S⊗I',     role: 'TAC ≤ 300–400%; 0% ≤ each channel ≤ 100%' },
-        { name: 'm2:Optimization', formula: 'D⊗I⊗A',  role: 'K channel: true black + ink cost reduction + stability' },
+        { name: 'm2:Constraint',   role: 'TAC ≤ 300–400%; 0% ≤ each channel ≤ 100%' },
+        { name: 'm2:Optimization', role: 'K channel: true black + ink cost reduction + stability' },
       ]},
       { name: 'Dynamic', concepts: [
-        { name: 'm2:Transformation',formula:'D⊗I⊗S',  role: 'GCR/UCR algorithms; CMYK ↔ RGB conversion' },
-        { name: 'm2:Fusion',       formula: 'S⊗F⊗D',  role: 'Four-ink halftone fusion → printed color' },
+        { name: 'm2:Transformation',role: 'GCR/UCR algorithms; CMYK ↔ RGB conversion' },
+        { name: 'm2:Fusion',       role: 'Four-ink halftone fusion → printed color' },
       ]},
       { name: 'Relational', concepts: [
-        { name: 'm2:Synergy',      formula: 'A⊗S⊗I',  role: 'K resolves CMY failure → emergent print quality' },
+        { name: 'm2:Synergy',      role: 'K resolves CMY failure → emergent print quality' },
       ]},
     ],
   },
@@ -847,6 +847,36 @@ function updateDescriptionTab() {
 }
 
 // ── Concepts ─────────────────────────────────────────────────────────────────
+// ── M2 formulas, read from HEAD (WS-0 / SC-9b, Michel 2026-12-09) ─────────────
+// The page keeps no copy of a GenericConcept formula: copies went stale (tensor-era notation,
+// then every WS-3 lot). They are read at load time from M2 on main — HEAD — and shown
+// as they stand there. A concept absent from M2 at HEAD is shown as such, never
+// completed by hand.
+const M2_URL = 'https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M2_GenericConcepts.jsonld';
+let m2Formulas = null;            // Map: 'm2:X' -> formula text
+let m2State    = 'loading';       // 'loading' | 'ok' | 'error'
+async function loadM2Formulas() {
+  try {
+    const res = await fetch(M2_URL, { cache: 'no-cache' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const doc = await res.json();
+    m2Formulas = new Map();
+    for (const n of (doc['@graph'] || [])) {
+      const v = n['m2:hasStructuralGrammarFormula'];
+      if (n['@id'] && v != null) m2Formulas.set(n['@id'], Array.isArray(v) ? v.join('  ·  ') : String(v));
+    }
+    m2State = 'ok';
+  } catch (e) {
+    m2State = 'error';
+  }
+  updateConceptsTab();
+}
+function m2Formula(id) {
+  if (m2State === 'loading') return '…';
+  if (m2State === 'error')   return '(M2 unreachable)';
+  return m2Formulas.has(id) ? m2Formulas.get(id) : '(not in M2 at HEAD)';
+}
+
 function updateConceptsTab() {
   const data = CONCEPTS[activeModel];
   const mcol = MODEL_RGB_CSS[activeModel];
@@ -858,7 +888,7 @@ function updateConceptsTab() {
     for (const c of cat.concepts) {
       h += `<div class="concept-row">
               <span class="concept-name" style="color:${mcol}">${c.name}</span>
-              <span class="concept-formula">${c.formula}</span>
+              <span class="concept-formula">${m2Formula(c.name)}</span>
               <span class="concept-role">${c.role}</span>
             </div>`;
     }
@@ -1184,6 +1214,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initSplitterTB();
   setRTab('description');  // onglet droit par défaut
   updateAll();
+  loadM2Formulas();
 });
 
 // ── Splitter left / center ───────────────────────────────────────────────────
