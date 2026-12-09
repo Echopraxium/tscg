@@ -1448,7 +1448,7 @@ function updateDescriptionTab() {
 // as they stand there. A concept absent from M2 at HEAD is shown as such, never
 // completed by hand.
 const M2_URL = 'https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M2_GenericConcepts.jsonld';
-let m2Formulas = null;            // Map: 'm2:X' -> formula text
+let m2Formulas = null;            // Map: 'm2:X' -> [formula, ...] (a polar pair has two)
 let m2State    = 'loading';       // 'loading' | 'ok' | 'error'
 async function loadM2Formulas() {
   try {
@@ -1458,7 +1458,7 @@ async function loadM2Formulas() {
     m2Formulas = new Map();
     for (const n of (doc['@graph'] || [])) {
       const v = n['m2:hasStructuralGrammarFormula'];
-      if (n['@id'] && v != null) m2Formulas.set(n['@id'], Array.isArray(v) ? v.join('  ·  ') : String(v));
+      if (n['@id'] && v != null) m2Formulas.set(n['@id'], (Array.isArray(v) ? v : [v]).map(String));
     }
     m2State = 'ok';
   } catch (e) {
@@ -1469,7 +1469,9 @@ async function loadM2Formulas() {
 function m2Formula(id) {
   if (m2State === 'loading') return '…';
   if (m2State === 'error')   return '(M2 unreachable)';
-  return m2Formulas.has(id) ? m2Formulas.get(id) : '(not in M2 at HEAD)';
+  // Each formula on its own line: no glyph between the two of a polar pair, since any
+  // glyph would read as an operator outside the structural grammar (× / + / |).
+  return m2Formulas.has(id) ? m2Formulas.get(id).join('<br>') : '(not in M2 at HEAD)';
 }
 
 function updateConceptsTab() {
