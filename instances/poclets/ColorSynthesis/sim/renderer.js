@@ -874,9 +874,12 @@ async function loadM2Formulas() {
 function m2Formula(id) {
   if (m2State === 'loading') return '…';
   if (m2State === 'error')   return '(M2 unreachable)';
-  // Each formula on its own line: no glyph between the two of a polar pair, since any
-  // glyph would read as an operator outside the structural grammar (× / + / |).
-  return m2Formulas.has(id) ? m2Formulas.get(id).join('<br>') : '(not in M2 at HEAD)';
+  // A polar pair is shown as M2 holds it: an array of two values, [f1, f2]
+  // (Michel, 2026-12-09) — never joined by a glyph that would read as an operator.
+  if (!m2Formulas.has(id)) return '(not in M2 at HEAD)';
+  const f = m2Formulas.get(id);
+  const nb = x => '<span style="white-space:nowrap">' + x + '</span>';   // a formula never breaks inside
+  return f.length === 1 ? nb(f[0]) : '[' + f.map(nb).join(', ') + ']';
 }
 
 function updateConceptsTab() {
