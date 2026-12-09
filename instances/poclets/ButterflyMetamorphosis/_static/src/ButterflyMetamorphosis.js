@@ -440,7 +440,6 @@
       'Switch / Mode / Cycle / Latency (obsolete) remapped to Behavior · Step · Stase · Activation.</p>' +
       META.m2.map(function (c) {
         return '<div class="m2-row"><span class="m2-name">' + c.name + '</span>' +
-          '<span class="m2-dom">' + c.dominance.toFixed(2) + '</span>' +
           '<code class="m2-formula">' + c.formula + '</code>' +
           '<p class="m2-note">' + c.note + '</p></div>';
       }).join('');

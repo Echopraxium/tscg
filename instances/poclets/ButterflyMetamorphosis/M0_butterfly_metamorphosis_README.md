@@ -209,18 +209,18 @@ Links within the life sciences (evo-devo, endocrinology, cell biology, ecology),
 
 Aligned with **M2 v16.16.0** (Structural Grammar notation ×, |). The formal activation set of this poclet:
 
-| # | GenericConcept | Formula | Dominance | Role |
-|---|----------------|---------|-----------|------|
-| 1 | **Transformation** | `D × S × I` | 0.96 | Irreversible change of structure, function and identity |
-| 2 | **Emergence** | `I × S × D` | 0.94 | Adult structures emerge from imaginal discs |
-| 3 | **Regulation** | `A × S × F` | 0.93 | JH / Ecdysone hormonal cascade controls transitions |
-| 4 | **Behavior** | `S × D × F` | 0.92 | Ordered network of Steps (the 6 poles); M2 discoveryContext cites this poclet |
-| 5 | **Threshold** | `A × I` | 0.88 | Hormonal thresholds trigger all-or-nothing commitment |
-| 6 | **Layer** | `St × It × A \| R` | 0.87 | Nested levels: molecular → cellular → tissue → organism |
-| 7 | **Step** | `S × I × D` | 0.86 | Each pole is a Step; M2 example: "Butterfly egg stage" |
-| 8 | **Stase** | `S × A` | 0.82 | Imaginal discs dormant, reversible (F=0) |
-| 9 | **Activation** | `A × D \| _^` | 0.80 | Activation of dormant discs at emergence |
-| 10 | **Memory** | `∫(D−F)dτ` | 0.75 | Larval learning retained through CNS continuity |
+| # | GenericConcept | Formula | Role |
+|---|----------------|---------|------|
+| 1 | **Transformation** | `D × S × I` | Irreversible change of structure, function and identity |
+| 2 | **Emergence** | `I × S × D` | Adult structures emerge from imaginal discs |
+| 3 | **Regulation** | `A × S × F` | JH / Ecdysone hormonal cascade controls transitions |
+| 4 | **Behavior** | `S × D × F` | Ordered network of Steps (the 6 poles); M2 discoveryContext cites this poclet |
+| 5 | **Threshold** | `A × I` | Hormonal thresholds trigger all-or-nothing commitment |
+| 6 | **Layer** | `St × It × A \| 0.87 | Nested levels: molecular → cellular → tissue → organism |
+| 7 | **Step** | `S × I × D` | Each pole is a Step; M2 example: "Butterfly egg stage" |
+| 8 | **Stase** | `S × A` | Imaginal discs dormant, reversible (F=0) |
+| 9 | **Activation** | `A × D \| 0.80 | Activation of dormant discs at emergence |
+| 10 | **Memory** | `∫(D−F)dτ` | Larval learning retained through CNS continuity |
 
 ### 4.1 Retirements & remap (v1.2.0)
 - **Switch / Mode / Cycle / Latency** are retired: absent from or superseded in M2 v16.16.0.

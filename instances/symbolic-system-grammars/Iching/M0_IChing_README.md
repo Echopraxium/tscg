@@ -187,16 +187,16 @@ Each hexagram carries 4 interpretive layers:
 
 ## M2 GenericConcept Activations
 
-| GenericConcept | Dominance | Formula | Role in I Ching |
-|-------------|-----------|---------|-----------------|
-| `m2:Polarity` | **0.99** | `S ⊗ I ⊗ A` | Yin/Yang = archetypal N=2 generative complementarity; 4 polar trigram pairs |
-| `m2:Signature` | **0.97** | `I ⊗ S` | Each hexagram = unique 6-bit situational signature; bijection with {0,1}⁶ |
-| `m2:Composition` | **0.98** | `S ⊗ I` | Core grammar rule IS composition: H = T_lower ⊗ T_upper |
-| `m2:Language` | 0.96 | `I ⊗ S ⊗ F` | Complete formal language: alphabet (2) + morphology (8) + syntax (64) + semantics (4 layers) |
-| `m2:Hierarchy` | 0.95 | `S ⊗ A` | 3-level strict hierarchy; each level adds qualitatively new semantic content |
-| `m2:Transformation` | 0.93 | `D ⊗ S ⊗ I` | Changing-line mechanism: formal transformation system H_primary → H_derived |
-| `m2:Pattern` | 0.90 | `S → I → A` | 8 trigrams as universal pattern archetypes applicable across domains |
-| `m2:FeedbackLoop` | 0.82 | `Process ⊗ Alignment` | Divination cycle: question → hexagram → reading → action → outcome → new question |
+| GenericConcept | Formula | Role in I Ching |
+|-------------|---------|-----------------|
+| `m2:Polarity` | `S ⊗ I ⊗ A` | Yin/Yang = archetypal N=2 generative complementarity; 4 polar trigram pairs |
+| `m2:Signature` | `I ⊗ S` | Each hexagram = unique 6-bit situational signature; bijection with {0,1}⁶ |
+| `m2:Composition` | `S ⊗ I` | Core grammar rule IS composition: H = T_lower ⊗ T_upper |
+| `m2:Language` | `I ⊗ S ⊗ F` | Complete formal language: alphabet (2) + morphology (8) + syntax (64) + semantics (4 layers) |
+| `m2:Hierarchy` | `S ⊗ A` | 3-level strict hierarchy; each level adds qualitatively new semantic content |
+| `m2:Transformation` | `D ⊗ S ⊗ I` | Changing-line mechanism: formal transformation system H_primary → H_derived |
+| `m2:Pattern` | `S → I → A` | 8 trigrams as universal pattern archetypes applicable across domains |
+| `m2:FeedbackLoop` | `Process ⊗ Alignment` | Divination cycle: question → hexagram → reading → action → outcome → new question |
 
 ### RepresentationSpaceCoverage = 1.0
 

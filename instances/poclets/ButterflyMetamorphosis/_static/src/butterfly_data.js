@@ -125,16 +125,16 @@
       'transforms internally at the Pupa (histolysis / histogenesis from imaginal ' +
       'discs), and splits open at Emergence.',
     m2: [
-      { name: 'Transformation',   formula: 'D × S × I',       dominance: 0.96, note: 'Irreversible change of structure, function and identity.' },
-      { name: 'Emergence',        formula: 'I × S × D',       dominance: 0.94, note: 'Adult structures emerge from imaginal discs.' },
-      { name: 'Regulation',       formula: 'A × S × F',       dominance: 0.93, note: 'JH / Ecdysone hormonal cascade controls transitions.' },
-      { name: 'Behavior',         formula: 'S × D × F',       dominance: 0.92, note: 'Ordered network of Steps (the 6 poles). M2 discoveryContext cites butterfly metamorphosis.' },
-      { name: 'Threshold',        formula: 'A × I',           dominance: 0.89, note: 'Hormonal thresholds trigger all-or-nothing commitment (ex-Switch).' },
-      { name: 'Layer',            formula: 'St × It × A | R', dominance: 0.87, note: 'Nested levels: molecular -> cellular -> tissue -> organism.' },
-      { name: 'Step',             formula: 'S × I × D',       dominance: 0.86, note: 'Each pole is a Step. M2 example: "Butterfly egg stage".' },
-      { name: 'Stase',            formula: 'S × A',           dominance: 0.82, note: 'Imaginal discs dormant, reversible (replaces candidate Latency).' },
-      { name: 'Activation', formula: 'A × D | _^',  dominance: 0.80, note: 'Activation of dormant discs at emergence (replaces candidate Latency).' },
-      { name: 'Memory',           formula: '∫(D−F)dτ',        dominance: 0.75, note: 'Larval learning retained through CNS continuity.' }
+      { name: 'Transformation',   formula: 'D × S × I', note: 'Irreversible change of structure, function and identity.' },
+      { name: 'Emergence',        formula: 'I × S × D', note: 'Adult structures emerge from imaginal discs.' },
+      { name: 'Regulation',       formula: 'A × S × F', note: 'JH / Ecdysone hormonal cascade controls transitions.' },
+      { name: 'Behavior',         formula: 'S × D × F', note: 'Ordered network of Steps (the 6 poles). M2 discoveryContext cites butterfly metamorphosis.' },
+      { name: 'Threshold',        formula: 'A × I', note: 'Hormonal thresholds trigger all-or-nothing commitment (ex-Switch).' },
+      { name: 'Layer',            formula: 'St × It × A | R', note: 'Nested levels: molecular -> cellular -> tissue -> organism.' },
+      { name: 'Step',             formula: 'S × I × D', note: 'Each pole is a Step. M2 example: "Butterfly egg stage".' },
+      { name: 'Stase',            formula: 'S × A', note: 'Imaginal discs dormant, reversible (replaces candidate Latency).' },
+      { name: 'Activation', formula: 'A × D | _^', note: 'Activation of dormant discs at emergence (replaces candidate Latency).' },
+      { name: 'Memory',           formula: '∫(D−F)dτ', note: 'Larval learning retained through CNS continuity.' }
     ]
   };
 

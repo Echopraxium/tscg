@@ -109,10 +109,10 @@
       "shacl_violations": 19
     },
     "_delta": {
-      "engine.D1": "5589 -> 5588"
+      "engine.G8": "1065 -> 1063"
     },
-    "_delta_reason": "D5 lot 3 (2026-12-05, preprint v7, Michel: \"pas de scores\", the scoring function leaves TscgOntologyExplorer and TscgOntologyAPIServer): engine D1 5589 -> 5588 — REPAIR by deletion: the bare key 'charts' (radar chart for ASFID/REVOI in the EpistemicGap tab) leaves M0_TscgOntologyExplorer technologyStack; not mapped, so G8 does not rise (1065 = 1065). No other count moved (gate on 541cf57e and on this change, same environment: only D1). Previous reason (score purge, 2026-11-25): see commit 70f2d950.",
-    "_updated": "2026-12-05",
+    "_delta_reason": "D5 lot 4 (2026-12-09, preprint v7, Michel: \"plus de m0:dominance car c'est aussi une sorte de score scalaire arbitraire et sans légitimité\"): engine G8 1065 -> 1063 — REPAIR by deletion: the phantom predicate m0:dominance (declared nowhere) leaves M0_ButterflyMetamorphosis (10 triples) and M0_IChing (4 triples); not mapped nor declared, so D1 does not move and no other count rises (validator --source local --layers M0 --ext, pre vs post: the two G8 findings gone, none new). Changelog retention 3 kept (oldest entry rotated out, C14/D5 unchanged). Reasoner: both files PASSED (VM, Java 25). Previous reason (D5 lot 3, 2026-12-05): engine D1 5589 -> 5588, bare key 'charts' deleted from M0_TscgOntologyExplorer, see commit 28089773.",
+    "_updated": "2026-12-09",
     "files": 44,
     "errors": 94,
     "warnings": 0,
@@ -130,7 +130,7 @@
       "C15": 19
     },
     "engine": {
-      "errors": 1229,
+      "errors": 1227,
       "warnings": 5630,
       "by_code": {
         "AXIS-2": 10,
@@ -140,9 +140,8 @@
         "D5": 6,
         "D7": 28,
         "G5": 119,
-        "G8": 1065
-      },
-      "_delta_reason": "D5 lot 3 (2026-12-05): D1 5589 -> 5588 — the bare key 'charts' deleted from M0_TscgOntologyExplorer; see M0._delta_reason."
+        "G8": 1063
+      }
     },
     "_delta_reason_engine": "Lot K0 (2026-11-01, Michel: reveal the vocabulary debt, never mask it): the engine gains G8 — a TSCG-namespace predicate used in the expanded graph but declared AS A PROPERTY nowhere (OWL 2: an entity's type comes from its declaration). It closes the escape hatch of D1: a bare key 'fixed' by a @context entry alone becomes a G8. First capture M0 engine section: D1 6364, D7 28 (28 of 42 instances rejected by a strict JSON-LD 1.1 processor — rdflib reads them leniently), G5 129, G8 1162, D5 6, AXIS-2 10, CTX-1 1, CTX-5 42, G6 1.",
     "engine_note": "Lot K0: the validator engine's view of this layer (tscg_validator.py --doc --ext, no SHACL — this layer's SHACL is counted by its own checker above). by_code compared EXACTLY. D1 = bare-key OCCURRENCES; G8 = DISTINCT phantom predicates. A D1 repair is valid only if G8 does not rise (declare the key as a property, map it to an existing one, or delete it).",

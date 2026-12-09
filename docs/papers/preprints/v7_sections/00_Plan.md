@@ -400,6 +400,15 @@ Remaining debt seen on the way (not done):
   l'arbitrage 'hors modèle' par au moins un observateur humain" (LayerCake_Models_The_Kit.md §6).
 - Open: TriskeleToolchain specification — opcodes IF_EQ / IF_NE on "δ₁ ≈ 0" and COHERE
   "Compute δ₁": keep, rename or remove?
+- Answered 2026-12-09: the opcodes exist only in the DIY design transcript (the ISA in force,
+  v0.2.0 / isa.rs, reassigns 0x30 / 0x31 / 0x42); both TriskeleToolchain transcripts kept verbatim
+  with a "historical" banner (Michel: "ta recommandation").
+- 2026-12-09, reverses the m0:dominance item above: "plus de m0:dominance car c'est aussi une
+  sorte de score scalaire arbitraire et sans légitimité" — removed from ButterflyMetamorphosis and
+  IChing (instances, READMEs, Butterfly simulation).
+- 2026-12-09, instance READMEs: "aucun score ne peut être auto-évalué, pas même sous forme texte" —
+  degree words grading a dimension and the framework validating itself through its instances go
+  with the figures (pilot: Kidneys, ButterflyMetamorphosis, RGB).
 
 ## §3 after WS-3 GS-8/9/10 and the R4 reversal (2026-12-09)
 - Michel, 2026-12-09: "je confirme — une signature partagée deviendrait une dette mesurée, en voie
