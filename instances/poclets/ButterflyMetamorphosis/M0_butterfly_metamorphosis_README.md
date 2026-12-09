@@ -6,7 +6,6 @@
 **Version**: 1.2.0  
 **Updated**: 2026-07-07 (REVOI→REVOI migration, Structural Grammar)  
 **Domain**: M1_Biology  
-**Status**: VALIDATED  
 
 ---
 
@@ -39,8 +38,8 @@ The butterfly metamorphosis represents the complete holometabolous lifecycle tra
 
 ## 2. ASFID ANALYSIS (Eagle Eye - Territory Perspective)
 
-### 2.1 Attractor (A) - Score: 0.95
-**Dominant M3 Dimension**: Strong attractor dynamics toward reproductive maturity
+### 2.1 Attractor (A)
+**In this system**: attractor dynamics toward reproductive maturity
 
 **Analysis**:
 - **Primary Attractor**: Adult imago (reproductive fitness)
@@ -52,15 +51,15 @@ The butterfly metamorphosis represents the complete holometabolous lifecycle tra
   - Egg → Larva (hatching)
   - Pre-Pupa → Pupa (ecdysis)
   - Pupa → Emergence (eclosion trigger)
-- **Irreversibility**: Strong unidirectional attractor field (no regression to earlier poles)
+- **Irreversibility**: Unidirectional attractor field (no regression to earlier poles)
 
 **M2 GenericConcepts Activated**:
 - `m2:Attractor` - System drawn toward reproductive maturity
 - `m2:Irreversibility` - One-way transformation cascade
 - `m2:Threshold` - Critical points triggering state transitions
 
-### 2.2 Structure (S) - Score: 0.98
-**Dominant M3 Dimension**: Exceptional structural reorganization
+### 2.2 Structure (S)
+**In this system**: structural reorganization
 
 **Analysis**:
 - **Modular Architecture**: 6 discrete morphological states
@@ -83,8 +82,8 @@ The butterfly metamorphosis represents the complete holometabolous lifecycle tra
 - `m2:Layer` - Multiple nested structural levels (cellular, tissue, organ, organism)
 - `m2:Emergence` - Adult structures emerge from latent imaginal discs
 
-### 2.3 Flow (F) - Score: 0.92
-**Dominant M3 Dimension**: Significant material and energy flows
+### 2.3 Flow (F)
+**In this system**: material and energy flows
 
 **Analysis**:
 - **Nutrient Flows**:
@@ -108,8 +107,8 @@ The butterfly metamorphosis represents the complete holometabolous lifecycle tra
 - `m2:Behavior` - Coordinated flux network (biochemical recycling during pupation); *ex-`m2:Cycle`, retired*
 - `m2:Regulation` - Hormonal control of transitions
 
-### 2.4 Information (I) - Score: 0.96
-**Dominant M3 Dimension**: Exceptional genetic and developmental information
+### 2.4 Information (I)
+**In this system**: genetic and developmental information
 
 **Analysis**:
 - **Genetic Program**:
@@ -136,8 +135,8 @@ The butterfly metamorphosis represents the complete holometabolous lifecycle tra
 - `m2:Signal` - Hormonal and environmental cues
 - `m2:Step` / `m2:Threshold` - Discrete state transitions via threshold responses; *ex-`m2:Switch`, retired*
 
-### 2.5 Dynamics (D) - Score: 0.94
-**Dominant M3 Dimension**: Strong temporal evolution with phase transitions
+### 2.5 Dynamics (D)
+**In this system**: temporal evolution with phase transitions
 
 **Analysis**:
 - **Timescale**:
@@ -166,45 +165,43 @@ The butterfly metamorphosis represents the complete holometabolous lifecycle tra
 - `m2:Tempo` - Variable rate of change across poles
 
 ### 2.6 ASFID Summary
-| Dimension | Score | Dominant Characteristic |
-|-----------|-------|------------------------|
-| **A**ttractor | 0.95 | Reproductive maturity as ultimate attractor |
-| **S**tructure | 0.98 | Radical morphological reorganization |
-| **F**low | 0.92 | Hormonal control + hemolymph dynamics |
-| **I**nformation | 0.96 | Genetic program + epigenetic control |
-| **D**ynamics | 0.94 | Phase transitions with emergence peak |
-| **ASFID Mean** | **0.95** | **Exceptionally complete poclet** |
+| Dimension | Dominant Characteristic |
+|-----------|------------------------|
+| **A**ttractor | Reproductive maturity as ultimate attractor |
+| **S**tructure | Radical morphological reorganization |
+| **F**low | Hormonal control + hemolymph dynamics |
+| **I**nformation | Genetic program + epigenetic control |
+| **D**ynamics | Phase transitions with emergence peak |
 
 ---
 
 ## 3. REVOI ANALYSIS (Sphinx Eye - Map Perspective)
 
-> **Migration note (v1.2.0):** the Sphinx basis is now **REVOI = { R, E, V, O, Im }** per M2 v16.16.0 — Representability, Evolvability, Verifiability, Observability, Interoperability. The former ORIVE axes *Validity*, *Expressiveness* and *Reproducibility* were **not** REVOI dimensions and have been removed. **O** and **Im** carry over; **R / E / V** are re-derived. Scores below are **PROVISIONAL**, pending validation.
+> **Migration note (v1.2.0):** the Sphinx basis is now **REVOI = { R, E, V, O, Im }** per M2 v16.16.0 — Representability, Evolvability, Verifiability, Observability, Interoperability. The former ORIVE axes *Validity*, *Expressiveness* and *Reproducibility* were **not** REVOI dimensions and have been removed. **O** and **Im** carry over; **R / E / V** are re-derived.
 
-### 3.1 Representability (R) - Score: 0.90
-Can the system be encoded, named, described? The 6-pole model is highly representable: established terminology (instar, ecdysis, eclosion), canonical diagrams, and an elegant formal lifecycle notation. Rich semantic decodability across morphological, hormonal, genetic and ecological registers.
+### 3.1 Representability (R)
+Can the system be encoded, named, described? The 6-pole model has an established terminology (instar, ecdysis, eclosion), canonical diagrams and a formal lifecycle notation, across morphological, hormonal, genetic and ecological registers.
 
-### 3.2 Evolvability (E) - Score: 0.74
-Can the model reconfigure as observations accumulate? Metamorphosis is a settled paradigm, so the capacity to revise is moderate rather than high — the coarse 6-pole structure is stable, while molecular choreography and the evolutionary origin of holometaboly are the parts still refining the map.
+### 3.2 Evolvability (E)
+Can the model reconfigure as observations accumulate? Metamorphosis is a settled paradigm: the coarse 6-pole structure is stable, while molecular choreography and the evolutionary origin of holometaboly are the parts still refining the map.
 
-### 3.3 Verifiability (V) - Score: 0.92
-Can the map be tested against the Territory? Strongly: hormonal manipulations (JH analogs disrupt metamorphosis predictably), imaginal-disc fate maps, and temperature / emergence-timing models all yield falsifiable predictions. This axis inherits the empirical strength formerly (mis)labelled *Validity*.
+### 3.3 Verifiability (V)
+Can the map be tested against the Territory? Hormonal manipulations (JH analogs disrupt metamorphosis predictably), imaginal-disc fate maps, and temperature / emergence-timing models all yield falsifiable predictions. This axis replaces the axis formerly (mis)labelled *Validity*.
 
-### 3.4 Observability (O) - Score: 0.85
+### 3.4 Observability (O)
 External morphology and behaviour are directly observable across all six poles; the internal reorganization (hormone titres, imaginal-disc activity, gene expression, histolysis/histogenesis) requires instrumentation (ELISA/LC-MS, histology, RNA-seq, imaging).
 
-### 3.5 Interoperability (Im) - Score: 0.78
-Strong integration within the life sciences (evo-devo, endocrinology, cell biology, ecology); moderate with systems biology and biomechanics; low with quantum biology and cosmology. Conceptual bridges: phase transition (thermodynamics), stem-cell niches (regenerative medicine), self-assembly (materials science).
+### 3.5 Interoperability (Im)
+Links within the life sciences (evo-devo, endocrinology, cell biology, ecology), and with systems biology and biomechanics. Conceptual bridges: phase transition (thermodynamics), stem-cell niches (regenerative medicine), self-assembly (materials science).
 
 ### 3.6 REVOI Summary
-| Dimension | Score | Dominant Characteristic |
-|-----------|-------|------------------------|
-| **R**epresentability | 0.90 | Elegant, well-named, fully encodable |
-| **E**volvability | 0.74 | Settled paradigm; refines at the molecular edge |
-| **V**erifiability | 0.92 | Falsifiable; strong experimental leverage |
-| **O**bservability | 0.85 | External clear, internal instrumented |
-| **I**nteroperability (Im) | 0.78 | Strong in biology, moderate beyond |
-| **REVOI Mean** | **0.84** | **High-quality Map (provisional)** |
+| Dimension | Dominant Characteristic |
+|-----------|------------------------|
+| **R**epresentability | Named stages, canonical diagrams, lifecycle notation |
+| **E**volvability | Settled paradigm; refines at the molecular edge |
+| **V**erifiability | Hormonal manipulation, fate maps, timing models |
+| **O**bservability | External directly, internal instrumented |
+| **I**nteroperability (Im) | Life sciences; bridges to thermodynamics, regenerative medicine, materials |
 
 ---
 
@@ -233,7 +230,7 @@ Aligned with **M2 v16.16.0** (Structural Grammar notation ×, |). The formal act
 - **Latency** (candidate; imaginal discs as latent potential) → **not lost but absorbed** by the existing pair **Stase** (`St × A`, dormant/reversible) + **Activation** (`A × D \| _^`). (Potentialization, used first, was removed from M2 on 2026-11-22: redundant with Activation.) No new M2 candidate required.
 
 ### 4.2 Informal observations (not in the formal activation)
-Vulnerability, Trade-off and Code appear descriptively in the analysis but are not part of the validated M2 activation set for this poclet.
+Vulnerability, Trade-off and Code appear descriptively in the analysis but are not part of the formal M2 activation set for this poclet.
 
 ---
 
@@ -250,28 +247,17 @@ Vulnerability, Trade-off and Code appear descriptively in the analysis but are n
 - **Cultural**: Transformation symbolism, metamorphosis metaphor
 
 ### 5.3 Synthesis: Stereopsic Unity
-The butterfly metamorphosis poclet exemplifies **perfect stereopsic balance**:
-- **Territory (ASFID)**: Exceptionally measurable and observable (0.95 mean)
-- **Map (REVOI)**: high-quality Map (0.84 mean, provisional)
-- **Coupling**: Strong ASFID↔REVOI correspondence
+The butterfly metamorphosis poclet couples its two perspectives:
   - Morphological states (S) ↔ Developmental stages (model construct)
   - Hormonal flows (F) ↔ Regulatory logic (conceptual framework)
   - Genetic program (I) ↔ Theoretical blueprint (map abstraction)
 
-### 5.4 Epistemic Gap Analysis
-**Epistemic Gap (δ₁)**: ~0.22 / ~22° (provisional)
+### 5.4 Epistemic Gap
+The gap between this maquette and the lifecycle is not measured by the model. It is judged
+by the observers of the maquette, at least one of them human, outside the model
+(`docs/CoreHypotheses/LayerCake_Models_The_Kit.md` §6).
 
-**What We Know (Low Gap)**:
-- Morphological sequence (98% reproducible)
-- Hormonal mechanisms (95% validated)
-- External behaviors (90% observable)
-
-**What We Model Well (Low Gap)**:
-- Developmental stages (6-pole model captures structure)
-- Gene regulatory networks (increasingly complete)
-- Ecological significance (fitness optimization)
-
-**Where Gaps Persist (Moderate Gap)**:
+**What the maquette does not reproduce**:
 - Precise molecular choreography during histogenesis
 - Evolutionary origin of holometaboly (competing hypotheses)
 - Subjective experience during transformation (if any)
@@ -298,9 +284,7 @@ Following the Domain Hybrid Tensor Product 5D framework:
 **Key Couplings** (ASFID×REVOI, provisional):
 1. **S × R**: Structural invariance across species
 2. **D × O**: Temporal observability (external states clear, transitions rapid)
-3. **I × V**: Genetic basis verifiable (well-validated molecular basis)
-
-**Coupling Matrix Rank**: ~6 (rich biological domain)
+3. **I × V**: Genetic basis verifiable (molecular basis)
 
 ### 6.3 Cross-Domain Analogies
 - **Engineering**: Phase transitions in materials (solid→liquid→gas)
@@ -310,25 +294,25 @@ Following the Domain Hybrid Tensor Product 5D framework:
 
 ---
 
-## 7. POCLET VALIDATION
+## 7. POCLET DESIGN
 
-### 7.1 Minimality ✓
+### 7.1 Minimality
 - **6 poles**: Necessary to capture complete holometabolous cycle
 - **Cannot reduce**: Omitting any pole loses critical information
   - Without Emergence: Misses vulnerability and wing deployment dynamics
   - Without Pre-Pupa: Conflates larval and pupal states
   - Without Egg: Misses embryonic determination of imaginal discs
 
-### 7.2 Completeness ✓
-- **All ASFID dimensions present**: A(0.95), S(0.98), F(0.92), I(0.96), D(0.94)
+### 7.2 Coverage
+- **All ASFID dimensions present**: A, S, F, I, D
 - **All poles contribute**: Each state adds unique systemic features
 - **Lifecycle closure**: Imago reproduces → Egg (generational cycle)
 
-### 7.3 Proof of Concept ✓
-- **Demonstrates**: Complete metamorphosis as fundamental biological strategy
-- **Validates**: TSCG framework handles multi-pole developmental systems
+### 7.3 Proof of Concept
+- **Shows**: Complete metamorphosis as fundamental biological strategy
+- **Exercises**: TSCG on a multi-pole developmental system
 - **Contributes**:
-  - M2 validation: Confirms Transformation, Emergence, Mode, Switch, Layer
+  - M2 use: Transformation, Emergence, Mode, Switch, Layer
   - M2 reuse: Stase + Potentialization (absorb the former Latency candidate)
   - M1 population: Developmental biology concepts (histolysis, imaginal disc, ecdysis)
 
@@ -357,7 +341,7 @@ Following the Domain Hybrid Tensor Product 5D framework:
 ## 9. PEDAGOGICAL VALUE
 
 ### 9.1 TSCG Teaching Applications
-- **Introductory**: Demonstrates all ASFID dimensions clearly
+- **Introductory**: Shows all ASFID dimensions
 - **Intermediate**: REVOI analysis reveals map-territory distinctions
 - **Advanced**: M2 GenericConcept identification practice
 
@@ -391,33 +375,17 @@ Following the Domain Hybrid Tensor Product 5D framework:
 
 ## 11. CONCLUSIONS
 
-### 11.1 Poclet Assessment
-The **Butterfly Metamorphosis (6-Pole Model)** is an **exceptional poclet** for TSCG:
-- ✓ **Minimal**: 6 poles necessary and sufficient
-- ✓ **Complete**: All ASFID dimensions strongly present (mean: 0.95)
-- ✓ **Valid**: High REVOI scores (mean: 0.84, provisional)
-- ✓ **Stereopsic Balance**: Strong Territory and Map perspectives
-- ✓ **Educational**: Clear demonstration of transformation principles
-- ✓ **Generative**: Contributes M2 validation and candidates
-
-### 11.2 Key Insights
+### 11.1 Key Insights
 1. **Emergence Matters**: Treating emergence as a distinct pole (not just transition) captures critical vulnerability and deployment dynamics
 2. **Dormancy → Activation**: imaginal discs modelled by **Stase** (`St × A`) + **Activation** (`A × D \| _^`) — the former *Latency* candidate, now absorbed by existing M2 concepts
-3. **6-Pole Architecture**: Optimal granularity for complete holometaboly (neither oversimplified nor overcomplicated)
+3. **6-Pole Architecture**: the granularity chosen for complete holometaboly
 4. **Cultural-Scientific Bridge**: Metamorphosis serves as both rigorous biological model and rich cultural metaphor
 
-### 11.3 TSCG Validation
-This poclet **validates** TSCG's capacity to:
-- Handle multi-pole developmental systems
-- Integrate Territory (observable biology) and Map (conceptual models)
-- Identify transdisciplinary GenericConcepts (Transformation, Emergence, Behavior, Stase/Activation)
-- Bridge scientific precision and cultural meaning
-
-### 11.4 Recommendation
-**Status**: VALIDATED for inclusion in TSCG poclet library  
-**Priority**: HIGH (paradigmatic example of transformation systems)  
-**Documentation**: Complete (this analysis)  
-**Next Steps**: Formalize as M0_ButterflyMetamorphosis.jsonld
+### 11.2 What this poclet exercises in TSCG
+- Multi-pole developmental systems
+- Territory (observable biology) and Map (conceptual models) side by side
+- Transdisciplinary GenericConcepts (Transformation, Emergence, Behavior, Stase/Activation)
+- Scientific precision next to cultural meaning
 
 ---
 
@@ -455,15 +423,6 @@ This poclet **validates** TSCG's capacity to:
 | Ecdysone | Prothoracic gland | Triggers molting |
 | 20-Hydroxyecdysone | Peripheral tissues | Active form, initiates metamorphosis |
 | PTTH | Brain neurosecretory cells | Stimulates ecdysone release |
-
-### Appendix C: ASFID×REVOI Key Couplings (provisional)
-Re-derived onto REVOI (R = Representability). Full 5×5 matrix to be recomputed after REVOI validation.
-
-1. **S × R**: 0.92 (structure highly representable)
-2. **I × V**: 0.92 (information basis verifiable)
-3. **S × O**: 0.90 (structural states observable)
-4. **D × E**: 0.74 (temporal model moderately evolvable)
-5. **I × Im**: 0.78 (informational cross-domain interoperability)
 
 
 ---

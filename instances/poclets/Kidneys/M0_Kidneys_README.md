@@ -10,20 +10,18 @@
 
 ## Executive Summary
 
-This document presents the **first biological validation of the Processor GenericConcept** (v15.0.0) using the human renal system as a minimal complete processor demonstrating:
+This document presents the **first biological instance of the Processor GenericConcept** (v15.0.0), using the human renal system as a minimal complete processor showing:
 
 - **Dual N-ary inputs** (blood + water) and **dual outputs** (filtered blood + urine)
 - **Stereopsic ternary hybrid formulas** for Territory (Transformation⊗Flow⊗Resource) and Map (Transformation⊗Representation⊗Interoperability)
 - **Multi-stage processing** (filtration → reabsorption → secretion)
 - **Homeostatic regulation** through processing (not just feedback control)
-- **Exceptional scores**: ASFID 0.87, REVOI 0.86, epistemic gap 0.01
 
-**Key Results**:
-1. ✅ **Processor validated in biology** - First organ modeled as Processor GenericConcept
-2. ✅ **Interoperability critical** - Interfaces with 4 systems (cardiovascular, endocrine, nervous, RAAS)
-3. ✅ **Minimal epistemic gap** (0.01) - One of best-understood biological processors
-4. ✅ **Clinical relevance** - Processor failure requires artificial replacement (dialysis) or transplant
-5. ✅ **Dual role validated** - Kidneys are BOTH processor (filtration) AND cascade initiator (renin → RAAS)
+**Key Points**:
+1. **Processor in biology** - First organ modeled as Processor GenericConcept
+2. **Interoperability** - Interfaces with 4 systems (cardiovascular, endocrine, nervous, RAAS)
+3. **Clinical relevance** - Processor failure requires artificial replacement (dialysis) or transplant
+4. **Dual role** - Kidneys are BOTH processor (filtration) AND cascade initiator (renin → RAAS)
 
 ---
 
@@ -38,7 +36,7 @@ This document presents the **first biological validation of the Processor Generi
 7. [Homeostatic Regulation](#7-homeostatic-regulation)
 8. [Interoperability](#8-interoperability)
 9. [Clinical Relevance](#9-clinical-relevance)
-10. [Transdisciplinary Validation](#10-transdisciplinary-validation)
+10. [Transdisciplinary Analogues](#10-transdisciplinary-analogues)
 11. [Key Insights](#11-key-insights)
 12. [References](#12-references)
 
@@ -175,17 +173,17 @@ OUTPUTS (N=2):
 
 ## 3. ASFID Analysis (Territory)
 
-### Territory Scores: Mean = 0.87 (Excellent)
+### Territory Reading
 
-| Dimension | Score | Justification |
-|-----------|-------|---------------|
-| **A_score** (Attractor) | 0.90 | Strong homeostatic attractors: osmolality (280-300 mOsm/kg), pH (7.35-7.45), electrolyte balance, blood volume |
-| **S_score** (Structure) | 0.85 | Complex organization: 1M nephrons/kidney, 3-stage processing (glomerulus, tubule, collecting duct), distinct anatomical regions |
-| **F_score** (Flow) | 0.95 | Continuous blood flow (1200 mL/min), urine production (1 mL/min), sustained 24/7 operation |
-| **It_score** (Information) | 0.80 | Hormonal control (ADH, aldosterone, ANP), sensor feedback (osmoreceptors, baroreceptors), concentration gradients |
-| **D_score** (Dynamics) | 0.85 | Dynamic regulation: GFR varies with BP, reabsorption varies with hormones, circadian rhythm in filtration |
+| Dimension | In the renal system |
+|-----------|---------------------|
+| **A** (Attractor) | Homeostatic attractors: osmolality (280-300 mOsm/kg), pH (7.35-7.45), electrolyte balance, blood volume |
+| **S** (Structure) | Organization: 1M nephrons/kidney, 3-stage processing (glomerulus, tubule, collecting duct), distinct anatomical regions |
+| **F** (Flow) | Continuous blood flow (1200 mL/min), urine production (1 mL/min), sustained 24/7 operation |
+| **It** (Information) | Hormonal control (ADH, aldosterone, ANP), sensor feedback (osmoreceptors, baroreceptors), concentration gradients |
+| **D** (Dynamics) | Regulation: GFR varies with BP, reabsorption varies with hormones, circadian rhythm in filtration |
 
-### 3.1 Attractor (A = 0.90)
+### 3.1 Attractor (A)
 
 **Homeostatic Setpoints** (5 regulated variables):
 
@@ -211,9 +209,9 @@ OUTPUTS (N=2):
    - Creatinine: <120 μM
    - Mechanism: Filtration + limited reabsorption
 
-**Attractor strength**: Strong (deviations corrected within hours)
+**Return to setpoint**: deviations corrected within hours
 
-### 3.2 Structure (S = 0.85)
+### 3.2 Structure (S)
 
 **Hierarchical Organization**:
 
@@ -242,9 +240,9 @@ Nephron (functional unit, N=1M per kidney)
         └── Peritubular capillaries (reabsorption)
 ```
 
-**Structural complexity**: High (3D architecture with countercurrent multiplication)
+**Architecture**: 3D, with countercurrent multiplication
 
-### 3.3 Flow (F = 0.95)
+### 3.3 Flow (F)
 
 **Continuous Flows**:
 
@@ -265,7 +263,7 @@ Nephron (functional unit, N=1M per kidney)
 - Laminar flow in tubules (low Reynolds number)
 - Countercurrent flow in Loop of Henle (concentration mechanism)
 
-### 3.4 Information (I = 0.80)
+### 3.4 Information (It)
 
 **Control Signals**:
 
@@ -284,7 +282,7 @@ Nephron (functional unit, N=1M per kidney)
    - Osmotic gradient (cortex 300 → medulla 1200 mOsm/kg)
    - Electrical gradients (transcellular transport)
 
-### 3.5 Dynamics (D = 0.85)
+### 3.5 Dynamics (D)
 
 **Temporal Evolution**:
 
@@ -308,17 +306,17 @@ Nephron (functional unit, N=1M per kidney)
 
 ## 4. REVOI Analysis (Map)
 
-### Map Scores: Mean = 0.86 (Excellent)
+### Map Reading
 
-| Dimension | Score | Justification |
-|-----------|-------|---------------|
-| **R_score** (Representability) | 0.90 | Well-characterized models: clearance formulas, Starling forces, Michaelis-Menten kinetics |
-| **E_score** (Evolvability) | 0.70 | Moderate: adapts to hydration/BP, but limited regeneration after damage (no stem cell renewal in adults) |
-| **V_score** (Verifiability) | 0.95 | Highly verifiable: GFR measurement (creatinine clearance), urine analysis, blood chemistry |
-| **O_score** (Observability) | 0.85 | Observable via: urine output, blood tests, imaging (ultrasound, CT), biopsy histology |
-| **It_score** (Interoperability) | 0.90 | Strong interfaces with cardiovascular, endocrine, nervous systems via standardized biochemical signals |
+| Dimension | In the renal system |
+|-----------|---------------------|
+| **R** (Representability) | Models: clearance formulas, Starling forces, Michaelis-Menten kinetics |
+| **E** (Evolvability) | Adapts to hydration/BP, but limited regeneration after damage (no stem cell renewal in adults) |
+| **V** (Verifiability) | Verified by: GFR measurement (creatinine clearance), urine analysis, blood chemistry |
+| **O** (Observability) | Observed via: urine output, blood tests, imaging (ultrasound, CT), biopsy histology |
+| **Im** (Interoperability) | Interfaces with cardiovascular, endocrine, nervous systems via standardized biochemical signals |
 
-### 4.1 Representability (R = 0.90)
+### 4.1 Representability (R)
 
 **Mathematical Models**:
 
@@ -353,7 +351,7 @@ Nephron (functional unit, N=1M per kidney)
 - Nephron represented as hydraulic circuit (pressures, resistances, compliance)
 - Transport represented as electrical circuit analogs (Nernst potential, conductances)
 
-### 4.2 Evolvability (E = 0.70)
+### 4.2 Evolvability (E)
 
 **Adaptive capabilities**:
 - ✅ **Functional adaptation**: GFR adjusts to volume status, hormonal regulation
@@ -361,9 +359,9 @@ Nephron (functional unit, N=1M per kidney)
 - ⚠️ **Limited regeneration**: Nephrons do not regenerate in adults
 - ❌ **Aging**: Progressive nephron loss (~10% per decade after age 40)
 
-**Evolvability score moderate** because kidneys adapt functionally but lack regenerative capacity.
+Kidneys adapt functionally but lack regenerative capacity.
 
-### 4.3 Verifiability (V = 0.95)
+### 4.3 Verifiability (V)
 
 **Clinical measurements**:
 
@@ -385,9 +383,7 @@ Nephron (functional unit, N=1M per kidney)
    - Electrolytes (Na⁺, K⁺, Cl⁻, HCO₃⁻)
    - Osmolality
 
-**Verifiability excellent** due to extensive clinical diagnostics.
-
-### 4.4 Observability (O = 0.85)
+### 4.4 Observability (O)
 
 **Observation methods**:
 
@@ -402,9 +398,9 @@ Nephron (functional unit, N=1M per kidney)
    - Kidney biopsy (histopathology)
    - Cystoscopy (bladder/ureter visualization)
 
-**Observable but not fully transparent** (internal tubular dynamics require indirect inference).
+Internal tubular dynamics require indirect inference.
 
-### 4.5 Interoperability (I = 0.90)
+### 4.5 Interoperability (Im)
 
 **System Interfaces** (4 major):
 
@@ -428,7 +424,7 @@ Nephron (functional unit, N=1M per kidney)
    - Compatibility: Renin secretion by JGA cells
    - Signals: Renin enzyme concentration
 
-**Interoperability strong** due to standardized biochemical communication.
+Communication goes through standardized biochemical signals.
 
 ---
 
@@ -457,8 +453,6 @@ Processor_Territory = Transformation ⊗ Flow ⊗ Resource
 
 **Justification**: Empirical filtration dynamics with resource recovery and flow control.
 
-**ASFID coverage estimate**: ~0.90 (excellent Territory representation)
-
 ### 5.2 Map Formula (REVOI)
 
 ```
@@ -483,21 +477,11 @@ Processor_Map = Transformation ⊗ Representation ⊗ Interoperability
 
 **Justification**: Conceptual model emphasizing blood-kidney interface compatibility and standardized representations.
 
-**REVOI coverage estimate**: ~0.88 (excellent Map representation)
-
 ### 5.3 Epistemic Gap
 
-**Gap = 0.01** (minimal!)
-
-**Interpretation**:
-- Kidneys are one of the **best-understood organs** in physiology
-- Centuries of clinical observation + experimental validation
-- Comprehensive mathematical models (clearance, transport, hemodynamics)
-- Low gap reflects mature scientific understanding
-
-**Comparison**:
-- Kidneys (0.01) vs RAAS (0.04): Both exceptionally well-understood
-- Only 2 poclets in TSCG framework with gap ≤0.01
+The gap between this maquette and the renal system is not measured by the model. It is
+judged by the observers of the maquette, at least one of them human, outside the model
+(`docs/CoreHypotheses/LayerCake_Models_The_Kit.md` §6).
 
 ---
 
@@ -772,7 +756,7 @@ Kidneys maintain homeostasis of:
 
 ---
 
-## 10. Transdisciplinary Validation
+## 10. Transdisciplinary Analogues
 
 ### 10.1 Analogous Processors (3 domains)
 
@@ -832,87 +816,72 @@ Kidneys maintain homeostasis of:
 - Continuous flow processing
 - Concentration/purification
 
-### 10.2 Processor Pattern Validation
+### 10.2 Shared Processor Characteristics
 
-**Universal Processor characteristics validated**:
+1. **Dual N-ary I/O**: All processors have multiple inputs/outputs
+2. **Transformation**: All processors convert inputs → outputs
+3. **Resource management**: All processors consume/produce/recover resources
+4. **Flow control**: All processors regulate throughput
+5. **Interoperability**: All processors interface with external systems via standard protocols
 
-1. ✅ **Dual N-ary I/O**: All processors have multiple inputs/outputs
-2. ✅ **Transformation**: All processors convert inputs → outputs
-3. ✅ **Resource management**: All processors consume/produce/recover resources
-4. ✅ **Flow control**: All processors regulate throughput
-5. ✅ **Interoperability**: All processors interface with external systems via standard protocols
-
-**Transdisciplinary strength**: Pattern holds across Biology, Engineering, Computing, Chemistry
+The pattern recurs across Biology, Engineering, Computing, Chemistry.
 
 ---
 
 ## 11. Key Insights
 
-### 11.1 Processor GenericConcept Validation
+### 11.1 Processor GenericConcept
 
-1. **First biological Processor** ✅
-   - Kidneys validate Processor GenericConcept in biology domain
+1. **First biological Processor**
+   - Kidneys instantiate the Processor GenericConcept in the biology domain
    - Dual N-ary inputs (blood, water) and outputs (filtered blood, urine)
    - Ternary hybrid formulas necessary for complete representation
 
-2. **Interoperability dimension critical** ✅
+2. **Interoperability dimension**
    - Kidneys interface with 4 major systems (cardiovascular, endocrine, nervous, RAAS)
    - Standardized biochemical protocols (receptors, pressure-flow coupling)
-   - Interoperability score 0.90 (highest REVOI dimension)
 
-3. **Homeostasis through processing** ✅
+3. **Homeostasis through processing**
    - Regulation via transformation (not just feedback control)
    - Processing mechanism IS the regulatory mechanism
    - Demonstrates "intelligent processor" (adaptive, hormone-responsive)
 
-4. **Multi-stage complexity** ✅
+4. **Multi-stage complexity**
    - Filtration → Reabsorption → Secretion demonstrates transformation richness
    - Each stage has distinct mechanism (passive, active, selective)
    - Processor is NOT simple input→output, but multi-step transformation pipeline
 
-5. **Excellent ASFID/REVOI scores** ✅
-   - ASFID 0.87, REVOI 0.86 validate well-understood biological processor
-   - Minimal epistemic gap (0.01) - one of best-understood organs
-   - Centuries of clinical/experimental validation reflected in scores
-
-6. **Clinical relevance** ✅
+5. **Clinical relevance**
    - Processor failure (kidney disease) requires artificial replacement (dialysis) or transplant
    - Demonstrates criticality of processor function for organismal survival
    - Medical interventions directly target processor parameters (GFR, reabsorption)
 
 ### 11.2 Architectural Insights
 
-1. **Dual role validated** ✅
+1. **Dual role**
    - Kidneys are BOTH processor (filtration/regulation) AND cascade initiator (renin → RAAS)
    - Demonstrates GenericConcept instantiation can be multiple (Processor + Cascade sensor)
    - Creates feedback loop: Processor ↔ Cascade ↔ Processor
 
-2. **Ternary hybrid formulas justified** ✅
+2. **Ternary hybrid formulas**
    - Territory needs Transformation+Flow+Resource (empirical processing)
    - Map needs Transformation+Representation+Interoperability (interface model)
    - Binary formulas insufficient for processors (unlike pure transformations or flows)
 
-3. **Symmetric formulas** ✅
+3. **Symmetric formulas**
    - Processor: Territory(3) + Map(3) = symmetric
    - vs Cascade: Territory(3) + Map(2) = asymmetric
    - Suggests processors have balanced empirical/conceptual nature
 
 ### 11.3 Methodological Insights
 
-1. **Poclet as validation tool** ✅
-   - Kidneys validate framework extension (new GenericConcept)
-   - Demonstrates framework generalization to new domains
+1. **Poclet for a framework extension**
+   - Kidneys are the first instance of a new GenericConcept
    - Provides template for future Processor poclets
 
-2. **Transdisciplinary pattern** ✅
-   - Processor pattern validated across 4 domains (Biology, Engineering, Computing, Chemistry)
-   - Universal characteristics identified (dual I/O, transformation, resource management, flow, interoperability)
-   - Confirms GenericConcept status (not domain-specific)
-
-3. **Minimal epistemic gap achievement** ✅
-   - Only 2 poclets with gap ≤0.01 (Kidneys, Transistor)
-   - Reflects mature scientific understanding
-   - Provides benchmark for other biological processors
+2. **Transdisciplinary pattern**
+   - Processor pattern recurs across 4 domains (Biology, Engineering, Computing, Chemistry)
+   - Shared characteristics identified (dual I/O, transformation, resource management, flow, interoperability)
 
 ---
 
@@ -967,27 +936,7 @@ Kidneys maintain homeostasis of:
 | Nephrons per kidney | 1,000,000 | count |
 | Energy cost | 7 | % of resting metabolism |
 
-### A.2 TSCG Scores
-
-```
-ASFID (Territory): 0.87
-  A: 0.90  (Strong homeostatic attractors)
-  S: 0.85  (Complex nephron architecture)
-  F: 0.95  (Continuous blood/urine flow)
-  I: 0.80  (Hormonal control + sensors)
-  D: 0.85  (Dynamic GFR/reabsorption regulation)
-
-REVOI (Map): 0.86
-  R: 0.90  (Well-characterized models)
-  E: 0.70  (Moderate adaptation, limited regeneration)
-  V: 0.95  (Highly verifiable via clinical tests)
-  O: 0.85  (Observable via multiple modalities)
-  I: 0.90  (Strong system interoperability)
-
-Epistemic Gap: 0.01 ⭐⭐
-```
-
-### A.3 GenericConcepts Validated
+### A.2 GenericConcepts Instantiated
 
 **Primary**: `m2:Processor`
 

@@ -23,7 +23,7 @@ and is the primary member of the [Color Synthesis Federated Poclet](./M0_ColorSy
 | Physical basis | Electromagnetic wave superposition (380–740 nm) |
 | Components | 3 (R, G, B channels) |
 | Poclet type | Composite (Specialized) |
-| M2 GenericConcepts | 15 (29% coverage) |
+| M2 GenericConcepts | 15 |
 
 ---
 
@@ -31,31 +31,23 @@ and is the primary member of the [Color Synthesis Federated Poclet](./M0_ColorSy
 
 ### Territory Space — Eagle Eye (ASFID)
 
-```
-|Ω_RGB⟩ = 0.75|A_score⟩ + 0.85|S_score⟩ + 0.95|F_score⟩ + 0.95|It_score⟩ + 0.40|D_score⟩
-```
-
-| Dimension | Score | Justification |
-|---|---|---|
-| A_score (Attractor) | 0.75 | Strong perceptual attractor (trichromatic vision) |
-| S_score (Structure) | 0.85 | Well-structured 3-channel architecture |
-| F_score (Flow) | 0.95 | Dominant photon flux (light emission) |
-| It_score (Information) | 0.95 | High information content (3 × 8-bit channels) |
-| D_score (Dynamics) | 0.40 | Low dynamics (static model) |
+| Dimension | In RGB synthesis |
+|---|---|
+| A (Attractor) | Perceptual attractor (trichromatic vision) |
+| S (Structure) | 3-channel architecture |
+| F (Flow) | Photon flux (light emission) |
+| It (Information) | 3 × 8-bit channels |
+| D (Dynamics) | Static model |
 
 ### Map Space — Sphinx Eye (REVOI)
 
-```
-|M_RGB⟩_REVOI = 0.90|R_score⟩ + 0.95|E_score⟩ + 0.95|V_score⟩ + 0.90|O_score⟩ + 0.95|It_score⟩
-```
-
-| Dimension | Score | Justification |
-|---|---|---|
-| R_score (Representability) | 0.90 | Excellent — RGB triplet, hex notation, widely understood |
-| E_score (Evolvability) | 0.95 | Spawned HSL, sRGB, HDR standards |
-| V_score (Verifiability) | 0.95 | Directly measurable with spectrophotometers |
-| O_score (Observability) | 0.90 | Directly visible on any screen |
-| It_score (Interoperability) | 0.95 | Universal standard (CSS, OpenGL, web, cameras) |
+| Dimension | In RGB synthesis |
+|---|---|
+| R (Representability) | RGB triplet, hex notation |
+| E (Evolvability) | Spawned HSL, sRGB, HDR standards |
+| V (Verifiability) | Measured with spectrophotometers |
+| O (Observability) | Visible on any screen |
+| Im (Interoperability) | Standard across CSS, OpenGL, web, cameras |
 
 ---
 
@@ -99,14 +91,13 @@ Fusion formula: `R_wave ⊕ G_wave ⊕ B_wave → Perceived Color`
 
 ---
 
-## TSCG Validation
+## TSCG Reading
 
-- ✅ All 5 ASFID dimensions present  
-- ✅ 15 GenericConcepts (29% coverage)  
-- ✅ Minimality (3 channels — irreducible for trichromatic vision)  
-- ✅ Emergence (perceived color emerges from signal fusion)  
-- ✅ Signal GenericConcept central to model  
-- ✅ Fusion GenericConcept explains wave superposition
+- All 5 ASFID dimensions present  
+- Minimality: 3 channels, irreducible for trichromatic vision  
+- Emergence: perceived color emerges from signal fusion  
+- Signal GenericConcept central to the model  
+- Fusion GenericConcept accounts for wave superposition
 
 ---
 
