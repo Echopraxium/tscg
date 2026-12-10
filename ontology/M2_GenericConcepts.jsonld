@@ -22,8 +22,8 @@
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-01-14",
-      "dcterms:modified": "2026-12-09",
-      "owl:versionInfo": "16.52.0",
+      "dcterms:modified": "2026-12-10",
+      "owl:versionInfo": "16.53.0",
       "owl:imports": [
         { "@id": "M3_GenesisGrammar.jsonld" }
       ],
@@ -76,16 +76,21 @@
         "m2:genericConceptsDefined": 92,
         "m2:genericConceptsTotal": 92,
         "m2:completionPercentage": 100,
-        "m2:neutralPolarity": 60,
+        "m2:neutralPolarity": 61,
         "m2:dualPolarity": 18,
         "m2:ternaryPolarity": 1,
         "m2:naryPolarity": 1,
         "m2:hybridPolarity": 2,
-        "totalConcepts": 82,
+        "totalConcepts": 83,
         "comboConcepts": 0,
-        "atomicConcepts": 82
+        "atomicConcepts": 83
       },
       "m3:changelog": [
+        {
+          "owl:versionInfo": "16.53.0",
+          "dcterms:date": "2026-12-10",
+          "adms:versionNotes": "SC-9 / D5 lot 4, dangling M2 references (Michel 2026-12-10, candidate filter tscg-m2-candidate-filter). New GenericConcept m2:Interface = St × It | Im | Ss (family Relational, stereopsic): place of contact between two sides where crossing is decided; repairs the references to m2:Interface (never declared) in m1:Permeability, M1_Mythology and M0_Yggdrasil. Filter verdict: no clean Fm2 decomposition (Space+Polarity, Modularity+Relation(+Interoperability) tried), 8 domains / 4 families, atomic (nearest neighbour m2:Memory = same dimensions + R, T). New ConceptContracts m2:Boundable (delimited by one or more m1:Boundary; implementer m2:Channel, m2:implements) and m2:Pluggable (connected through matching Interfaces, disconnected, swapped; no implementer yet). Interface attributes (matching, crossing, contact) described in text only, deferred to the M2 attribute-vocabulary lot."
+        },
         {
           "owl:versionInfo": "16.52.0",
           "dcterms:date": "2026-12-09",
@@ -95,11 +100,6 @@
           "owl:versionInfo": "16.51.0",
           "dcterms:date": "2026-12-09",
           "adms:versionNotes": "Named constants lot, step 1 (Michel 2026-12-05, delivered 2026-12-09): the equilibrium element _^ | _$ (EquilibriumPole) is now written _= — it was _0. _0 is freed for EmptyMap, the neutral element of + (step 2: _1 for EmptyTerritory, _0 for EmptyMap, _{} for StereopsisEmptySet, _* for StereopsisUniversalSet). Notation only: no formula changes meaning; older versionNotes keep _0 in its former sense."
-        },
-        {
-          "owl:versionInfo": "16.50.0",
-          "dcterms:date": "2026-12-05",
-          "adms:versionNotes": "WS-3 GS-8, Michel 2026-12-05: m2:Workflow St × D × F → St × D × F | R + V (option b, proposed by Claude, chosen by Michel). Resolves the R4 collision Behavior / Workflow (St × D × F): both are structured networks of Steps, but Behavior DESCRIBES what is observed (Territory, unchanged) while Workflow PRESCRIBES what should occur — the prescription represents the Process (R) and its execution can be verified against it (V: conformance, audit). The Map segment writes into the formula the descriptive / prescriptive distinction that was only in prose. Same move as Scope = Layer + V. m2:isStereopsic true; rdfs:comment extended; perspective dual kept. Collision check over M2 + M1_Core + all M1 extensions (R3): none. R4 groups in M2: 11 → 10. Trigger: Case Study WellsFargo, query 5 (Tei Brown's review)."
         }
       ],
       "metadata": {
@@ -1029,6 +1029,52 @@
       "dcterms:contributor": "Claude AI (Anthropic)"
     },
     {
+      "@id": "m2:Boundable",
+      "@type": "owl:Class",
+      "rdfs:subClassOf": {
+        "@id": "m2:ConceptContract"
+      },
+      "rdfs:label": "Boundable",
+      "rdfs:comment": "ConceptContract: the implementing concept is delimited by one or more Boundaries — it has an inside bounded by edges (Michel, 2026-12-10). Implies: (1) an extent that stops somewhere; (2) edges that tell what belongs to it from what does not; (3) what is delimited, and how, is carried by the implementor's own formula — the contract adds no dimension. The delimiting concept is m1:Boundary, which is not itself Boundable; m1:boundedBy links a Boundable to its Boundaries. Implementer: m2:Channel — a radio channel is a frequency band delimited by two cut-off edges. A prerequisite of m2:Composable: to be assembled, a part must first be delimited.",
+      "m2:contractCapabilities": [
+        "Extent — the implementor occupies a delimited region (space, band, range)",
+        "Edges — Boundaries tell what belongs to it from what does not",
+        "Persistence — the delimitation holds as long as the implementor keeps its identity"
+      ],
+      "dcterms:created": "2026-12-10",
+      "dcterms:creator": {
+        "@id": "https://github.com/Echopraxium"
+      },
+      "dcterms:contributor": "Claude AI (Anthropic)"
+    },
+    {
+      "@id": "m2:Pluggable",
+      "@type": "owl:Class",
+      "rdfs:subClassOf": {
+        "@id": "m2:ConceptContract"
+      },
+      "rdfs:label": "Pluggable",
+      "rdfs:comment": "ConceptContract: the implementing concept can be connected to another through matching Interfaces — each side bringing its half of the junction (see the matching axis of m2:Interface: complementary, symmetric or shared) — disconnected, and swapped for another implementor with a matching Interface, without altering either side (Michel, 2026-12-10). Implies: (1) a fit — the halves match; (2) reversibility — connecting and disconnecting leave both sides as they were; (3) interchangeability — any implementor with a matching Interface can take the place; (4) what is connected, and how, is carried by the implementor's own formula — the contract adds no dimension. m2:Interface does not implement Pluggable in general (water/air is an Interface that cannot be unplugged); a subclass or an instance may. Distinct from m2:Composable: a Composable becomes a durable part of a whole; a Pluggable connects through Interfaces and stays replaceable.",
+      "m2:contractCapabilities": [
+        "Fit — its Interface matches the other side's",
+        "Reversibility — can be connected and disconnected, both sides unchanged",
+        "Interchangeability — can be replaced by another implementor with a matching Interface"
+      ],
+      "m2:hasExample": [
+        "Electricity — male/female plug and socket; genderless connectors",
+        "Biology — ligand/receptor; plasmodesmata between plant cells, gap junctions between animal cells (closable)",
+        "Computing — API client/server; peer-to-peer",
+        "Language — English as a lingua franca between speakers of different native languages",
+        "Mechanics — replaceable brake pads on a disc",
+        "Music — modular synthesizer patch cables"
+      ],
+      "dcterms:created": "2026-12-10",
+      "dcterms:creator": {
+        "@id": "https://github.com/Echopraxium"
+      },
+      "dcterms:contributor": "Claude AI (Anthropic)"
+    },
+    {
       "@id": "m2:Resource",
       "@type": "owl:Class",
       "rdfs:subClassOf": {
@@ -1138,6 +1184,42 @@
       "dcterms:contributor": "Claude AI (Anthropic)",
       "m2:hasStructuralGrammarFormula": "St × It × F | V + E",
       "m2:isStereopsic": true
+    },
+    {
+      "@id": "m2:Interface",
+      "@type": "owl:Class",
+      "rdfs:subClassOf": {
+        "@id": "m2:GenericConcept"
+      },
+      "rdfs:label": "Interface",
+      "rdfs:comment": "Place of contact between two sides (compartments, systems, media, models), where what may cross is decided (Michel, 2026-12-10). Territory: a structure (St) that partitions according to information (It). Map: the place through which a model can interface with other models (Im). The line acts as a sign of belonging (Ss): an Interface is stereopsic. Distinct from m2:Memory (same dimensions plus R and T: Memory retains and represents over time; an Interface retains nothing, it puts in contact), from m2:Interoperability (St × It × F | V + E: exchange by shared protocols, with a flow) and from m2:Channel (a conduit that is travelled along; an Interface is crossed). The physical separation alone is m1:Boundary; the capacity to plug into an Interface is the contract m2:Pluggable. An Interface can be characterised along three axes (to become attributes once the M2 attribute vocabulary is declared): matching — complementary (male/female, client/server, ligand/receptor), symmetric (genderless connectors, gap junctions) or shared (a common third Interface: a lingua franca, a bus, a standard); crossing — what the crossing does to the flow: transmitted (API), converted (opto-electronic coupler), dissipated (carbon brake disc and pads), diffused (water/air); contact — with or without physical contact (galvanic vs optical/inductive coupling). An Interface is not necessarily m2:Pluggable (water/air is not); a subclass or an instance may implement it.",
+      "m2:hasFamily": "m2:Relational",
+      "m2:hasDominantM3": [
+        "m3:eagle_eye:Structure",
+        "m3:eagle_eye:Information"
+      ],
+      "m2:hasPolarity": "neutral",
+      "m2:perspective": "dual",
+      "m2:isStereopsic": true,
+      "m2:hasStructuralGrammarFormula": "St × It | Im | Ss",
+      "m3:semanticSignature": "contact_place + crossing_criteria + model_interfacing + sign_of_belonging",
+      "m2:hasExample": [
+        "Biology — cell membrane with its receptors",
+        "Physics/Chemistry — phase interface (water/ice, oil/water)",
+        "Computing — API, programming-language interface",
+        "Electronics — connector, bus (USB, GPIO)",
+        "Optoelectronics — optocoupler",
+        "Mechanics — brake disc and pads",
+        "Law/Geopolitics — border post, customs",
+        "Economics — counter, marketplace",
+        "Linguistics — pidgin, translation zone",
+        "Design — human-machine interface"
+      ],
+      "dcterms:created": "2026-12-10",
+      "dcterms:creator": {
+        "@id": "https://github.com/Echopraxium"
+      },
+      "dcterms:contributor": "Claude AI (Anthropic)"
     },
     {
       "@id": "m2:Homeostasis",
@@ -4660,7 +4742,10 @@
       },
       "m3:semanticSignature": "structural_conduit + information_carrier + flow_direction",
       "m2:hasStructuralGrammarFormula": "St × F | Ss",
-      "m2:isStereopsic": true
+      "m2:isStereopsic": true,
+      "m2:implements": {
+        "@id": "m2:Boundable"
+      }
     },
     {
       "@id": "m2:Cluster",
