@@ -23,8 +23,8 @@
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-02-27",
-      "owl:versionInfo": "1.11.0",
-      "dcterms:modified": "2026-11-16",
+      "owl:versionInfo": "1.12.0",
+      "dcterms:modified": "2026-12-10",
       "m3:ontologyType": {
         "@id": "m3:DomainExtension"
       },
@@ -54,6 +54,11 @@
       ],
       "m3:changelog": [
         {
+          "owl:versionInfo": "1.12.0",
+          "dcterms:date": "2026-12-10",
+          "adms:versionNotes": "SC-9 / D5 lot 4 (Michel 2026-12-10): m1:extension:electronics:Filter formula Fm1m2(Electronics, S × A × I × F) → Fm1m2(Electronics, Filter), per the M3 signature (Domain⁺, named concept⁺; the old argument was a monoidal formula with bare S and I). Comment: the electronics specialization of m1:Filter (new in M1_CoreConcepts 2.33.0) instead of Regulation + Transformation."
+        },
+        {
           "owl:versionInfo": "1.11.0",
           "dcterms:date": "2026-11-16",
           "adms:versionNotes": "Lot D1 of the Ontology Encoding Review (WS-15 SF-7), decided by Michel 2026-11-16: dcterms:creator is now an IRI, <https://github.com/Echopraxium> (a dcterms:Agent declared in the apex), as DCMI recommends; the collaboration is kept, separately, as dcterms:contributor \"Claude AI (Anthropic)\" (19 node(s))."
@@ -62,11 +67,6 @@
           "owl:versionInfo": "1.10.0",
           "dcterms:date": "2026-10-22",
           "adms:versionNotes": "SC-5b (Michel, decision table 28/28 + 2026-10-14/15): subdomains become domain classes (rdfs:subClassOf); stored subdomain lists deleted — subdomains are inferred from rdfs:subClassOf. Created Analog Electronics and Circuit Theory ⊑ Electronics. m1:subdomains deleted."
-        },
-        {
-          "owl:versionInfo": "1.9.0",
-          "dcterms:date": "2026-10-12",
-          "adms:versionNotes": "SC-5 Domain fusion (Michel, 2026-10-11/12): domains are classes rdfs:subClassOf m1:Domain, never individuals. m1:extension:electronics:Electronics -> owl:Class ⊑ m1:Domain; registry data moved onto m1:extension:electronics:Electronics. m2:KnowledgeField / m1:KnowledgeFieldGenericCombo are obsolete (declared nowhere); the KnowledgeField-only keys m2:knowledgeFieldRole, m2:derivedFrom (now rdfs:subClassOf) dropped; m2:qualifier text kept as skos:definition. Obsolete KnowledgeField vocabulary purged from the live text (Michel, 2026-10-12: there is no KnowledgeField any more, it is Domain)."
         }
       ]
     },
@@ -164,8 +164,8 @@
         {"@id": "m1:extension:electronics:SignalProcessor"}
       ],
       "rdfs:label": "Filter",
-      "rdfs:comment": "A signal processor that selectively attenuates or passes frequency components of an input signal. Implements m2:Regulation (frequency-domain control) combined with m2:Transformation (spectral shaping). The VCF (Voltage Controlled Filter) is the canonical modular synthesis instantiation.",
-      "m1:structuralGrammarFormula": "Fm1m2(Electronics, S × A × I × F)",
+      "rdfs:comment": "A signal processor that selectively attenuates or passes frequency components of an input signal: the electronics specialization of m1:Filter (a channel plus a constraint on what it lets through, here a frequency criterion). The VCF (Voltage Controlled Filter) is the canonical modular synthesis instantiation.",
+      "m1:structuralGrammarFormula": "Fm1m2(Electronics, Filter)",
       "m1:extension:electronics:filterTypes": {
         "LowPass": "Passes frequencies below f_cutoff, attenuates above (-12/-24 dB/oct)",
         "HighPass": "Passes frequencies above f_cutoff, attenuates below",
