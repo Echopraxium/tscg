@@ -361,7 +361,7 @@ html, body { height: 100%; overflow: hidden; font-family: var(--font);
           <div class="gc-role">Pro-cyclical credit: rising prices &rarr; more collateral &rarr; more credit</div></div>
         </div>
         <div class="gc-item secondary">
-          <span class="gc-name">m2:Duplication</span>
+          <span class="gc-name">m1:Duplication</span>
           <div><div class="gc-formula">I&otimes;S&otimes;F</div>
           <div class="gc-role">Panic receiver becomes new emitter — branching spread</div></div>
         </div>
@@ -399,7 +399,7 @@ html, body { height: 100%; overflow: hidden; font-family: var(--font);
         <div class="synergy-formula">S &otimes; I &otimes; A &otimes; D &otimes; F &otimes; V &otimes; Im</div>
         <div class="synergy-emergent">
           <strong>Panic spreads through the interbank network:</strong> each receiver becomes
-          a new emitter (<code>m2:Duplication</code>). The Minsky Moment is the
+          a new emitter (<code>m1:Duplication</code>). The Minsky Moment is the
           threshold attractor where R<sub>0</sub>&nbsp;&gt;&nbsp;1. Copy fidelity V = panic
           signal integrity; Im = bilateral bank exposures.
         </div>
@@ -491,7 +491,7 @@ const PRIMARY_M2 = [
   { name:'m2:Event',         formula:'I⊗D',       role:'Exogenous shock opens profit opportunity',         ph:0 },
   { name:'m2:Amplification', formula:'F⊗D⊗A',     role:'Credit-driven positive feedback, leverage cascade', ph:1 },
   { name:'m2:Narration',     formula:'S⊗I⊗D⊗F',   role:'Self-reinforcing belief system, R₀ >> 1',          ph:2 },
-  { name:'m2:Bifurcation',   formula:'∂D/∂F',      role:'Minsky Moment — system crosses instability threshold', ph:3 },
+  { name:'m1:Bifurcation',   formula:'∂D/∂F',      role:'Minsky Moment — system crosses instability threshold', ph:3 },
   { name:'m2:Propagation',   formula:'S⊗I⊗A⊗D⊗F', role:'Panic contagion cascade across institutions',      ph:4 },
 ];
 
@@ -529,7 +529,7 @@ const BUBBLES = [
         force:'Aristocracy publicly invested; bubble companies proliferate',
         events:[[0,'300→1050 in 3 months'],[2.5,'Peak: £1050, Jun 24']] },
       { date:'Jun 24 – Sep 1720', months:3, v_pct:-15, vol_norm:5.0, volatility:2,
-        formula:'I ⊗ D ⊗ A', primary_m2:'m2:Bifurcation', secondary_m2:['m2:Trigger','m2:Threshold','m2:Propagation'],
+        formula:'I ⊗ D ⊗ A', primary_m2:'m1:Bifurcation', secondary_m2:['m2:Trigger','m2:Threshold','m2:Propagation'],
         narrative:'"Insider selling — something is wrong"',
         r0_panic:2.0, r0_narr:0.3, r0_regime:'Supercritical (panic)',
         force:'Bubble Act (Jun 1720) triggers capital repatriation',
@@ -574,7 +574,7 @@ const BUBBLES = [
         force:'Peak price £12/long ton; London exchange speculation; Manaus luxury peak',
         events:[[0,'Peak £12/ton 1910'],[18,'Malayan plantations reach full production 1912']] },
       { date:'Jul – Dec 1912', months:6, v_pct:-25, vol_norm:8.0, volatility:2,
-        formula:'I ⊗ D ⊗ A', primary_m2:'m2:Bifurcation', secondary_m2:['m2:Trigger','m2:Threshold','m2:Propagation'],
+        formula:'I ⊗ D ⊗ A', primary_m2:'m1:Bifurcation', secondary_m2:['m2:Trigger','m2:Threshold','m2:Propagation'],
         narrative:'"Asian supply flooding market — Amazon cannot compete"',
         r0_panic:3.5, r0_narr:0.1, r0_regime:'MINSKY MOMENT — R₀>1',
         force:'Malayan plantation rubber at 1/10th Amazon cost hits London exchange',
@@ -619,7 +619,7 @@ const BUBBLES = [
         force:'DJIA peak Sep 3 at 381.17 pts; margin debt at record high',
         events:[[0,'DJIA 300 pts'],[7,'Peak: Sep 3, 381.17 pts']] },
       { date:'Sep 4 – Oct 24, 1929', months:2, v_pct:-4.0, vol_norm:6.0, volatility:2,
-        formula:'I ⊗ D ⊗ A', primary_m2:'m2:Bifurcation', secondary_m2:['m2:Trigger','m2:Threshold','m2:Propagation'],
+        formula:'I ⊗ D ⊗ A', primary_m2:'m1:Bifurcation', secondary_m2:['m2:Trigger','m2:Threshold','m2:Propagation'],
         narrative:'"Margin calls — forced liquidations cascade"',
         r0_panic:3.0, r0_narr:0.2, r0_regime:'MINSKY MOMENT — R₀>1',
         force:'Margin calls → broker loan recalls → bank strain',
@@ -664,7 +664,7 @@ const BUBBLES = [
         force:'Nikkei: 10K→38,915; Tokyo land = 4× all US land; golf club memberships $3M',
         events:[[0,'Nikkei crosses 30,000 pts'],[15,'Peak: Nikkei 38,915 Dec 29, 1989']] },
       { date:'Jan 1990 – Dec 1990', months:12, v_pct:-4.5, vol_norm:6.0, volatility:2,
-        formula:'I ⊗ D ⊗ A', primary_m2:'m2:Bifurcation', secondary_m2:['m2:Trigger','m2:Threshold','m2:Propagation'],
+        formula:'I ⊗ D ⊗ A', primary_m2:'m1:Bifurcation', secondary_m2:['m2:Trigger','m2:Threshold','m2:Propagation'],
         narrative:'"BoJ hiking — land prices falling — bank collateral worthless"',
         r0_panic:3.0, r0_narr:0.15, r0_regime:'MINSKY MOMENT — R₀>1',
         force:'BoJ raises rates 5 times in 15 months (2.5%→6%); real estate lending capped',
@@ -709,7 +709,7 @@ const BUBBLES = [
         force:'AOL-Time Warner $165B merger (Jan 2000); NASDAQ 2.5B shares/day',
         events:[[0,'NASDAQ 2500→4000'],[12,'AOL-Time Warner Jan 2000'],[14,'Peak Mar 10: 5132']] },
       { date:'Mar 11 – Jun 2000', months:4, v_pct:-8.0, vol_norm:20.0, volatility:2,
-        formula:'I ⊗ D ⊗ A', primary_m2:'m2:Bifurcation', secondary_m2:['m2:Trigger','m2:Threshold','m2:Propagation'],
+        formula:'I ⊗ D ⊗ A', primary_m2:'m1:Bifurcation', secondary_m2:['m2:Trigger','m2:Threshold','m2:Propagation'],
         narrative:'"Earnings misses — these companies have no future"',
         r0_panic:3.5, r0_narr:0.2, r0_regime:'MINSKY MOMENT — R₀>1',
         force:'Institutional sell orders Mar 13; Microsoft antitrust ruling',
@@ -754,7 +754,7 @@ const BUBBLES = [
         force:'S&P 500 peak Oct 2007 at 1565; VIX deceptively low (<15)',
         events:[[0,'Case-Shiller peaks Jul 2007'],[5,'Bear Stearns hedge funds collapse']] },
       { date:'Aug 2007 – Sep 15, 2008', months:14, v_pct:-2.0, vol_norm:2.0, volatility:2,
-        formula:'I ⊗ D ⊗ A', primary_m2:'m2:Bifurcation', secondary_m2:['m2:Trigger','m2:Threshold','m2:Propagation'],
+        formula:'I ⊗ D ⊗ A', primary_m2:'m1:Bifurcation', secondary_m2:['m2:Trigger','m2:Threshold','m2:Propagation'],
         narrative:'"Counterparty risk unknown — who is solvent?"',
         r0_panic:4.0, r0_narr:0.1, r0_regime:'MINSKY MOMENT — R₀>1',
         force:'BNP Paribas freeze → Bear Stearns → Fannie/Freddie → Lehman',
@@ -793,13 +793,13 @@ const BUBBLES = [
         force:'MicroStrategy $1B BTC; Tesla $1.5B; Coinbase IPO April 2021',
         events:[[0,'MicroStrategy buys $1B BTC'],[3,'Tesla $1.5B BTC Feb 2021'],[5,'BTC first peak: $64K Apr 2021']] },
       { date:'Apr – Nov 10, 2021', months:8, v_pct:4, vol_norm:20.0, volatility:3,
-        formula:'A ⊗ S', primary_m2:'m2:Narration', secondary_m2:['m2:Oscillator','m2:Emergence','m2:Duplication','m2:Identity'],
+        formula:'A ⊗ S', primary_m2:'m2:Narration', secondary_m2:['m2:Oscillator','m2:Emergence','m1:Duplication','m2:Identity'],
         narrative:'"Crypto is the future — HODL everything"',
         r0_panic:0.1, r0_narr:5.0, r0_regime:'Supercritical — peak',
         force:'Beeple NFT $69M; El Salvador legal tender; meme coins',
         events:[[0,'Beeple NFT $69M Mar 2021'],[2,'Coinbase IPO Apr 2021'],[4,'El Salvador legal tender'],[8,'Peak: $69,044, Nov 10, 2021']] },
       { date:'Nov 2021 – May 12, 2022', months:6, v_pct:-10, vol_norm:10.0, volatility:3,
-        formula:'I ⊗ D ⊗ A', primary_m2:'m2:Bifurcation', secondary_m2:['m2:Trigger','m2:Threshold','m2:Propagation'],
+        formula:'I ⊗ D ⊗ A', primary_m2:'m1:Bifurcation', secondary_m2:['m2:Trigger','m2:Threshold','m2:Propagation'],
         narrative:'"Stablecoin depeg — systemic contagion"',
         r0_panic:5.0, r0_narr:0.1, r0_regime:'MINSKY MOMENT — R₀>>1',
         force:'Terra/LUNA collapse May 9-12 2022: $40B destroyed in 72h',
