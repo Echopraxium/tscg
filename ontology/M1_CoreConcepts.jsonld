@@ -30,8 +30,8 @@
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-01-22",
-      "dcterms:modified": "2026-12-09",
-      "owl:versionInfo": "2.32.0",
+      "dcterms:modified": "2026-12-10",
+      "owl:versionInfo": "2.33.0",
       "m3:ontologyType": {
         "@id": "m3:DomainExtension"
       },
@@ -228,11 +228,11 @@
         ]
       },
       "m1:validationStatus": {
-        "m1:conceptsDefined": 16,
+        "m1:conceptsDefined": 18,
         "m1:conceptsValidated": 16,
-        "m1:genericConceptCombos": 14,
+        "m1:genericConceptCombos": 16,
         "m1:patterns": 2,
-        "m1:note": "14 subclasses of m2:GenericConceptCombo + 2 instances of m1:CorePattern"
+        "m1:note": "16 subclasses of m2:GenericConceptCombo + 2 instances of m1:CorePattern"
       },
       "m1:changelog": {
         "v2.1.0": {
@@ -257,6 +257,11 @@
       },
       "m3:changelog": [
         {
+          "owl:versionInfo": "2.33.0",
+          "dcterms:date": "2026-12-10",
+          "adms:versionNotes": "SC-9 / D5 lot 4 (Michel 2026-12-10, candidate filter). New combos m1:Boundary = Fm2(Identity, Space) (where an identity stops in space; what m2:Boundable concepts are delimited by) and m1:Filter = Fm2(Interface, Constraint) (selective crossing; replaces the undeclared m2:Filter cited by instances). New object property m1:boundedBy (domain m2:Boundable, range m1:Boundary; no inverse, answered by query). Michel's rule for these nodes: only m1:structuralGrammarFormula names the parents (no m1:comboOf, no m1:parentGenericConcepts, no copied parent formula). m1:conceptsValidated left at 16 (no self-validation; question open)."
+        },
+        {
           "owl:versionInfo": "2.32.0",
           "dcterms:date": "2026-12-09",
           "adms:versionNotes": "WS-3 GS-10, Hysteresis (Michel 2026-12-09): m1:Hysteresis = Fm2(Threshold, Memory) → Fm2(Threshold, State, Trajectory { properties: [shape: Piecewise] }). After GS-9 (Memory = an encoded, readable Map) a B-H loop or a Schmitt trigger encodes nothing: what is retained is the present state (State, Markovian, WS-13 D3); the loop is a Trajectory. Like m1:Oscillator but driven, not autonomous: no final: true (two attractors). shape: Piecewise until further notice (no closed-loop value in Trajectory.shape; none added for a single phenomenon). rdfs:comment rewritten (Oscillator distinction; hysteresis as the physical substrate of a Memory); example added: shape-memory alloys (NiTi)."
@@ -265,11 +270,6 @@
           "owl:versionInfo": "2.31.0",
           "dcterms:date": "2026-12-09",
           "adms:versionNotes": "WS-3, Memory (Michel 2026-12-09): m1:Inertia = Fm2(Memory, Entropy) → Fm2(Storage, Entropy). Inertia accumulates Entropy — an accumulation through flows, which is Storage, not Memory (now It × St | R + Im | Ss | T in M2 16.52.0, a readable encoded trace). comboOf / parentGenericConcepts / rdfs:comment (\"Thermodynamic memory\" → \"Stored Entropy\") / distinction vs_Memory rewritten: in Memory the past can be restored; in Inertia the past weighs, but cannot be restored. Consistent with m2:Entropy generativeChain →[Storage]→ Inertia. m1:Hysteresis (Fm2(Threshold, Memory)) left for the next lot."
-        },
-        {
-          "owl:versionInfo": "2.30.0",
-          "dcterms:date": "2026-12-09",
-          "adms:versionNotes": "Named constants lot, step 1 (Michel 2026-12-05, delivered 2026-12-09): the equilibrium element _^ | _$ (EquilibriumPole) is now written _= — it was _0. _0 is freed for EmptyMap, the neutral element of + (step 2: _1 for EmptyTerritory, _0 for EmptyMap, _{} for StereopsisEmptySet, _* for StereopsisUniversalSet). Notation only: no formula changes meaning; older versionNotes keep _0 in its former sense."
         }
       ]
     },
@@ -365,6 +365,23 @@
       "rdfs:comment": "Non-hierarchical 'see also' link from a domain class to other domain classes (values: IRIs of m1:Domain subclasses). An annotation, not an object property: domains are classes, and an object property between classes would pun them as individuals (SC-5, 2026-10-12). Hierarchy (subdomains) is expressed by rdfs:subClassOf, never by this property.",
       "dcterms:created": "2026-10-12",
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
+      "dcterms:contributor": "Claude AI (Anthropic)"
+    },
+    {
+      "@id": "m1:boundedBy",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "boundedBy",
+      "rdfs:comment": "Links a Boundable to the Boundaries that delimit it. A Boundary is usually shared by two Boundables (a border between two countries, a cut-off edge between two adjacent radio channels). No inverse property is declared: 'what does this Boundary delimit?' is answered by query (Michel, 2026-12-10).",
+      "rdfs:domain": {
+        "@id": "m2:Boundable"
+      },
+      "rdfs:range": {
+        "@id": "m1:Boundary"
+      },
+      "dcterms:created": "2026-12-10",
+      "dcterms:creator": {
+        "@id": "https://github.com/Echopraxium"
+      },
       "dcterms:contributor": "Claude AI (Anthropic)"
     },
     {
@@ -1714,6 +1731,53 @@
       "m1:migrationNote": "New concept v2.5.0 — discovered during transport phenomena analysis session (viscosity/conductivity/diffusion). Validated as M1_CoreConcepts combo after failing M2 atomicity test (reducible to Fm2(Channel, Interface, Gradient)).",
       "dcterms:created": "2026-06-23",
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
+      "dcterms:contributor": "Claude AI (Anthropic)"
+    },
+    {
+      "@id": "m1:Boundary",
+      "@type": "owl:Class",
+      "rdfs:subClassOf": {
+        "@id": "m2:GenericConceptCombo"
+      },
+      "rdfs:label": "Boundary",
+      "rdfs:comment": "Where an identity stops in space: the separation between what an entity is and what it is not (Michel, 2026-12-10). What Boundable concepts are delimited by (see m2:Boundable; a Boundary is not itself Boundable). The place where the two sides meet and crossing is decided is m2:Interface.",
+      "m1:structuralGrammarFormula": "Fm2(Identity, Space)",
+      "m1:emergentProperty": "Delimitation: Identity alone makes an entity distinguishable without locating it; Space alone locates without distinguishing; combined, they draw an inside and an outside, and the edge persists under perturbation as the identity does.",
+      "skos:example": [
+        "Biology — skin, cell envelope",
+        "Physics — surface of a solid, phase boundary",
+        "Geography/Law — national border, property line",
+        "Ecology — edge of a habitat (ecotone)",
+        "Computing — address space of a process, sandbox",
+        "Cognition — self / non-self distinction"
+      ],
+      "dcterms:created": "2026-12-10",
+      "dcterms:creator": {
+        "@id": "https://github.com/Echopraxium"
+      },
+      "dcterms:contributor": "Claude AI (Anthropic)"
+    },
+    {
+      "@id": "m1:Filter",
+      "@type": "owl:Class",
+      "rdfs:subClassOf": {
+        "@id": "m2:GenericConceptCombo"
+      },
+      "rdfs:label": "Filter",
+      "rdfs:comment": "Selective crossing: an Interface whose crossing is restricted by a criterion, so that each element reaching it is let through or held back (Michel, 2026-12-10). Distinct from m2:Interface alone (a place of contact; it does not sort), from m2:Regulation (keeps a parameter near a setpoint; a Filter sorts elements, it does not hold a value) and from m1:Permeability (how much a boundary lets through and how that varies over time; a Filter decides what passes). The electronics specialization is m1:extension:electronics:Filter (a frequency criterion).",
+      "m1:structuralGrammarFormula": "Fm2(Interface, Constraint)",
+      "m1:emergentProperty": "Selectivity: an Interface alone puts two sides in contact; a Constraint alone restricts possible states; combined, what reaches the contact is sorted element by element against a criterion.",
+      "skos:example": [
+        "Physiology — kidney glomerular filtration (size criterion), tubular reabsorption and secretion (carrier specificity)",
+        "Optics — pigment absorbing wavelengths (CMY)",
+        "Electronics — frequency filter (m1:extension:electronics:Filter)",
+        "Computing — spam filter, firewall rule (content criterion)",
+        "Chemistry — semi-permeable membrane, sieve"
+      ],
+      "dcterms:created": "2026-12-10",
+      "dcterms:creator": {
+        "@id": "https://github.com/Echopraxium"
+      },
       "dcterms:contributor": "Claude AI (Anthropic)"
     },
     {
