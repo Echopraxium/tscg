@@ -23,7 +23,7 @@
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-01-14",
       "dcterms:modified": "2026-12-10",
-      "owl:versionInfo": "16.53.0",
+      "owl:versionInfo": "16.54.0",
       "owl:imports": [
         { "@id": "M3_GenesisGrammar.jsonld" }
       ],
@@ -76,16 +76,21 @@
         "m2:genericConceptsDefined": 92,
         "m2:genericConceptsTotal": 92,
         "m2:completionPercentage": 100,
-        "m2:neutralPolarity": 61,
+        "m2:neutralPolarity": 56,
         "m2:dualPolarity": 18,
         "m2:ternaryPolarity": 1,
         "m2:naryPolarity": 1,
         "m2:hybridPolarity": 2,
-        "totalConcepts": 83,
+        "totalConcepts": 78,
         "comboConcepts": 0,
-        "atomicConcepts": 83
+        "atomicConcepts": 78
       },
       "m3:changelog": [
+        {
+          "owl:versionInfo": "16.54.0",
+          "dcterms:date": "2026-12-10",
+          "adms:versionNotes": "M2 review, groups St × F and St × It | L (Michel 2026-12-10, branch m2-review; decisions in _02_housekeeping/2026_12_10/TSCG_M2_Inventory_2026-12-10.md). Formulas: System St × It × D × F; Processor St × It × F × D | T (now ⊑ System); Transducer St × It × F × D | T | _=; Process D × F | T; Dissipation D × F | T | _$ (now ⊑ Process); Storage St × F | T | _=; Component St × It | Im | L | K (new examples); State St × It × D | T (no longer ⊑ Node). Agent ⊑ Component. New ConceptContract m2:Saturable (replaces m2:Capacity). Moved to M1_CoreConcepts as combos: Duplication = Fm2(Process, Identity), Bifurcation = Fm2(Trajectory, Threshold, Polarity), Substrate = Fm2(Resource, Role), Hub = Fm2(Node, Convergence). Composable: downward sense (composite). Hierarchy is semantic; the formal check kept is non-collision of normalized formulas. stereopsicInstances recomputed from the formulas."
+        },
         {
           "owl:versionInfo": "16.53.0",
           "dcterms:date": "2026-12-10",
@@ -95,11 +100,6 @@
           "owl:versionInfo": "16.52.0",
           "dcterms:date": "2026-12-09",
           "adms:versionNotes": "WS-3, Memory (Michel 2026-12-09, trigger: poclet CognitiveBiases, evidence PietStep). m2:Memory ∫(D−F)dτ (outside the grammar) → It × St | R + Im | Ss | T, rdfs:subClassOf m2:Representation (rule A, WS-13 D1), perspective territory → map, m2:isStereopsic true: encoding of a Map, with loss, that allows the observed Territory to be restored; the loss of detail is traded for an identifiable and interoperable restitution. New ConceptContract m2:Restorable (extracted from Storage): implemented by Storage and Memory; loss produced by Dissipation → Entropy; integrity checked through an m2:Signature. m2:Stateful kept, rewritten per WS-13 D3 (state variables, Markovian, no history); Memory and Storage no longer implement it. Family m2:Energetic renamed m2:Thermodynamic (old IRI deprecated); its 4 members and Memory moved there; m2:Adaptive count 4 → 3. m2:Entropy generativeChain →[Memory]→ Inertia becomes →[Storage]→ (with It, generates), consistent with m1:Inertia = Fm2(Storage, Entropy). Header decision m2:memory_is_m2 rewritten. Collision check (M2 + M1_Core + all M1 extensions): none."
-        },
-        {
-          "owl:versionInfo": "16.51.0",
-          "dcterms:date": "2026-12-09",
-          "adms:versionNotes": "Named constants lot, step 1 (Michel 2026-12-05, delivered 2026-12-09): the equilibrium element _^ | _$ (EquilibriumPole) is now written _= — it was _0. _0 is freed for EmptyMap, the neutral element of + (step 2: _1 for EmptyTerritory, _0 for EmptyMap, _{} for StereopsisEmptySet, _* for StereopsisUniversalSet). Notation only: no formula changes meaning; older versionNotes keep _0 in its former sense."
         }
       ],
       "metadata": {
@@ -985,7 +985,7 @@
         "@id": "m2:ConceptContract"
       },
       "rdfs:label": "Composable",
-      "rdfs:comment": "ConceptContract: the implementing GenericConcept can serve as a structural building block in a larger assembly (m2:Composition, m2:System, m2:Network). Implies: (1) has a defined interface boundary (Structure S), (2) carries identity-preserving information (Information I), (3) can be connected to other Composables via m2:Link or m2:Relation. Implementors: Component (structural part), Node (graph vertex), Step (sequential unit in Behavior/Workflow).",
+      "rdfs:comment": "ConceptContract: the implementing GenericConcept can serve as a structural building block in a larger assembly (m2:Composition, m2:System, m2:Network). Implies: (1) has a defined interface boundary (Structure S), (2) carries identity-preserving information (Information I), (3) can be connected to other Composables via m2:Link or m2:Relation. Implementors: Component (structural part), Node (graph vertex), Step (sequential unit in Behavior/Workflow). Downward sense (Michel, 2026-12-10): a Composable may itself be an assembly of Composables (composite pattern: a leaf is a Composable with no parts); nesting between scale-model parts is written m0:partOf, well-formed when the prototypes of both sides implement Composable.",
       "m2:contractCapabilities": [
         "Structural boundary — identifiable as a distinct unit (S type)",
         "Connectable — can be linked to other Composables",
@@ -1067,6 +1067,37 @@
         "Language — English as a lingua franca between speakers of different native languages",
         "Mechanics — replaceable brake pads on a disc",
         "Music — modular synthesizer patch cables"
+      ],
+      "dcterms:created": "2026-12-10",
+      "dcterms:creator": {
+        "@id": "https://github.com/Echopraxium"
+      },
+      "dcterms:contributor": "Claude AI (Anthropic)"
+    },
+    {
+      "@id": "m2:Saturable",
+      "@type": "owl:Class",
+      "rdfs:subClassOf": {
+        "@id": "m2:ConceptContract"
+      },
+      "rdfs:label": "Saturable",
+      "skos:altLabel": [
+        "Loadable",
+        "Capacitated"
+      ],
+      "rdfs:comment": "ConceptContract: the implementing concept carries a load — a stock it holds, a flow it carries, a work it processes, a stress it bears — up to a maximum (its capacity), beyond which it saturates and its behaviour changes (Michel, 2026-12-10). The contract adds no dimension; the maximum itself is an attribute (capacity value in an m2:ValueSpace), declared in the M2 attribute-vocabulary lot. Distinct from m2:Boundable: Boundable = a limit in extent (inside / outside); Saturable = a limit in quantity. Replaces the GenericConcept m2:Capacity (unused). Implementers to be confirmed one by one (candidates: Storage, Channel, Processor, Network, Environment, Interface).",
+      "m2:contractCapabilities": [
+        "Load — holds, carries, processes or bears a quantity",
+        "Capacity — that quantity has a maximum",
+        "Saturation — at the maximum, the behaviour changes"
+      ],
+      "m2:hasExample": [
+        "Hydrology — a full reservoir",
+        "Telecom — a saturated channel (Shannon capacity)",
+        "Computing — a CPU at 100 %, a full memory",
+        "Biochemistry — an enzyme at Vmax (Michaelis-Menten)",
+        "Mechanics — a beam at its admissible load",
+        "Ecology — carrying capacity"
       ],
       "dcterms:created": "2026-12-10",
       "dcterms:creator": {
@@ -1351,10 +1382,10 @@
       "@id": "m2:Dissipation",
       "@type": "owl:Class",
       "rdfs:subClassOf": {
-        "@id": "m2:Transducer"
+        "@id": "m2:Process"
       },
       "rdfs:label": "Dissipation",
-      "rdfs:comment": "Degrading Transducer that channels an active flow (F_active) toward a lower-energy state — the physical mechanism of energy degradation. Dissipation is the PRODUCER of Entropy (F × I × D), not Entropy itself. FEYNMAN NOTE: Dissipation's governing equations are time-reversible; irreversibility emerges only through the Entropy it generates, not from Dissipation itself. Dissipation is the morphism F_active → F_degraded; Entropy is its cumulative irreversibility measure.",
+      "rdfs:comment": "Degrading Process (Michel 2026-12-10: a Process, not a Transducer; T = irreversibility, _$ = the degrading pole) that channels an active flow (F_active) toward a lower-energy state — the physical mechanism of energy degradation. Dissipation is the PRODUCER of Entropy (F × I × D), not Entropy itself. FEYNMAN NOTE: Dissipation's governing equations are time-reversible; irreversibility emerges only through the Entropy it generates, not from Dissipation itself. Dissipation is the morphism F_active → F_degraded; Entropy is its cumulative irreversibility measure.",
       "m2:hasFamily": "m2:Thermodynamic",
       "m2:ontologicalNature": "entity_and_morphism",
       "m2:morphicRole": {
@@ -1392,7 +1423,7 @@
         "m2:Transducer": "Dissipation is a subclass of Transducer — the degrading specialization (F_active → F_degraded). General Transducer converts between flux types without implying energy loss."
       },
       "m3:semanticSignature": "energy_flow + directed_degradation + entropy_generator",
-      "m2:hasStructuralGrammarFormula": "F × D"
+      "m2:hasStructuralGrammarFormula": "D × F | T | _$"
     },
     {
       "@id": "m2:Regulation",
@@ -1743,326 +1774,6 @@
       "m2:discoveryContext": "Identified during VSM M0 modeling refinement. Required to properly model Autonomy as GenericConceptCombo(Agent, Scope) where Agent provides action capability and Scope provides bounded domain of authority. Fills semantic gap between Constraint (prohibition) and Domain (entire field). Essential for authorization, delegation, and jurisdictional concepts.",
       "m3:semanticSignature": "structural_boundary + information_range + attractor_reach + representational_extent",
       "m2:hasStructuralGrammarFormula": "St × It × A | R + V",
-      "m2:isStereopsic": true
-    },
-    {
-      "@id": "m2:Bifurcation",
-      "@type": "owl:Class",
-      "rdfs:subClassOf": [
-        {
-          "@id": "m2:GenericConcept"
-        },
-        {
-          "@id": "m2:Duplication"
-        }
-      ],
-      "rdfs:label": "Bifurcation",
-      "rdfs:comment": "Qualitative change in system behavior at critical parameter threshold. Semantic specialization of m2:Duplication where V absent (fidelity lost): the copying process loses fidelity entirely and the two resulting branches diverge toward distinct attractors. Analogous to Homeostasis ↪ Regulation semantic inclusion precedent (morphism_inclusion, not dimensional inheritance).",
-      "m2:hasFamily": "m2:Dynamic",
-      "m2:hasDominantM3": [
-        "m3:eagle_eye:Dynamics",
-        "m3:eagle_eye:Flow"
-      ],
-      "m2:hasPolarity": "neutral",
-      "m2:hasExample": [
-        "Phase transitions",
-        "Ecosystem regime shifts"
-      ],
-      "m2:perspective": "territory",
-      "m2:eagleView": {
-        "basis": "ASFID",
-        "role": "Measure observable phenomenon",
-        "status": "IMMUTABLE"
-      },
-      "m2:hasAttribute": [
-        {
-          "rdfs:label": "bifurcation_type",
-          "@type": "m2:ValueSpace",
-          "m2:valueType": "Discrete symbolic",
-          "m2:description": "Classification of bifurcation based on how system structure changes as parameter varies",
-          "m2:possibleValues": [
-            {
-              "value": "Saddle-node",
-              "skos:altLabel": [
-                "Fold bifurcation",
-                "Tangent bifurcation"
-              ],
-              "dcterms:description": "Creation or annihilation of pair of fixed points (one stable, one unstable)",
-              "codimension": 1,
-              "normal_form": "dx/dt = μ + x²",
-              "skos:example": [
-                "Tipping point in climate system (ice-albedo feedback)",
-                "Laser threshold (below: no lasing, above: lasing)",
-                "Catastrophic shift in ecosystem",
-                "Voltage collapse in power grid",
-                "Hysteresis loop entry/exit points"
-              ],
-              "characteristics": "Sudden appearance/disappearance of equilibria, catastrophe",
-              "stability_change": "Creation of stable+unstable pair OR annihilation",
-              "reversibility": "Often hysteretic (different thresholds for forward/backward)"
-            },
-            {
-              "value": "Transcritical",
-              "dcterms:description": "Exchange of stability between two branches (crossing)",
-              "codimension": 1,
-              "normal_form": "dx/dt = μx - x²",
-              "skos:example": [
-                "Laser threshold (continuous transition)",
-                "Population model (extinction ↔ survival transition)",
-                "Chemical reaction (reactant ↔ product dominance)"
-              ],
-              "characteristics": "Two equilibria exchange stability, continuous transition",
-              "stability_change": "Stable ↔ Unstable (swap)",
-              "continuity": "Both branches exist on both sides of bifurcation"
-            },
-            {
-              "value": "Pitchfork",
-              "subtypes": [
-                "Supercritical",
-                "Subcritical"
-              ],
-              "dcterms:description": "Symmetry-breaking bifurcation (one equilibrium splits into three)",
-              "codimension": 1,
-              "normal_form_supercritical": "dx/dt = μx - x³",
-              "normal_form_subcritical": "dx/dt = μx + x³",
-              "skos:example": [
-                "Euler buckling (beam under compression: straight ↔ bent)",
-                "Ising ferromagnet (paramagnet ↔ ferromagnet, magnetization up/down)",
-                "Taylor-Couette flow (circular ↔ spiral vortices)",
-                "Rayleigh-Bénard convection (conduction ↔ convection cells)"
-              ],
-              "characteristics": "Spontaneous symmetry breaking, Z₂ symmetry",
-              "stability_change": {
-                "supercritical": "Stable equilibrium → unstable + 2 stable symmetric branches",
-                "subcritical": "Unstable equilibrium + 2 unstable branches (dangerous)"
-              },
-              "symmetry": "System has mirror/rotation symmetry that gets broken"
-            },
-            {
-              "value": "Hopf",
-              "skos:altLabel": [
-                "Andronov-Hopf bifurcation",
-                "Poincaré-Andronov-Hopf"
-              ],
-              "dcterms:description": "Transition from fixed point to limit cycle (oscillation onset)",
-              "codimension": 1,
-              "normal_form": "dz/dt = z(μ + iω - |z|²) (complex plane)",
-              "skos:example": [
-                "Predator-prey oscillations (Lotka-Volterra: equilibrium → cycles)",
-                "Heart arrhythmia onset (normal rhythm → abnormal oscillation)",
-                "Belousov-Zhabotinsky reaction (static → oscillating)",
-                "Electronic oscillator (DC → AC)",
-                "Neuronal spiking (quiescent → periodic firing)"
-              ],
-              "characteristics": "Birth of periodic orbit from equilibrium",
-              "stability_change": {
-                "supercritical": "Stable equilibrium → unstable equilibrium + stable limit cycle",
-                "subcritical": "Unstable limit cycle collapses onto stable equilibrium"
-              },
-              "dimension_requirement": "Requires ≥2D system (complex eigenvalues)",
-              "frequency": "Oscillation frequency ω at bifurcation point"
-            },
-            {
-              "value": "Period-doubling",
-              "skos:altLabel": [
-                "Flip bifurcation",
-                "Subharmonic bifurcation"
-              ],
-              "dcterms:description": "Doubling of oscillation period (route to chaos)",
-              "codimension": 1,
-              "skos:example": [
-                "Logistic map (r increases: period 1 → 2 → 4 → 8 → ... → chaos)",
-                "Dripping faucet (slow drips → alternating intervals → chaotic)",
-                "Forced pendulum (period T → 2T → 4T → chaos)",
-                "Electronic circuit (period-doubling cascade to chaos)"
-              ],
-              "characteristics": "Period T → 2T (subharmonic oscillation)",
-              "feigenbaum_constant": "δ ≈ 4.669... (universal scaling for cascade)",
-              "route_to_chaos": "Infinite cascade: T → 2T → 4T → 8T → ... → chaos",
-              "discrete_maps": "Common in iterative maps (Poincaré sections)"
-            },
-            {
-              "value": "Homoclinic",
-              "dcterms:description": "Collision of limit cycle with saddle point",
-              "codimension": 1,
-              "skos:example": [
-                "Shil'nikov chaos (spiral towards saddle)",
-                "Van der Pol oscillator (relaxation oscillations)"
-              ],
-              "characteristics": "Limit cycle period → ∞ as approaches saddle",
-              "chaos_onset": "Can lead to chaotic behavior"
-            },
-            {
-              "value": "Heteroclinic",
-              "dcterms:description": "Connection between distinct saddle points",
-              "skos:example": [
-                "Lorenz attractor (heteroclinic connections)",
-                "Multistable system transitions"
-              ],
-              "characteristics": "Trajectory connects different saddles"
-            }
-          ],
-          "m2:default": "Saddle-node",
-          "m2:usageGuidelines": "Saddle-node for catastrophic transitions (tipping points). Hopf for oscillation onset (RAAS pathological oscillations would be Hopf). Pitchfork for symmetry-breaking. Period-doubling for route to chaos.",
-          "m2:mathematicalContext": "Bifurcation theory studies how dynamical system structure changes as parameters vary. Codimension indicates number of parameters needed to observe bifurcation generically."
-        }
-      ],
-      "m2:distinctionFromRelated": {
-        "vs_Duplication": "Duplication (S × I × F × D × V) produces faithful copies (V present (high fidelity)). Bifurcation is the degenerate limit where V absent (fidelity lost): the copying process loses fidelity entirely and the two branches diverge toward distinct attractors. See m2:Duplication fidelitySpectrum.V_low."
-      },
-      "m3:semanticSignature": "dynamics_sensitivity_to_flow + threshold_crossing + qualitative_state_change",
-      "m2:hasStructuralGrammarFormula": "D × F | L",
-      "m2:isStereopsic": true
-    },
-    {
-      "@id": "m2:Duplication",
-      "@type": "owl:Class",
-      "rdfs:subClassOf": {
-        "@id": "m2:Process"
-      },
-      "rdfs:label": "Duplication",
-      "rdfs:comment": "Active process producing one or more faithful copies of a source structure, preserving its informational content through a transfer flux over time. Specialization of m2:Process (D × F): inherits temporal dynamics (D) and flux (F), adds source structure (S), copied content (I), and fidelity verifiability (V). The copy is recognizable as structurally and informationally equivalent to the original. V is the discriminant: V present (high fidelity) = perfect copy; V absent (fidelity lost) = copies diverge toward distinct attractors, degenerating into m2:Bifurcation. m2:Propagation (GenericConceptCombo) uses Duplication as its branching parent — each node that receives a copy becomes a new emitter.",
-      "dcterms:created": "2026-02-28",
-      "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
-      "dcterms:contributor": "Claude AI (Anthropic)",
-      "m2:hasFamily": "m2:Dynamic",
-      "m2:hasDominantM3": [
-        "m3:eagle_eye:Dynamics",
-        "m3:eagle_eye:Flow",
-        "m3:eagle_eye:Structure",
-        "m3:eagle_eye:Information"
-      ],
-      "m2:specializationOf": {
-        "@id": "m2:Process",
-        "m2:parentFormula": "D × F",
-        "m2:inheritedDimensions": [
-          "D",
-          "F"
-        ],
-        "m2:addedDimensions": {
-          "S": "Process is content-agnostic; Duplication specifically copies a Structure",
-          "I": "Process transforms or transfers; Duplication preserves Information faithfully",
-          "V": "Fidelity verifiability — the copy is equivalent to the original. Replaces R (Representability) of Process: what matters is copy equivalence, not external symbolic encoding"
-        }
-      },
-      "m2:dimensionSemantics": {
-        "D": "Temporal dynamics of the copying process — duration, rate, error accumulation (inherited from Process)",
-        "F": "Transfer flux producing the copy — replication machinery, data stream, cultural transmission (inherited from Process)",
-        "S": "Source structure being copied — organization, topology, architecture",
-        "I": "Informational content preserved faithfully in the copy — genetic code, data payload, semantic message",
-        "V": "Verifiability of fidelity — the copy is recognizable as equivalent to the original (checksum, genetic proofreading, source citation)"
-      },
-      "m2:hasPolarity": "neutral",
-      "m2:perspective": "dual",
-      "m2:eagleView": {
-        "basis": "ASFID",
-        "role": "Measure observable duplication in Territory: source structure copied, informational content preserved, transfer flux active, temporal dynamics tracked, fidelity verifiable between original and copy",
-        "status": "IMMUTABLE"
-      },
-      "m2:sphinxView": {
-        "formulaPrimary": {
-          "basis": "REVOI",
-          "formula": "R + Im + V",
-          "role": "Evaluate Map quality of a duplication model: is the copy representable as equivalent to the original (R), compatible with the receiving system (Im), verifiable as faithful (V)?",
-          "status": "PROPOSITION (validation in progress)"
-        }
-      },
-      "m2:fidelitySpectrum": {
-        "dcterms:description": "V is the continuous axis unifying all copying phenomena, from perfect replication to complete divergence. Parameterizes the Duplication→Bifurcation transition.",
-        "V_high": {
-          "rdfs:label": "Perfect duplication (V → 1)",
-          "skos:example": [
-            "DNA replication with proofreading (error rate ~10⁻⁹ per base)",
-            "Lossless file copy with SHA-256 checksum",
-            "Laser stimulated emission (phase-identical photon copy)"
-          ]
-        },
-        "V_medium": {
-          "rdfs:label": "Imperfect duplication — mutation, drift (0.3 < V < 0.8)",
-          "skos:example": [
-            "RNA virus replication (mutation rate ~10⁻⁴ per base)",
-            "Cultural transmission with semantic drift",
-            "Analog audio tape dub (generation loss)"
-          ]
-        },
-        "V_low": {
-          "rdfs:label": "Degenerate duplication → Bifurcation (V → 0)",
-          "skos:example": [
-            "Sympatric speciation (lineages diverge completely)",
-            "Minsky Moment — speculative price diverges from fundamental value"
-          ],
-          "semantics": "Copies escape toward distinct attractors — Duplication degenerates into m2:Bifurcation"
-        }
-      },
-      "m2:hasExample": [
-        "Molecular Biology — DNA replication (S=double helix, I=nucleotide sequence, F=polymerase, D=S-phase duration, V=mismatch repair)",
-        "Molecular Biology — Mitosis (S=cell architecture, I=genome, F=cytokinesis, D=cell cycle, V=spindle assembly checkpoint)",
-        "Computing — File copy / RAID mirroring (S=file structure, I=data, F=read-write stream, D=transfer time, V=checksum)",
-        "Computing — Git clone (S=directory tree, I=commit history, F=network transfer, D=clone duration, V=SHA hash)",
-        "Epidemiology — Viral replication in host cell (S=capsid, I=viral genome, F=host machinery hijacking, D=replication cycle, V=phylogenetic traceability)",
-        "Physics — Stimulated emission / laser (S=photon state, I=energy+phase, F=electromagnetic coupling, D=emission time, V=coherence)",
-        "Sociology — Cultural transmission (S=behavioral pattern, I=semantic content, F=social learning, D=generational time, V=recognizability as 'the same')",
-        "Law — Legal precedent citation (S=reasoning structure, I=ruling content, F=citation, D=jurisprudential time, V=verifiable reference to original case)"
-      ],
-      "m2:distinctionFromRelated": {
-        "vs_Process": "Process (D × F) is content-agnostic: any sequence of state changes. Duplication specializes Process by specifying WHAT is copied (S, I) and requiring fidelity verification (V).",
-        "vs_Transformation": "Transformation (S × I × D × F × V) changes content — output differs from input. Duplication preserves content: original and copy are equivalent.",
-        "vs_Bifurcation": "Bifurcation (D × F) is the degenerate limit of Duplication when V absent (fidelity lost): fidelity breaks entirely and the two branches diverge toward distinct attractors.",
-        "vs_Signal": "Signal (F × I × R) is 1:1 information transfer — no independent persistent copy is produced. Duplication produces an autonomous copy (1→N).",
-        "vs_Network": "Network (S × I × F × D × Im) is the structural substrate enabling propagation. Duplication is the copying operation occurring at each node. Together with Cascade and Network, Duplication forms m2:Propagation."
-      },
-      "m2:transdisciplinaryValidation": {
-        "domains": [
-          {
-            "domain": "Molecular Biology",
-            "skos:example": [
-              "DNA replication",
-              "RNA transcription",
-              "Mitosis"
-            ]
-          },
-          {
-            "domain": "Computing / Information Theory",
-            "skos:example": [
-              "File copy",
-              "RAID mirroring",
-              "Git clone"
-            ]
-          },
-          {
-            "domain": "Epidemiology / Virology",
-            "skos:example": [
-              "Viral replication",
-              "Bacterial binary fission"
-            ]
-          },
-          {
-            "domain": "Physics",
-            "skos:example": [
-              "Stimulated emission / laser",
-              "Phonon replication"
-            ]
-          },
-          {
-            "domain": "Social Sciences / Memetics",
-            "skos:example": [
-              "Cultural transmission",
-              "Legal precedent citation"
-            ]
-          },
-          {
-            "domain": "Developmental Biology",
-            "skos:example": [
-              "Stem cell self-renewal",
-              "Clonal expansion"
-            ]
-          }
-        ],
-        "count": 6
-      },
-      "m2:discoveryContext": "Identified as missing M2 gap during construction of m2:Propagation as the GenericConceptCombo Fm2(Cascade, Duplication, Network). Duplication provides the branching parent: each node receiving a copy becomes a new emitter. The fidelity spectrum (V axis) formally connects Duplication to Bifurcation (degenerate V absent (fidelity lost) case).",
-      "m3:semanticSignature": "faithful_copy_production + informational_preservation + flux_driven + temporal_dynamics + fidelity_verifiable",
-      "m2:hasStructuralGrammarFormula": "St × It × F × D | V",
       "m2:isStereopsic": true
     },
     {
@@ -2984,7 +2695,7 @@
         "@id": "m2:GenericConcept"
       },
       "rdfs:label": "Process",
-      "rdfs:comment": "Sequence of state changes over time. Time discretization (Continuous/Discrete/Hybrid) specified via time_discretization attribute.",
+      "rdfs:comment": "Sequence of state changes over time. Time discretization (Continuous/Discrete/Hybrid) specified via time_discretization attribute. Formula D × F | T (Michel, 2026-12-10): unfolds in time. Subclasses: m2:Dissipation; combos deriving from it: m1:Bifurcation, m1:Duplication.",
       "m2:hasFamily": "m2:Dynamic",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Dynamics",
@@ -3123,7 +2834,7 @@
       "m2:implements": {
         "@id": "m2:Triggerable"
       },
-      "m2:hasStructuralGrammarFormula": "D × F"
+      "m2:hasStructuralGrammarFormula": "D × F | T"
     },
     {
       "@id": "m2:Trajectory",
@@ -3326,7 +3037,7 @@
         "@id": "m2:GenericConcept"
       },
       "rdfs:label": "Threshold",
-      "rdfs:comment": "Critical value triggering qualitative change in system behavior. A Threshold is a pole (A) whose approach and crossing induce a change of trajectory (Michel, 2026-11-28): It is the critical value, D the change of dynamics, and L discriminates the approach (converging) from the crossing (direction reversed). Threshold is the place; m2:Bifurcation (D × F | L) is the qualitative change that happens there.",
+      "rdfs:comment": "Critical value triggering qualitative change in system behavior. A Threshold is a pole (A) whose approach and crossing induce a change of trajectory (Michel, 2026-11-28): It is the critical value, D the change of dynamics, and L discriminates the approach (converging) from the crossing (direction reversed). Threshold is the place; m1:Bifurcation (D × F | L) is the qualitative change that happens there.",
       "m2:hasFamily": "m2:Regulatory",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Attractor",
@@ -3495,7 +3206,7 @@
         "@id": "m2:GenericConcept"
       },
       "rdfs:label": "System",
-      "rdfs:comment": "Organized set of interacting components with defined boundary.",
+      "rdfs:comment": "Organized set of interacting components with defined boundary. Formula St × It × D × F (Michel, 2026-12-10): interacting components (St, F, D) exchanging information (It). Parent of m2:Processor.",
       "m2:hasFamily": "m2:Ontological",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Structure",
@@ -3514,7 +3225,7 @@
         "status": "IMMUTABLE"
       },
       "m3:semanticSignature": "structural_boundary + internal_flow",
-      "m2:hasStructuralGrammarFormula": "St × F"
+      "m2:hasStructuralGrammarFormula": "St × It × D × F"
     },
     {
       "@id": "m2:Environment",
@@ -3581,10 +3292,10 @@
       "@id": "m2:State",
       "@type": "owl:Class",
       "rdfs:subClassOf": {
-        "@id": "m2:Node"
+        "@id": "m2:GenericConcept"
       },
       "rdfs:label": "State",
-      "rdfs:comment": "Instantaneous configuration of system variables.",
+      "rdfs:comment": "Instantaneous configuration of system variables. Formula St × It × D | T (Michel, 2026-12-10): configuration plus current dynamics (phase-space sense: positions and velocities), read at an instant (T = the instant, not the history). No longer a subclass of m2:Node: State is the type of the attribute state of m2:Node, and carries the attribute stateValue (a list of values, each in an m2:ValueSpace) — attributes to be declared in the M2 attribute-vocabulary lot.",
       "m2:hasFamily": "m2:Structural",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Structure",
@@ -3611,36 +3322,8 @@
           "@id": "m2:Stateful"
         }
       ],
-      "m2:hasStructuralGrammarFormula": "St × It | L",
+      "m2:hasStructuralGrammarFormula": "St × It × D | T",
       "m2:isStereopsic": true
-    },
-    {
-      "@id": "m2:Substrate",
-      "@type": "owl:Class",
-      "rdfs:subClassOf": {
-        "@id": "m2:GenericConcept"
-      },
-      "rdfs:label": "Substrate",
-      "rdfs:comment": "Material or informational support enabling system existence.",
-      "m2:hasFamily": "m2:Ontological",
-      "m2:hasDominantM3": [
-        "m3:eagle_eye:Structure",
-        "m3:eagle_eye:Flow"
-      ],
-      "m2:hasPolarity": "neutral",
-      "m2:hasExample": [
-        "Physical medium",
-        "Hardware platform",
-        "Chemical substrate"
-      ],
-      "m2:perspective": "territory",
-      "m2:eagleView": {
-        "basis": "ASFID",
-        "role": "Measure observable phenomenon",
-        "status": "IMMUTABLE"
-      },
-      "m3:semanticSignature": "structural_support + flow_medium",
-      "m2:hasStructuralGrammarFormula": "St × F"
     },
     {
       "@id": "m2:Gradient",
@@ -4384,7 +4067,7 @@
         "@id": "m2:GenericConcept"
       },
       "rdfs:label": "Storage",
-      "rdfs:comment": "Function of retaining and accumulating matter, energy, or information.",
+      "rdfs:comment": "Function of retaining and accumulating matter, energy, or information. Formula St × F | T | _= (Michel, 2026-12-10): retain now, restore later (T); _= = _^ | _$, charge and discharge held by the same device. Parallel to m2:Memory (same contract Restorable).",
       "m2:hasFamily": "m2:Thermodynamic",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Structure",
@@ -4407,46 +4090,16 @@
       "m2:implements": {
         "@id": "m2:Restorable"
       },
-      "m2:hasStructuralGrammarFormula": "St × F"
-    },
-    {
-      "@id": "m2:Capacity",
-      "@type": "owl:Class",
-      "rdfs:subClassOf": {
-        "@id": "m2:GenericConcept"
-      },
-      "rdfs:label": "Capacity",
-      "rdfs:comment": "Upper structural limit or maximal potential of system.",
-      "m2:hasFamily": "m2:Structural",
-      "m2:hasDominantM3": [
-        "m3:eagle_eye:Structure",
-        "m3:eagle_eye:Information"
-      ],
-      "m2:hasPolarity": "neutral",
-      "m2:hasExample": [
-        "Channel bandwidth (Shannon)",
-        "Carrying capacity",
-        "Memory size",
-        "Throughput"
-      ],
-      "m2:perspective": "territory",
-      "m2:eagleView": {
-        "basis": "ASFID",
-        "role": "Measure observable phenomenon",
-        "status": "IMMUTABLE"
-      },
-      "m3:semanticSignature": "structural_volume + information_limit",
-      "m2:hasStructuralGrammarFormula": "St × It | L",
-      "m2:isStereopsic": true
+      "m2:hasStructuralGrammarFormula": "St × F | T | _="
     },
     {
       "@id": "m2:Agent",
       "@type": "owl:Class",
       "rdfs:subClassOf": {
-        "@id": "m2:GenericConcept"
+        "@id": "m2:Component"
       },
       "rdfs:label": "Agent",
-      "rdfs:comment": "Active entity capable of autonomous action and interaction.",
+      "rdfs:comment": "Active entity capable of autonomous action and interaction. Subclass of m2:Component (Michel, 2026-12-10): an agent is a functional part of a whole (household, broker, firm, bank, State in an economy).",
       "m2:hasFamily": "m2:Relational",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Structure",
@@ -4785,7 +4438,7 @@
         "@id": "m2:GenericConcept"
       },
       "rdfs:label": "Component",
-      "rdfs:comment": "Elementary constitutive part of a system with functional role in the whole. Distinguished from arbitrary partition by having meaningful function.",
+      "rdfs:comment": "Elementary constitutive part of a system with functional role in the whole. Distinguished from arbitrary partition by having meaningful function. Formula St × It | Im | L | K (Michel, 2026-12-10): a structured part (St × It), interoperable with the other parts through shared conventions (Im: pinout, standard, protocol), located in the whole (L), whose function is known (K). Nearest: m2:Interface (St × It | Im | Ss) = the place of contact; a Component connects through Interfaces. Nesting of components between scale-model parts is written m0:partOf. Parent of m2:Agent.",
       "m2:hasFamily": "m2:Structural",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Structure",
@@ -4797,7 +4450,12 @@
         "RGB color: Red, Green, Blue primaries",
         "Water molecule: 2 H atoms + 1 O atom",
         "Computer system: CPU, RAM, Storage",
-        "Economic system: Production, Distribution, Consumption"
+        "Economic system: Production, Distribution, Consumption",
+        "Cell biology — ribosome (reads any mRNA through the universal genetic code), mitochondrion (ATP/ADP exchange)",
+        "Physiology — nephron (kidney), cardiac valve",
+        "Manufacturing — workstation on an assembly line, standard part (ISO M6 screw, 6204 bearing)",
+        "Economics — agents as components of an economy: household, broker, firm, bank, State (interoperable through money, contracts, standards, payment systems)",
+        "Software — function (signature/ABI), class (public API), module (imports/exports)"
       ],
       "m2:transdisciplinaryValidation": {
         "domains": [
@@ -4834,38 +4492,8 @@
       "m2:implements": {
         "@id": "m2:Composable"
       },
-      "m2:hasStructuralGrammarFormula": "St × It | L",
+      "m2:hasStructuralGrammarFormula": "St × It | Im | L | K",
       "m2:isStereopsic": true
-    },
-    {
-      "@id": "m2:Hub",
-      "@type": "owl:Class",
-      "rdfs:subClassOf": {
-        "@id": "m2:GenericConcept"
-      },
-      "rdfs:label": "Hub",
-      "rdfs:comment": "Highly connected node serving as central routing point for flow redistribution, without active processing (passive relay role).",
-      "m2:hasFamily": "m2:Structural",
-      "m2:hasDominantM3": [
-        "m3:eagle_eye:Structure",
-        "m3:eagle_eye:Flow"
-      ],
-      "m2:hasPolarity": "neutral",
-      "m2:hasExample": [
-        "Nerve plexus (brachial, solar)",
-        "Airport hub (Atlanta, Dubai)",
-        "Network router/switch",
-        "Train central station",
-        "Distribution center in logistics"
-      ],
-      "m2:perspective": "territory",
-      "m2:eagleView": {
-        "basis": "ASFID",
-        "role": "Measure observable phenomenon",
-        "status": "IMMUTABLE"
-      },
-      "m3:semanticSignature": "high_connectivity_structure + flow_concentration",
-      "m2:hasStructuralGrammarFormula": "St × F"
     },
     {
       "@id": "m2:Space",
@@ -6251,10 +5879,10 @@
       "@id": "m2:Processor",
       "@type": "owl:Class",
       "rdfs:subClassOf": {
-        "@id": "m2:GenericConcept"
+        "@id": "m2:System"
       },
       "rdfs:label": "Processor",
-      "rdfs:comment": "Entity that transforms a flow (F) of information or energy according to a defined internal structure (S), producing a specified informational output (I), unfolding temporally (D). The most general transformation agent — Transducer and Dissipation are specializations. Processor is both entity (a system component) and morphism (a transformation operator) due to F in its structural formula.",
+      "rdfs:comment": "Entity that transforms a flow (F) of information or energy according to a defined internal structure (S), producing a specified informational output (I), unfolding temporally (D). The most general transformation agent — Transducer and Dissipation are specializations. Processor is both entity (a system component) and morphism (a transformation operator) due to F in its structural formula. Formula St × It × F × D | T (Michel, 2026-12-10): a System with temporality (latency, cadence, successive stages); subclass of m2:System.",
       "m2:hasFamily": "m2:Dynamic",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Structure",
@@ -6287,7 +5915,7 @@
         "m2:Agent": "Agent (S × I × D) is an autonomous actor; Processor is a transformation component (not necessarily autonomous)"
       },
       "m3:semanticSignature": "structural_transformation + information_processing + flow_throughput + temporal_unfolding",
-      "m2:hasStructuralGrammarFormula": "St × It × F × D"
+      "m2:hasStructuralGrammarFormula": "St × It × F × D | T"
     },
     {
       "@id": "m2:Transducer",
@@ -6296,7 +5924,7 @@
         "@id": "m2:Processor"
       },
       "rdfs:label": "Transducer",
-      "rdfs:comment": "Processor specialized in converting a flow of one physical type into a flow of another type, via a coupling structure (S) and a conversion specification (I). The conversion is a-temporal (D absent — instantaneous or steady-state). Dissipation is a further specialization (degrading Transducer). Inherits entity_and_morphism nature from F.",
+      "rdfs:comment": "Processor specialized in converting a flow of one physical type into a flow of another type, via a coupling structure (S) and a conversion specification (I). The conversion is a-temporal (equilibrium regime _=: instantaneous or steady-state conversion; Michel 2026-12-10). Dissipation is a further specialization (degrading Transducer). Inherits entity_and_morphism nature from F.",
       "m2:hasFamily": "m2:Thermodynamic",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Flow",
@@ -6327,7 +5955,7 @@
         "m2:Dissipation": "Dissipation is a degrading Transducer (F_active → F_degraded + Entropy); Transducer is the general flux-conversion case"
       },
       "m3:semanticSignature": "flux_type_conversion + coupling_structure + conversion_specification",
-      "m2:hasStructuralGrammarFormula": "F × St × It"
+      "m2:hasStructuralGrammarFormula": "St × It × F × D | T | _="
     },
     {
       "@id": "m2:Entropy",
@@ -6530,16 +6158,49 @@
         "primitive": "formula references a type from 𝕋₀(|) = {T, ...}"
       },
       "m2:stereopsicInstances": [
+        "m2:Activation",
+        "m2:Agent",
         "m2:Amplification",
+        "m2:Balance",
+        "m2:Channel",
+        "m2:Coding",
         "m2:Coherence",
-        "m2:Duplication",
-        "m2:Gradient",
+        "m2:Component",
+        "m2:Composition",
+        "m2:Constraint",
+        "m2:Convergence",
+        "m2:Dissipation",
+        "m2:Entropy",
+        "m2:Fusion",
+        "m2:Homeostasis",
         "m2:Identity",
+        "m2:Interface",
         "m2:Interoperability",
+        "m2:Language",
         "m2:Layer",
+        "m2:Mediator",
+        "m2:Memory",
+        "m2:Modelisation",
+        "m2:Node",
+        "m2:Observer",
+        "m2:Pattern",
+        "m2:Process",
+        "m2:Processor",
+        "m2:Representation",
         "m2:Resource",
+        "m2:Role",
         "m2:Scope",
-        "m2:ValueSpace"
+        "m2:Signature",
+        "m2:Space",
+        "m2:State",
+        "m2:Storage",
+        "m2:Synergy",
+        "m2:Threshold",
+        "m2:Topology",
+        "m2:Transducer",
+        "m2:TriadicBalance",
+        "m2:ValueSpace",
+        "m2:Workflow"
       ],
       "dcterms:created": "2026-05-18",
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
