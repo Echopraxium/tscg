@@ -251,14 +251,14 @@ CMYK: `# M0_CMYK_Subtractive — CMYK Subtractive Color Synthesis Poclet
 
 It extends the theoretical CMY model with a fourth **Key (Black)** channel, solving the fundamental failure of pure CMY (\`CMY(100,100,100) ≠ black\`). CMYK is the global industry standard for all printed materials.
 
-> **TSCG insight:** CMYK exemplifies the \`m2:Optimization\` GenericConcept — the K channel optimizes the CMY model for real-world constraints (true black, ink cost reduction, process stability). It also demonstrates Map evolution through falsification.
+> **TSCG insight:** the K channel completes the convergence toward true black that impure CMY pigments fail to reach (\`m2:Convergence\`, pole \`| _^\`, read on the CMY → CMYK evolution). It also demonstrates Map evolution through falsification.
 
 ### Key Characteristics
 
 | Attribute | Value |
 |---|---|
 | Domain | Printing / Commercial Graphics |
-| Principle | Subtractive Synthesis (ink layering) + Practical Optimization (K channel) |
+| Principle | Subtractive Synthesis (ink layering) + Convergence toward true black (K channel) |
 | Physical basis | Spectral absorption by inks + opaque black overlay |
 | Components | 4 (C, M, Y, K channels) |
 | Poclet type | Composite (Specialized, Extended) |
@@ -401,7 +401,7 @@ const CONCEPTS = {
       ]},
       { name: 'Regulatory', concepts: [
         { name: 'm2:Constraint',   role: '0% ≤ C,M,Y ≤ 100%; C+M+Y ≤ 300%' },
-        { name: 'm2:Filter',       role: 'Each pigment filters specific wavelengths' },
+        { name: 'm1:Filter',       role: 'Each pigment filters specific wavelengths' },
       ]},
       { name: 'Dynamic', concepts: [
         { name: 'm2:Transformation',role: 'C = 1−R, M = 1−G, Y = 1−B (ideal pigments)' },
@@ -418,7 +418,7 @@ const CONCEPTS = {
 
   CMYK: {
     count: 15,
-    pattern: 'Channel × Optimization(K) × Fusion → practical printed Color\nK = 1 − max(C,M,Y)  [GCR strategy]',
+    pattern: 'Channel, Convergence (K) and Fusion → practical printed Color\nK = 1 − max(C,M,Y)  [GCR strategy]',
     categories: [
       { name: 'Structural', concepts: [
         { name: 'm2:Space',        role: 'CMYK color space (4D ink gamut)' },
@@ -431,11 +431,11 @@ const CONCEPTS = {
       ]},
       { name: 'Regulatory', concepts: [
         { name: 'm2:Constraint',   role: 'TAC ≤ 300–400%; 0% ≤ each channel ≤ 100%' },
-        { name: 'm2:Optimization', role: 'K channel: true black + ink cost reduction + stability' },
       ]},
       { name: 'Dynamic', concepts: [
         { name: 'm2:Transformation',role: 'GCR/UCR algorithms; CMYK ↔ RGB conversion' },
         { name: 'm2:Fusion',       role: 'Four-ink halftone fusion → printed color' },
+        { name: 'm2:Convergence', role: 'Convergence aspect (| _^): K completes the convergence toward true black that impure CMY pigments fail to reach' },
       ]},
       { name: 'Relational', concepts: [
         { name: 'm2:Synergy',      role: 'K resolves CMY failure → emergent print quality' },
@@ -853,16 +853,23 @@ function updateDescriptionTab() {
 // as they stand there. A concept absent from M2 at HEAD is shown as such, never
 // completed by hand.
 const M2_URL = 'https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M2_GenericConcepts.jsonld';
+// M1 combos (e.g. m1:Filter = Fm2(Interface, Constraint)) are read the same way, from M1_CoreConcepts at HEAD.
+const M1_URL = 'https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M1_CoreConcepts.jsonld';
 let m2Formulas = null;            // Map: 'm2:X' -> [formula, ...] (a polar pair has two)
 let m2State    = 'loading';       // 'loading' | 'ok' | 'error'
 async function loadM2Formulas() {
   try {
-    const res = await fetch(M2_URL, { cache: 'no-cache' });
+    const [res, res1] = await Promise.all([fetch(M2_URL, { cache: 'no-cache' }), fetch(M1_URL, { cache: 'no-cache' })]);
     if (!res.ok) throw new Error('HTTP ' + res.status);
-    const doc = await res.json();
+    if (!res1.ok) throw new Error('HTTP ' + res1.status);
+    const [doc, doc1] = await Promise.all([res.json(), res1.json()]);
     m2Formulas = new Map();
     for (const n of (doc['@graph'] || [])) {
       const v = n['m2:hasStructuralGrammarFormula'];
+      if (n['@id'] && v != null) m2Formulas.set(n['@id'], (Array.isArray(v) ? v : [v]).map(String));
+    }
+    for (const n of (doc1['@graph'] || [])) {
+      const v = n['m1:structuralGrammarFormula'];
       if (n['@id'] && v != null) m2Formulas.set(n['@id'], (Array.isArray(v) ? v : [v]).map(String));
     }
     m2State = 'ok';
@@ -876,7 +883,7 @@ function m2Formula(id) {
   if (m2State === 'error')   return '(M2 unreachable)';
   // A polar pair is shown as M2 holds it: an array of two values, [f1, f2]
   // (Michel, 2026-12-09) — never joined by a glyph that would read as an operator.
-  if (!m2Formulas.has(id)) return '(not in M2 at HEAD)';
+  if (!m2Formulas.has(id)) return id.startsWith('m1:') ? '(not in M1 at HEAD)' : '(not in M2 at HEAD)';
   const f = m2Formulas.get(id);
   const nb = x => '<span style="white-space:nowrap">' + x + '</span>';   // a formula never breaks inside
   return f.length === 1 ? nb(f[0]) : '[' + f.map(nb).join(', ') + ']';

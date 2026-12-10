@@ -15,16 +15,16 @@ It extends the theoretical CMY model with a fourth **Key (Black)** channel, solv
 the fundamental failure of pure CMY (`CMY(100,100,100) ≠ black`). CMYK is the global
 industry standard for all printed materials.
 
-> **TSCG insight:** CMYK exemplifies the `m2:Optimization` GenericConcept — the K channel
-> optimizes the CMY model for real-world constraints (true black, ink cost reduction,
-> process stability). It also demonstrates Map evolution through falsification.
+> **TSCG insight:** the K channel completes the convergence toward true black that impure
+> CMY pigments fail to reach (`m2:Convergence`, pole `| _^`, read on the CMY → CMYK evolution).
+> It also demonstrates Map evolution through falsification.
 
 ### Key Characteristics
 
 | Attribute | Value |
 |---|---|
 | Domain | Printing / Commercial Graphics |
-| Principle | Subtractive Synthesis (ink layering) + Practical Optimization (K channel) |
+| Principle | Subtractive Synthesis (ink layering) + Convergence toward true black (K channel) |
 | Physical basis | Spectral absorption by inks + opaque black overlay |
 | Components | 4 (C, M, Y, K channels) |
 | Poclet type | Composite (Specialized, Extended) |
@@ -79,11 +79,11 @@ industry standard for all printed materials.
 |---|---|
 | Structural | Space |
 | Informational | Channel · Signal · Representation · Code |
-| Regulatory | Constraint · Optimization |
-| Dynamic | Transformation · Fusion |
+| Regulatory | Constraint |
+| Dynamic | Transformation · Fusion · Convergence |
 | Relational | Synergy |
 
-**Core pattern:** `Channel × Optimization(K) × Fusion → practical printed Color`
+**Core pattern:** Channel, Convergence (K) and Fusion → practical printed Color
 
 ---
 
@@ -141,7 +141,6 @@ CMYK uses halftone screening to simulate continuous tone with discrete ink dots:
 - ✅ 15 GenericConcepts  
 - ✅ Minimality (4 channels — practical minimum for quality printing)  
 - ✅ Emergence (color from 4-channel fusion)  
-- ✅ Optimization GenericConcept: K channel solves CMY failure  
 - ✅ Map evolution: CMY (theory) → CMYK (practice)
 
 ---
