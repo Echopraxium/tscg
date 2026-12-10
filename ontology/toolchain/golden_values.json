@@ -1,5 +1,5 @@
 {
-  "_measured": "2026-12-09, real repository (--update-golden)",
+  "_measured": "2026-12-10, real repository (--update-golden)",
   "_note": "Reference values, TriskeleVM-style. EXACT match required. A count that DROPS is as suspicious as one that rises: either a deliberate fix (then --update-golden, and the drop is recorded under '_previous'/'_delta') or a validator that stopped biting. A silently shrinking count is the most dangerous signal in this repo — it looks like progress.",
   "M3": {
     "status": "INSTRUMENTED",
@@ -56,11 +56,11 @@
   "M1": {
     "status": "INSTRUMENTED",
     "files": 17,
-    "errors": 127,
+    "errors": 126,
     "warnings": 1,
     "by_code": {
       "CTX001": 1,
-      "DCC006": 126,
+      "DCC006": 125,
       "DCC008": 1
     },
     "note": "SC-6 BACKLOG (check_M1 errors) + SHACL DEBT (violations). The frozen values are the counts above; history under _previous / _delta. Both are EXPECTED to be non-zero. Lower them ONLY by repairing data or by fixing a SHACL bug — never by loosening a shape.",
@@ -72,7 +72,7 @@
       "DCC008": "Amplifier: nested parentheses + `Ft`, which is not a TSCG primitive at all",
       "CTX001": "1 WARNING (not an error): M1_Domains lacks the 'm2' key in its @context — a real gap. Counted in `warnings: 1`, and therefore in by_code too — by_code counts ALL codes emitted, warnings included. Until 2026-10-03 CTX001 also REQUIRED the @context terms 'm3:eagle_eye' / 'm3:sphinx_eye' in every extension (2 false positives on M1_BusinessModeling, the one extension that never carried them); since check_M1 1.5.0 it requires 'm3' only."
     },
-    "shacl_violations": 274,
+    "shacl_violations": 272,
     "_previous": {
       "files": 17,
       "errors": 127,
@@ -80,9 +80,10 @@
       "shacl_violations": 274
     },
     "_delta": {
-      "engine.G8": "397 -> 396"
+      "errors": "127 -> 126",
+      "shacl_violations": "274 -> 272"
     },
-    "_updated": "2026-11-22",
+    "_updated": "2026-12-10",
     "engine": {
       "errors": 400,
       "warnings": 1262,
@@ -97,7 +98,7 @@
     "_delta_reason_engine": "Lot K0 (2026-11-01, Michel: reveal the vocabulary debt, never mask it): the engine gains G8 — a TSCG-namespace predicate used in the expanded graph but declared AS A PROPERTY nowhere (OWL 2: an entity's type comes from its declaration). It closes the escape hatch of D1: a bare key 'fixed' by a @context entry alone becomes a G8. M1 and M0 were counted only by check_M1/check_m0, which never see the document plane nor the cross-file checks: their engine view (doc + ext, no SHACL) is now frozen as a SEPARATE 'engine' section — the historical counters keep their meaning. First capture M1: D1 1268, D5 2, G5 1, G6 1, G8 397.",
     "engine_note": "Lot K0: the validator engine's view of this layer (tscg_validator.py --doc --ext, no SHACL — this layer's SHACL is counted by its own checker above). by_code compared EXACTLY. D1 = bare-key OCCURRENCES; G8 = DISTINCT phantom predicates. A D1 repair is valid only if G8 does not rise (declare the key as a property, map it to an existing one, or delete it).",
     "_delta_reason_previous_SC-5b": "Lot SC-5b (2026-10-22, approved by Michel after review): errors 133 -> 132 and shacl_violations 296 -> 294 = DATA REPAIRED, not a loosened check. One combo formula repaired: m1:extension:education:InstructionalDesign (renamed InstructionalDesignProcess, so that the new domain class Instructional Design takes the discipline's name) had the monoidal signature Fm1m2(Education, S × D × F); it is now Fm1m2(Education, Workflow, Composition), the two GenericConcepts its own comment names. That removes one DCC006 (check_M1) and one ComboFormulaShape result (counted twice by check_M1 = 2). Per-file, per-shape comparison against HEAD a1c5bcf over the 14 changed M1 files: every other shape unchanged. SC-5b also created 32 domain classes, relinked 4, deleted the stored subdomain lists and 3 adjective classes: no count moved for them.",
-    "_delta_reason": "Lot K0 (2026-11-01): see _delta_reason_engine — the historical counters did not move."
+    "_delta_reason": "SC-9 / D5 lot 4 (2026-12-10, Michel): errors 127 -> 126 (DCC006 126 -> 125) and shacl_violations 274 -> 272 = DATA REPAIRED: m1:extension:electronics:Filter signature Fm1m2(Electronics, S × A × I × F) (a monoidal formula inside a combo signature) -> Fm1m2(Electronics, Filter), the named concept m1:Filter (new in M1_CoreConcepts 2.33.0). Checked: the only DCC006 that left is this one; the 7 other electronics combos keep theirs (backlog). Reasoner PASSED on the 4 changed M1/M2 files."
   },
   "M0": {
     "status": "INSTRUMENTED",
@@ -109,38 +110,41 @@
       "shacl_violations": 19
     },
     "_delta": {
-      "engine.G8": "1065 -> 1063"
+      "errors": "94 -> 88",
+      "shacl_violations": "19 -> 17",
+      "engine.D1": "5588 -> 5584",
+      "engine.G8": "1063 -> 1061"
     },
-    "_delta_reason": "D5 lot 4 (2026-12-09, preprint v7, Michel: \"plus de m0:dominance car c'est aussi une sorte de score scalaire arbitraire et sans légitimité\"): engine G8 1065 -> 1063 — REPAIR by deletion: the phantom predicate m0:dominance (declared nowhere) leaves M0_ButterflyMetamorphosis (10 triples) and M0_IChing (4 triples); not mapped nor declared, so D1 does not move and no other count rises (validator --source local --layers M0 --ext, pre vs post: the two G8 findings gone, none new). Changelog retention 3 kept (oldest entry rotated out, C14/D5 unchanged). Reasoner: both files PASSED (VM, Java 25). Previous reason (D5 lot 3, 2026-12-05): engine D1 5589 -> 5588, bare key 'charts' deleted from M0_TscgOntologyExplorer, see commit 28089773.",
-    "_updated": "2026-12-09",
+    "_delta_reason": "SC-9 / D5 lot 4 (2026-12-10, Michel) = DATA REPAIRED, checked per finding against HEAD 2d79a1e7. C02/C03/C09 -2 each and C15 -2: Kidneys and Transistor now bind m0: to M0_Common, declare m0.kidneys / m0.transistor and import M0_Common (all their m0: terms were instance-local; expanded IRIs unchanged). engine D1 5588 -> 5584: deleted, not moved — two copied tensor formulas ('formula' in CMY m1:Filter and CMYK m2:Convergence entries, read from HEAD instead), 'objectives' (Optimization-specific) and the self-validation 'practicalOptimization ✅'. engine G8 1063 -> 1061: m0:m2basis (undeclared, Kidneys + Transistor) replaced by the declared m0:prototype; the renamed instance-local keys (bloodConditioner, bodyOrgansInterfacing, circuitComponentsInterfacing, instantiatesGenericConcepts, instantiatesM1Concepts) are still counted as phantom — the debt stays visible. M0 reasoner sweep unchanged (44 files, same 1 not PASSED); the 4 changed instances PASSED.",
+    "_updated": "2026-12-10",
     "files": 44,
-    "errors": 94,
+    "errors": 88,
     "warnings": 0,
-    "shacl_violations": 19,
+    "shacl_violations": 17,
     "pass": 19,
     "fail": 25,
     "by_code": {
-      "C02": 22,
-      "C03": 22,
+      "C02": 20,
+      "C03": 20,
       "C07": 6,
       "C08": 6,
-      "C09": 16,
+      "C09": 14,
       "C12": 21,
       "C13": 1,
-      "C15": 19
+      "C15": 17
     },
     "engine": {
-      "errors": 1227,
-      "warnings": 5630,
+      "errors": 1225,
+      "warnings": 5626,
       "by_code": {
         "AXIS-2": 10,
         "CTX-1": 1,
         "CTX-5": 42,
-        "D1": 5588,
+        "D1": 5584,
         "D5": 6,
         "D7": 28,
         "G5": 119,
-        "G8": 1063
+        "G8": 1061
       }
     },
     "_delta_reason_engine": "Lot K0 (2026-11-01, Michel: reveal the vocabulary debt, never mask it): the engine gains G8 — a TSCG-namespace predicate used in the expanded graph but declared AS A PROPERTY nowhere (OWL 2: an entity's type comes from its declaration). It closes the escape hatch of D1: a bare key 'fixed' by a @context entry alone becomes a G8. First capture M0 engine section: D1 6364, D7 28 (28 of 42 instances rejected by a strict JSON-LD 1.1 processor — rdflib reads them leniently), G5 129, G8 1162, D5 6, AXIS-2 10, CTX-1 1, CTX-5 42, G6 1.",
@@ -192,21 +196,21 @@
   "TENSOR_CHECK": {
     "status": "INSTRUMENTED",
     "note": "TENSOR_CHECK (tensor_check.py, 2026-12-09, WS-0 / SC-9a): live occurrences of the retired tensor operator ⊗ (U+2297). errors = total OCCURRENCES (not files), so every repair shows; by_code: TR1 instance JSON-LD (m3:changelog excepted), TR2 instance pages and scripts, TR3 instance documents (.md/.txt), TR4 M1/M2 ontology JSON-LD (m3:changelog excepted). Out of scope, with the reason in tensor_check.py: history (path_check.HISTORY_RE, /_01_Worksite/, *.bak, /previous/), the files that define, detect or explain the notation (M3, toolchain, skills, docs/), and the named exemptions (tensor_check.EXEMPT, one file and one reason each). Detail: python ontology/toolchain/tensor_check.py. Lower ONLY by migrating formulas (SC-9b simulations injected from M2 at HEAD, SC-9c M0 JSON-LD, SC-9d markdown), never by adding an exclusion without a written reason.",
-    "errors": 2328,
+    "errors": 2325,
     "by_code": {
-      "TR1": 471,
+      "TR1": 468,
       "TR2": 527,
       "TR3": 1328,
       "TR4": 2
     },
-    "_updated": "2026-12-09",
+    "_updated": "2026-12-10",
     "_delta_reason_first_capture": "First capture (2026-12-09, Michel: SC-9 \"en priorité\", found on the gallery — ColorSynthesis RGB Concepts tab): the debt made visible before it is repaired (debt-honesty rule). 2464 live ⊗: TR1 471 in 21 M0 instances (the same 21 that fail check_m0 C12), TR2 663 in pages and scripts (ColorSynthesis 148, PocletMiner corpus 256 — standby tool), TR3 1328 in instance documents, TR4 2 in M1_SystemicModeling (two rdfs:comment formulas). Two named exemptions (M0_Template.html 'never ⊗', TfIdfRetriever tokenizer).",
     "_previous": {
-      "errors": 2332
+      "errors": 2328
     },
     "_delta": {
-      "errors": "2332 -> 2328"
+      "errors": "2328 -> 2325"
     },
-    "_delta_reason": "SC-9b (2026-12-09, Michel: CMY pattern \"on peut le supprimer car trop marginal\", the CMY model itself stays): TR2 531 -> 527 — the second line of the CMY Concepts pattern, 'C_pigment ⊗ M_pigment ⊗ Y_pigment → Perceived Color (subtractive)', deleted from static/M0_ColorSynthesis.html and sim/renderer.js. Left in each file: the embedded HSL README channel table (3 x 'S⊗I⊗F' = 6 ⊗, SC-9d). Previous (pilot, same day): TR2 663 -> 531, the 2 x 66 copied formulas replaced by the M2 HEAD loader, see commit 961f1258."
+    "_delta_reason": "SC-9 / D5 lot 4 (2026-12-10, Michel): 2328 -> 2325 (TR1 471 -> 468) = two copied formulas deleted from instance JSON-LD, 'A⊗I' (CMYK, the m2:Optimization entry now m2:Convergence) and 'S⊗I⊗F' (CMY, m2:Filter now m1:Filter); the pages read the formulas from M2 / M1_CoreConcepts at HEAD."
   }
 }
