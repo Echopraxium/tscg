@@ -31,7 +31,7 @@
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-01-22",
       "dcterms:modified": "2026-12-10",
-      "owl:versionInfo": "2.33.0",
+      "owl:versionInfo": "2.34.0",
       "m3:ontologyType": {
         "@id": "m3:DomainExtension"
       },
@@ -228,11 +228,11 @@
         ]
       },
       "m1:validationStatus": {
-        "m1:conceptsDefined": 18,
+        "m1:conceptsDefined": 22,
         "m1:conceptsValidated": 16,
-        "m1:genericConceptCombos": 16,
+        "m1:genericConceptCombos": 20,
         "m1:patterns": 2,
-        "m1:note": "16 subclasses of m2:GenericConceptCombo + 2 instances of m1:CorePattern"
+        "m1:note": "20 subclasses of m2:GenericConceptCombo + 2 instances of m1:CorePattern"
       },
       "m1:changelog": {
         "v2.1.0": {
@@ -257,6 +257,11 @@
       },
       "m3:changelog": [
         {
+          "owl:versionInfo": "2.34.0",
+          "dcterms:date": "2026-12-10",
+          "adms:versionNotes": "M2 review (Michel 2026-12-10, branch m2-review): combos moved down from M2 — m1:Duplication = Fm2(Process, Identity); m1:Bifurcation = Fm2(Trajectory, Threshold, Polarity), ⊑ m2:Process, implements m2:Triggerable; m1:Substrate = Fm2(Resource, Role), ⊑ m2:Resource (redefined: the matter of work); m1:Hub = Fm2(Node, Convergence), ⊑ m2:Node. New property m1:requiresSubstrate (domain m2:Processor, range m1:Substrate). m1:Propagation now cites m1:Duplication. conceptsDefined 18 -> 22, genericConceptCombos 16 -> 20."
+        },
+        {
           "owl:versionInfo": "2.33.0",
           "dcterms:date": "2026-12-10",
           "adms:versionNotes": "SC-9 / D5 lot 4 (Michel 2026-12-10, candidate filter). New combos m1:Boundary = Fm2(Identity, Space) (where an identity stops in space; what m2:Boundable concepts are delimited by) and m1:Filter = Fm2(Interface, Constraint) (selective crossing; replaces the undeclared m2:Filter cited by instances). New object property m1:boundedBy (domain m2:Boundable, range m1:Boundary; no inverse, answered by query). Michel's rule for these nodes: only m1:structuralGrammarFormula names the parents (no m1:comboOf, no m1:parentGenericConcepts, no copied parent formula). m1:conceptsValidated left at 16 (no self-validation; question open)."
@@ -265,11 +270,6 @@
           "owl:versionInfo": "2.32.0",
           "dcterms:date": "2026-12-09",
           "adms:versionNotes": "WS-3 GS-10, Hysteresis (Michel 2026-12-09): m1:Hysteresis = Fm2(Threshold, Memory) → Fm2(Threshold, State, Trajectory { properties: [shape: Piecewise] }). After GS-9 (Memory = an encoded, readable Map) a B-H loop or a Schmitt trigger encodes nothing: what is retained is the present state (State, Markovian, WS-13 D3); the loop is a Trajectory. Like m1:Oscillator but driven, not autonomous: no final: true (two attractors). shape: Piecewise until further notice (no closed-loop value in Trajectory.shape; none added for a single phenomenon). rdfs:comment rewritten (Oscillator distinction; hysteresis as the physical substrate of a Memory); example added: shape-memory alloys (NiTi)."
-        },
-        {
-          "owl:versionInfo": "2.31.0",
-          "dcterms:date": "2026-12-09",
-          "adms:versionNotes": "WS-3, Memory (Michel 2026-12-09): m1:Inertia = Fm2(Memory, Entropy) → Fm2(Storage, Entropy). Inertia accumulates Entropy — an accumulation through flows, which is Storage, not Memory (now It × St | R + Im | Ss | T in M2 16.52.0, a readable encoded trace). comboOf / parentGenericConcepts / rdfs:comment (\"Thermodynamic memory\" → \"Stored Entropy\") / distinction vs_Memory rewritten: in Memory the past can be restored; in Inertia the past weighs, but cannot be restored. Consistent with m2:Entropy generativeChain →[Storage]→ Inertia. m1:Hysteresis (Fm2(Threshold, Memory)) left for the next lot."
         }
       ]
     },
@@ -377,6 +377,23 @@
       },
       "rdfs:range": {
         "@id": "m1:Boundary"
+      },
+      "dcterms:created": "2026-12-10",
+      "dcterms:creator": {
+        "@id": "https://github.com/Echopraxium"
+      },
+      "dcterms:contributor": "Claude AI (Anthropic)"
+    },
+    {
+      "@id": "m1:requiresSubstrate",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "requiresSubstrate",
+      "rdfs:comment": "Links a Processor to the Resource(s) it operates on (Michel, 2026-12-10). The values are Resources taken in the role of substrate: a Resource is a substrate only relative to the Processor that requires it (O₂ is a substrate for haemoglobin, a Transducer, and a product of chlorophyll). Several substrates are given as an array (chlorophyll: light and CO₂).",
+      "rdfs:domain": {
+        "@id": "m2:Processor"
+      },
+      "rdfs:range": {
+        "@id": "m1:Substrate"
       },
       "dcterms:created": "2026-12-10",
       "dcterms:creator": {
@@ -932,7 +949,7 @@
             }
           ],
           "m2:default": "Underdamped",
-          "m2:connectionToM2": "damping_ratio bridges Oscillator to m2:Convergence (convergence_pattern='Oscillatory' for 0 < ζ < 1) and to m2:Bifurcation (Hopf bifurcation at the transition where ζ → 0 and a limit cycle emerges)"
+          "m2:connectionToM2": "damping_ratio bridges Oscillator to m2:Convergence (convergence_pattern='Oscillatory' for 0 < ζ < 1) and to m1:Bifurcation (Hopf bifurcation at the transition where ζ → 0 and a limit cycle emerges)"
         }
       ],
       "m1:sharedDimensions": {
@@ -1192,7 +1209,7 @@
       "rdfs:comment": "Branching spread of a faithfully copied entity through a network, where each receiving node becomes a new emitter. Synergistic ternary combination: Cascade (sequential chain mechanics + goal attractor) + Duplication (1→N faithful copying at each node) + Network (topological substrate with compatible nodes). Unique dimensional contributions: A from Cascade (propagation threshold and saturation attractor), V from Duplication (copy fidelity — distinguishes propagation from random diffusion), Im from Network (node compatibility — receivers can become emitters). Distinguished from Cascade (linear, no branching) and from Diffusion (no fidelity, no structured topology). Domain-specific instances: m1:Contagion (biological/social), wave propagation (physics), viral spread (computing).",
       "m1:comboOf": [
         "m1:Cascade",
-        "m2:Duplication",
+        "m1:Duplication",
         "m2:Network"
       ],
       "m1:structuralGrammarFormula": "Fm2(Cascade, Duplication, Network)",
@@ -1308,7 +1325,7 @@
           "contribution": "Sequential chain mechanics + propagation threshold (R₀=1) and saturation attractor (herd immunity, network saturation)"
         },
         {
-          "@id": "m2:Duplication",
+          "@id": "m1:Duplication",
           "formula": "S × I × F × D | V",
           "uniqueContribution": "V (Verifiability of fidelity)",
           "contribution": "1→N branching copy: each receiver becomes a new emitter. V = fidelity discriminant — distinguishes propagation from random diffusion"
@@ -1773,6 +1790,113 @@
         "Electronics — frequency filter (m1:extension:electronics:Filter)",
         "Computing — spam filter, firewall rule (content criterion)",
         "Chemistry — semi-permeable membrane, sieve"
+      ],
+      "dcterms:created": "2026-12-10",
+      "dcterms:creator": {
+        "@id": "https://github.com/Echopraxium"
+      },
+      "dcterms:contributor": "Claude AI (Anthropic)"
+    },
+    {
+      "@id": "m1:Duplication",
+      "@type": "owl:Class",
+      "rdfs:subClassOf": {
+        "@id": "m2:GenericConceptCombo"
+      },
+      "rdfs:label": "Duplication",
+      "rdfs:comment": "Active process producing one or more faithful copies of a source, preserving its identity (Michel, 2026-12-10: moved from M2; a process, not an agent — a Duplicator would be the agent). Previously m2:Duplication (St × It × F × D | V).",
+      "m1:structuralGrammarFormula": "Fm2(Process, Identity)",
+      "m1:emergentProperty": "Faithful reproduction: a Process alone unfolds without preserving anything; an Identity alone persists without multiplying; combined, the identity is carried over into new instances.",
+      "skos:example": [
+        "Biology — DNA replication",
+        "Computing — file copy, replication of a database",
+        "Culture — printing, copying of manuscripts",
+        "Economics — franchising of a business model"
+      ],
+      "dcterms:created": "2026-12-10",
+      "dcterms:creator": {
+        "@id": "https://github.com/Echopraxium"
+      },
+      "dcterms:contributor": "Claude AI (Anthropic)"
+    },
+    {
+      "@id": "m1:Bifurcation",
+      "@type": "owl:Class",
+      "rdfs:subClassOf": [
+        {
+          "@id": "m2:GenericConceptCombo"
+        },
+        {
+          "@id": "m2:Process"
+        }
+      ],
+      "rdfs:label": "Bifurcation",
+      "rdfs:comment": "At a critical threshold, a process whose trajectory relocates toward several mutually exclusive attractors (Michel, 2026-12-10: moved from M2; a Process, cf. Unix fork; its event side is carried by the contract m2:Triggerable). Previously m2:Bifurcation (D × F | L, a subclass of Duplication 'with V absent').",
+      "m1:structuralGrammarFormula": "Fm2(Trajectory, Threshold, Polarity)",
+      "m1:emergentProperty": "Qualitative branching: a Trajectory alone evolves; a Threshold alone marks a critical value; a Polarity alone opposes exclusive poles; combined, crossing the threshold sends the trajectory toward one of several exclusive attractors.",
+      "skos:example": [
+        "Economics — Minsky moment (Kindleberger-Minsky)",
+        "Physics — phase transition, Hopf bifurcation",
+        "Geology — ridge genesis at a divergent boundary",
+        "Engines — combustion transition at the power stroke",
+        "Organisations — the 2016 qualitative break (Wells Fargo)"
+      ],
+      "dcterms:created": "2026-12-10",
+      "dcterms:creator": {
+        "@id": "https://github.com/Echopraxium"
+      },
+      "dcterms:contributor": "Claude AI (Anthropic)",
+      "m2:implements": {
+        "@id": "m2:Triggerable"
+      }
+    },
+    {
+      "@id": "m1:Substrate",
+      "@type": "owl:Class",
+      "rdfs:subClassOf": [
+        {
+          "@id": "m2:GenericConceptCombo"
+        },
+        {
+          "@id": "m2:Resource"
+        }
+      ],
+      "rdfs:label": "Substrate",
+      "rdfs:comment": "The matter of work: a Resource designated as what a Processor operates on — transforms, converts, binds or carries (Michel, 2026-12-10: redefined and moved from M2, where it meant 'support enabling system existence' and was unused). A Resource is a substrate only relative to the Processor that requires it (m1:requiresSubstrate).",
+      "m1:structuralGrammarFormula": "Fm2(Resource, Role)",
+      "m1:emergentProperty": "Matter of work: a Resource alone is available; a Role alone is a position; combined, the resource is designated as the input an agent works on.",
+      "skos:example": [
+        "Food — meat for a mincer, wheat for a mill",
+        "Industry — silicon wafer for chip etching",
+        "Cinema — a script for a film",
+        "Biology — light and CO₂ for chlorophyll, O₂ for haemoglobin (a Transducer)"
+      ],
+      "dcterms:created": "2026-12-10",
+      "dcterms:creator": {
+        "@id": "https://github.com/Echopraxium"
+      },
+      "dcterms:contributor": "Claude AI (Anthropic)"
+    },
+    {
+      "@id": "m1:Hub",
+      "@type": "owl:Class",
+      "rdfs:subClassOf": [
+        {
+          "@id": "m2:GenericConceptCombo"
+        },
+        {
+          "@id": "m2:Node"
+        }
+      ],
+      "rdfs:label": "Hub",
+      "rdfs:comment": "Highly connected node where flows converge then disperse — redistribution without copy and without active processing (Michel, 2026-12-10: moved from M2). Convergence is taken as the whole polar pair (_^ then _$). A Hub is a component of a Network: membership of a given network is a composition relation in the instance, not an ingredient of the combo.",
+      "m1:structuralGrammarFormula": "Fm2(Node, Convergence)",
+      "m1:emergentProperty": "Redistribution: a Node alone is a point of a network; Convergence alone focuses or disperses flows; combined, the point concentrates incoming flows and sends them out in other directions.",
+      "skos:example": [
+        "Transport — airport hub, central train station",
+        "Logistics — distribution centre",
+        "Anatomy — nerve plexus (brachial, solar)",
+        "Networks — router"
       ],
       "dcterms:created": "2026-12-10",
       "dcterms:creator": {
