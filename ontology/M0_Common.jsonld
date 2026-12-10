@@ -22,8 +22,8 @@
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-06-19",
-      "owl:versionInfo": "1.9.0",
-      "dcterms:modified": "2026-11-16",
+      "owl:versionInfo": "1.10.0",
+      "dcterms:modified": "2026-12-10",
       "m3:ontologyType": {
         "@id": "m3:CommonVocabulary"
       },
@@ -34,6 +34,11 @@
       ],
       "m3:changelog": [
         {
+          "owl:versionInfo": "1.10.0",
+          "dcterms:date": "2026-12-10",
+          "adms:versionNotes": "SC-9 / D5 lot 4 (Michel 2026-12-10): shared M0 terms for the prototype model — class m0:ScaleModelPart (a named part of a scale model), object properties m0:prototype (the part delegates to M2/M1 concepts: inherit, override, add; IRIs only) and m0:pole (selects | _^ or | _$ of a single polar prototype, by the M3 pole primitive). They replace the instance-local, undeclared m0:m2basis (Kidneys, Transistor)."
+        },
+        {
           "owl:versionInfo": "1.9.0",
           "dcterms:date": "2026-11-16",
           "adms:versionNotes": "Lot D1 of the Ontology Encoding Review (WS-15 SF-7), decided by Michel 2026-11-16: dcterms:creator is now an IRI, <https://github.com/Echopraxium> (a dcterms:Agent declared in the apex), as DCMI recommends; the collaboration is kept, separately, as dcterms:contributor \"Claude AI (Anthropic)\" (40 node(s))."
@@ -42,11 +47,6 @@
           "owl:versionInfo": "1.8.0",
           "dcterms:date": "2026-11-15",
           "adms:versionNotes": "Scoring family deprecated (40 nodes: the ten scores, the two means, m0:epistemicGap, the spectral and focal classes and their properties, the scoring status, m0:scoreJustification, m0:ScoringProperty, m0:FocalProperty). Epistemological reason: a model is not legitimate to evaluate itself; evaluation belongs to the observers of the mock-up, outside the model (CH4 §6). Uses removed from the instances; check_m0 C16 guards against any use. m0:InstanceProperty kept as the generic hook. Decision: Michel, 2026-11-15."
-        },
-        {
-          "owl:versionInfo": "1.7.0",
-          "dcterms:date": "2026-11-08",
-          "adms:versionNotes": "owl:oneOf of m0:SpectralClass, m0:FocalClass and m0:ScoringStatus written as JSON-LD lists {\"@list\": [...]}. As plain JSON arrays they expanded to separate values instead of an RDF list (Pellet: 'Invalid list structure ... does not have a rdf:first property'), each enumeration was read as empty (class equivalent to owl:Nothing) and the individuals typed with it made this file inconsistent, together with every M0 instance that imports it (18 of 18 found by owl_reasoning_test, 2026-11-08). Found while reasoning the Thermostat poclet."
         }
       ],
       "m0:namespaceConvention": {
@@ -78,6 +78,52 @@
       "rdfs:subClassOf": {
         "@id": "owl:Thing"
       }
+    },
+    {
+      "@id": "m0:ScaleModelPart",
+      "@type": "owl:Class",
+      "rdfs:label": "Scale Model Part",
+      "rdfs:comment": "A named part of an M0 instance (a scale model: a reduced-size replica built to understand a system). A part delegates to one or more GenericConcepts through m0:prototype, following the JavaScript prototype model: it inherits what the concept declares, may override it, and adds its own instance-local properties (under the m0.<instanceName>: prefix). Not typed by the concept itself (no rdf:type m2:X): class membership would clash with the part's own properties (Michel, 2026-12-10).",
+      "skos:example": "m0.kidneys:Kidneys/stage/glomerular_filtration — prototype m1:Filter; own properties selectivity, mechanism, rate.",
+      "dcterms:created": "2026-12-10",
+      "dcterms:creator": {
+        "@id": "https://github.com/Echopraxium"
+      },
+      "dcterms:contributor": "Claude AI (Anthropic)"
+    },
+    {
+      "@id": "m0:prototype",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "prototype",
+      "rdfs:comment": "Links an m0:ScaleModelPart to the GenericConcept(s) it delegates to (M2 concept or M1 combo). The value is an IRI only ({\"@id\": …}), or a list of IRIs for several prototypes (mixin). Never put attributes inside the prototype object: they would be asserted on the shared concept itself; the part's own values stay on the part. A tool reading a part resolves the prototype chain at HEAD (e.g. m1:Filter → Fm2(Interface, Constraint) → m2:Interface, m2:Constraint), then applies the part's own properties, which take precedence.",
+      "rdfs:domain": {
+        "@id": "m0:ScaleModelPart"
+      },
+      "rdfs:range": {
+        "@id": "m2:GenericConcept"
+      },
+      "dcterms:created": "2026-12-10",
+      "dcterms:creator": {
+        "@id": "https://github.com/Echopraxium"
+      },
+      "dcterms:contributor": "Claude AI (Anthropic)"
+    },
+    {
+      "@id": "m0:pole",
+      "@type": "owl:ObjectProperty",
+      "rdfs:label": "pole",
+      "rdfs:comment": "Selects one pole of a polar prototype by the Gs pole primitive that M3 designed for it: m3:odins_wisdom.PositivePole (| _^) or m3:odins_wisdom.NegativePole (| _$). Reserved for a part with a single prototype; a tool shows the formula of that pole, read from M2 at HEAD (Michel, 2026-12-10).",
+      "rdfs:domain": {
+        "@id": "m0:ScaleModelPart"
+      },
+      "rdfs:range": {
+        "@id": "m3:MonoidalType"
+      },
+      "dcterms:created": "2026-12-10",
+      "dcterms:creator": {
+        "@id": "https://github.com/Echopraxium"
+      },
+      "dcterms:contributor": "Claude AI (Anthropic)"
     },
     {
       "@id": "m0:ScoringProperty",
