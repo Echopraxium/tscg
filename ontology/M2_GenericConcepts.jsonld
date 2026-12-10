@@ -23,7 +23,7 @@
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-01-14",
       "dcterms:modified": "2026-12-10",
-      "owl:versionInfo": "16.54.0",
+      "owl:versionInfo": "16.55.0",
       "owl:imports": [
         { "@id": "M3_GenesisGrammar.jsonld" }
       ],
@@ -77,15 +77,20 @@
         "m2:genericConceptsTotal": 92,
         "m2:completionPercentage": 100,
         "m2:neutralPolarity": 56,
-        "m2:dualPolarity": 18,
+        "m2:dualPolarity": 17,
         "m2:ternaryPolarity": 1,
         "m2:naryPolarity": 1,
         "m2:hybridPolarity": 2,
-        "totalConcepts": 78,
+        "totalConcepts": 77,
         "comboConcepts": 0,
-        "atomicConcepts": 78
+        "atomicConcepts": 77
       },
       "m3:changelog": [
+        {
+          "owl:versionInfo": "16.55.0",
+          "dcterms:date": "2026-12-10",
+          "adms:versionNotes": "M2 review, group St × It × D (Michel 2026-12-10, branch m2-review; decisions in _02_housekeeping/2026_12_10/TSCG_M2_Inventory_2026-12-10.md). Formulas: Modularity St × It | Im; Segmentation St × It | O | K (the partition itself, no D); Transformation D × St × It | O + V | T; Path St × It × D | R | L; Step St × It × D | O | T | L, polarity dual -> neutral (the dual was a perspective; m2:polarityDescription folded into the comment); Layer St × It × A | R + Im | L, now ⊑ m2:Context (no longer ⊑ Segmentation), perspective territory -> dual (strata read as views). Context: redundant parent m2:GenericConcept dropped (⊑ Environment). Moved to M1_CoreConcepts: Emergence = Fm2(System, Environment, Synergy), ⊑ m2:Process; m2:Adaptive count 3 -> 2. m2:isStereopsic now set on every concept whose formula uses | or a Gs primitive (also Process, Processor, Transducer, Storage, Dissipation, left unset by 16.54.0); stereopsicInstances recomputed. Collision group St × It × D closed: 7 -> 6 groups."
+        },
         {
           "owl:versionInfo": "16.54.0",
           "dcterms:date": "2026-12-10",
@@ -95,11 +100,6 @@
           "owl:versionInfo": "16.53.0",
           "dcterms:date": "2026-12-10",
           "adms:versionNotes": "SC-9 / D5 lot 4, dangling M2 references (Michel 2026-12-10, candidate filter tscg-m2-candidate-filter). New GenericConcept m2:Interface = St × It | Im | Ss (family Relational, stereopsic): place of contact between two sides where crossing is decided; repairs the references to m2:Interface (never declared) in m1:Permeability, M1_Mythology and M0_Yggdrasil. Filter verdict: no clean Fm2 decomposition (Space+Polarity, Modularity+Relation(+Interoperability) tried), 8 domains / 4 families, atomic (nearest neighbour m2:Memory = same dimensions + R, T). New ConceptContracts m2:Boundable (delimited by one or more m1:Boundary; implementer m2:Channel, m2:implements) and m2:Pluggable (connected through matching Interfaces, disconnected, swapped; no implementer yet). Interface attributes (matching, crossing, contact) described in text only, deferred to the M2 attribute-vocabulary lot."
-        },
-        {
-          "owl:versionInfo": "16.52.0",
-          "dcterms:date": "2026-12-09",
-          "adms:versionNotes": "WS-3, Memory (Michel 2026-12-09, trigger: poclet CognitiveBiases, evidence PietStep). m2:Memory ∫(D−F)dτ (outside the grammar) → It × St | R + Im | Ss | T, rdfs:subClassOf m2:Representation (rule A, WS-13 D1), perspective territory → map, m2:isStereopsic true: encoding of a Map, with loss, that allows the observed Territory to be restored; the loss of detail is traded for an identifiable and interoperable restitution. New ConceptContract m2:Restorable (extracted from Storage): implemented by Storage and Memory; loss produced by Dissipation → Entropy; integrity checked through an m2:Signature. m2:Stateful kept, rewritten per WS-13 D3 (state variables, Markovian, no history); Memory and Storage no longer implement it. Family m2:Energetic renamed m2:Thermodynamic (old IRI deprecated); its 4 members and Memory moved there; m2:Adaptive count 4 → 3. m2:Entropy generativeChain →[Memory]→ Inertia becomes →[Storage]→ (with It, generates), consistent with m1:Inertia = Fm2(Storage, Entropy). Header decision m2:memory_is_m2 rewritten. Collision check (M2 + M1_Core + all M1 extensions): none."
         }
       ],
       "metadata": {
@@ -141,16 +141,11 @@
     {
       "@id": "m2:Layer",
       "@type": "owl:Class",
-      "rdfs:subClassOf": [
-        {
-          "@id": "m2:GenericConcept"
-        },
-        {
-          "@id": "m2:Segmentation"
-        }
-      ],
+      "rdfs:subClassOf": {
+        "@id": "m2:Context"
+      },
       "rdfs:label": "Layer",
-      "rdfs:comment": "Stable, ordered positional partition in a stack: each layer has a characteristic content (I) and occupies a fixed rank defined by an attractor (A). Subclass of Segmentation (S × I × D): the D type is replaced by A — partition is positional-stable rather than dynamically produced. No subordination (unlike Hierarchy): layers are co-equal strata. Representability (R) ensures the stacking order is semantically encodable.",
+      "rdfs:comment": "A Context among stacked Contexts (Michel, 2026-12-10): each layer frames the same system at one rank (L), held in order by a positional attractor (A), with its own content (St × It), an encodable stacking order (R), and an interface with adjacent layers (Im). Holds for map-side stacks (OSI model, software architecture, GIS or drawing layers) and for territory strata read as views (stratigraphy, atmospheric layers, laminates, trophic levels). No subordination, unlike Hierarchy: layers are co-equal strata.",
       "m2:hasFamily": "m2:Structural",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Structure",
@@ -159,7 +154,7 @@
         "m3:sphinx_eye:Representability"
       ],
       "m2:hasPolarity": "neutral",
-      "m2:perspective": "territory",
+      "m2:perspective": "dual",
       "m2:eagleView": {
         "basis": "ASFID",
         "role": "Measure the stack architecture (S), characteristic content of each stratum (I), positional attractor maintaining stacking order (A), and representability of stratum identity (R)",
@@ -172,10 +167,10 @@
         }
       },
       "m2:distinctionFromRelated": {
-        "vs_Segmentation": "Segmentation (S × I × D) is the dynamic act of cutting; Layer (S × I × A × R) is the stable positional result — D (dynamic cut) replaced by A (positional attractor)",
+        "vs_Segmentation": "Segmentation (St × It | O | K) is a partition into regions recognised by criteria; a Layer is one Context in an ordered stack — a frame on the whole at one rank, interfacing with its neighbours (Im)",
         "vs_Hierarchy": "Hierarchy implies vertical power/subordination (A × S); Layer implies positional order without dominance",
-        "vs_Modularity": "Modularity (S × I × Im) decomposes into functionally independent units; Layers are positionally ordered and often coupled",
-        "vs_Step": "Step (S × I × D × Im) is a dynamic stage in a process; Layer is a static structural stratum"
+        "vs_Modularity": "Modularity (St × It | Im) decomposes into functionally independent units; Layers are ordered by rank and interface with the adjacent layers",
+        "vs_Step": "Step (St × It × D | O | T | L) is a stage in a time-ordered sequence; a Layer is a frame in a stack"
       },
       "m2:hasExample": [
         "Ecology — trophic levels (producers, herbivores, predators, apex predators)",
@@ -203,22 +198,17 @@
       "dcterms:created": "2026-03-13",
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
-      "m2:hasStructuralGrammarFormula": "St × It × A | R",
+      "m2:hasStructuralGrammarFormula": "St × It × A | R + Im | L",
       "m2:isStereopsic": true
     },
     {
       "@id": "m2:Context",
       "@type": "owl:Class",
-      "rdfs:subClassOf": [
-        {
-          "@id": "m2:GenericConcept"
-        },
-        {
-          "@id": "m2:Environment"
-        }
-      ],
+      "rdfs:subClassOf": {
+        "@id": "m2:Environment"
+      },
       "rdfs:label": "Context",
-      "rdfs:comment": "Epistemic frame — subclass of Environment — that delimits what is observable (O), how it is encodable/nameable (R), within which shared interpretive space between observers (Im), and how that frame can reconfigure (E). Pure Map concept (all four dimensions are REVOI): unlike its parent Environment (F × I — Territory), Context describes HOW a system is known rather than WHAT it is. A context can be linguistic, computational, legal, biological or mathematical — in every case it is the epistemic scaffolding that conditions observation.",
+      "rdfs:comment": "Epistemic frame — subclass of Environment — that delimits what is observable (O), how it is encodable/nameable (R), within which shared interpretive space between observers (Im), and how that frame can reconfigure (E). Pure Map concept (all four dimensions are REVOI): unlike its parent Environment (F × I — Territory), Context describes HOW a system is known rather than WHAT it is. A context can be linguistic, computational, legal, biological or mathematical — in every case it is the epistemic scaffolding that conditions observation. Subclass: m2:Layer (a Context among stacked Contexts).",
       "m2:hasFamily": "m2:Ontological",
       "m2:hasDominantM3": [
         "m3:sphinx_eye:Observability",
@@ -506,7 +496,7 @@
       },
       "rdfs:label": "Adaptive Family",
       "rdfs:comment": "Learning, evolution, environmental response. High I, medium F.",
-      "m2:genericConceptCount": 3
+      "m2:genericConceptCount": 2
     },
     {
       "@id": "m2:Energetic",
@@ -1351,34 +1341,6 @@
       "m2:hasStructuralGrammarFormula": "It × F × D"
     },
     {
-      "@id": "m2:Emergence",
-      "@type": "owl:Class",
-      "rdfs:subClassOf": {
-        "@id": "m2:GenericConcept"
-      },
-      "rdfs:label": "Emergence",
-      "rdfs:comment": "Appearance of novel properties at system level not predictable from components alone.",
-      "m2:hasFamily": "m2:Adaptive",
-      "m2:hasDominantM3": [
-        "m3:eagle_eye:Information",
-        "m3:eagle_eye:Structure",
-        "m3:eagle_eye:Dynamics"
-      ],
-      "m2:hasPolarity": "neutral",
-      "m2:hasExample": [
-        "Consciousness from neural interactions",
-        "Traffic jams from individual drivers"
-      ],
-      "m2:perspective": "territory",
-      "m2:eagleView": {
-        "basis": "ASFID",
-        "role": "Measure observable phenomenon",
-        "status": "IMMUTABLE"
-      },
-      "m3:semanticSignature": "information_integration + structural_reorganization + novel_dynamics",
-      "m2:hasStructuralGrammarFormula": "It × St × D"
-    },
-    {
       "@id": "m2:Dissipation",
       "@type": "owl:Class",
       "rdfs:subClassOf": {
@@ -1423,7 +1385,8 @@
         "m2:Transducer": "Dissipation is a subclass of Transducer — the degrading specialization (F_active → F_degraded). General Transducer converts between flux types without implying energy loss."
       },
       "m3:semanticSignature": "energy_flow + directed_degradation + entropy_generator",
-      "m2:hasStructuralGrammarFormula": "D × F | T | _$"
+      "m2:hasStructuralGrammarFormula": "D × F | T | _$",
+      "m2:isStereopsic": true
     },
     {
       "@id": "m2:Regulation",
@@ -2215,7 +2178,7 @@
         "@id": "m2:GenericConcept"
       },
       "rdfs:label": "Modularity",
-      "rdfs:comment": "Decomposition into semi-independent functional units.",
+      "rdfs:comment": "Decomposition into semi-independent functional units. Formula St × It | Im (Michel, 2026-12-10): units (St × It) exchangeable through shared conventions (Im) — interfaces, standards, protocols. Distinct from m2:Segmentation (St × It | O | K), a partition into homogeneous regions recognised by criteria; an m2:Component (St × It | Im | L | K) is such a unit, located in a whole and with a known function.",
       "m2:hasFamily": "m2:Structural",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Structure",
@@ -2241,7 +2204,8 @@
         }
       },
       "m3:semanticSignature": "structural_decomposability + informational_independence",
-      "m2:hasStructuralGrammarFormula": "St × It"
+      "m2:hasStructuralGrammarFormula": "St × It | Im",
+      "m2:isStereopsic": true
     },
     {
       "@id": "m2:Topology",
@@ -2288,12 +2252,11 @@
         "@id": "m2:GenericConcept"
       },
       "rdfs:label": "Segmentation",
-      "rdfs:comment": "Partition of a whole into homogeneous segments according to similarity, continuity, or structural criteria. Analytical decomposition producing distinct but exhaustive regions (vs functional decomposition in Modularity).",
+      "rdfs:comment": "Partition of a whole into homogeneous segments according to similarity, continuity, or structural criteria — the partition itself, not the act of cutting. Formula St × It | O | K (Michel, 2026-12-10): the segments are told apart by observation (O) according to known criteria (K); no D. Analytical decomposition producing distinct but exhaustive regions (vs functional decomposition in Modularity, St × It | Im).",
       "m2:hasFamily": "m2:Structural",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Structure",
-        "m3:eagle_eye:Information",
-        "m3:eagle_eye:Dynamics"
+        "m3:eagle_eye:Information"
       ],
       "m2:hasPolarity": "neutral",
       "m2:hasExample": [
@@ -2315,8 +2278,9 @@
         "role": "Measure observable phenomenon",
         "status": "IMMUTABLE"
       },
-      "m3:semanticSignature": "structural_partition + informational_boundaries + dynamic_differentiation",
-      "m2:hasStructuralGrammarFormula": "St × It × D"
+      "m3:semanticSignature": "structural_partition + observable_segments + known_criteria",
+      "m2:hasStructuralGrammarFormula": "St × It | O | K",
+      "m2:isStereopsic": true
     },
     {
       "@id": "m2:Transformation",
@@ -2325,7 +2289,7 @@
         "@id": "m2:GenericConcept"
       },
       "rdfs:label": "Transformation",
-      "rdfs:comment": "Fundamental change in system state, structure, or identity.",
+      "rdfs:comment": "Fundamental change in system state, structure, or identity. Formula D × St × It | O + V | T (Michel, 2026-12-10): a change between states that can be observed (O) and whose outcome can be checked (V) over time (T) — the caterpillar has become a butterfly, the reagents have become products. Distinct from m2:State (St × It × D | T): State is the configuration and dynamics read at one instant; Transformation is the passage from one state to another.",
       "m2:hasFamily": "m2:Dynamic",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Dynamics",
@@ -2347,7 +2311,8 @@
       "m2:implements": {
         "@id": "m2:Triggerable"
       },
-      "m2:hasStructuralGrammarFormula": "D × St × It"
+      "m2:hasStructuralGrammarFormula": "D × St × It | O + V | T",
+      "m2:isStereopsic": true
     },
     {
       "@id": "m2:Code",
@@ -2834,7 +2799,8 @@
       "m2:implements": {
         "@id": "m2:Triggerable"
       },
-      "m2:hasStructuralGrammarFormula": "D × F | T"
+      "m2:hasStructuralGrammarFormula": "D × F | T",
+      "m2:isStereopsic": true
     },
     {
       "@id": "m2:Trajectory",
@@ -4090,7 +4056,8 @@
       "m2:implements": {
         "@id": "m2:Restorable"
       },
-      "m2:hasStructuralGrammarFormula": "St × F | T | _="
+      "m2:hasStructuralGrammarFormula": "St × F | T | _=",
+      "m2:isStereopsic": true
     },
     {
       "@id": "m2:Agent",
@@ -4307,7 +4274,7 @@
         "@id": "m2:GenericConcept"
       },
       "rdfs:label": "Path",
-      "rdfs:comment": "Planned or conceptual route through network structure. Represents paths on maps/models (graphs, diagrams, schematics), distinct from Trajectory (observed evolution in territory).",
+      "rdfs:comment": "Planned or conceptual route through network structure. Represents paths on maps/models (graphs, diagrams, schematics), distinct from Trajectory (observed evolution in territory). Formula St × It × D | R | L (Michel, 2026-12-10): a route represented (R) and located (L) on a map; its territory counterpart is m2:Trajectory.",
       "m2:hasFamily": "m2:Structural",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Structure",
@@ -4329,7 +4296,8 @@
         "status": "IMMUTABLE"
       },
       "m3:semanticSignature": "structural_route + information_sequence + dynamic_traversal",
-      "m2:hasStructuralGrammarFormula": "St × It × D"
+      "m2:hasStructuralGrammarFormula": "St × It × D | R | L",
+      "m2:isStereopsic": true
     },
     {
       "@id": "m2:Channel",
@@ -5240,18 +5208,14 @@
         "@id": "m2:Node"
       },
       "rdfs:label": "Step",
-      "rdfs:comment": "Node specialized for sequential/temporal contexts. Elementary unit in Behavior or Workflow network. Extends Node by adding temporal/sequential semantics and capability to trigger Actions.",
+      "rdfs:comment": "Node specialized for sequential/temporal contexts. Elementary unit in Behavior or Workflow network. Extends Node by adding temporal/sequential semantics and capability to trigger Actions. Formula St × It × D | O | T | L (Michel, 2026-12-10): a located (L) unit whose passage can be observed (O) in a time order (T). Polarity neutral: what is dual is the perspective — a step observed in actual execution (territory) or modelled in a prescribed workflow (map).",
       "m2:hasFamily": "m2:Structural",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Structure",
         "m3:eagle_eye:Information",
         "m3:eagle_eye:Dynamics"
       ],
-      "m2:hasPolarity": "dual",
-      "m2:polarityDescription": {
-        "territory": "Observable step in actual execution",
-        "map": "Modeled step in prescribed workflow"
-      },
+      "m2:hasPolarity": "neutral",
       "m2:hasExample": [
         "Butterfly egg stage (triggers cell division actions)",
         "Recipe step 'make roux' (triggers heat, stir, add actions)",
@@ -5304,7 +5268,8 @@
       "m2:implements": {
         "@id": "m2:Composable"
       },
-      "m2:hasStructuralGrammarFormula": "St × It × D"
+      "m2:hasStructuralGrammarFormula": "St × It × D | O | T | L",
+      "m2:isStereopsic": true
     },
     {
       "@id": "m2:Action",
@@ -5915,7 +5880,8 @@
         "m2:Agent": "Agent (S × I × D) is an autonomous actor; Processor is a transformation component (not necessarily autonomous)"
       },
       "m3:semanticSignature": "structural_transformation + information_processing + flow_throughput + temporal_unfolding",
-      "m2:hasStructuralGrammarFormula": "St × It × F × D | T"
+      "m2:hasStructuralGrammarFormula": "St × It × F × D | T",
+      "m2:isStereopsic": true
     },
     {
       "@id": "m2:Transducer",
@@ -5955,7 +5921,8 @@
         "m2:Dissipation": "Dissipation is a degrading Transducer (F_active → F_degraded + Entropy); Transducer is the general flux-conversion case"
       },
       "m3:semanticSignature": "flux_type_conversion + coupling_structure + conversion_specification",
-      "m2:hasStructuralGrammarFormula": "St × It × F × D | T | _="
+      "m2:hasStructuralGrammarFormula": "St × It × F × D | T | _=",
+      "m2:isStereopsic": true
     },
     {
       "@id": "m2:Entropy",
@@ -6163,6 +6130,7 @@
         "m2:Amplification",
         "m2:Balance",
         "m2:Channel",
+        "m2:Code",
         "m2:Coding",
         "m2:Coherence",
         "m2:Component",
@@ -6172,6 +6140,7 @@
         "m2:Dissipation",
         "m2:Entropy",
         "m2:Fusion",
+        "m2:Gradient",
         "m2:Homeostasis",
         "m2:Identity",
         "m2:Interface",
@@ -6181,23 +6150,29 @@
         "m2:Mediator",
         "m2:Memory",
         "m2:Modelisation",
+        "m2:Modularity",
         "m2:Node",
         "m2:Observer",
+        "m2:Path",
         "m2:Pattern",
         "m2:Process",
         "m2:Processor",
+        "m2:Relation",
         "m2:Representation",
         "m2:Resource",
         "m2:Role",
         "m2:Scope",
+        "m2:Segmentation",
         "m2:Signature",
         "m2:Space",
         "m2:State",
+        "m2:Step",
         "m2:Storage",
         "m2:Synergy",
         "m2:Threshold",
         "m2:Topology",
         "m2:Transducer",
+        "m2:Transformation",
         "m2:TriadicBalance",
         "m2:ValueSpace",
         "m2:Workflow"
