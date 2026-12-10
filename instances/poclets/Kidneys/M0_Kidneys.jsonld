@@ -2,7 +2,8 @@
   "@context": {
     "@base": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/",
     "sm": "https://raw.githubusercontent.com/Echopraxium/tscg/main/instances/",
-    "m0": "https://raw.githubusercontent.com/Echopraxium/tscg/main/instances/poclets/Kidneys/M0_Kidneys.jsonld#",
+    "m0": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#",
+    "m0.kidneys": "https://raw.githubusercontent.com/Echopraxium/tscg/main/instances/poclets/Kidneys/M0_Kidneys.jsonld#",
     "m1bio": "M1_extensions/biology/M1_Biology.jsonld#",
     "m2": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M2_GenericConcepts.jsonld#",
     "m3eagle": "M3_EagleEye.jsonld#",
@@ -18,30 +19,31 @@
   },
   "@graph": [
     {
-      "@id": "m0:Kidneys",
+      "@id": "m0.kidneys:Kidneys",
       "@type": "owl:Ontology",
       "owl:imports": [
         { "@id": "M2_GenericConcepts.jsonld" },
         { "@id": "M1_CoreConcepts.jsonld" },
-        { "@id": "M1_extensions/biology/M1_Biology.jsonld" }
+        { "@id": "M1_extensions/biology/M1_Biology.jsonld" },
+        { "@id": "M0_Common.jsonld" }
       ],
       "m3:ontologyType": {
         "@id": "m3:Poclet"
       },
       "rdfs:label": "Kidneys - Renal Filtration System",
-      "rdfs:comment": "Kidneys as biological Processor: Input (blood + water) → Filtration + Reabsorption + Secretion → Output (filtered blood + urine). First poclet validating Processor GenericConcept with dual N-ary inputs/outputs and stereopsic ternary hybrid formulas. Demonstrates processor's ability to simultaneously purify and regulate (homeostatic processing).",
+      "rdfs:comment": "Kidneys as biological Processor: Input (blood + water) → Filtration + Reabsorption + Secretion → Output (filtered blood + urine). First poclet instantiating Processor GenericConcept with dual N-ary inputs/outputs and stereopsic ternary hybrid formulas. Demonstrates processor's ability to simultaneously purify and regulate (homeostatic processing).",
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-02-07",
-      "owl:versionInfo": "15.6.0",
+      "owl:versionInfo": "15.7.0",
       "m1:domain": "Biology",
-      "m0:subdomains": [
+      "m0.kidneys:subdomains": [
         "Renal Physiology",
         "Nephrology",
         "Homeostasis"
       ],
-      "m0:primaryGenericConcept": "m2:Processor",
-      "m0:validatesGenericConcepts": [
+      "m0.kidneys:primaryGenericConcept": "m2:Processor",
+      "m0.kidneys:instantiatesGenericConcepts": [
         "m2:Processor (ternary hybrid formulas - NEW)",
         "m2:Transformation",
         "m2:Flow",
@@ -50,24 +52,24 @@
         "m2:Interoperability",
         "m2:Regulation",
         "m2:Homeostasis",
-        "m2:Filter",
+        "m1:Filter",
         "m2:Gradient",
         "m2:Process"
       ],
-      "m0:validatesM1Concepts": [
+      "m0.kidneys:instantiatesM1Concepts": [
         "m1bio:Organ",
         "m1bio:BloodCirculation",
         "m1bio:Metabolism",
         "m1bio:Homeostasis"
       ],
-      "m0:processorArchitecture": {
+      "m0.kidneys:processorArchitecture": {
         "inputs": [
           {
-            "@id": "m0:Kidneys/input/blood",
+            "@id": "m0.kidneys:Kidneys/input/blood",
             "rdfs:label": "Blood (Renal Artery)",
-            "m0:valueSpace": "fluid",
-            "m0:flowRate": "~1200 mL/min (20-25% of cardiac output)",
-            "m0:composition": [
+            "m0.kidneys:valueSpace": "fluid",
+            "m0.kidneys:flowRate": "~1200 mL/min (20-25% of cardiac output)",
+            "m0.kidneys:composition": [
               "water",
               "electrolytes (Na+, K+, Cl-, HCO3-)",
               "waste (urea, creatinine, uric acid)",
@@ -76,23 +78,23 @@
               "proteins",
               "cells"
             ],
-            "m0:pressure": "~100 mmHg (arterial)"
+            "m0.kidneys:pressure": "~100 mmHg (arterial)"
           },
           {
-            "@id": "m0:Kidneys/input/water",
+            "@id": "m0.kidneys:Kidneys/input/water",
             "rdfs:label": "Water (from blood plasma)",
-            "m0:valueSpace": "fluid",
-            "m0:volume": "~180 L/day filtered",
-            "m0:role": "Medium for filtration and solute transport"
+            "m0.kidneys:valueSpace": "fluid",
+            "m0.kidneys:volume": "~180 L/day filtered",
+            "m0.kidneys:role": "Medium for filtration and solute transport"
           }
         ],
         "outputs": [
           {
-            "@id": "m0:Kidneys/output/filtered_blood",
+            "@id": "m0.kidneys:Kidneys/output/filtered_blood",
             "rdfs:label": "Filtered Blood (Renal Vein)",
-            "m0:valueSpace": "fluid",
-            "m0:flowRate": "~1200 mL/min",
-            "m0:composition": [
+            "m0.kidneys:valueSpace": "fluid",
+            "m0.kidneys:flowRate": "~1200 mL/min",
+            "m0.kidneys:composition": [
               "water",
               "electrolytes (balanced)",
               "glucose (reabsorbed)",
@@ -101,14 +103,14 @@
               "cells (retained)",
               "waste (reduced by ~99%)"
             ],
-            "m0:pressure": "~8 mmHg (venous)"
+            "m0.kidneys:pressure": "~8 mmHg (venous)"
           },
           {
-            "@id": "m0:Kidneys/output/urine",
+            "@id": "m0.kidneys:Kidneys/output/urine",
             "rdfs:label": "Urine (to bladder)",
-            "m0:valueSpace": "fluid",
-            "m0:volume": "~1.5 L/day (0.8% of filtered water)",
-            "m0:composition": [
+            "m0.kidneys:valueSpace": "fluid",
+            "m0.kidneys:volume": "~1.5 L/day (0.8% of filtered water)",
+            "m0.kidneys:composition": [
               "water (95%)",
               "urea (~9 g/L)",
               "creatinine (~0.8 g/L)",
@@ -116,37 +118,40 @@
               "electrolytes (excess Na+, K+, Cl-)",
               "H+ ions (pH regulation)"
             ],
-            "m0:osmolality": "50-1200 mOsm/kg (variable concentration)"
+            "m0.kidneys:osmolality": "50-1200 mOsm/kg (variable concentration)"
           }
         ],
         "processingStages": [
           {
-            "@id": "m0:Kidneys/stage/glomerular_filtration",
+            "@id": "m0.kidneys:Kidneys/stage/glomerular_filtration",
+            "@type": "m0:ScaleModelPart",
             "rdfs:label": "Glomerular Filtration",
-            "m0:mechanism": "Passive filtration through glomerular capillaries",
-            "m0:rate": "~125 mL/min (GFR - Glomerular Filtration Rate)",
-            "m0:selectivity": "Size-based: passes molecules <70 kDa, retains proteins and cells",
-            "m0:m2basis": "m2:Filter"
+            "m0.kidneys:mechanism": "Passive filtration through glomerular capillaries",
+            "m0.kidneys:rate": "~125 mL/min (GFR - Glomerular Filtration Rate)",
+            "m0.kidneys:selectivity": "Size-based: passes molecules <70 kDa, retains proteins and cells",
+            "m0:prototype": { "@id": "m1:Filter" }
           },
           {
-            "@id": "m0:Kidneys/stage/tubular_reabsorption",
+            "@id": "m0.kidneys:Kidneys/stage/tubular_reabsorption",
+            "@type": "m0:ScaleModelPart",
             "rdfs:label": "Tubular Reabsorption",
-            "m0:mechanism": "Active and passive transport from tubule → blood",
-            "m0:recovered": "99% water, 100% glucose, 100% amino acids, variable electrolytes",
-            "m0:location": "Proximal tubule (65%), Loop of Henle (25%), Distal tubule (8%), Collecting duct (2%)",
-            "m0:m2basis": "m2:Resource"
+            "m0.kidneys:mechanism": "Active and passive transport from tubule → blood",
+            "m0.kidneys:recovered": "99% water, 100% glucose, 100% amino acids, variable electrolytes",
+            "m0.kidneys:location": "Proximal tubule (65%), Loop of Henle (25%), Distal tubule (8%), Collecting duct (2%)",
+            "m0:prototype": [{ "@id": "m1:Filter" }, { "@id": "m2:Resource" }]
           },
           {
-            "@id": "m0:Kidneys/stage/tubular_secretion",
+            "@id": "m0.kidneys:Kidneys/stage/tubular_secretion",
+            "@type": "m0:ScaleModelPart",
             "rdfs:label": "Tubular Secretion",
-            "m0:mechanism": "Active transport from blood → tubule",
-            "m0:secreted": "H+ ions, K+, organic acids, drugs, toxins",
-            "m0:role": "Fine-tune composition, eliminate drugs/toxins",
-            "m0:m2basis": "m2:Transformation"
+            "m0.kidneys:mechanism": "Active transport from blood → tubule",
+            "m0.kidneys:secreted": "H+ ions, K+, organic acids, drugs, toxins",
+            "m0.kidneys:role": "Fine-tune composition, eliminate drugs/toxins",
+            "m0:prototype": [{ "@id": "m1:Filter" }, { "@id": "m2:Regulation" }]
           }
         ]
       },
-      "m0:processorFormulas": {
+      "m0.kidneys:processorFormulas": {
         "territory": {
           "formula": "Transformation ⊗ Flow ⊗ Resource",
           "hybridFormulaRef": "hybrid_processor_territory",
@@ -168,9 +173,10 @@
           }
         }
       },
-      "m0:homeostasis": {
-        "@type": "m2:Homeostasis",
-        "m0:regulated_variables": [
+      "m0.kidneys:bloodConditioner": {
+        "@id": "m0.kidneys:Kidneys/blood_conditioner",
+        "@type": "m0:ScaleModelPart",
+        "m0.kidneys:regulated_variables": [
           {
             "variable": "Blood pH",
             "setpoint": "7.40 ± 0.05",
@@ -197,14 +203,11 @@
             "mechanism": "Filtration + limited reabsorption"
           }
         ],
-        "m0:feedback_type": "Negative (stabilizing)",
-        "m0:control_type": "Proportional (concentration-dependent reabsorption)",
-        "m0:m2basis": [
-          "m2:Regulation",
-          "m2:Homeostasis"
-        ]
+        "m0.kidneys:feedback_type": "Negative (stabilizing)",
+        "m0.kidneys:control_type": "Proportional (concentration-dependent reabsorption)",
+        "m0:prototype": [{ "@id": "m2:Regulation" }, { "@id": "m2:Homeostasis" }]
       },
-      "m0:processorAttributes": {
+      "m0.kidneys:processorAttributes": {
         "process": {
           "@type": "m2:Process",
           "time_discretization": "Continuous",
@@ -227,7 +230,9 @@
           "rationale": "Osmotic gradient in Loop of Henle increases exponentially from cortex (300) to medulla (1200 mOsm/kg)"
         }
       },
-      "m0:interoperability": {
+      "m0.kidneys:bodyOrgansInterfacing": {
+        "@id": "m0.kidneys:Kidneys/body_organs_interfacing",
+        "@type": "m0:ScaleModelPart",
         "interfaces": [
           {
             "system": "Cardiovascular (Blood Circulation)",
@@ -250,9 +255,9 @@
             "compatibility": "Renin secretion by juxtaglomerular cells integrates into RAAS cascade"
           }
         ],
-        "m0:m2basis": "m2:Interoperability"
+        "m0:prototype": { "@id": "m2:Interoperability" }
       },
-      "m0:clinicalRelevance": {
+      "m0.kidneys:clinicalRelevance": {
         "diseases": [
           "Chronic Kidney Disease (CKD): progressive loss of GFR",
           "Acute Kidney Injury (AKI): sudden GFR drop",
@@ -273,7 +278,7 @@
           "Diuretics: modulate tubular reabsorption"
         ]
       },
-      "m0:transdisciplinaryValidation": {
+      "m0.kidneys:transdisciplinaryValidation": {
         "analogousProcessors": [
           {
             "domain": "Engineering",
@@ -328,7 +333,7 @@
           }
         ]
       },
-      "m0:keyInsights": [
+      "m0.kidneys:keyInsights": [
         "Kidneys validate Processor as biological implementation: dual N-ary inputs (blood, water) and outputs (filtered blood, urine)",
         "Interoperability dimension critical: kidneys interface with cardiovascular, endocrine, nervous systems via standardized biochemical protocols",
         "Processor enables homeostasis: regulation through processing (not just feedback control)",
@@ -336,7 +341,7 @@
         "Minimal epistemic gap: a well-understood biological processor",
         "Clinical relevance: processor failure (kidney disease) requires artificial replacement (dialysis) or transplant"
       ],
-      "m0:notes": [
+      "m0.kidneys:notes": [
         "First biological poclet validating new Processor GenericConcept (v15.0.0)",
         "Demonstrates processor's dual nature: empirical processing (Territory) + conceptual interface model (Map)",
         "Ternary hybrid formulas necessary: Territory needs Flow+Resource, Map needs Interoperability",
@@ -344,6 +349,11 @@
         "Relationship to RAAS: kidneys are BOTH a processor (filtration) AND cascade initiator (renin secretion)"
       ],
       "m3:changelog": [
+        {
+          "owl:versionInfo": "15.7.0",
+          "dcterms:date": "2026-12-10",
+          "adms:versionNotes": "SC-9 / D5 lot 4 (Michel 2026-12-10). Namespace: m0: now points to M0_Common (convention m0:namespaceConvention); every instance-local term moves to m0.kidneys: (same expanded IRIs); owl:imports adds M0_Common. Prototype model: the undeclared m0:m2basis is replaced by @type m0:ScaleModelPart + m0:prototype — filtration → m1:Filter, reabsorption → [m1:Filter, m2:Resource], secretion → [m1:Filter, m2:Regulation]; the homeostasis block becomes m0.kidneys:bloodConditioner (@type m2:Homeostasis replaced by m0:ScaleModelPart, prototype [m2:Regulation, m2:Homeostasis]); the interoperability block becomes m0.kidneys:bodyOrgansInterfacing (prototype m2:Interoperability). m2:Filter (never declared) → m1:Filter. D5 wording: validatesGenericConcepts / validatesM1Concepts → instantiatesGenericConcepts / instantiatesM1Concepts, 'First poclet validating' → 'instantiating'. README untouched (Kidneys README pilot on standby)."
+        },
         {
           "owl:versionInfo": "15.6.0",
           "dcterms:date": "2026-11-25",
@@ -353,11 +363,6 @@
           "owl:versionInfo": "15.5.0",
           "dcterms:date": "2026-11-16",
           "adms:versionNotes": "Lot D1 of the Ontology Encoding Review (WS-15 SF-7), decided by Michel 2026-11-16: dcterms:creator is now an IRI, <https://github.com/Echopraxium> (a dcterms:Agent declared in the apex), as DCMI recommends; the collaboration is kept, separately, as dcterms:contributor \"Claude AI (Anthropic)\" (1 node(s))."
-        },
-        {
-          "owl:versionInfo": "15.4.0",
-          "dcterms:date": "2026-11-16",
-          "adms:versionNotes": "Prose: \"bicephalous\" -> \"stereopsic\" (Michel, 2026-11-16: one meaning, three vocabularies: Gs for the monoid / | formulas, Odin's Wisdom for the metaphor, stereopsic otherwise; dated archives and changelog entries keep the old word)."
         }
       ],
       "skos:note": [

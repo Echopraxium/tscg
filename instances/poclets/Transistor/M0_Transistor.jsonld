@@ -1,7 +1,8 @@
 {
   "@context": {
     "@base": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/",
-    "m0": "https://raw.githubusercontent.com/Echopraxium/tscg/main/instances/poclets/Transistor/M0_Transistor.jsonld#",
+    "m0": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M0_Common.jsonld#",
+    "m0.transistor": "https://raw.githubusercontent.com/Echopraxium/tscg/main/instances/poclets/Transistor/M0_Transistor.jsonld#",
     "m1elec": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M1_Electronics.jsonld#",
     "m2": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M2_GenericConcepts.jsonld#",
     "m3eagle": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M3_EagleEye.jsonld#",
@@ -17,11 +18,12 @@
   },
   "@graph": [
     {
-      "@id": "m0:Transistor_BJT",
+      "@id": "m0.transistor:Transistor_BJT",
       "@type": "owl:Ontology",
       "owl:imports": [
         { "@id": "M2_GenericConcepts.jsonld" },
-        { "@id": "M1_CoreConcepts.jsonld" }
+        { "@id": "M1_CoreConcepts.jsonld" },
+        { "@id": "M0_Common.jsonld" }
       ],
       "m3:ontologyType": {
         "@id": "m3:Poclet"
@@ -31,7 +33,7 @@
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-02-07",
-      "owl:versionInfo": "15.9.0",
+      "owl:versionInfo": "15.10.0",
       "m1:domain": [
         "Electronics",
         "Semiconductor Physics",
@@ -41,6 +43,11 @@
       ],
       "m3:changelog": [
         {
+          "owl:versionInfo": "15.10.0",
+          "dcterms:date": "2026-12-10",
+          "adms:versionNotes": "SC-9 / D5 lot 4 (Michel 2026-12-10). Namespace: m0: now points to M0_Common (convention m0:namespaceConvention); every instance-local term moves to m0.transistor: (same expanded IRIs); owl:imports adds M0_Common. Prototype model: the interoperability block becomes m0.transistor:circuitComponentsInterfacing, @type m0:ScaleModelPart, m0:prototype m2:Interoperability (replaces the undeclared m0:m2basis). D5 wording: validatesGenericConcepts → instantiatesGenericConcepts."
+        },
+        {
           "owl:versionInfo": "15.9.0",
           "dcterms:date": "2026-12-04",
           "adms:versionNotes": "Simulation housekeeping (preprint v7, D5 lot 1, decided by Michel 2026-12-04: a Python simulation with an HTML/JS counterpart is deleted): m0:simulation now points to the standalone HTML simulation static/M0_Transistor.html (same BJT / MOSFET device tabs); the retired Pygame script transistor_sim.py is in the git history."
@@ -49,14 +56,9 @@
           "owl:versionInfo": "15.8.0",
           "dcterms:date": "2026-11-25",
           "adms:versionNotes": "Score purge (preprint v7 cold review, decided by Michel 2026-11-25: \"pas de scores\"): the retired scoring family leaves this instance — 2 score item(s) deleted (numeric ASFID/REVOI scores, means, state vectors, epistemic-gap values); 10 @context alias(es) of score terms deleted; 10 qualitative justification(s) kept, without figures, as skos:note; score figures removed from 2 text(s), the qualitative judgement kept. Changelog history and domain quantities untouched."
-        },
-        {
-          "owl:versionInfo": "15.7.0",
-          "dcterms:date": "2026-11-16",
-          "adms:versionNotes": "Lot D1 of the Ontology Encoding Review (WS-15 SF-7), decided by Michel 2026-11-16: dcterms:creator is now an IRI, <https://github.com/Echopraxium> (a dcterms:Agent declared in the apex), as DCMI recommends; the collaboration is kept, separately, as dcterms:contributor \"Claude AI (Anthropic)\" (1 node(s))."
         }
       ],
-      "m0:simulation": {
+      "m0.transistor:simulation": {
         "filename": "static/M0_Transistor.html",
         "version": "2.0",
         "description": "Interactive standalone HTML simulation with device-selector tab (BJT NPN / MOSFET NMOS). Each device shows its full operating mode table with the live mode highlighted, I-V characteristic curves and an animated schematic. Mode colors consistent with m0:operatingModes.",
@@ -147,14 +149,14 @@
         },
         "modePanelNote": "Mode table shown below schematic. Active mode row glows; inactive rows dimmed. Naming inversion warning shown when comparing BJT vs MOSFET Saturation."
       },
-      "m0:subdomains": [
+      "m0.transistor:subdomains": [
         "Semiconductor Physics",
         "Analog Electronics",
         "Digital Electronics",
         "Signal Processing"
       ],
-      "m0:primaryGenericConcept": "m2:Processor",
-      "m0:validatesGenericConcepts": [
+      "m0.transistor:primaryGenericConcept": "m2:Processor",
+      "m0.transistor:instantiatesGenericConcepts": [
         "m2:Processor (ternary hybrid formulas)",
         "m2:Transformation",
         "m2:Flow",
@@ -166,52 +168,52 @@
         "m2:Threshold",
         "m2:Mode"
       ],
-      "m0:processorArchitecture": {
+      "m0.transistor:processorArchitecture": {
         "deviceType": "Three-terminal active semiconductor device",
         "configuration": "NPN BJT (n-type emitter/collector, p-type base)",
         "inputs": [
           {
-            "@id": "m0:Transistor/input/base_current",
+            "@id": "m0.transistor:Transistor/input/base_current",
             "rdfs:label": "Base Current (I_B)",
-            "m0:valueSpace": "electric_current",
-            "m0:typicalRange": "0-100 μA (small signal)",
-            "m0:role": "Control signal - modulates collector current",
-            "m0:physicalMechanism": "Injects minority carriers into base region"
+            "m0.transistor:valueSpace": "electric_current",
+            "m0.transistor:typicalRange": "0-100 μA (small signal)",
+            "m0.transistor:role": "Control signal - modulates collector current",
+            "m0.transistor:physicalMechanism": "Injects minority carriers into base region"
           },
           {
-            "@id": "m0:Transistor/input/collector_voltage",
+            "@id": "m0.transistor:Transistor/input/collector_voltage",
             "rdfs:label": "Collector-Emitter Voltage (V_CE)",
-            "m0:valueSpace": "electric_potential",
-            "m0:typicalRange": "0-40 V (power transistor), 0-10 V (small signal)",
-            "m0:role": "Energy source - establishes electric field",
-            "m0:physicalMechanism": "Reverse-biases collector-base junction"
+            "m0.transistor:valueSpace": "electric_potential",
+            "m0.transistor:typicalRange": "0-40 V (power transistor), 0-10 V (small signal)",
+            "m0.transistor:role": "Energy source - establishes electric field",
+            "m0.transistor:physicalMechanism": "Reverse-biases collector-base junction"
           },
           {
-            "@id": "m0:Transistor/input/emitter_reference",
+            "@id": "m0.transistor:Transistor/input/emitter_reference",
             "rdfs:label": "Emitter (ground reference)",
-            "m0:valueSpace": "electric_potential",
-            "m0:typicalValue": "0 V (common emitter configuration)",
-            "m0:role": "Reference potential for current flow"
+            "m0.transistor:valueSpace": "electric_potential",
+            "m0.transistor:typicalValue": "0 V (common emitter configuration)",
+            "m0.transistor:role": "Reference potential for current flow"
           }
         ],
         "outputs": [
           {
-            "@id": "m0:Transistor/output/collector_current",
+            "@id": "m0.transistor:Transistor/output/collector_current",
             "rdfs:label": "Collector Current (I_C)",
-            "m0:valueSpace": "electric_current",
-            "m0:typicalRange": "0-10 A (power transistor), 0-100 mA (small signal)",
-            "m0:relationship": "I_C ≈ β × I_B (linear region) where β = 50-500 (current gain)",
-            "m0:physicalMechanism": "Majority carrier flow from emitter through base to collector"
+            "m0.transistor:valueSpace": "electric_current",
+            "m0.transistor:typicalRange": "0-10 A (power transistor), 0-100 mA (small signal)",
+            "m0.transistor:relationship": "I_C ≈ β × I_B (linear region) where β = 50-500 (current gain)",
+            "m0.transistor:physicalMechanism": "Majority carrier flow from emitter through base to collector"
           }
         ],
         "processingMechanism": {
-          "@id": "m0:Transistor/transformation",
+          "@id": "m0.transistor:Transistor/transformation",
           "rdfs:label": "Charge Carrier Control",
-          "m0:principle": "Small base current controls large collector current via minority carrier injection and recombination",
-          "m0:currentGain": "β (beta) = I_C / I_B ≈ 100 (typical)",
-          "m0:voltageGain": "A_v = -β × (R_C / R_E) (with external resistors)",
-          "m0:powerGain": "A_p = A_v × β (can exceed 10,000)",
-          "m0:operatingRegions": [
+          "m0.transistor:principle": "Small base current controls large collector current via minority carrier injection and recombination",
+          "m0.transistor:currentGain": "β (beta) = I_C / I_B ≈ 100 (typical)",
+          "m0.transistor:voltageGain": "A_v = -β × (R_C / R_E) (with external resistors)",
+          "m0.transistor:powerGain": "A_p = A_v × β (can exceed 10,000)",
+          "m0.transistor:operatingRegions": [
             {
               "region": "Cutoff",
               "condition": "V_BE < 0.6 V",
@@ -233,7 +235,7 @@
           ]
         }
       },
-      "m0:processorFormulas": {
+      "m0.transistor:processorFormulas": {
         "territory": {
           "formula": "Transformation ⊗ Flow ⊗ Resource",
           "hybridFormulaRef": "hybrid_processor_territory",
@@ -255,7 +257,7 @@
           }
         }
       },
-      "m0:operatingModes": {
+      "m0.transistor:operatingModes": {
         "deviceType": "BJT NPN + MOSFET NMOS (comparative)",
         "namingConventionNote": "CRITICAL: The term 'Saturation' has OPPOSITE meanings in BJT vs MOSFET. BJT Saturation = transistor fully ON (switch closed, V_CE ≈ 0.2V). MOSFET Saturation = constant-current amplification region (I_D independent of V_DS). This naming inversion is a well-known source of confusion in electronics education.",
         "bjt": {
@@ -263,23 +265,23 @@
           "controlMechanism": "Current-controlled (I_B controls I_C)",
           "modes": [
             {
-              "@id": "m0:BJT/mode/cutoff",
+              "@id": "m0.transistor:BJT/mode/cutoff",
               "rdfs:label": "Cutoff Mode",
-              "m0:index": 0,
-              "m0:analogySwitchState": "Open switch (faucet fully closed)",
-              "m0:junctionBE": "Reverse-biased",
-              "m0:junctionBC": "Reverse-biased",
-              "m0:condition": "V_BE < 0.6 V — no base current",
-              "m0:behavior": "I_C ≈ 0 (leakage current only, typically nA range)",
-              "m0:transistorState": "OFF",
-              "m0:primaryApplication": "Switching circuits (digital logic LOW state)",
-              "m0:examples": [
+              "m0.transistor:index": 0,
+              "m0.transistor:analogySwitchState": "Open switch (faucet fully closed)",
+              "m0.transistor:junctionBE": "Reverse-biased",
+              "m0.transistor:junctionBC": "Reverse-biased",
+              "m0.transistor:condition": "V_BE < 0.6 V — no base current",
+              "m0.transistor:behavior": "I_C ≈ 0 (leakage current only, typically nA range)",
+              "m0.transistor:transistorState": "OFF",
+              "m0.transistor:primaryApplication": "Switching circuits (digital logic LOW state)",
+              "m0.transistor:examples": [
                 "Logic gate output LOW",
                 "Relay OFF",
                 "LED OFF"
               ],
-              "m0:GenericConcept": "m2:Threshold (below activation threshold)",
-              "m0:simulationColor": {
+              "m0.transistor:GenericConcept": "m2:Threshold (below activation threshold)",
+              "m0.transistor:simulationColor": {
                 "hex": "#505070",
                 "rgb": [
                   80,
@@ -289,24 +291,24 @@
               }
             },
             {
-              "@id": "m0:BJT/mode/forward_active",
+              "@id": "m0.transistor:BJT/mode/forward_active",
               "rdfs:label": "Forward Active Mode (Linear / Amplification)",
-              "m0:index": 1,
-              "m0:analogySwitchState": "Faucet proportionally open",
-              "m0:junctionBE": "Forward-biased (V_BE ≈ 0.7 V)",
-              "m0:junctionBC": "Reverse-biased",
-              "m0:condition": "V_BE ≈ 0.7 V, V_CE > V_CE(sat) ≈ 0.2 V",
-              "m0:behavior": "I_C = β × I_B (proportional amplification, linear region)",
-              "m0:transistorState": "Amplifier (proportional control)",
-              "m0:primaryApplication": "Analog signal amplification",
-              "m0:examples": [
+              "m0.transistor:index": 1,
+              "m0.transistor:analogySwitchState": "Faucet proportionally open",
+              "m0.transistor:junctionBE": "Forward-biased (V_BE ≈ 0.7 V)",
+              "m0.transistor:junctionBC": "Reverse-biased",
+              "m0.transistor:condition": "V_BE ≈ 0.7 V, V_CE > V_CE(sat) ≈ 0.2 V",
+              "m0.transistor:behavior": "I_C = β × I_B (proportional amplification, linear region)",
+              "m0.transistor:transistorState": "Amplifier (proportional control)",
+              "m0.transistor:primaryApplication": "Analog signal amplification",
+              "m0.transistor:examples": [
                 "Audio pre-amplifier",
                 "RF amplifier (radio receiver)",
                 "Op-amp input differential pair",
                 "Sensor signal conditioning"
               ],
-              "m0:GenericConcept": "m2:Amplification (primary) + m2:Transformation (I_B → I_C via β)",
-              "m0:simulationColor": {
+              "m0.transistor:GenericConcept": "m2:Amplification (primary) + m2:Transformation (I_B → I_C via β)",
+              "m0.transistor:simulationColor": {
                 "hex": "#4080FF",
                 "rgb": [
                   64,
@@ -316,24 +318,24 @@
               }
             },
             {
-              "@id": "m0:BJT/mode/saturation",
+              "@id": "m0.transistor:BJT/mode/saturation",
               "rdfs:label": "Saturation Mode",
-              "m0:index": 2,
-              "m0:analogySwitchState": "Faucet fully open",
-              "m0:junctionBE": "Forward-biased (V_BE ≈ 0.8 V)",
-              "m0:junctionBC": "Forward-biased (both junctions ON)",
-              "m0:condition": "V_BE ≈ 0.8 V, V_CE ≈ V_CE(sat) ≈ 0.2 V (collector 'flooded')",
-              "m0:behavior": "I_C at maximum for given circuit — transistor fully ON, I_C no longer proportional to I_B",
-              "m0:transistorState": "ON (closed switch, minimum V_CE drop)",
-              "m0:primaryApplication": "Digital switching (logic HIGH), power switching",
-              "m0:examples": [
+              "m0.transistor:index": 2,
+              "m0.transistor:analogySwitchState": "Faucet fully open",
+              "m0.transistor:junctionBE": "Forward-biased (V_BE ≈ 0.8 V)",
+              "m0.transistor:junctionBC": "Forward-biased (both junctions ON)",
+              "m0.transistor:condition": "V_BE ≈ 0.8 V, V_CE ≈ V_CE(sat) ≈ 0.2 V (collector 'flooded')",
+              "m0.transistor:behavior": "I_C at maximum for given circuit — transistor fully ON, I_C no longer proportional to I_B",
+              "m0.transistor:transistorState": "ON (closed switch, minimum V_CE drop)",
+              "m0.transistor:primaryApplication": "Digital switching (logic HIGH), power switching",
+              "m0.transistor:examples": [
                 "Logic gate output HIGH",
                 "Relay driver (relay ON)",
                 "Motor H-bridge switch",
                 "LED driver (LED fully ON)"
               ],
-              "m0:GenericConcept": "m2:Threshold (above saturation threshold) + m2:Mode",
-              "m0:simulationColor": {
+              "m0.transistor:GenericConcept": "m2:Threshold (above saturation threshold) + m2:Mode",
+              "m0.transistor:simulationColor": {
                 "hex": "#FF8C00",
                 "rgb": [
                   255,
@@ -343,22 +345,22 @@
               }
             },
             {
-              "@id": "m0:BJT/mode/reverse_active",
+              "@id": "m0.transistor:BJT/mode/reverse_active",
               "rdfs:label": "Reverse Active Mode",
-              "m0:index": 3,
-              "m0:analogySwitchState": "Faucet run backwards (inefficient)",
-              "m0:junctionBE": "Reverse-biased",
-              "m0:junctionBC": "Forward-biased (inverted operation)",
-              "m0:condition": "V_BC ≈ 0.7 V (base-collector forward biased, base-emitter reverse biased)",
-              "m0:behavior": "Transistor conducts but with very low gain (β_reverse ≈ 0.1–5, much lower than β_forward)",
-              "m0:transistorState": "Poor amplifier (emitter and collector roles inverted)",
-              "m0:primaryApplication": "Rarely used — some legacy TTL integrated circuits to save chip area",
-              "m0:examples": [
+              "m0.transistor:index": 3,
+              "m0.transistor:analogySwitchState": "Faucet run backwards (inefficient)",
+              "m0.transistor:junctionBE": "Reverse-biased",
+              "m0.transistor:junctionBC": "Forward-biased (inverted operation)",
+              "m0.transistor:condition": "V_BC ≈ 0.7 V (base-collector forward biased, base-emitter reverse biased)",
+              "m0.transistor:behavior": "Transistor conducts but with very low gain (β_reverse ≈ 0.1–5, much lower than β_forward)",
+              "m0.transistor:transistorState": "Poor amplifier (emitter and collector roles inverted)",
+              "m0.transistor:primaryApplication": "Rarely used — some legacy TTL integrated circuits to save chip area",
+              "m0.transistor:examples": [
                 "Early TTL gate design (to reduce transistor count on chip)",
                 "Intentional reverse conduction in certain logic families"
               ],
-              "m0:GenericConcept": "m2:Mode (degenerate case) + m2:Polarity (reversed bias polarity)",
-              "m0:simulationColor": {
+              "m0.transistor:GenericConcept": "m2:Mode (degenerate case) + m2:Polarity (reversed bias polarity)",
+              "m0.transistor:simulationColor": {
                 "hex": "#9040C0",
                 "rgb": [
                   144,
@@ -381,20 +383,20 @@
           "keyAdvantageOverBJT": "Zero DC gate current → higher input impedance, lower power consumption, easier digital integration",
           "modes": [
             {
-              "@id": "m0:MOSFET/mode/cutoff",
+              "@id": "m0.transistor:MOSFET/mode/cutoff",
               "rdfs:label": "Cutoff Mode (Sub-threshold)",
-              "m0:index": 0,
-              "m0:analogySwitchState": "Open switch",
-              "m0:condition": "V_GS < V_th (threshold voltage, typically 0.5–3 V for NMOS)",
-              "m0:behavior": "I_D ≈ 0 (channel not formed — no inversion layer under gate oxide)",
-              "m0:transistorState": "OFF",
-              "m0:primaryApplication": "Digital logic OFF state, low-power standby",
-              "m0:examples": [
+              "m0.transistor:index": 0,
+              "m0.transistor:analogySwitchState": "Open switch",
+              "m0.transistor:condition": "V_GS < V_th (threshold voltage, typically 0.5–3 V for NMOS)",
+              "m0.transistor:behavior": "I_D ≈ 0 (channel not formed — no inversion layer under gate oxide)",
+              "m0.transistor:transistorState": "OFF",
+              "m0.transistor:primaryApplication": "Digital logic OFF state, low-power standby",
+              "m0.transistor:examples": [
                 "CMOS logic gate input LOW",
                 "MOSFET switch OFF"
               ],
-              "m0:GenericConcept": "m2:Threshold (below V_th — no channel formed)",
-              "m0:simulationColor": {
+              "m0.transistor:GenericConcept": "m2:Threshold (below V_th — no channel formed)",
+              "m0.transistor:simulationColor": {
                 "hex": "#505070",
                 "rgb": [
                   80,
@@ -404,25 +406,25 @@
               }
             },
             {
-              "@id": "m0:MOSFET/mode/triode",
+              "@id": "m0.transistor:MOSFET/mode/triode",
               "rdfs:label": "Triode Mode (Linear / Ohmic)",
-              "m0:index": 1,
-              "m0:alternateNames": [
+              "m0.transistor:index": 1,
+              "m0.transistor:alternateNames": [
                 "Linear mode",
                 "Ohmic mode",
                 "Resistive region"
               ],
-              "m0:condition": "V_GS > V_th AND V_DS < (V_GS − V_th)",
-              "m0:behavior": "I_D ≈ k_n × [(V_GS − V_th) × V_DS − V_DS²/2] — channel pinch-off not yet reached; MOSFET acts as voltage-controlled resistor",
-              "m0:transistorState": "Voltage-controlled resistor (ON switch at low V_DS)",
-              "m0:primaryApplication": "Power switches (MOSFET fully ON), analog voltage-controlled resistors",
-              "m0:examples": [
+              "m0.transistor:condition": "V_GS > V_th AND V_DS < (V_GS − V_th)",
+              "m0.transistor:behavior": "I_D ≈ k_n × [(V_GS − V_th) × V_DS − V_DS²/2] — channel pinch-off not yet reached; MOSFET acts as voltage-controlled resistor",
+              "m0.transistor:transistorState": "Voltage-controlled resistor (ON switch at low V_DS)",
+              "m0.transistor:primaryApplication": "Power switches (MOSFET fully ON), analog voltage-controlled resistors",
+              "m0.transistor:examples": [
                 "Power MOSFET in DC-DC converter (ON state)",
                 "CMOS logic switch (fully conducting)",
                 "Analog multiplexer/switch"
               ],
-              "m0:GenericConcept": "m2:Regulation (voltage-controlled resistance) + m2:Flow (channel current)",
-              "m0:simulationColor": {
+              "m0.transistor:GenericConcept": "m2:Regulation (voltage-controlled resistance) + m2:Flow (channel current)",
+              "m0.transistor:simulationColor": {
                 "hex": "#50C878",
                 "rgb": [
                   80,
@@ -432,25 +434,25 @@
               }
             },
             {
-              "@id": "m0:MOSFET/mode/saturation",
+              "@id": "m0.transistor:MOSFET/mode/saturation",
               "rdfs:label": "Saturation Mode (Pinch-off / Amplification)",
-              "m0:index": 2,
-              "m0:alternateNames": [
+              "m0.transistor:index": 2,
+              "m0.transistor:alternateNames": [
                 "Pinch-off region",
                 "Active region (in MOSFET context)"
               ],
-              "m0:condition": "V_GS > V_th AND V_DS ≥ (V_GS − V_th) — channel pinched off at drain end",
-              "m0:behavior": "I_D ≈ k_n/2 × (V_GS − V_th)² — drain current constant, independent of V_DS (voltage-controlled current source)",
-              "m0:transistorState": "Voltage-controlled current source (AMPLIFIER)",
-              "m0:primaryApplication": "Analog amplification — this is the MOSFET's amplifier region",
-              "m0:namingWarning": "OPPOSITE to BJT Saturation: BJT Saturation = switch fully ON; MOSFET Saturation = amplifier region. Same word, opposite function.",
-              "m0:examples": [
+              "m0.transistor:condition": "V_GS > V_th AND V_DS ≥ (V_GS − V_th) — channel pinched off at drain end",
+              "m0.transistor:behavior": "I_D ≈ k_n/2 × (V_GS − V_th)² — drain current constant, independent of V_DS (voltage-controlled current source)",
+              "m0.transistor:transistorState": "Voltage-controlled current source (AMPLIFIER)",
+              "m0.transistor:primaryApplication": "Analog amplification — this is the MOSFET's amplifier region",
+              "m0.transistor:namingWarning": "OPPOSITE to BJT Saturation: BJT Saturation = switch fully ON; MOSFET Saturation = amplifier region. Same word, opposite function.",
+              "m0.transistor:examples": [
                 "MOSFET amplifier (common-source, common-gate, common-drain)",
                 "Op-amp CMOS input stage",
                 "Current mirror (active load)"
               ],
-              "m0:GenericConcept": "m2:Amplification (primary) + m2:Invariant (I_D independent of V_DS in saturation)",
-              "m0:simulationColor": {
+              "m0.transistor:GenericConcept": "m2:Amplification (primary) + m2:Invariant (I_D independent of V_DS in saturation)",
+              "m0.transistor:simulationColor": {
                 "hex": "#4080FF",
                 "rgb": [
                   64,
@@ -486,7 +488,7 @@
           "naming_trap": "BJT 'Saturation' ↔ MOSFET 'Triode' (both = switch ON). BJT 'Active' ↔ MOSFET 'Saturation' (both = amplifier). Naming is historically inconsistent."
         }
       },
-      "m0:processorAttributes": {
+      "m0.transistor:processorAttributes": {
         "signal": {
           "input": {
             "@type": "m2:Signal",
@@ -511,7 +513,9 @@
           "rationale": "Exponential I_C(V_BE) relationship: I_C ∝ exp(V_BE / V_T) where V_T ≈ 26 mV at 300K"
         }
       },
-      "m0:interoperability": {
+      "m0.transistor:circuitComponentsInterfacing": {
+        "@id": "m0.transistor:Transistor/circuit_components_interfacing",
+        "@type": "m0:ScaleModelPart",
         "interfaces": [
           {
             "system": "Digital Logic (TTL, CMOS)",
@@ -534,9 +538,9 @@
             "compatibility": "MCU pin → base resistor → BJT base (current-limited I_B)"
           }
         ],
-        "m0:m2basis": "m2:Interoperability"
+        "m0:prototype": { "@id": "m2:Interoperability" }
       },
-      "m0:physicsValidation": {
+      "m0.transistor:physicsValidation": {
         "semiconductorTheory": {
           "carrierDynamics": "Minority carrier injection (electrons from emitter → p-type base → collector)",
           "driftDiffusion": "Drift current (electric field) + diffusion current (concentration gradient)",
@@ -550,7 +554,7 @@
           "powerDissipation": "P_D = V_CE × I_C + V_BE × I_B ≈ V_CE × I_C (heat generation)"
         }
       },
-      "m0:engineeringApplications": {
+      "m0.transistor:engineeringApplications": {
         "amplifiers": [
           "Common emitter (voltage gain, phase inversion)",
           "Common collector (emitter follower, buffer, current gain)",
@@ -573,7 +577,7 @@
           "Current source/sink (active load)"
         ]
       },
-      "m0:transdisciplinaryValidation": {
+      "m0.transistor:transdisciplinaryValidation": {
         "analogousProcessors": [
           {
             "domain": "Biology",
@@ -616,7 +620,7 @@
           }
         ]
       },
-      "m0:keyInsights": [
+      "m0.transistor:keyInsights": [
         "Transistor validates Processor in electronics: dual N-ary inputs (I_B, V_CE) → single output (I_C)",
         "Dual-mode operation (linear vs digital) demonstrates Mode GenericConcept instantiation",
         "Amplification dimension critical: β = 50-500 current gain, power gain >10,000",
@@ -625,21 +629,21 @@
         "An excellent Map, reflecting mature semiconductor theory and 75+ years industrial standardization",
         "Minimal epistemic gap - one of best-understood processors in any domain"
       ],
-      "m0:historicalContext": {
+      "m0.transistor:historicalContext": {
         "invention": "1947 - Point-contact transistor (Bardeen, Brattain, Shockley at Bell Labs)",
         "firstBJT": "1948 - Bipolar junction transistor (Shockley)",
         "nobelPrize": "1956 - Physics Nobel for transistor invention",
         "impact": "Enabled microelectronics revolution: computers, telecommunications, consumer electronics",
         "evolution": "BJT → JFET → MOSFET → FinFET (modern dominant technology)"
       },
-      "m0:limitations": {
+      "m0.transistor:limitations": {
         "thermal": "V_BE temperature dependence requires bias compensation",
         "noise": "Shot noise (I_B, I_C), flicker noise (1/f) at low frequencies",
         "frequency": "β decreases at high frequency (f_T cutoff), parasitic capacitances limit bandwidth",
         "power": "Static power dissipation in saturation (V_CE(sat) × I_C), heat management required",
         "manufacturing": "β variation (±50%) between units, requires circuit design robustness"
       },
-      "m0:notes": [
+      "m0.transistor:notes": [
         "Second electronic poclet validating Processor GenericConcept (after M0_Kidneys biology)",
         "Demonstrates minimal complete semiconductor processor: 3 terminals, 2 junctions, complete signal processing",
         "Ternary hybrid formulas validated: Territory (charge physics) distinct from Map (circuit model)",
