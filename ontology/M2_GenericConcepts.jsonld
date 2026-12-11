@@ -23,7 +23,7 @@
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-01-14",
       "dcterms:modified": "2026-12-11",
-      "owl:versionInfo": "16.56.0",
+      "owl:versionInfo": "16.57.0",
       "owl:imports": [
         { "@id": "M3_GenesisGrammar.jsonld" }
       ],
@@ -87,6 +87,11 @@
       },
       "m3:changelog": [
         {
+          "owl:versionInfo": "16.57.0",
+          "dcterms:date": "2026-12-11",
+          "adms:versionNotes": "M2 review, group F × It (Michel 2026-12-11, branch m2-review). System = St × It × D | O + Im | T | L (no F: not necessarily flows; observable, organised by shared conventions, lasting, located), perspective dual, does not implement Boundable. Environment = A × St × It × F × D | O + Im | T | L: the suprasystem containing the system, coupled to it by flows (F) and exerting a pressure on it (A) — the only concept with the five Gt primitives; perspective dual. Signal = It × F | Ss | T (coded meaning, propagation in time). No concept moved, nothing to repoint. Collision groups 5 -> 4."
+        },
+        {
           "owl:versionInfo": "16.56.0",
           "dcterms:date": "2026-12-11",
           "adms:versionNotes": "M2 review, group D × It (Michel 2026-12-11, branch m2-review). Event = D × It | L | T (near a triggering condition, at an instant). Moved to M1_CoreConcepts: Trigger = Fm2(Signal, Threshold, Constraint) ⊑ m2:Activation (both poles); Action = Fm2(Agent, State) ⊑ m2:Process; Agent = Fm2(System, Role) ⊑ m2:System (a System transmuted by a Role; no longer ⊑ Component). Role = D | Im + O | Ss | K | T, now ⊑ m2:Behavior, perspective map -> dual (prescribed behaviour: repertoire of Triggers and Actions; contextual; observed; conferred or withdrawn by a third party or by the system itself; for a term). Activation: negative pole Inhibition -> Deactivation (Inhibition kept as skos:altLabel). New ConceptContract m2:Agentive (conferred by a Role; no implementer yet). Texts repointed: Triggerable, Step (targetType m1:Action), Component; Processor's distinctFrom entry keyed m2:Agent removed (the concept left M2). Family counts and stereopsic list re-measured. Collision group D × It closed: 6 -> 5 groups."
@@ -95,11 +100,6 @@
           "owl:versionInfo": "16.55.0",
           "dcterms:date": "2026-12-10",
           "adms:versionNotes": "M2 review, group St × It × D (Michel 2026-12-10, branch m2-review; decisions in _02_housekeeping/2026_12_10/TSCG_M2_Inventory_2026-12-10.md). Formulas: Modularity St × It | Im; Segmentation St × It | O | K (the partition itself, no D); Transformation D × St × It | O + V | T; Path St × It × D | R | L; Step St × It × D | O | T | L, polarity dual -> neutral (the dual was a perspective; m2:polarityDescription folded into the comment); Layer St × It × A | R + Im | L, now ⊑ m2:Context (no longer ⊑ Segmentation), perspective territory -> dual (strata read as views). Context: redundant parent m2:GenericConcept dropped (⊑ Environment). Moved to M1_CoreConcepts: Emergence = Fm2(System, Environment, Synergy), ⊑ m2:Process; m2:Adaptive count 3 -> 2. m2:isStereopsic now set on every concept whose formula uses | or a Gs primitive (also Process, Processor, Transducer, Storage, Dissipation, left unset by 16.54.0); stereopsicInstances recomputed. Collision group St × It × D closed: 7 -> 6 groups."
-        },
-        {
-          "owl:versionInfo": "16.54.0",
-          "dcterms:date": "2026-12-10",
-          "adms:versionNotes": "M2 review, groups St × F and St × It | L (Michel 2026-12-10, branch m2-review; decisions in _02_housekeeping/2026_12_10/TSCG_M2_Inventory_2026-12-10.md). Formulas: System St × It × D × F; Processor St × It × F × D | T (now ⊑ System); Transducer St × It × F × D | T | _=; Process D × F | T; Dissipation D × F | T | _$ (now ⊑ Process); Storage St × F | T | _=; Component St × It | Im | L | K (new examples); State St × It × D | T (no longer ⊑ Node). Agent ⊑ Component. New ConceptContract m2:Saturable (replaces m2:Capacity). Moved to M1_CoreConcepts as combos: Duplication = Fm2(Process, Identity), Bifurcation = Fm2(Trajectory, Threshold, Polarity), Substrate = Fm2(Resource, Role), Hub = Fm2(Node, Convergence). Composable: downward sense (composite). Hierarchy is semantic; the formal check kept is non-collision of normalized formulas. stereopsicInstances recomputed from the formulas."
         }
       ],
       "metadata": {
@@ -3175,11 +3175,12 @@
         "@id": "m2:GenericConcept"
       },
       "rdfs:label": "System",
-      "rdfs:comment": "Organized set of interacting components with defined boundary. Formula St × It × D × F (Michel, 2026-12-10): interacting components (St, F, D) exchanging information (It). Parent of m2:Processor.",
+      "rdfs:comment": "Organized set of interacting components with defined boundary. Formula St × It × D | O + Im | T | L (Michel, 2026-12-11): components (St) exchanging information (It) and evolving (D); observable from outside (O); organised by shared conventions — interfaces, protocols, laws of interaction (Im): an organised whole, not a heap; it lasts in time (T); it is located, with an inside and an outside (L). No F: a system does not necessarily carry flows — flows couple it to its m2:Environment and belong to m2:Processor, its subclass. Does not implement m2:Boundable: its boundary is carried by L. Parent of m2:Processor.",
       "m2:hasFamily": "m2:Ontological",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Structure",
-        "m3:eagle_eye:Flow"
+        "m3:eagle_eye:Information",
+        "m3:eagle_eye:Dynamics"
       ],
       "m2:hasPolarity": "neutral",
       "m2:hasExample": [
@@ -3187,14 +3188,15 @@
         "Computer system",
         "Solar system"
       ],
-      "m2:perspective": "territory",
+      "m2:perspective": "dual",
       "m2:eagleView": {
         "basis": "ASFID",
         "role": "Measure observable phenomenon",
         "status": "IMMUTABLE"
       },
-      "m3:semanticSignature": "structural_boundary + internal_flow",
-      "m2:hasStructuralGrammarFormula": "St × It × D × F"
+      "m3:semanticSignature": "interacting_components + shared_conventions + persistence + located_boundary",
+      "m2:hasStructuralGrammarFormula": "St × It × D | O + Im | T | L",
+      "m2:isStereopsic": true
     },
     {
       "@id": "m2:Environment",
@@ -3203,11 +3205,14 @@
         "@id": "m2:GenericConcept"
       },
       "rdfs:label": "Environment",
-      "rdfs:comment": "External context with which system exchanges matter, energy, information.",
+      "rdfs:comment": "The suprasystem that contains a system, exchanges with it and exerts a pressure on it (Michel, 2026-12-11). Formula A × St × It × F × D | O + Im | T | L: the formula of m2:System plus F — the flows of matter, energy and information that couple the system to it — and A — the pressure it exerts on the system (selection by a niche, constraints of a market, calls imposed by an operating system). It encloses the system (written m0:partOf in an instance), hence System's formula is a strict subset of its own. The only GenericConcept carrying the five Gt primitives. Parent of m2:Context.",
       "m2:hasFamily": "m2:Ontological",
       "m2:hasDominantM3": [
+        "m3:eagle_eye:Attractor",
+        "m3:eagle_eye:Structure",
+        "m3:eagle_eye:Information",
         "m3:eagle_eye:Flow",
-        "m3:eagle_eye:Information"
+        "m3:eagle_eye:Dynamics"
       ],
       "m2:hasPolarity": "neutral",
       "m2:hasExample": [
@@ -3215,14 +3220,15 @@
         "Operating system environment",
         "Market context"
       ],
-      "m2:perspective": "territory",
+      "m2:perspective": "dual",
       "m2:eagleView": {
         "basis": "ASFID",
         "role": "Measure observable phenomenon",
         "status": "IMMUTABLE"
       },
-      "m3:semanticSignature": "external_flow + contextual_information",
-      "m2:hasStructuralGrammarFormula": "F × It"
+      "m3:semanticSignature": "enclosing_suprasystem + coupling_flows + selective_pressure",
+      "m2:hasStructuralGrammarFormula": "A × St × It × F × D | O + Im | T | L",
+      "m2:isStereopsic": true
     },
     {
       "@id": "m2:Observer",
@@ -3527,7 +3533,7 @@
         "@id": "m2:GenericConcept"
       },
       "rdfs:label": "Signal",
-      "rdfs:comment": "Carrier of information through space or time, enabling communication between system components.",
+      "rdfs:comment": "Carrier of information through space or time, enabling communication between system components. Formula It × F | Ss | T (Michel, 2026-12-11): information carried by a flow (It × F), with a coded meaning a receiver interprets (Ss), propagating in time — emitted, transmitted, received (T). Distinct from m2:Channel (St × F | Ss), the conduit it travels through, and from m2:Code (It × Ss), the convention that gives it meaning.",
       "m2:hasFamily": "m2:Informational",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Information",
@@ -3647,8 +3653,9 @@
           "m2:usageGuidelines": "Biological systems (RAAS) are typically Analog (continuous hormone concentrations) or Discrete-event (neuronal spikes). Digital for computer/communications. Hybrid for cyberphysical systems (sensors + digital control). Information Theory: analog_capacity C = B·log₂(1 + SNR) bits/sec (Shannon-Hartley); digital_reliability Error rates < 10^(-12) with coding; event_based_efficiency Only transmit when change occurs (sparse)."
         }
       ],
-      "m3:semanticSignature": "information_carrier + flow_transmission",
-      "m2:hasStructuralGrammarFormula": "It × F"
+      "m3:semanticSignature": "information_carrier + flow_transmission + coded_meaning + propagation_in_time",
+      "m2:hasStructuralGrammarFormula": "It × F | Ss | T",
+      "m2:isStereopsic": true
     },
     {
       "@id": "m2:Self-Organization",
@@ -6041,6 +6048,7 @@
         "m2:Convergence",
         "m2:Dissipation",
         "m2:Entropy",
+        "m2:Environment",
         "m2:Event",
         "m2:Fusion",
         "m2:Gradient",
@@ -6066,12 +6074,14 @@
         "m2:Role",
         "m2:Scope",
         "m2:Segmentation",
+        "m2:Signal",
         "m2:Signature",
         "m2:Space",
         "m2:State",
         "m2:Step",
         "m2:Storage",
         "m2:Synergy",
+        "m2:System",
         "m2:Threshold",
         "m2:Topology",
         "m2:Transducer",
