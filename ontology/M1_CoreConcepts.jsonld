@@ -30,8 +30,8 @@
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-01-22",
-      "dcterms:modified": "2026-12-10",
-      "owl:versionInfo": "2.35.0",
+      "dcterms:modified": "2026-12-11",
+      "owl:versionInfo": "2.36.0",
       "m3:ontologyType": {
         "@id": "m3:DomainExtension"
       },
@@ -228,11 +228,11 @@
         ]
       },
       "m1:validationStatus": {
-        "m1:conceptsDefined": 23,
+        "m1:conceptsDefined": 26,
         "m1:conceptsValidated": 16,
-        "m1:genericConceptCombos": 21,
+        "m1:genericConceptCombos": 24,
         "m1:patterns": 2,
-        "m1:note": "21 subclasses of m2:GenericConceptCombo + 2 instances of m1:CorePattern"
+        "m1:note": "24 subclasses of m2:GenericConceptCombo + 2 instances of m1:CorePattern"
       },
       "m1:changelog": {
         "v2.1.0": {
@@ -257,6 +257,11 @@
       },
       "m3:changelog": [
         {
+          "owl:versionInfo": "2.36.0",
+          "dcterms:date": "2026-12-11",
+          "adms:versionNotes": "M2 review, group D × It (Michel 2026-12-11, branch m2-review): moved down from M2 — m1:Agent = Fm2(System, Role) ⊑ m2:System; m1:Action = Fm2(Agent, State) ⊑ m2:Process (first combo with an M1 combo as argument, allowed by Fm2_notation.ebnf); m1:Trigger = Fm2(Signal, Threshold, Constraint) ⊑ m2:Activation (both poles). conceptsDefined 23 -> 26, genericConceptCombos 21 -> 24."
+        },
+        {
           "owl:versionInfo": "2.35.0",
           "dcterms:date": "2026-12-10",
           "adms:versionNotes": "M2 review, group St × It × D (Michel 2026-12-10, branch m2-review): m1:Emergence = Fm2(System, Environment, Synergy), ⊑ m2:Process, moved down from M2 (m2:Emergence). conceptsDefined 22 -> 23, genericConceptCombos 20 -> 21."
@@ -265,11 +270,6 @@
           "owl:versionInfo": "2.34.0",
           "dcterms:date": "2026-12-10",
           "adms:versionNotes": "M2 review (Michel 2026-12-10, branch m2-review): combos moved down from M2 — m1:Duplication = Fm2(Process, Identity); m1:Bifurcation = Fm2(Trajectory, Threshold, Polarity), ⊑ m2:Process, implements m2:Triggerable; m1:Substrate = Fm2(Resource, Role), ⊑ m2:Resource (redefined: the matter of work); m1:Hub = Fm2(Node, Convergence), ⊑ m2:Node. New property m1:requiresSubstrate (domain m2:Processor, range m1:Substrate). m1:Propagation now cites m1:Duplication. conceptsDefined 18 -> 22, genericConceptCombos 16 -> 20."
-        },
-        {
-          "owl:versionInfo": "2.33.0",
-          "dcterms:date": "2026-12-10",
-          "adms:versionNotes": "SC-9 / D5 lot 4 (Michel 2026-12-10, candidate filter). New combos m1:Boundary = Fm2(Identity, Space) (where an identity stops in space; what m2:Boundable concepts are delimited by) and m1:Filter = Fm2(Interface, Constraint) (selective crossing; replaces the undeclared m2:Filter cited by instances). New object property m1:boundedBy (domain m2:Boundable, range m1:Boundary; no inverse, answered by query). Michel's rule for these nodes: only m1:structuralGrammarFormula names the parents (no m1:comboOf, no m1:parentGenericConcepts, no copied parent formula). m1:conceptsValidated left at 16 (no self-validation; question open)."
         }
       ]
     },
@@ -1874,6 +1874,90 @@
         "Transport — traffic jams from individual drivers"
       ],
       "dcterms:created": "2026-12-10",
+      "dcterms:creator": {
+        "@id": "https://github.com/Echopraxium"
+      },
+      "dcterms:contributor": "Claude AI (Anthropic)"
+    },
+    {
+      "@id": "m1:Agent",
+      "@type": "owl:Class",
+      "rdfs:subClassOf": [
+        {
+          "@id": "m2:GenericConceptCombo"
+        },
+        {
+          "@id": "m2:System"
+        }
+      ],
+      "rdfs:label": "Agent",
+      "rdfs:comment": "A System transmuted by a Role (Michel, 2026-12-11): a system becomes an agent by adopting — contextually and for a time — a Role that confers the contract m2:Agentive. Agency is a role, not a nature: the same thermostat is a system when unplugged and an agent while it holds its regulator role. The Role may be conferred by a third party (mandate, contract, protocol) or by the system itself (homeostasis, its own rules). Moved down from m2:Agent (St × It × D | K, which was ⊑ m2:Component); membership of a whole (a firm in an economy) is written m0:partOf in the instance.",
+      "m1:structuralGrammarFormula": "Fm2(System, Role)",
+      "m1:emergentProperty": "Agency: a System alone has interacting components but no prescribed repertoire; a Role alone is a prescribed behaviour with no one to hold it; combined, a system that answers the Role's Triggers with the Role's Actions — it can change state variables, its own or its environment's.",
+      "skos:example": [
+        "Control — a thermostat holding its regulator role",
+        "Economics — a household, a broker, a firm, a bank, a State",
+        "Mythology — gods and beings with an assigned function (Yggdrasil)",
+        "Biology — an organism whose homeostasis confers its own role",
+        "Computing — a server, a compiler pass in a toolchain"
+      ],
+      "dcterms:created": "2026-12-11",
+      "dcterms:creator": {
+        "@id": "https://github.com/Echopraxium"
+      },
+      "dcterms:contributor": "Claude AI (Anthropic)"
+    },
+    {
+      "@id": "m1:Action",
+      "@type": "owl:Class",
+      "rdfs:subClassOf": [
+        {
+          "@id": "m2:GenericConceptCombo"
+        },
+        {
+          "@id": "m2:Process"
+        }
+      ],
+      "rdfs:label": "Action",
+      "rdfs:comment": "What an Agent does (Michel, 2026-12-11): a change of state variables — the Agent's own or its environment's — mechanical, energetic, biological, informational… A System changes them by adopting, contextually and temporarily, a Role that provides the contract m2:Agentive. Without an actor there is no Action, only a Process or a Transformation. A Process, it is Triggerable through Process (set off by a Step or an m1:Trigger); atomic as a leaf of m2:Composable (a part with no parts). Moved down from m2:Action (D × It).",
+      "m1:structuralGrammarFormula": "Fm2(Agent, State)",
+      "m1:emergentProperty": "An attributable change: an Agent alone holds a role; a State alone is a configuration read at an instant; combined, a change of state that can be ascribed to an actor.",
+      "skos:example": [
+        "Cooking — heating the butter (step 'make a roux')",
+        "Biology — cell division (egg stage)",
+        "Computing — tokenizing an HTTP request (parse step)",
+        "Machine learning — a gradient-descent update (training step)",
+        "Physiology — baroreceptor activation (sense step)"
+      ],
+      "dcterms:created": "2026-12-11",
+      "dcterms:creator": {
+        "@id": "https://github.com/Echopraxium"
+      },
+      "dcterms:contributor": "Claude AI (Anthropic)"
+    },
+    {
+      "@id": "m1:Trigger",
+      "@type": "owl:Class",
+      "rdfs:subClassOf": [
+        {
+          "@id": "m2:GenericConceptCombo"
+        },
+        {
+          "@id": "m2:Activation"
+        }
+      ],
+      "rdfs:label": "Trigger",
+      "rdfs:comment": "What sets an Event off (Michel, 2026-12-11): a stimulus that initiates a Triggerable. Derives from m2:Activation and covers both poles — activating and deactivating are both triggering conditions (a reflex stimulus, a circuit breaker tripping, a stop order). Moved down from m2:Trigger (D × It).",
+      "m1:structuralGrammarFormula": "Fm2(Signal, Threshold, Constraint)",
+      "m1:emergentProperty": "Activation: a Signal alone carries information; a Threshold alone is a critical value whose approach or crossing changes the dynamics; a Constraint alone restricts the possible states; combined, a signal that satisfies a condition as it reaches the threshold sets a Triggerable off (or stops it).",
+      "skos:example": [
+        "Neuroscience — a neurotransmitter above the threshold potential",
+        "Computing — an interrupt line going active, under its mask",
+        "Finance — a stop order reached by the price",
+        "Physiology — a reflex stimulus",
+        "Electrical — a circuit breaker tripping"
+      ],
+      "dcterms:created": "2026-12-11",
       "dcterms:creator": {
         "@id": "https://github.com/Echopraxium"
       },
