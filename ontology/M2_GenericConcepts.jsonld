@@ -89,7 +89,7 @@
         {
           "owl:versionInfo": "16.59.0",
           "dcterms:date": "2026-12-11",
-          "adms:versionNotes": "M2 review, group St × It × F (Michel 2026-12-11, branch m2-review; L read as located). Network = St × It × F | R | L, now ⊑ m2:Graph (a Graph on which something circulates); isStereopsic true (stereopsicInstances +Network, 54 -> 55); hasDominantM3 + Representability; comment and examples rewritten (9 domains: metro, food web, vascular, endocrine, neural, power grid, financial market, interbank, Internet); sphinxView (O + R + Im + V) removed as contradicting the formula; semanticSignature structural_topology -> structural_connectivity. Ss rejected (a metro's links carry no signs), Im rejected (Michel); decompositions Fm2(Graph, Channel) and Fm2(Graph, Resource) considered and set aside: Network stays M2. The topology ValueSpace moved to m1:Topology as 'layout' (it duplicated the network topology types placed there). Graph comment: Network formula updated. Collision group St × It × F closed: 3 -> 2 groups; Link now alone with St × It × F."
+          "adms:versionNotes": "M2 review, group St × It × F (Michel 2026-12-11, branch m2-review; L read as located). Network = St × It × F | R | L, now ⊑ m2:Graph (a Graph on which something circulates); isStereopsic true (stereopsicInstances +Network, 54 -> 55); hasDominantM3 + Representability; comment and examples rewritten (9 domains: metro, food web, vascular, endocrine, neural, power grid, financial market, interbank, Internet); sphinxView (O + R + Im + V) removed as contradicting the formula; semanticSignature structural_topology -> structural_connectivity. Ss rejected (a metro's links carry no signs), Im rejected (Michel); decompositions Fm2(Graph, Channel) and Fm2(Graph, Resource) considered and set aside: Network stays M2. The topology ValueSpace moved to m1:Topology as 'layout' (it duplicated the network topology types placed there). Graph comment: Network formula updated. Collision group St × It × F closed: 3 -> 2 groups; Link now alone with St × It × F. WS-1: the bare key 'value' of every possible value mapped to schema:value (declared in the apex; Michel: a possible value is a value the attribute can take) — 57 occurrences in M2."
         },
         {
           "owl:versionInfo": "16.58.0",
@@ -1460,7 +1460,7 @@
           "m2:description": "Polarity of feedback loop: negative (stabilizing), positive (amplifying), or mixed",
           "m2:possibleValues": [
             {
-              "value": "Negative",
+              "schema:value": "Negative",
               "dcterms:description": "Stabilizing feedback, reduces deviation from setpoint",
               "formula": "Error reduction: e(t+1) < e(t)",
               "skos:example": [
@@ -1473,7 +1473,7 @@
               "characteristics": "Error-correcting, stabilizing, convergence to setpoint, damping"
             },
             {
-              "value": "Positive",
+              "schema:value": "Positive",
               "dcterms:description": "Reinforcing feedback, amplifies deviation",
               "formula": "Error amplification: e(t+1) > e(t)",
               "skos:example": [
@@ -1486,7 +1486,7 @@
               "characteristics": "Self-amplifying, destabilizing, divergence from initial state, runaway"
             },
             {
-              "value": "Mixed",
+              "schema:value": "Mixed",
               "dcterms:description": "Combination of positive and negative feedback (context-dependent)",
               "formula": "Polarity switches based on state/threshold",
               "skos:example": [
@@ -1508,7 +1508,7 @@
           "m2:description": "Control law type: how error is processed to generate corrective action",
           "m2:possibleValues": [
             {
-              "value": "Proportional",
+              "schema:value": "Proportional",
               "abbreviation": "P",
               "dcterms:description": "Output proportional to current error",
               "formula": "u(t) = Kₚ·e(t)",
@@ -1523,7 +1523,7 @@
               "cons": "Cannot eliminate steady-state error for constant disturbances"
             },
             {
-              "value": "Integral",
+              "schema:value": "Integral",
               "abbreviation": "I",
               "dcterms:description": "Output proportional to accumulated error over time",
               "formula": "u(t) = Kᵢ·∫e(τ)dτ",
@@ -1536,7 +1536,7 @@
               "cons": "Can cause integral windup, oscillations"
             },
             {
-              "value": "Derivative",
+              "schema:value": "Derivative",
               "abbreviation": "D",
               "dcterms:description": "Output proportional to rate of change of error",
               "formula": "u(t) = Kd·de/dt",
@@ -1549,7 +1549,7 @@
               "cons": "Amplifies measurement noise, rarely used alone"
             },
             {
-              "value": "PI",
+              "schema:value": "PI",
               "abbreviation": "PI",
               "dcterms:description": "Proportional + Integral control",
               "formula": "u(t) = Kₚ·e(t) + Kᵢ·∫e(τ)dτ",
@@ -1562,7 +1562,7 @@
               "cons": "Can oscillate if not tuned properly"
             },
             {
-              "value": "PD",
+              "schema:value": "PD",
               "abbreviation": "PD",
               "dcterms:description": "Proportional + Derivative control",
               "formula": "u(t) = Kₚ·e(t) + Kd·de/dt",
@@ -1575,7 +1575,7 @@
               "cons": "Steady-state error, noise sensitivity"
             },
             {
-              "value": "PID",
+              "schema:value": "PID",
               "abbreviation": "PID",
               "dcterms:description": "Proportional + Integral + Derivative control (full 3-term)",
               "formula": "u(t) = Kₚ·e(t) + Kᵢ·∫e(τ)dτ + Kd·de/dt",
@@ -1590,7 +1590,7 @@
               "cons": "Complex tuning, derivative noise sensitivity"
             },
             {
-              "value": "Bang-bang",
+              "schema:value": "Bang-bang",
               "abbreviation": "On-Off",
               "dcterms:description": "Binary on/off control (discontinuous)",
               "formula": "u(t) = {U_max if e>0; U_min if e<0}",
@@ -1604,7 +1604,7 @@
               "cons": "Oscillatory, chattering, wear on actuators"
             },
             {
-              "value": "Adaptive",
+              "schema:value": "Adaptive",
               "dcterms:description": "Controller parameters adjust based on system behavior",
               "skos:example": [
                 "Model reference adaptive control (MRAC)",
@@ -1616,7 +1616,7 @@
               "cons": "Complex, stability proof required"
             },
             {
-              "value": "Model Predictive",
+              "schema:value": "Model Predictive",
               "abbreviation": "MPC",
               "dcterms:description": "Optimizes future trajectory using system model",
               "skos:example": [
@@ -1881,7 +1881,7 @@
           "m2:description": "Type of invariance transformation (group structure)",
           "m2:possibleValues": [
             {
-              "value": "Translational",
+              "schema:value": "Translational",
               "dcterms:description": "Invariance under spatial or temporal translation",
               "group": "Translation group T^n (Abelian)",
               "transformation": "x → x + a (shift by constant vector a)",
@@ -1896,7 +1896,7 @@
               "dimension": "Can be 1D (line), 2D (plane), 3D (space), or time"
             },
             {
-              "value": "Rotational",
+              "schema:value": "Rotational",
               "dcterms:description": "Invariance under rotation around axis",
               "group": "Rotation group SO(n)",
               "transformation": "x → R(θ)·x (rotation by angle θ)",
@@ -1915,7 +1915,7 @@
               "breaking": "External torque, anisotropic field"
             },
             {
-              "value": "Reflective",
+              "schema:value": "Reflective",
               "skos:altLabel": [
                 "Mirror symmetry",
                 "Parity"
@@ -1934,7 +1934,7 @@
               "breaking": "Chirality (handedness), parity violation in weak force"
             },
             {
-              "value": "Temporal",
+              "schema:value": "Temporal",
               "skos:altLabel": [
                 "Time-translation",
                 "Stationarity"
@@ -1953,7 +1953,7 @@
               "reversibility": "Time-reversal T: t → -t (distinct from time-translation)"
             },
             {
-              "value": "Scale",
+              "schema:value": "Scale",
               "skos:altLabel": [
                 "Self-similarity",
                 "Scale invariance",
@@ -1975,7 +1975,7 @@
               "breaking": "Cutoff (UV/IR), characteristic scale emerges"
             },
             {
-              "value": "Gauge",
+              "schema:value": "Gauge",
               "dcterms:description": "Invariance under local phase rotation (quantum field theory)",
               "group": "Gauge group U(1), SU(2), SU(3), etc.",
               "transformation": "ψ(x) → e^(iα(x)) ψ(x) (local phase)",
@@ -1991,7 +1991,7 @@
               "redundancy": "Gauge freedom = redundant degrees of freedom (unphysical)"
             },
             {
-              "value": "Permutation",
+              "schema:value": "Permutation",
               "dcterms:description": "Invariance under particle exchange (identical particles)",
               "group": "Symmetric group Sₙ",
               "skos:example": [
@@ -2002,7 +2002,7 @@
               "quantum": "Spin-statistics theorem (bosons vs fermions)"
             },
             {
-              "value": "Duality",
+              "schema:value": "Duality",
               "dcterms:description": "Exchange of strong↔weak coupling, electric↔magnetic",
               "skos:example": [
                 "Electromagnetic duality (E ↔ B)",
@@ -2498,7 +2498,7 @@
           "m2:description": "Temporal discretization: continuous-time, discrete-time, or hybrid dynamics",
           "m2:possibleValues": [
             {
-              "value": "Continuous",
+              "schema:value": "Continuous",
               "dcterms:description": "Continuous-time evolution (differential equations)",
               "formula": "dx/dt = f(x,t) or ẋ = f(x)",
               "skos:example": [
@@ -2511,7 +2511,7 @@
               "characteristics": "Smooth evolution, differentiable, infinitesimal time steps (dt → 0)"
             },
             {
-              "value": "Discrete",
+              "schema:value": "Discrete",
               "dcterms:description": "Discrete-time evolution (difference equations)",
               "formula": "x[n+1] = f(x[n]) or x_{k+1} = f(x_k)",
               "skos:example": [
@@ -2524,7 +2524,7 @@
               "characteristics": "Stepwise evolution, discrete time index (t = nΔt, n ∈ ℤ)"
             },
             {
-              "value": "Hybrid",
+              "schema:value": "Hybrid",
               "dcterms:description": "Mixed continuous and discrete dynamics",
               "formula": "Continuous between events, discrete jumps at events",
               "skos:example": [
@@ -2546,7 +2546,7 @@
           "m2:description": "Whether process can be reversed (time-symmetry vs irreversibility)",
           "m2:possibleValues": [
             {
-              "value": "Reversible",
+              "schema:value": "Reversible",
               "dcterms:description": "Process can be reversed, time-symmetric, no entropy increase",
               "thermodynamics": "ΔS_universe = 0 (isentropic)",
               "time_symmetry": "Process looks same forwards and backwards",
@@ -2566,7 +2566,7 @@
               "reality": "Idealization - real processes always have some irreversibility"
             },
             {
-              "value": "Irreversible",
+              "schema:value": "Irreversible",
               "dcterms:description": "Process cannot be reversed, time-asymmetric, entropy increases",
               "thermodynamics": "ΔS_universe > 0 (entropy production)",
               "time_symmetry": "Process has arrow of time",
@@ -2588,7 +2588,7 @@
               "reality": "ALL real processes are irreversible to some degree"
             },
             {
-              "value": "Quasi-reversible",
+              "schema:value": "Quasi-reversible",
               "dcterms:description": "Nearly reversible (very slow, close to equilibrium)",
               "thermodynamics": "ΔS_universe ≈ 0 (minimal entropy production)",
               "skos:example": [
@@ -2671,7 +2671,7 @@
           "m2:description": "Topological/geometric shape of trajectory through state space",
           "m2:possibleValues": [
             {
-              "value": "Linear",
+              "schema:value": "Linear",
               "dcterms:description": "Straight-line trajectory through state space",
               "skos:example": [
                 "Ballistic projectile (parabola in position space, line in phase space)",
@@ -2682,7 +2682,7 @@
               "characteristics": "Simplest trajectory, no curvature, monotonic progression"
             },
             {
-              "value": "Circular",
+              "schema:value": "Circular",
               "dcterms:description": "Closed periodic loop returning to initial state",
               "skos:example": [
                 "Circular orbit (planet, satellite)",
@@ -2693,7 +2693,7 @@
               "characteristics": "Periodic, closed loop, constant distance from center"
             },
             {
-              "value": "Elliptical",
+              "schema:value": "Elliptical",
               "dcterms:description": "Closed periodic trajectory with varying radius",
               "skos:example": [
                 "Planetary orbits (Kepler)",
@@ -2703,7 +2703,7 @@
               "characteristics": "Periodic, closed, two foci, eccentricity ∈ [0,1)"
             },
             {
-              "value": "Spiral",
+              "schema:value": "Spiral",
               "dcterms:description": "Helical path converging to or diverging from center",
               "skos:example": [
                 "Damped oscillator (inward spiral to equilibrium)",
@@ -2714,7 +2714,7 @@
               "characteristics": "Converging (stable) or diverging (unstable), asymptotic approach/escape"
             },
             {
-              "value": "Hyperbolic",
+              "schema:value": "Hyperbolic",
               "dcterms:description": "Open trajectory approaching asymptote, escaping to infinity",
               "skos:example": [
                 "Comet flyby (escape trajectory)",
@@ -2724,7 +2724,7 @@
               "characteristics": "Unbounded, approaches asymptote, never returns"
             },
             {
-              "value": "Random",
+              "schema:value": "Random",
               "dcterms:description": "Stochastic trajectory without deterministic pattern",
               "skos:example": [
                 "Brownian motion (particle diffusion)",
@@ -2735,7 +2735,7 @@
               "characteristics": "Stochastic, no predictable shape, characterized by probability distribution"
             },
             {
-              "value": "Constrained",
+              "schema:value": "Constrained",
               "dcterms:description": "Trajectory confined to manifold or subject to holonomic constraints",
               "skos:example": [
                 "Pendulum (constrained to circular arc)",
@@ -2746,7 +2746,7 @@
               "characteristics": "Confined to lower-dimensional manifold, obeys constraint equations"
             },
             {
-              "value": "Chaotic",
+              "schema:value": "Chaotic",
               "dcterms:description": "Deterministic but sensitive to initial conditions, bounded but non-periodic",
               "skos:example": [
                 "Lorenz attractor (weather/convection)",
@@ -2757,7 +2757,7 @@
               "characteristics": "Deterministic, bounded, aperiodic, sensitive dependence on initial conditions"
             },
             {
-              "value": "Piecewise",
+              "schema:value": "Piecewise",
               "dcterms:description": "Trajectory composed of distinct segments with different characteristics",
               "skos:example": [
                 "Rocket trajectory (powered ascent + coasting + re-entry)",
@@ -2843,7 +2843,7 @@
           "m2:description": "Sharpness and reversibility characteristics of threshold crossing",
           "m2:possibleValues": [
             {
-              "value": "Sharp",
+              "schema:value": "Sharp",
               "skos:altLabel": [
                 "Step",
                 "Discontinuous",
@@ -2865,7 +2865,7 @@
               "noise": "Vulnerable to noise near threshold (chattering)"
             },
             {
-              "value": "Smooth",
+              "schema:value": "Smooth",
               "skos:altLabel": [
                 "Graded",
                 "Continuous",
@@ -2888,7 +2888,7 @@
               "temperature": "Physical smooth thresholds often from thermal fluctuations (kT)"
             },
             {
-              "value": "Hysteretic",
+              "schema:value": "Hysteretic",
               "skos:altLabel": [
                 "Bistable",
                 "Memory",
@@ -2913,7 +2913,7 @@
               "applications": "Memory elements, debouncing switches, noise immunity"
             },
             {
-              "value": "Stochastic",
+              "schema:value": "Stochastic",
               "skos:altLabel": [
                 "Probabilistic",
                 "Noisy"
@@ -3116,7 +3116,7 @@
           "m2:description": "Functional form of spatial or parametric variation",
           "m2:possibleValues": [
             {
-              "value": "Linear",
+              "schema:value": "Linear",
               "dcterms:description": "Constant rate of change (straight line)",
               "formula": "f(x) = mx + b, df/dx = m (constant slope)",
               "skos:example": [
@@ -3132,7 +3132,7 @@
               "stability": "Stable (no inflection points)"
             },
             {
-              "value": "Exponential",
+              "schema:value": "Exponential",
               "dcterms:description": "Rate of change proportional to current value (growth/decay)",
               "formula": "f(x) = A·e^(kx), df/dx = k·f(x) (proportional derivative)",
               "skos:example": [
@@ -3149,7 +3149,7 @@
               "ubiquity": "Appears whenever df/dx ∝ f (natural processes)"
             },
             {
-              "value": "Sigmoid",
+              "schema:value": "Sigmoid",
               "skos:altLabel": [
                 "S-curve",
                 "Logistic",
@@ -3177,7 +3177,7 @@
               "limits": "lim_{x→-∞} f = 0, lim_{x→+∞} f = L"
             },
             {
-              "value": "Step",
+              "schema:value": "Step",
               "skos:altLabel": [
                 "Heaviside",
                 "Threshold",
@@ -3199,7 +3199,7 @@
               "processing": "Ideal comparator output"
             },
             {
-              "value": "Power-law",
+              "schema:value": "Power-law",
               "dcterms:description": "Polynomial scaling f(x) = Ax^n",
               "formula": "f(x) = A·x^n, df/dx = nA·x^(n-1)",
               "skos:example": [
@@ -3213,7 +3213,7 @@
               "exponent": "n > 0: growth; n < 0: decay; n = 1: linear"
             },
             {
-              "value": "Gaussian",
+              "schema:value": "Gaussian",
               "skos:altLabel": [
                 "Normal",
                 "Bell curve"
@@ -3342,7 +3342,7 @@
           "m2:description": "Representation and processing mode of information carrier",
           "m2:possibleValues": [
             {
-              "value": "Analog",
+              "schema:value": "Analog",
               "dcterms:description": "Continuous-valued signal in both time and amplitude",
               "mathematical_form": "s(t) ∈ ℝ, t ∈ ℝ (continuous everywhere)",
               "skos:example": [
@@ -3361,7 +3361,7 @@
               "bandwidth": "Limited by physical medium"
             },
             {
-              "value": "Digital",
+              "schema:value": "Digital",
               "dcterms:description": "Discrete-valued signal (quantized amplitude), typically discrete-time",
               "mathematical_form": "s[n] ∈ {0, 1, ..., 2^b-1}, n ∈ ℤ (discrete time and value)",
               "skos:example": [
@@ -3380,7 +3380,7 @@
               "quantization_error": "Δ/2 RMS error (Δ = quantization step)"
             },
             {
-              "value": "Discrete-event",
+              "schema:value": "Discrete-event",
               "skos:altLabel": [
                 "Event-driven",
                 "Asynchronous",
@@ -3408,7 +3408,7 @@
               "neuroscience": "All-or-nothing spikes, refractory period"
             },
             {
-              "value": "Hybrid",
+              "schema:value": "Hybrid",
               "skos:altLabel": [
                 "Mixed-signal",
                 "Sampled-data"
@@ -3719,7 +3719,7 @@
           "m2:description": "Temporal pattern of approach toward attractor or equilibrium point",
           "m2:possibleValues": [
             {
-              "value": "Monotonic",
+              "schema:value": "Monotonic",
               "dcterms:description": "Steady approach without oscillation (overdamped)",
               "formula": "x(t) = x_eq + (x₀ - x_eq)·e^(-t/τ) (exponential decay, no overshoot)",
               "skos:example": [
@@ -3735,7 +3735,7 @@
               "cons": "Slower than critical damping"
             },
             {
-              "value": "Oscillatory",
+              "schema:value": "Oscillatory",
               "dcterms:description": "Damped oscillation around target (underdamped)",
               "formula": "x(t) = x_eq + A·e^(-ζωₙt)·cos(ωd·t + φ) (decaying sinusoid)",
               "skos:example": [
@@ -3751,7 +3751,7 @@
               "cons": "Overshoot can be problematic, settling time longer"
             },
             {
-              "value": "Critical",
+              "schema:value": "Critical",
               "dcterms:description": "Fastest non-oscillatory convergence (critically damped)",
               "formula": "x(t) = x_eq + (x₀ - x_eq)·(1 + t/τ)·e^(-t/τ) (no overshoot, fastest)",
               "skos:example": [
@@ -3766,7 +3766,7 @@
               "cons": "Difficult to achieve precisely (sensitive to parameters)"
             },
             {
-              "value": "Undamped Oscillatory",
+              "schema:value": "Undamped Oscillatory",
               "dcterms:description": "Sustained oscillation without decay (conservative system)",
               "formula": "x(t) = A·cos(ω₀·t + φ) (constant amplitude)",
               "skos:example": [
@@ -3781,7 +3781,7 @@
               "cons": "Not stable equilibrium, idealization (real systems always have damping)"
             },
             {
-              "value": "Divergent",
+              "schema:value": "Divergent",
               "dcterms:description": "Moving away from equilibrium (unstable)",
               "formula": "x(t) = x_eq + (x₀ - x_eq)·e^(+t/τ) (exponential growth)",
               "skos:example": [
@@ -5394,7 +5394,7 @@
           "m2:description": "Direction of magnitude change: amplification (gain>1), attenuation (gain<1), or unity (gain=1)",
           "m2:possibleValues": [
             {
-              "value": "Amplifying",
+              "schema:value": "Amplifying",
               "dcterms:description": "Gain > 1, increase in magnitude",
               "formula": "G > 1",
               "skos:example": [
@@ -5407,7 +5407,7 @@
               "characteristics": "Output > Input, energy/signal boost"
             },
             {
-              "value": "Attenuating",
+              "schema:value": "Attenuating",
               "dcterms:description": "0 < Gain < 1, decrease in magnitude",
               "formula": "0 < G < 1",
               "skos:example": [
@@ -5420,7 +5420,7 @@
               "characteristics": "Output < Input, energy/signal reduction"
             },
             {
-              "value": "Unity",
+              "schema:value": "Unity",
               "dcterms:description": "Gain = 1, no magnitude change (buffer)",
               "formula": "G = 1",
               "skos:example": [

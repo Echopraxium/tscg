@@ -3,12 +3,16 @@
 check_M1.py — TSCG M1 Layer Validation & Correction Script
 ===========================================================
 Author  : Echopraxium with the collaboration of Claude AI
-Version : 1.9.0
-Date    : 2026-11-08
+Version : 1.9.1
+Date    : 2026-12-12
 Location: ontology/toolchain/check-M1/check_M1.py
 
 Changelog
 ---------
+  1.9.1 (2026-12-12) — WS-1 (Michel, 2026-12-12): the name of a possible value is read from
+      schema:value (declared in the apex) — the bare key 'value' was mapped to it in every
+      ValueSpace of M2 and M1_CoreConcepts. A possible value still written with the bare key
+      'value' is no longer recognised (GCC012 / DCC012).
   1.9.0 (2026-11-08) — Fm2 notation (Michel, 2026-11-08). The signature is now read by the
       parser of ontology/toolchain/grammars/Fm2_notation.ebnf (fm2_notation.py), so that an
       argument may carry a block { properties: [...], constraints: [...] } without being
@@ -701,7 +705,7 @@ class M1Checker:
                         fix=f"Known attributes of {arg.name}: {sorted(k for k in attrs if k) or 'none'}.",
                         auto_fixable=False))
                     continue
-                values = [v.get("value") if isinstance(v, dict) else v
+                values = [v.get("schema:value") if isinstance(v, dict) else v
                           for v in attrs[b.name].get("m2:possibleValues", [])]
                 if b.value not in values:
                     self.issues.append(Issue("ERROR", f"{code}012",
