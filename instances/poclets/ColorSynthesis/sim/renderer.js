@@ -333,7 +333,7 @@ const CONCEPTS = {
       { name: 'Structural', concepts: [
         { name: 'm2:Component',    role: 'R, G, B as elementary parts' },
         { name: 'm2:Space',        role: 'RGB color space (unit cube ℝ³)' },
-        { name: 'm2:Topology',     role: 'Compact, connected, simply-connected' },
+        { name: 'm1:Topology',     role: 'Compact, connected, simply-connected' },
         { name: 'm2:Symmetry',     role: 'Octahedral symmetry group of RGB cube' },
         { name: 'm2:Invariant',    role: 'Cube topology, achromatic diagonal, complementary pairs' },
       ]},
@@ -364,7 +364,7 @@ const CONCEPTS = {
     categories: [
       { name: 'Structural', concepts: [
         { name: 'm2:Space',        role: 'HSL cylindrical color space' },
-        { name: 'm2:Topology',     role: 'Cylindrical topology (circular Hue axis)' },
+        { name: 'm1:Topology',     role: 'Cylindrical topology (circular Hue axis)' },
         { name: 'm2:Symmetry',     role: 'Rotational symmetry around L axis' },
         { name: 'm2:Invariant',    role: 'Bijection invariant — same Territory as RGB' },
       ]},
