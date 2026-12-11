@@ -280,7 +280,7 @@ const CONCEPTS = [
   ['m2:Channel', 'St × F | Ss', 'The customer survey route — the independent conduit kept by the maquette (a simplification).', true],
   ['m2:Activation', 'A × D | _^ / _$', 'Negative pole on the survey channel during lock-in (inhibition).', false],
   ['m2:Workflow', 'St × D × F', 'The reporting process through which management observes.', false],
-  ['m2:Agent', 'St × It × D | K', 'Branch employees; later, external regulators and courts.', false],
+  ['m1:Agent', 'Fm2(System, Role)', 'Branch employees; later, external regulators and courts.', false],
   ['m2:Regulation', 'A × St × F', 'The management control loop — corrupted: its sensor is fed by the regulated.', false],
   ['m2:Alignment', 'It × A × St', 'Its failure: indicator and intended value diverge.', false],
   ['m1:Bifurcation', 'Fm2(Trajectory, Threshold, Polarity)', 'Public exposure: the qualitative break.', false],
@@ -529,7 +529,7 @@ const sketch = p => {
     // blocks (drawn over the links, so the links appear plugged into them)
     node(...mg, nw, nh, 'Management', 'm2:Observer · m2:Regulation', C.sphinx);
     node(...go, nw, nh, 'Cross-sell goal', 'm2:Threshold', C.warn);
-    node(...em, nw, nh, 'Branch employees', 'm2:Agent', C.accent);
+    node(...em, nw, nh, 'Branch employees', 'm1:Agent', C.accent);
     node(...cu, nw, nh, 'Customers', 'm2:Environment', C.muted);
     // reported block with its bar (real / without consent / goal)
     p.push(); p.stroke(C.sphinx); p.strokeWeight(1.5); p.fill(C.card); p.rect(rp[0] - nw / 2, rp[1] - rh / 2, nw, rh, 8);
