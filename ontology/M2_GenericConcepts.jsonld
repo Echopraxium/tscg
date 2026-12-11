@@ -22,8 +22,8 @@
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-01-14",
-      "dcterms:modified": "2026-12-10",
-      "owl:versionInfo": "16.55.0",
+      "dcterms:modified": "2026-12-11",
+      "owl:versionInfo": "16.56.0",
       "owl:imports": [
         { "@id": "M3_GenesisGrammar.jsonld" }
       ],
@@ -76,16 +76,21 @@
         "m2:genericConceptsDefined": 92,
         "m2:genericConceptsTotal": 92,
         "m2:completionPercentage": 100,
-        "m2:neutralPolarity": 56,
-        "m2:dualPolarity": 17,
+        "m2:neutralPolarity": 54,
+        "m2:dualPolarity": 16,
         "m2:ternaryPolarity": 1,
         "m2:naryPolarity": 1,
         "m2:hybridPolarity": 2,
-        "totalConcepts": 77,
+        "totalConcepts": 74,
         "comboConcepts": 0,
-        "atomicConcepts": 77
+        "atomicConcepts": 74
       },
       "m3:changelog": [
+        {
+          "owl:versionInfo": "16.56.0",
+          "dcterms:date": "2026-12-11",
+          "adms:versionNotes": "M2 review, group D × It (Michel 2026-12-11, branch m2-review). Event = D × It | L | T (near a triggering condition, at an instant). Moved to M1_CoreConcepts: Trigger = Fm2(Signal, Threshold, Constraint) ⊑ m2:Activation (both poles); Action = Fm2(Agent, State) ⊑ m2:Process; Agent = Fm2(System, Role) ⊑ m2:System (a System transmuted by a Role; no longer ⊑ Component). Role = D | Im + O | Ss | K | T, now ⊑ m2:Behavior, perspective map -> dual (prescribed behaviour: repertoire of Triggers and Actions; contextual; observed; conferred or withdrawn by a third party or by the system itself; for a term). Activation: negative pole Inhibition -> Deactivation (Inhibition kept as skos:altLabel). New ConceptContract m2:Agentive (conferred by a Role; no implementer yet). Texts repointed: Triggerable, Step (targetType m1:Action), Component; Processor's distinctFrom entry keyed m2:Agent removed (the concept left M2). Family counts and stereopsic list re-measured. Collision group D × It closed: 6 -> 5 groups."
+        },
         {
           "owl:versionInfo": "16.55.0",
           "dcterms:date": "2026-12-10",
@@ -95,11 +100,6 @@
           "owl:versionInfo": "16.54.0",
           "dcterms:date": "2026-12-10",
           "adms:versionNotes": "M2 review, groups St × F and St × It | L (Michel 2026-12-10, branch m2-review; decisions in _02_housekeeping/2026_12_10/TSCG_M2_Inventory_2026-12-10.md). Formulas: System St × It × D × F; Processor St × It × F × D | T (now ⊑ System); Transducer St × It × F × D | T | _=; Process D × F | T; Dissipation D × F | T | _$ (now ⊑ Process); Storage St × F | T | _=; Component St × It | Im | L | K (new examples); State St × It × D | T (no longer ⊑ Node). Agent ⊑ Component. New ConceptContract m2:Saturable (replaces m2:Capacity). Moved to M1_CoreConcepts as combos: Duplication = Fm2(Process, Identity), Bifurcation = Fm2(Trajectory, Threshold, Polarity), Substrate = Fm2(Resource, Role), Hub = Fm2(Node, Convergence). Composable: downward sense (composite). Hierarchy is semantic; the formal check kept is non-collision of normalized formulas. stereopsicInstances recomputed from the formulas."
-        },
-        {
-          "owl:versionInfo": "16.53.0",
-          "dcterms:date": "2026-12-10",
-          "adms:versionNotes": "SC-9 / D5 lot 4, dangling M2 references (Michel 2026-12-10, candidate filter tscg-m2-candidate-filter). New GenericConcept m2:Interface = St × It | Im | Ss (family Relational, stereopsic): place of contact between two sides where crossing is decided; repairs the references to m2:Interface (never declared) in m1:Permeability, M1_Mythology and M0_Yggdrasil. Filter verdict: no clean Fm2 decomposition (Space+Polarity, Modularity+Relation(+Interoperability) tried), 8 domains / 4 families, atomic (nearest neighbour m2:Memory = same dimensions + R, T). New ConceptContracts m2:Boundable (delimited by one or more m1:Boundary; implementer m2:Channel, m2:implements) and m2:Pluggable (connected through matching Interfaces, disconnected, swapped; no implementer yet). Interface attributes (matching, crossing, contact) described in text only, deferred to the M2 attribute-vocabulary lot."
         }
       ],
       "metadata": {
@@ -476,7 +476,7 @@
       },
       "rdfs:label": "Dynamic Family",
       "rdfs:comment": "Processes, transformations, temporal evolution. High D.",
-      "m2:genericConceptCount": 15
+      "m2:genericConceptCount": 14
     },
     {
       "@id": "m2:Regulatory",
@@ -486,7 +486,7 @@
       },
       "rdfs:label": "Regulatory Family",
       "rdfs:comment": "Control, stabilization, constraint. High A, structural couplings.",
-      "m2:genericConceptCount": 7
+      "m2:genericConceptCount": 6
     },
     {
       "@id": "m2:Adaptive",
@@ -555,7 +555,7 @@
       },
       "rdfs:label": "Relational Family",
       "rdfs:comment": "Interactions between entities and roles. S → I patterns.",
-      "m2:genericConceptCount": 5
+      "m2:genericConceptCount": 4
     },
     {
       "@id": "m2:Combo",
@@ -941,7 +941,7 @@
         "@id": "m2:ConceptContract"
       },
       "rdfs:label": "Triggerable",
-      "rdfs:comment": "ConceptContract: the implementing GenericConcept can be initiated by an external Trigger (m2:Trigger) when a Threshold (m2:Threshold) condition is met. Implies: (1) an idle/waiting state before initiation, (2) a transition to active state upon trigger reception, (3) a defined execution or unfolding following initiation. Implementors: Event (discrete triggered occurrence), Action (atomic triggered operation), Process (triggered sequence of state changes), Cascade (triggered multi-stage propagation), Transformation (triggered state conversion).",
+      "rdfs:comment": "ConceptContract: the implementing GenericConcept can be initiated by an external Trigger (m1:Trigger) when a Threshold (m2:Threshold) condition is met. Implies: (1) an idle/waiting state before initiation, (2) a transition to active state upon trigger reception, (3) a defined execution or unfolding following initiation. Implementors: Event (discrete triggered occurrence), m1:Action (atomic triggered operation, through Process), Process (triggered sequence of state changes), Cascade (triggered multi-stage propagation), Transformation (triggered state conversion).",
       "m2:contractCapabilities": [
         "m2:triggeredBy — receives trigger stimulus",
         "m2:triggers — can in turn trigger other Triggerables",
@@ -1090,6 +1090,36 @@
         "Ecology — carrying capacity"
       ],
       "dcterms:created": "2026-12-10",
+      "dcterms:creator": {
+        "@id": "https://github.com/Echopraxium"
+      },
+      "dcterms:contributor": "Claude AI (Anthropic)"
+    },
+    {
+      "@id": "m2:Agentive",
+      "@type": "owl:Class",
+      "rdfs:subClassOf": {
+        "@id": "m2:ConceptContract"
+      },
+      "rdfs:label": "Agentive",
+      "skos:altLabel": [
+        "Acting",
+        "Operative"
+      ],
+      "rdfs:comment": "ConceptContract: the implementing concept can change state variables — its own or its environment's (Michel, 2026-12-11). Active, unlike the passive -able contracts (Triggerable, Observable…): 'Actionable' would mean the opposite. Conferred by an m2:Role — contextually, for a time — which transmutes a System into an Agent (m1:Agent = Fm2(System, Role)); what the Agent then does is an m1:Action. The link Role -> Agentive is stated here in text; its formal form (an attribute of Role, e.g. Role { properties: [confers: Agentive] }) waits for the M2 attribute-vocabulary lot. Adds no dimension. Implementers to be confirmed one by one (candidate: a concept holding the role durably).",
+      "m2:contractCapabilities": [
+        "Act — changes state variables, its own or its environment's",
+        "Answer — performs the Actions its Role prescribes when the Role's Triggers occur",
+        "Conferred — held while the Role is held"
+      ],
+      "m2:hasExample": [
+        "Control — a thermostat switching the heating while it holds its regulator role",
+        "Sport — a goalkeeper diving at a shot on goal",
+        "Computing — an HTTP server answering a request",
+        "Politics — a mayor celebrating a marriage during the term of office",
+        "Biology — an organism keeping its vital variables (role conferred by its own homeostasis)"
+      ],
+      "dcterms:created": "2026-12-11",
       "dcterms:creator": {
         "@id": "https://github.com/Echopraxium"
       },
@@ -2972,7 +3002,7 @@
         "@id": "m2:GenericConcept"
       },
       "rdfs:label": "Event",
-      "rdfs:comment": "Discrete occurrence with temporal localization.",
+      "rdfs:comment": "Discrete occurrence with temporal localization. Formula D × It | L | T (Michel, 2026-12-11): a change carrying information (D × It) that occurs when a triggering condition comes near (L, read as in m2:Threshold: approach vs crossing), at an instant (T). An m1:Trigger is what sets an Event off; an m1:Action is what an Agent does.",
       "m2:hasFamily": "m2:Dynamic",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Dynamics",
@@ -2994,7 +3024,8 @@
       "m2:implements": {
         "@id": "m2:Triggerable"
       },
-      "m2:hasStructuralGrammarFormula": "D × It"
+      "m2:hasStructuralGrammarFormula": "D × It | L | T",
+      "m2:isStereopsic": true
     },
     {
       "@id": "m2:Threshold",
@@ -3136,34 +3167,6 @@
       "m3:semanticSignature": "attractor_boundary + information_criticality",
       "m2:isStereopsic": true,
       "m2:hasStructuralGrammarFormula": "A × It × D | L"
-    },
-    {
-      "@id": "m2:Trigger",
-      "@type": "owl:Class",
-      "rdfs:subClassOf": {
-        "@id": "m2:GenericConcept"
-      },
-      "rdfs:label": "Trigger",
-      "rdfs:comment": "Initiating stimulus for process activation.",
-      "m2:hasFamily": "m2:Regulatory",
-      "m2:hasDominantM3": [
-        "m3:eagle_eye:Dynamics",
-        "m3:eagle_eye:Information"
-      ],
-      "m2:hasPolarity": "neutral",
-      "m2:hasExample": [
-        "Signal transduction trigger",
-        "Interrupt handler",
-        "Reflex stimulus"
-      ],
-      "m2:perspective": "territory",
-      "m2:eagleView": {
-        "basis": "ASFID",
-        "role": "Measure observable phenomenon",
-        "status": "IMMUTABLE"
-      },
-      "m3:semanticSignature": "dynamic_activation + information_condition",
-      "m2:hasStructuralGrammarFormula": "D × It"
     },
     {
       "@id": "m2:System",
@@ -3815,8 +3818,9 @@
       "rdfs:subClassOf": {
         "@id": "m2:GenericConcept"
       },
-      "rdfs:label": "Activation (Activation/Inhibition)",
-      "rdfs:comment": "Enabling or blocking of processes or pathways.",
+      "rdfs:label": "Activation (Activation/Deactivation)",
+      "skos:altLabel": ["Inhibition"],
+      "rdfs:comment": "Enabling or blocking of processes or pathways. Negative pole renamed Deactivation (Michel, 2026-12-11): more generic than Inhibition (kept as an alternative label, the usual term in biology and neuroscience) and symmetric with Activation. Both poles are triggering conditions: m1:Trigger derives from Activation and covers both.",
       "m2:hasFamily": "m2:Regulatory",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Attractor",
@@ -3824,14 +3828,14 @@
       ],
       "m2:hasPolarity": "dual",
       "m2:shortName": "Activation",
-      "m2:fullName": "Activation (Inhibition)",
+      "m2:fullName": "Activation (Deactivation)",
       "m2:dualAspects": {
         "positiveAspect": {
           "rdfs:label": "Activation",
           "dcterms:description": "Enable process"
         },
         "negativeAspect": {
-          "rdfs:label": "Inhibition",
+          "rdfs:label": "Deactivation",
           "dcterms:description": "Block process"
         }
       },
@@ -3861,7 +3865,7 @@
           "semantics": "Positive gain: enables process, opens pathway"
         },
         "p=1": {
-          "rdfs:label": "Inhibition",
+          "rdfs:label": "Deactivation",
           "formula": "-(A × D)",
           "semantics": "Negative gain: blocks process, closes pathway"
         }
@@ -4060,55 +4064,16 @@
       "m2:isStereopsic": true
     },
     {
-      "@id": "m2:Agent",
-      "@type": "owl:Class",
-      "rdfs:subClassOf": {
-        "@id": "m2:Component"
-      },
-      "rdfs:label": "Agent",
-      "rdfs:comment": "Active entity capable of autonomous action and interaction. Subclass of m2:Component (Michel, 2026-12-10): an agent is a functional part of a whole (household, broker, firm, bank, State in an economy).",
-      "m2:hasFamily": "m2:Relational",
-      "m2:hasDominantM3": [
-        "m3:eagle_eye:Structure",
-        "m3:eagle_eye:Information",
-        "m3:eagle_eye:Dynamics"
-      ],
-      "m2:hasPolarity": "neutral",
-      "m2:hasExample": [
-        "Software agent",
-        "Economic actor",
-        "Autonomous robot"
-      ],
-      "m2:perspective": "dual",
-      "m2:eagleView": {
-        "basis": "ASFID",
-        "role": "Measure territory perspective",
-        "status": "IMMUTABLE"
-      },
-      "m2:sphinxView": {
-        "formulaPrimary": {
-          "basis": "REVOI",
-          "formula": "O + R + Im + V + E",
-          "role": "Evaluate map perspective",
-          "status": "PROPOSITION (validation in progress)"
-        }
-      },
-      "m3:semanticSignature": "autonomous_structure + information_processing + dynamic_action",
-      "m2:hasStructuralGrammarFormula": "St × It × D | K",
-      "m2:isStereopsic": true
-    },
-    {
       "@id": "m2:Role",
       "@type": "owl:Class",
       "rdfs:subClassOf": {
-        "@id": "m2:GenericConcept"
+        "@id": "m2:Behavior"
       },
       "rdfs:label": "Role",
-      "rdfs:comment": "Functional position or responsibility within system structure.",
+      "rdfs:comment": "Functional position or responsibility within system structure: a prescribed behaviour, i.e. a repertoire of possibilities — which Triggers to answer and which Actions to perform (Michel, 2026-12-11). Formula D | Im + O | Ss | K | T: the role is conferred, exercised and withdrawn (D); it is instituted by a shared convention — mandate, protocol, rule of the game — hence contextual (Im); it needs observation to be exercised (O); it is a symbolic position (Ss) whose repertoire is known (K); it lasts for a time — the term of office (T). It may be conferred by a third party (mandate, contract, protocol) or by the system itself (homeostasis, its own set of rules). A Role transmutes a System into an Agent (m1:Agent = Fm2(System, Role)) by conferring the contract m2:Agentive. Subclass of m2:Behavior: described on the map, exercised in the territory.",
       "m2:hasFamily": "m2:Relational",
       "m2:hasDominantM3": [
-        "m3:eagle_eye:Structure",
-        "m3:eagle_eye:Information"
+        "m3:eagle_eye:Dynamics"
       ],
       "m2:hasPolarity": "neutral",
       "m2:hasExample": [
@@ -4116,7 +4081,7 @@
         "Social role",
         "Functional role in pathway"
       ],
-      "m2:perspective": "map",
+      "m2:perspective": "dual",
       "m2:sphinxView": {
         "formulaPrimary": {
           "basis": "REVOI",
@@ -4125,8 +4090,8 @@
           "status": "PROPOSITION (validation in progress)"
         }
       },
-      "m3:semanticSignature": "structural_position + informational_function",
-      "m2:hasStructuralGrammarFormula": "Ss | K",
+      "m3:semanticSignature": "conferred_position + shared_convention + observed_repertoire + term_of_office",
+      "m2:hasStructuralGrammarFormula": "D | Im + O | Ss | K | T",
       "m2:isStereopsic": true
     },
     {
@@ -4406,7 +4371,7 @@
         "@id": "m2:GenericConcept"
       },
       "rdfs:label": "Component",
-      "rdfs:comment": "Elementary constitutive part of a system with functional role in the whole. Distinguished from arbitrary partition by having meaningful function. Formula St × It | Im | L | K (Michel, 2026-12-10): a structured part (St × It), interoperable with the other parts through shared conventions (Im: pinout, standard, protocol), located in the whole (L), whose function is known (K). Nearest: m2:Interface (St × It | Im | Ss) = the place of contact; a Component connects through Interfaces. Nesting of components between scale-model parts is written m0:partOf. Parent of m2:Agent.",
+      "rdfs:comment": "Elementary constitutive part of a system with functional role in the whole. Distinguished from arbitrary partition by having meaningful function. Formula St × It | Im | L | K (Michel, 2026-12-10): a structured part (St × It), interoperable with the other parts through shared conventions (Im: pinout, standard, protocol), located in the whole (L), whose function is known (K). Nearest: m2:Interface (St × It | Im | Ss) = the place of contact; a Component connects through Interfaces. Nesting of components between scale-model parts is written m0:partOf.",
       "m2:hasFamily": "m2:Structural",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Structure",
@@ -5242,7 +5207,7 @@
       },
       "m2:triggerProperty": {
         "rdfs:comment": "Step triggers one or more Actions",
-        "m2:targetType": "m2:Action",
+        "m2:targetType": "m1:Action",
         "@type": "m2:NaryAttribute",
         "m2:cardinality": "1..*",
         "m2:relationProperty": "m2:triggers"
@@ -5270,67 +5235,6 @@
       },
       "m2:hasStructuralGrammarFormula": "St × It × D | O | T | L",
       "m2:isStereopsic": true
-    },
-    {
-      "@id": "m2:Action",
-      "@type": "owl:Class",
-      "rdfs:subClassOf": {
-        "@id": "m2:GenericConcept"
-      },
-      "rdfs:label": "Action",
-      "rdfs:comment": "Atomic operation triggered by a Step. Elementary executable unit with informational content. Represents indivisible operation in behavioral or workflow context.",
-      "m2:hasFamily": "m2:Dynamic",
-      "m2:hasDominantM3": [
-        "m3:eagle_eye:Dynamics",
-        "m3:eagle_eye:Information"
-      ],
-      "m2:hasPolarity": "dual",
-      "m2:polarityDescription": {
-        "territory": "Measured atomic operation",
-        "map": "Modeled atomic operation"
-      },
-      "m2:hasExample": [
-        "Cell division (triggered by egg stage step)",
-        "Heat butter (triggered by make roux step)",
-        "HTTP tokenize (triggered by parse step)",
-        "Gradient descent update (triggered by training step)",
-        "Baroreceptor activation (triggered by sense step)"
-      ],
-      "m2:perspective": "dual",
-      "m2:eagleView": {
-        "basis": "ASFID",
-        "role": "Measure observable atomic operation",
-        "status": "PRIMARY"
-      },
-      "m2:sphinxView": {
-        "basis": "REVOI (via ASFID fallback)",
-        "formula": "D + I",
-        "role": "Model conceptual atomic operation",
-        "status": "EXPERIMENTAL"
-      },
-      "m2:triggeringProperty": {
-        "rdfs:comment": "Action is triggered by Step",
-        "m2:triggerSource": "m2:Step",
-        "m2:relationProperty": "m2:triggeredBy"
-      },
-      "m2:atomicity": {
-        "rdfs:comment": "Action is atomic - not further decomposable in behavioral context",
-        "m2:granularity": "Elementary operational unit"
-      },
-      "m2:distinctionFromRelated": {
-        "vs_Event": "Event is discrete occurrence; Action is triggered operation",
-        "vs_Operation": "Operation is general transformation; Action is atomic in behavioral context",
-        "vs_Function": "Function is abstract mapping; Action is concrete execution unit"
-      },
-      "dcterms:created": "2026-01-28",
-      "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
-      "dcterms:contributor": "Claude AI (Anthropic)",
-      "m2:discoveryContext": "Identified as atomic operational unit in behavioral decomposition. Represents finest-grained executable element triggered by Steps in Behavior/Workflow networks.",
-      "m3:semanticSignature": "dynamic_execution + information_triggered",
-      "m2:implements": {
-        "@id": "m2:Triggerable"
-      },
-      "m2:hasStructuralGrammarFormula": "D × It"
     },
     {
       "@id": "m2:ValueSpace",
@@ -5876,8 +5780,7 @@
       "m2:distinctFrom": {
         "m2:Channel": "Channel (F × I × S) transmits without transformation — no D (temporal unfolding); Processor actively transforms",
         "m2:Mediator": "Mediator (S × I × F) connects without active transformation; Processor changes the nature of I",
-        "m2:Transducer": "Transducer is a Processor specialization focused on flux-type conversion (a-temporal); Processor is the general case with D",
-        "m2:Agent": "Agent (S × I × D) is an autonomous actor; Processor is a transformation component (not necessarily autonomous)"
+        "m2:Transducer": "Transducer is a Processor specialization focused on flux-type conversion (a-temporal); Processor is the general case with D"
       },
       "m3:semanticSignature": "structural_transformation + information_processing + flow_throughput + temporal_unfolding",
       "m2:hasStructuralGrammarFormula": "St × It × F × D | T",
@@ -6126,7 +6029,6 @@
       },
       "m2:stereopsicInstances": [
         "m2:Activation",
-        "m2:Agent",
         "m2:Amplification",
         "m2:Balance",
         "m2:Channel",
@@ -6139,6 +6041,7 @@
         "m2:Convergence",
         "m2:Dissipation",
         "m2:Entropy",
+        "m2:Event",
         "m2:Fusion",
         "m2:Gradient",
         "m2:Homeostasis",
