@@ -31,7 +31,7 @@
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-01-22",
       "dcterms:modified": "2026-12-11",
-      "owl:versionInfo": "2.36.0",
+      "owl:versionInfo": "2.37.0",
       "m3:ontologyType": {
         "@id": "m3:DomainExtension"
       },
@@ -228,11 +228,11 @@
         ]
       },
       "m1:validationStatus": {
-        "m1:conceptsDefined": 26,
+        "m1:conceptsDefined": 27,
         "m1:conceptsValidated": 16,
-        "m1:genericConceptCombos": 24,
+        "m1:genericConceptCombos": 25,
         "m1:patterns": 2,
-        "m1:note": "24 subclasses of m2:GenericConceptCombo + 2 instances of m1:CorePattern"
+        "m1:note": "25 subclasses of m2:GenericConceptCombo + 2 instances of m1:CorePattern"
       },
       "m1:changelog": {
         "v2.1.0": {
@@ -257,6 +257,11 @@
       },
       "m3:changelog": [
         {
+          "owl:versionInfo": "2.37.0",
+          "dcterms:date": "2026-12-11",
+          "adms:versionNotes": "M2 review, group St | L (Michel 2026-12-11, branch m2-review): moved down from M2 — m1:Topology = Fm2(Graph, Segmentation) ⊑ m2:Pattern: a graph divided into connected domains (network topology types, subnets, communities); previously m2:Topology (St | L, in collision with Space, now St | R | L). conceptsDefined 26 -> 27, genericConceptCombos 24 -> 25."
+        },
+        {
           "owl:versionInfo": "2.36.0",
           "dcterms:date": "2026-12-11",
           "adms:versionNotes": "M2 review, group D × It (Michel 2026-12-11, branch m2-review): moved down from M2 — m1:Agent = Fm2(System, Role) ⊑ m2:System; m1:Action = Fm2(Agent, State) ⊑ m2:Process (first combo with an M1 combo as argument, allowed by Fm2_notation.ebnf); m1:Trigger = Fm2(Signal, Threshold, Constraint) ⊑ m2:Activation (both poles). conceptsDefined 23 -> 26, genericConceptCombos 21 -> 24."
@@ -265,11 +270,6 @@
           "owl:versionInfo": "2.35.0",
           "dcterms:date": "2026-12-10",
           "adms:versionNotes": "M2 review, group St × It × D (Michel 2026-12-10, branch m2-review): m1:Emergence = Fm2(System, Environment, Synergy), ⊑ m2:Process, moved down from M2 (m2:Emergence). conceptsDefined 22 -> 23, genericConceptCombos 20 -> 21."
-        },
-        {
-          "owl:versionInfo": "2.34.0",
-          "dcterms:date": "2026-12-10",
-          "adms:versionNotes": "M2 review (Michel 2026-12-10, branch m2-review): combos moved down from M2 — m1:Duplication = Fm2(Process, Identity); m1:Bifurcation = Fm2(Trajectory, Threshold, Polarity), ⊑ m2:Process, implements m2:Triggerable; m1:Substrate = Fm2(Resource, Role), ⊑ m2:Resource (redefined: the matter of work); m1:Hub = Fm2(Node, Convergence), ⊑ m2:Node. New property m1:requiresSubstrate (domain m2:Processor, range m1:Substrate). m1:Propagation now cites m1:Duplication. conceptsDefined 18 -> 22, genericConceptCombos 16 -> 20."
         }
       ]
     },
@@ -1956,6 +1956,35 @@
         "Finance — a stop order reached by the price",
         "Physiology — a reflex stimulus",
         "Electrical — a circuit breaker tripping"
+      ],
+      "dcterms:created": "2026-12-11",
+      "dcterms:creator": {
+        "@id": "https://github.com/Echopraxium"
+      },
+      "dcterms:contributor": "Claude AI (Anthropic)"
+    },
+    {
+      "@id": "m1:Topology",
+      "@type": "owl:Class",
+      "rdfs:subClassOf": [
+        {
+          "@id": "m2:GenericConceptCombo"
+        },
+        {
+          "@id": "m2:Pattern"
+        }
+      ],
+      "rdfs:label": "Topology",
+      "rdfs:comment": "A Graph divided into domains (Michel, 2026-12-11): how the elements of a graph group into regions and how those regions connect — the topology of a computer network (star, ring, mesh, bus; subnets and VLANs), of a metro (lines and zones), of a social network (communities). A kind of m2:Pattern: topology types are recurring motifs reused as templates. Moved down from m2:Topology (St | L, in collision with Space, now St | R | L).",
+      "m1:structuralGrammarFormula": "Fm2(Graph, Segmentation)",
+      "m1:emergentProperty": "Connected domains: a Graph alone says who is linked to whom without grouping anything; a Segmentation alone partitions without connections; combined, regions of the graph and the passages between them — what a network topology describes.",
+      "skos:example": [
+        "Computing — network topology types (star, ring, mesh, bus)",
+        "Computing — subnets and VLANs separated by routers and firewalls",
+        "Transport — a metro network by lines and fare zones",
+        "Sociology — communities in a social network and the people who bridge them",
+        "Ecology — habitat patches linked by corridors",
+        "Electrical — a power grid divided into zones joined by interconnectors"
       ],
       "dcterms:created": "2026-12-11",
       "dcterms:creator": {
