@@ -23,7 +23,7 @@
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-01-14",
       "dcterms:modified": "2026-12-11",
-      "owl:versionInfo": "16.58.0",
+      "owl:versionInfo": "16.59.0",
       "owl:imports": [
         { "@id": "M3_GenesisGrammar.jsonld" }
       ],
@@ -87,6 +87,11 @@
       },
       "m3:changelog": [
         {
+          "owl:versionInfo": "16.59.0",
+          "dcterms:date": "2026-12-11",
+          "adms:versionNotes": "M2 review, group St × It × F (Michel 2026-12-11, branch m2-review; L read as located). Network = St × It × F | R | L, now ⊑ m2:Graph (a Graph on which something circulates); isStereopsic true (stereopsicInstances +Network, 54 -> 55); hasDominantM3 + Representability; comment and examples rewritten (9 domains: metro, food web, vascular, endocrine, neural, power grid, financial market, interbank, Internet); sphinxView (O + R + Im + V) removed as contradicting the formula; semanticSignature structural_topology -> structural_connectivity. Ss rejected (a metro's links carry no signs), Im rejected (Michel); decompositions Fm2(Graph, Channel) and Fm2(Graph, Resource) considered and set aside: Network stays M2. The topology ValueSpace moved to m1:Topology as 'layout' (it duplicated the network topology types placed there). Graph comment: Network formula updated. Collision group St × It × F closed: 3 -> 2 groups; Link now alone with St × It × F."
+        },
+        {
           "owl:versionInfo": "16.58.0",
           "dcterms:date": "2026-12-11",
           "adms:versionNotes": "M2 review, group St | L (Michel 2026-12-11, branch m2-review; L read as located). Space = St | R | L (located, and can be mapped), perspective territory -> dual (a space can be virtualised); comment rewritten, example 'Monoidal category' replaced by a virtualised space. New concept m2:Graph = St × It | R | L ⊑ m2:Space (candidate filter: decomposition Fm2(Node, Relation) rejected — R not covered, Relation ill-formed; 10 domains; new combination between Node and Path): distinguishable elements located relative to one another, linked, representable. Moved to M1_CoreConcepts: Topology = Fm2(Graph, Segmentation) ⊑ m2:Pattern (a graph divided into connected domains: star, ring, mesh, subnets). Space hasDominantM3: Information -> Representability (It left the formula, R came in). Texts repointed: Context and ValueSpace vs_Space (new Space formula), Pattern vs_Topology (m1:Topology). Family counts re-measured from m2:hasFamily (they had drifted): Structural 12 -> 22 (Topology out, Graph in), Regulatory 6 -> 9, Informational 6 -> 8, Relational 4 -> 5, Thermodynamic gets its count (5); Combo (8) left as is (0 combos in M2, meaning to settle). totalConcepts 74 (Topology out, Graph in), neutral 54; stereopsicInstances: Topology out, Graph in. Collision group St | L closed: 4 -> 3 groups."
@@ -95,11 +100,6 @@
           "owl:versionInfo": "16.57.0",
           "dcterms:date": "2026-12-11",
           "adms:versionNotes": "M2 review, group F × It (Michel 2026-12-11, branch m2-review). System = St × It × D | O + Im | T | L (no F: not necessarily flows; observable, organised by shared conventions, lasting, located), perspective dual, does not implement Boundable. Environment = A × St × It × F × D | O + Im | T | L: the suprasystem containing the system, coupled to it by flows (F) and exerting a pressure on it (A) — the only concept with the five Gt primitives; perspective dual. Signal = It × F | Ss | T (coded meaning, propagation in time). No concept moved, nothing to repoint. Collision groups 5 -> 4."
-        },
-        {
-          "owl:versionInfo": "16.56.0",
-          "dcterms:date": "2026-12-11",
-          "adms:versionNotes": "M2 review, group D × It (Michel 2026-12-11, branch m2-review). Event = D × It | L | T (near a triggering condition, at an instant). Moved to M1_CoreConcepts: Trigger = Fm2(Signal, Threshold, Constraint) ⊑ m2:Activation (both poles); Action = Fm2(Agent, State) ⊑ m2:Process; Agent = Fm2(System, Role) ⊑ m2:System (a System transmuted by a Role; no longer ⊑ Component). Role = D | Im + O | Ss | K | T, now ⊑ m2:Behavior, perspective map -> dual (prescribed behaviour: repertoire of Triggers and Actions; contextual; observed; conferred or withdrawn by a third party or by the system itself; for a term). Activation: negative pole Inhibition -> Deactivation (Inhibition kept as skos:altLabel). New ConceptContract m2:Agentive (conferred by a Role; no implementer yet). Texts repointed: Triggerable, Step (targetType m1:Action), Component; Processor's distinctFrom entry keyed m2:Agent removed (the concept left M2). Family counts and stereopsic list re-measured. Collision group D × It closed: 6 -> 5 groups."
         }
       ],
       "metadata": {
@@ -1809,20 +1809,28 @@
       "@id": "m2:Network",
       "@type": "owl:Class",
       "rdfs:subClassOf": {
-        "@id": "m2:GenericConcept"
+        "@id": "m2:Graph"
       },
       "rdfs:label": "Network",
-      "rdfs:comment": "Set of nodes connected by edges enabling distributed interactions.",
+      "rdfs:comment": "A Graph on which something circulates (Michel, 2026-12-11): distinguishable elements (It) located relative to one another (L), linked (St) and representable (R), with a flow (F) running along the links — passengers in a metro, energy and matter in a food web, blood in a vascular network, hormones between glands and target organs in the endocrine system, current in a power grid, transactions between participants in a financial market, money between banks, packets on the Internet. Distinct from m2:Graph (connectivity only, nothing circulates), m2:Path (one route travelled on a graph) and m2:Channel (a single conduit for signals, St × F | Ss).",
       "m2:hasFamily": "m2:Structural",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Structure",
         "m3:eagle_eye:Information",
-        "m3:eagle_eye:Flow"
+        "m3:eagle_eye:Flow",
+        "m3:sphinx_eye:Representability"
       ],
       "m2:hasPolarity": "neutral",
       "m2:hasExample": [
-        "Neural networks",
-        "Internet"
+        "Transport — a metro network: passengers travelling between stations",
+        "Ecology — a food web: energy and matter passing from prey to predator",
+        "Physiology — the vascular network: blood carried between organs",
+        "Endocrinology — the endocrine system: hormones carried from glands to target organs",
+        "Neuroscience — a neural network: action potentials along axons and neurotransmitters across synapses between neurons",
+        "Energy — a power grid: current flowing between plants and consumers",
+        "Finance — a financial market: transactions between participants",
+        "Banking — the interbank network: money and exposures between banks",
+        "Computing — the Internet: packets routed between hosts"
       ],
       "m2:perspective": "dual",
       "m2:eagleView": {
@@ -1830,198 +1838,9 @@
         "role": "Measure territory perspective",
         "status": "IMMUTABLE"
       },
-      "m2:sphinxView": {
-        "formulaPrimary": {
-          "basis": "REVOI",
-          "formula": "O + R + Im + V",
-          "role": "Evaluate map perspective",
-          "status": "PROPOSITION (validation in progress)"
-        }
-      },
-      "m2:hasAttribute": [
-        {
-          "rdfs:label": "topology",
-          "@type": "m2:ValueSpace",
-          "m2:valueType": "Discrete symbolic",
-          "m2:description": "Structural pattern of network connectivity (graph topology)",
-          "m2:possibleValues": [
-            {
-              "value": "Scale-free",
-              "skos:altLabel": [
-                "Power-law",
-                "Preferential attachment"
-              ],
-              "dcterms:description": "Degree distribution follows power law P(k) ~ k^(-γ), hubs exist",
-              "formula": "P(k) = Ck^(-γ), typically γ ∈ [2, 3]",
-              "skos:example": [
-                "Internet (router connectivity)",
-                "World Wide Web (hyperlinks)",
-                "Protein interaction networks",
-                "Social networks (Twitter, Facebook follows)",
-                "Citation networks (papers citing papers)",
-                "Metabolic networks"
-              ],
-              "characteristics": "Few highly connected hubs, many low-degree nodes, no characteristic scale",
-              "formation": "Preferential attachment (Barabási-Albert model): 'rich get richer'",
-              "robustness": "Robust to random failures, vulnerable to targeted hub attacks",
-              "clustering": "Moderate clustering coefficient",
-              "diameter": "Small (logarithmic scaling)",
-              "degree_distribution": "Heavy-tailed (power law, not Poisson)"
-            },
-            {
-              "value": "Small-world",
-              "skos:altLabel": [
-                "Watts-Strogatz"
-              ],
-              "dcterms:description": "High clustering + short path length (six degrees of separation)",
-              "formula": "L ~ log(N) (small characteristic path length), C >> C_random (high clustering)",
-              "skos:example": [
-                "Social networks (friends-of-friends)",
-                "Neural networks (C. elegans connectome)",
-                "Power grid",
-                "Collaboration networks (Erdős numbers)",
-                "Airline routes"
-              ],
-              "characteristics": "Combines local clustering (cliques) with long-range shortcuts",
-              "formation": "Watts-Strogatz: start with ring lattice, rewire with probability p",
-              "robustness": "Moderately robust",
-              "clustering": "High (like regular lattice)",
-              "diameter": "Small (like random graph)",
-              "phenomenon": "Six degrees of separation (Kevin Bacon game)"
-            },
-            {
-              "value": "Random",
-              "skos:altLabel": [
-                "Erdős-Rényi",
-                "Poisson"
-              ],
-              "dcterms:description": "Edges placed randomly with probability p",
-              "formula": "P(k) ~ Poisson(μ), μ = p(N-1) (degree distribution)",
-              "skos:example": [
-                "Random chemical reactions (early universe)",
-                "Random graphs (mathematical model)",
-                "Baseline/null model for network comparison"
-              ],
-              "characteristics": "Homogeneous, no structure, theoretical baseline",
-              "formation": "Erdős-Rényi: each edge exists independently with probability p",
-              "robustness": "Moderate (homogeneous)",
-              "clustering": "Low (C ~ p)",
-              "diameter": "Small (logarithmic)",
-              "degree_distribution": "Poisson (narrow, bell-shaped)",
-              "phase_transition": "Giant component emerges at p_c = 1/N"
-            },
-            {
-              "value": "Lattice",
-              "skos:altLabel": [
-                "Regular",
-                "Grid",
-                "Crystal"
-              ],
-              "dcterms:description": "Regular spatial arrangement (1D ring, 2D grid, 3D cubic, etc.)",
-              "skos:example": [
-                "Crystal lattice (atoms in solid)",
-                "2D image (pixels in grid)",
-                "Cellular automaton (Conway's Life)",
-                "Finite element mesh"
-              ],
-              "characteristics": "Regular, local connectivity, spatial embedding",
-              "formation": "Regular tiling of space",
-              "robustness": "Vulnerable (no redundancy)",
-              "clustering": "High (local neighborhoods)",
-              "diameter": "Large (scales with √N for 2D, ∛N for 3D)",
-              "degree": "Constant (k = 2d for d-dimensional lattice)",
-              "spatial": "Embedded in Euclidean space"
-            },
-            {
-              "value": "Hierarchical",
-              "skos:altLabel": [
-                "Tree",
-                "Nested",
-                "Modular"
-              ],
-              "dcterms:description": "Nested modules at multiple scales (self-similar hierarchy)",
-              "skos:example": [
-                "Biological taxonomy (kingdom → phylum → class → ...)",
-                "Military/corporate hierarchy",
-                "File system (directory tree)",
-                "Bronchial tree (lungs)",
-                "River networks (tributaries)",
-                "Vascular tree (arteries/veins)"
-              ],
-              "characteristics": "Tree-like or nested modules, self-similar across scales",
-              "formation": "Recursive subdivision or growth",
-              "robustness": "Vulnerable at high-level nodes (single point of failure)",
-              "clustering": "Modular (high within modules, low between)",
-              "diameter": "Logarithmic (tree) or moderate (modular)",
-              "degree_distribution": "Power law possible (scale-free hierarchical)",
-              "modularity": "High Q (Newman modularity)"
-            },
-            {
-              "value": "Star",
-              "dcterms:description": "Central hub connected to all nodes, no edges between periphery",
-              "skos:example": [
-                "Client-server architecture",
-                "Hub airport (spoke-and-hub)",
-                "Broadcast network (radio tower → receivers)"
-              ],
-              "characteristics": "Extreme centralization, single hub",
-              "robustness": "Extremely vulnerable (hub is single point of failure)",
-              "clustering": "Zero (no triangles)",
-              "diameter": 2,
-              "degree": "Hub has degree N-1, others have degree 1"
-            },
-            {
-              "value": "Ring",
-              "skos:altLabel": [
-                "Cycle",
-                "Loop"
-              ],
-              "dcterms:description": "Nodes arranged in closed loop (each connects to 2 neighbors)",
-              "skos:example": [
-                "Token ring network",
-                "Circular DNA (plasmid)",
-                "Periodic boundary conditions (1D)"
-              ],
-              "characteristics": "Regular, periodic, 1D topology",
-              "robustness": "Vulnerable (single break disconnects)",
-              "clustering": 0,
-              "diameter": "N/2 (worst case)",
-              "degree": "k = 2 (constant)"
-            },
-            {
-              "value": "Fully-connected",
-              "skos:altLabel": [
-                "Complete graph",
-                "All-to-all",
-                "Mesh"
-              ],
-              "dcterms:description": "Every node connected to every other node",
-              "formula": "Number of edges = N(N-1)/2",
-              "skos:example": [
-                "Small group communication (everyone knows everyone)",
-                "Fully connected neural layer",
-                "Mesh network (high redundancy)"
-              ],
-              "characteristics": "Maximum connectivity, maximum redundancy",
-              "robustness": "Extremely robust (N-1 redundant paths)",
-              "clustering": 1,
-              "diameter": 1,
-              "degree": "k = N-1 (maximum)",
-              "scalability": "Poor (edges scale as N²)"
-            }
-          ],
-          "m2:default": "Random",
-          "m2:usageGuidelines": "Use Scale-free for biological/social networks with hubs. Use Small-world for clustered networks with shortcuts (neural, social). Use Lattice for spatial systems (grid, crystal). Use Hierarchical for modular/nested systems (taxonomy, organization).",
-          "m2:network_metrics": {
-            "clustering_coefficient": "C = (# of triangles) / (# of connected triples)",
-            "characteristic_path_length": "L = average shortest path between all pairs",
-            "degree_distribution": "P(k) = probability a node has degree k",
-            "modularity": "Q = strength of division into modules"
-          }
-        }
-      ],
-      "m3:semanticSignature": "structural_topology + information_routing + flow_distribution",
-      "m2:hasStructuralGrammarFormula": "St × It × F"
+      "m3:semanticSignature": "structural_connectivity + information_routing + flow_distribution",
+      "m2:hasStructuralGrammarFormula": "St × It × F | R | L",
+      "m2:isStereopsic": true
     },
     {
       "@id": "m2:Symmetry",
@@ -4435,7 +4254,7 @@
         "@id": "m2:Space"
       },
       "rdfs:label": "Graph",
-      "rdfs:comment": "A set of distinguishable elements (It) located relative to one another (L) — who is next to whom, without distances — linked by connections (St), and representable (R) (Michel, 2026-12-11). A Space whose points are told apart: a 1-dimensional space of nodes and edges. Only connectivity matters: what circulates on it makes a m2:Network (St × It × F), a route travelled on it a m2:Path (St × It × D | R | L), one of its elements a m2:Node (St × It | L). Graphs with dynamics added: m2:Workflow, finite state machines. Divided into connected domains, a graph gives m1:Topology = Fm2(Graph, Segmentation).",
+      "rdfs:comment": "A set of distinguishable elements (It) located relative to one another (L) — who is next to whom, without distances — linked by connections (St), and representable (R) (Michel, 2026-12-11). A Space whose points are told apart: a 1-dimensional space of nodes and edges. Only connectivity matters: what circulates on it makes a m2:Network (St × It × F | R | L), a route travelled on it a m2:Path (St × It × D | R | L), one of its elements a m2:Node (St × It | L). Graphs with dynamics added: m2:Workflow, finite state machines. Divided into connected domains, a graph gives m1:Topology = Fm2(Graph, Segmentation).",
       "m2:hasFamily": "m2:Structural",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Structure",
@@ -6062,6 +5881,7 @@
         "m2:Memory",
         "m2:Modelisation",
         "m2:Modularity",
+        "m2:Network",
         "m2:Node",
         "m2:Observer",
         "m2:Path",
