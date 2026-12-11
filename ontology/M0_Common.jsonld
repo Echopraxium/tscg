@@ -22,7 +22,7 @@
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-06-19",
-      "owl:versionInfo": "1.10.0",
+      "owl:versionInfo": "1.11.0",
       "dcterms:modified": "2026-12-10",
       "m3:ontologyType": {
         "@id": "m3:CommonVocabulary"
@@ -34,6 +34,11 @@
       ],
       "m3:changelog": [
         {
+          "owl:versionInfo": "1.11.0",
+          "dcterms:date": "2026-12-10",
+          "adms:versionNotes": "M2 review (Michel 2026-12-10): m0:partOf, transitive nesting between m0:ScaleModelPart (Composable on both sides)."
+        },
+        {
           "owl:versionInfo": "1.10.0",
           "dcterms:date": "2026-12-10",
           "adms:versionNotes": "SC-9 / D5 lot 4 (Michel 2026-12-10): shared M0 terms for the prototype model — class m0:ScaleModelPart (a named part of a scale model), object properties m0:prototype (the part delegates to M2/M1 concepts: inherit, override, add; IRIs only) and m0:pole (selects | _^ or | _$ of a single polar prototype, by the M3 pole primitive). They replace the instance-local, undeclared m0:m2basis (Kidneys, Transistor)."
@@ -42,11 +47,6 @@
           "owl:versionInfo": "1.9.0",
           "dcterms:date": "2026-11-16",
           "adms:versionNotes": "Lot D1 of the Ontology Encoding Review (WS-15 SF-7), decided by Michel 2026-11-16: dcterms:creator is now an IRI, <https://github.com/Echopraxium> (a dcterms:Agent declared in the apex), as DCMI recommends; the collaboration is kept, separately, as dcterms:contributor \"Claude AI (Anthropic)\" (40 node(s))."
-        },
-        {
-          "owl:versionInfo": "1.8.0",
-          "dcterms:date": "2026-11-15",
-          "adms:versionNotes": "Scoring family deprecated (40 nodes: the ten scores, the two means, m0:epistemicGap, the spectral and focal classes and their properties, the scoring status, m0:scoreJustification, m0:ScoringProperty, m0:FocalProperty). Epistemological reason: a model is not legitimate to evaluate itself; evaluation belongs to the observers of the mock-up, outside the model (CH4 §6). Uses removed from the instances; check_m0 C16 guards against any use. m0:InstanceProperty kept as the generic hook. Decision: Michel, 2026-11-15."
         }
       ],
       "m0:namespaceConvention": {
@@ -118,6 +118,26 @@
       },
       "rdfs:range": {
         "@id": "m3:MonoidalType"
+      },
+      "dcterms:created": "2026-12-10",
+      "dcterms:creator": {
+        "@id": "https://github.com/Echopraxium"
+      },
+      "dcterms:contributor": "Claude AI (Anthropic)"
+    },
+    {
+      "@id": "m0:partOf",
+      "@type": [
+        "owl:ObjectProperty",
+        "owl:TransitiveProperty"
+      ],
+      "rdfs:label": "partOf",
+      "rdfs:comment": "Nesting between parts of a scale model: the subject part is a part of the object part, at any depth (transitive: a transistor of an IC of a module of a board is a part of the board). Well-formed only if the prototypes of both sides implement m2:Composable (composite pattern: a leaf is a Composable with no parts). Each part keeps its own m0:prototype. m2:componentOf stays a concept-level relation; m2:Imbrication names the self-similar case (Michel, 2026-12-10).",
+      "rdfs:domain": {
+        "@id": "m0:ScaleModelPart"
+      },
+      "rdfs:range": {
+        "@id": "m0:ScaleModelPart"
       },
       "dcterms:created": "2026-12-10",
       "dcterms:creator": {

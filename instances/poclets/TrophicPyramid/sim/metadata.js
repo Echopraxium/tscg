@@ -41,7 +41,7 @@ const POCLET_METADATA = {
     { name: 'm2:Cascade',     formula: '⊗⇒(P,St,Tr)', role: 'Trophic cascade: apex removal → destabilisation' },
     { name: 'm2:Threshold',   formula: 'A⊗I⊗F',       role: 'Minimum viable population triggers' },
     { name: 'm2:Network',     formula: 'S⊗F⊗I',       role: 'Food web underlying the pyramid' },
-    { name: 'm2:Emergence',   formula: '—',            role: 'Ecosystem services from level interactions' }
+    { name: 'm1:Emergence',   formula: '—',            role: 'Ecosystem services from level interactions' }
   ],
 
   // Trophic levels — simulation poles

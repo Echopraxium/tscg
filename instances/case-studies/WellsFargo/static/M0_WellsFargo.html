@@ -280,10 +280,10 @@ const CONCEPTS = [
   ['m2:Channel', 'St × F | Ss', 'The customer survey route — the independent conduit kept by the maquette (a simplification).', true],
   ['m2:Activation', 'A × D | _^ / _$', 'Negative pole on the survey channel during lock-in (inhibition).', false],
   ['m2:Workflow', 'St × D × F', 'The reporting process through which management observes.', false],
-  ['m2:Agent', 'St × It × D | K', 'Branch employees; later, external regulators and courts.', false],
+  ['m1:Agent', 'Fm2(System, Role)', 'Branch employees; later, external regulators and courts.', false],
   ['m2:Regulation', 'A × St × F', 'The management control loop — corrupted: its sensor is fed by the regulated.', false],
   ['m2:Alignment', 'It × A × St', 'Its failure: indicator and intended value diverge.', false],
-  ['m2:Bifurcation', 'D × F | L', 'Public exposure: the qualitative break.', false],
+  ['m1:Bifurcation', 'Fm2(Trajectory, Threshold, Polarity)', 'Public exposure: the qualitative break.', false],
   ['m2:Trajectory', 'A × D × F', 'The six-phase path.', false],
   ['m1:Inertia', 'Fm2(Storage, Entropy)', 'Lock-in: resistance to reversal from inside (reversed from outside).', false],
   ['m1:Narration', 'Fm2(Transformation, Representation, Relation)', 'The public "needs-based" story, contradicting the volume model.', false]
@@ -529,7 +529,7 @@ const sketch = p => {
     // blocks (drawn over the links, so the links appear plugged into them)
     node(...mg, nw, nh, 'Management', 'm2:Observer · m2:Regulation', C.sphinx);
     node(...go, nw, nh, 'Cross-sell goal', 'm2:Threshold', C.warn);
-    node(...em, nw, nh, 'Branch employees', 'm2:Agent', C.accent);
+    node(...em, nw, nh, 'Branch employees', 'm1:Agent', C.accent);
     node(...cu, nw, nh, 'Customers', 'm2:Environment', C.muted);
     // reported block with its bar (real / without consent / goal)
     p.push(); p.stroke(C.sphinx); p.strokeWeight(1.5); p.fill(C.card); p.rect(rp[0] - nw / 2, rp[1] - rh / 2, nw, rh, 8);
@@ -559,7 +559,7 @@ const sketch = p => {
       const since = S.t - S.exposedAt, flash = since < 0.6 ? 0.5 + 0.5 * Math.sin(p.frameCount * 0.4) : 0;
       link([[x - 75, y], [bRight + 2, y]], C.eagle, 2.5 + 2 * flash, 0.8, {});
       p.push(); p.noStroke(); p.fill(C.eagle); p.textSize(11); p.textAlign(p.CENTER, p.BOTTOM);
-      p.text(since < 0.6 ? 'Rupture (m2:Bifurcation)' : 'External correction (m2:Constraint)', x, y - 30); p.pop();
+      p.text(since < 0.6 ? 'Rupture (m1:Bifurcation)' : 'External correction (m2:Constraint)', x, y - 30); p.pop();
     }
     node(x, y, 150, 46, 'External observers', 'press · regulators · courts', on ? C.eagle : C.border, on ? 255 : 130 + 100 * pend);
     p.push(); p.noStroke(); p.fill(C.card); p.rect(x - 60, y + 30, 120, 7, 3);

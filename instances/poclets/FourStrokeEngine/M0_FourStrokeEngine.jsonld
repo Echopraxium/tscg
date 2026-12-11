@@ -196,7 +196,7 @@
             "rdfs:label": "Spark Plug",
             "m0:function": "Initiates combustion via electrical discharge",
             "m0:timing": "Ignition at ~5-15° BTDC (Before Top Dead Center)",
-            "m2ref": "m2:Trigger (D⊗I) — initiates power stroke bifurcation"
+            "m2ref": "m1:Trigger (D⊗I) — initiates power stroke bifurcation"
           },
           {
             "@id": "m0:IntakeValve",
@@ -348,13 +348,13 @@
             "m2:Step (S⊗I⊗D) — each stroke as elementary step in Workflow",
             "m2:Workflow (S⊗D⊗F) — strict sequential ordering of 4 strokes [replaces Sequence]",
             "m2:FeedbackLoop (Process⊗Alignment⊗Homeostasis) — periodic return to initial state [replaces Cycle]",
-            "m2:Bifurcation (∂D/∂F) — rapid combustion transition at power stroke onset",
+            "m1:Bifurcation (∂D/∂F) — rapid combustion transition at power stroke onset",
             "m2:Transformation (D⊗S⊗I) — chemical energy → thermal → mechanical work"
           ],
           "Regulatory": [
             "m2:Constraint (S⊗I) — fixed cylinder volume, compression ratio r",
             "m2:Threshold (A⊗I) — ignition point (spark timing)",
-            "m2:Trigger (D⊗I) — spark plug initiates combustion",
+            "m1:Trigger (D⊗I) — spark plug initiates combustion",
             "m2:Alignment (I⊗A⊗S) — multi-cylinder timing coordination [replaces Synchronization]"
           ],
           "Energetic": [
@@ -365,7 +365,7 @@
           "Teleonomic": [
             "m2:Trade-off (A⊗I⊗F) — compression ratio up → efficiency up BUT knock risk up",
             "m2:Balance (A⊗S⊗F) — valve timing / ignition timing / piston synchronization",
-            "m2:Emergence (I⊗S⊗D) — continuous crankshaft rotation emerges from 4 discrete strokes"
+            "m1:Emergence (I⊗S⊗D) — continuous crankshaft rotation emerges from 4 discrete strokes"
           ]
         },
         "criticalGenericConcepts": [
@@ -390,13 +390,13 @@
             "significance": "Core purpose of the engine"
           },
           {
-            "name": "m2:Bifurcation",
+            "name": "m1:Bifurcation",
             "role": "Rapid combustion transition (spark → pressure spike)",
             "formula": "∂D/∂F",
             "significance": "Critical non-linear event in power stroke"
           },
           {
-            "name": "m2:Emergence",
+            "name": "m1:Emergence",
             "role": "Continuous rotation emerges from 4 discrete strokes",
             "formula": "I⊗S⊗D",
             "significance": "Whole > sum of parts: smooth rotation from jerky reciprocating motion"
@@ -490,7 +490,7 @@
           {
             "name": "IgnitionTiming",
             "definition": "Crankshaft angle at which spark plug fires (typically 5-15° BTDC)",
-            "m2Basis": "m2:Trigger (D⊗I) + m2:Threshold (A⊗I)",
+            "m2Basis": "m1:Trigger (D⊗I) + m2:Threshold (A⊗I)",
             "optimization": "Advanced timing → higher efficiency; retarded timing → lower NOx emissions"
           },
           {
@@ -546,7 +546,7 @@
         "asfidCompleteness": "All 5 dimensions present (A, S, F, I, D)",
         "GenericConceptCoverage": "20/75 GenericConcepts mobilized (27% of M2 v15.10.1)",
         "minimality": "Exactly 4 strokes (irreducible for complete cycle)",
-        "emergence": "Continuous rotation emerges from discrete strokes [m2:Emergence]",
+        "emergence": "Continuous rotation emerges from discrete strokes [m1:Emergence]",
         "pedagogicalValue": "Universally taught in engineering curricula",
         "empiricalValidity": "150+ years of validation (1876–present)",
         "frameworkFit": "Perfect M3→M2→M1→M0 instantiation",

@@ -326,7 +326,7 @@ html, body { height: 100%; overflow: hidden; font-family: var(--font);
           <div class="gc-role">Credit threshold (Boom) and Minsky Moment (Distress)</div></div>
         </div>
         <div class="gc-item secondary">
-          <span class="gc-name">m2:Trigger</span>
+          <span class="gc-name">m1:Trigger</span>
           <div><div class="gc-formula">D&otimes;I</div>
           <div class="gc-role">Exogenous shock (Displacement) / forced seller event (Distress)</div></div>
         </div>
@@ -336,7 +336,7 @@ html, body { height: 100%; overflow: hidden; font-family: var(--font);
           <div class="gc-role">Financial cycle periodicity across history</div></div>
         </div>
         <div class="gc-item secondary">
-          <span class="gc-name">m2:Emergence</span>
+          <span class="gc-name">m1:Emergence</span>
           <div><div class="gc-formula">I&otimes;S&otimes;D</div>
           <div class="gc-role">Systemic risk emerges from individual leverage decisions</div></div>
         </div>
@@ -361,7 +361,7 @@ html, body { height: 100%; overflow: hidden; font-family: var(--font);
           <div class="gc-role">Pro-cyclical credit: rising prices &rarr; more collateral &rarr; more credit</div></div>
         </div>
         <div class="gc-item secondary">
-          <span class="gc-name">m2:Duplication</span>
+          <span class="gc-name">m1:Duplication</span>
           <div><div class="gc-formula">I&otimes;S&otimes;F</div>
           <div class="gc-role">Panic receiver becomes new emitter — branching spread</div></div>
         </div>
@@ -399,7 +399,7 @@ html, body { height: 100%; overflow: hidden; font-family: var(--font);
         <div class="synergy-formula">S &otimes; I &otimes; A &otimes; D &otimes; F &otimes; V &otimes; Im</div>
         <div class="synergy-emergent">
           <strong>Panic spreads through the interbank network:</strong> each receiver becomes
-          a new emitter (<code>m2:Duplication</code>). The Minsky Moment is the
+          a new emitter (<code>m1:Duplication</code>). The Minsky Moment is the
           threshold attractor where R<sub>0</sub>&nbsp;&gt;&nbsp;1. Copy fidelity V = panic
           signal integrity; Im = bilateral bank exposures.
         </div>
@@ -491,7 +491,7 @@ const PRIMARY_M2 = [
   { name:'m2:Event',         formula:'I⊗D',       role:'Exogenous shock opens profit opportunity',         ph:0 },
   { name:'m2:Amplification', formula:'F⊗D⊗A',     role:'Credit-driven positive feedback, leverage cascade', ph:1 },
   { name:'m2:Narration',     formula:'S⊗I⊗D⊗F',   role:'Self-reinforcing belief system, R₀ >> 1',          ph:2 },
-  { name:'m2:Bifurcation',   formula:'∂D/∂F',      role:'Minsky Moment — system crosses instability threshold', ph:3 },
+  { name:'m1:Bifurcation',   formula:'∂D/∂F',      role:'Minsky Moment — system crosses instability threshold', ph:3 },
   { name:'m2:Propagation',   formula:'S⊗I⊗A⊗D⊗F', role:'Panic contagion cascade across institutions',      ph:4 },
 ];
 
@@ -511,7 +511,7 @@ const BUBBLES = [
     ],
     phases:[
       { date:'1711 – Jan 1719', months:96,  v_pct:0.3,  vol_norm:1.0,  volatility:0,
-        formula:'I ⊗ D', primary_m2:'m2:Event', secondary_m2:['m2:Trigger','m2:Narration'],
+        formula:'I ⊗ D', primary_m2:'m2:Event', secondary_m2:['m1:Trigger','m2:Narration'],
         narrative:'"Colonial trade monopoly — guaranteed returns"',
         r0_panic:0.05, r0_narr:0.5, r0_regime:'SubThreshold',
         force:'Parliamentary monopoly grant on South American trade',
@@ -523,13 +523,13 @@ const BUBBLES = [
         force:'Installment purchase plan + director insider buying',
         events:[[0,'Debt conversion plan announced'],[8,'King George I as governor']] },
       { date:'Apr – Jun 24, 1720', months:3, v_pct:60, vol_norm:10.0, volatility:2,
-        formula:'A ⊗ S', primary_m2:'m2:Narration', secondary_m2:['m2:Oscillator','m2:Emergence','m2:Identity'],
+        formula:'A ⊗ S', primary_m2:'m2:Narration', secondary_m2:['m2:Oscillator','m1:Emergence','m2:Identity'],
         narrative:'"This is the greatest investment of the century"',
         r0_panic:0.1, r0_narr:5.0, r0_regime:'Supercritical — peak',
         force:'Aristocracy publicly invested; bubble companies proliferate',
         events:[[0,'300→1050 in 3 months'],[2.5,'Peak: £1050, Jun 24']] },
       { date:'Jun 24 – Sep 1720', months:3, v_pct:-15, vol_norm:5.0, volatility:2,
-        formula:'I ⊗ D ⊗ A', primary_m2:'m2:Bifurcation', secondary_m2:['m2:Trigger','m2:Threshold','m2:Propagation'],
+        formula:'I ⊗ D ⊗ A', primary_m2:'m1:Bifurcation', secondary_m2:['m1:Trigger','m2:Threshold','m2:Propagation'],
         narrative:'"Insider selling — something is wrong"',
         r0_panic:2.0, r0_narr:0.3, r0_regime:'Supercritical (panic)',
         force:'Bubble Act (Jun 1720) triggers capital repatriation',
@@ -556,7 +556,7 @@ const BUBBLES = [
     ],
     phases:[
       { date:'1895 – 1904', months:108, v_pct:1.0, vol_norm:1.0, volatility:0,
-        formula:'I ⊗ D', primary_m2:'m2:Event', secondary_m2:['m2:Trigger','m2:Narration','m2:Information'],
+        formula:'I ⊗ D', primary_m2:'m2:Event', secondary_m2:['m1:Trigger','m2:Narration','m2:Information'],
         narrative:'"Amazon rubber — the empire of the tyre age"',
         r0_panic:0.05, r0_narr:0.6, r0_regime:'SubThreshold',
         force:'Bicycle + automobile tyre demand creates global rubber shortage',
@@ -568,13 +568,13 @@ const BUBBLES = [
         force:'Seringalistas debt-bond indigenous tappers; Ford investment',
         events:[[0,'Rubber prices double 1905'],[36,'Ford Motor buys Amazon concession'],[48,'London rubber futures opens']] },
       { date:'1910 – mid 1912', months:30, v_pct:8, vol_norm:10.0, volatility:1,
-        formula:'A ⊗ S', primary_m2:'m2:Narration', secondary_m2:['m2:Oscillator','m2:Emergence','m2:Identity'],
+        formula:'A ⊗ S', primary_m2:'m2:Narration', secondary_m2:['m2:Oscillator','m1:Emergence','m2:Identity'],
         narrative:'"Amazon rubber is irreplaceable — monopoly forever"',
         r0_panic:0.1, r0_narr:4.0, r0_regime:'Supercritical — peak',
         force:'Peak price £12/long ton; London exchange speculation; Manaus luxury peak',
         events:[[0,'Peak £12/ton 1910'],[18,'Malayan plantations reach full production 1912']] },
       { date:'Jul – Dec 1912', months:6, v_pct:-25, vol_norm:8.0, volatility:2,
-        formula:'I ⊗ D ⊗ A', primary_m2:'m2:Bifurcation', secondary_m2:['m2:Trigger','m2:Threshold','m2:Propagation'],
+        formula:'I ⊗ D ⊗ A', primary_m2:'m1:Bifurcation', secondary_m2:['m1:Trigger','m2:Threshold','m2:Propagation'],
         narrative:'"Asian supply flooding market — Amazon cannot compete"',
         r0_panic:3.5, r0_narr:0.1, r0_regime:'MINSKY MOMENT — R₀>1',
         force:'Malayan plantation rubber at 1/10th Amazon cost hits London exchange',
@@ -601,7 +601,7 @@ const BUBBLES = [
     ],
     phases:[
       { date:'1922 – 1925', months:48, v_pct:1.2, vol_norm:1.0, volatility:0,
-        formula:'I ⊗ D', primary_m2:'m2:Event', secondary_m2:['m2:Trigger','m2:Narration','m2:Amplification'],
+        formula:'I ⊗ D', primary_m2:'m2:Event', secondary_m2:['m1:Trigger','m2:Narration','m2:Amplification'],
         narrative:'"Industrial revolution — prosperity for all"',
         r0_panic:0.05, r0_narr:0.7, r0_regime:'SubThreshold',
         force:'Post-WWI boom: Ford, electrification, Fed easy money',
@@ -613,13 +613,13 @@ const BUBBLES = [
         force:'10:1 margin accounts; investment trusts; broker call money',
         events:[[0,'NYSE volume doubles'],[18,'Investment trusts proliferate']] },
       { date:'Jan – Sep 3, 1929', months:8, v_pct:1.5, vol_norm:4.0, volatility:1,
-        formula:'A ⊗ S', primary_m2:'m2:Narration', secondary_m2:['m2:Oscillator','m2:Emergence','m2:Memory'],
+        formula:'A ⊗ S', primary_m2:'m2:Narration', secondary_m2:['m2:Oscillator','m1:Emergence','m2:Memory'],
         narrative:'"Permanently high plateau" — Irving Fisher, Sep 1929',
         r0_panic:0.1, r0_narr:4.0, r0_regime:'Supercritical — peak',
         force:'DJIA peak Sep 3 at 381.17 pts; margin debt at record high',
         events:[[0,'DJIA 300 pts'],[7,'Peak: Sep 3, 381.17 pts']] },
       { date:'Sep 4 – Oct 24, 1929', months:2, v_pct:-4.0, vol_norm:6.0, volatility:2,
-        formula:'I ⊗ D ⊗ A', primary_m2:'m2:Bifurcation', secondary_m2:['m2:Trigger','m2:Threshold','m2:Propagation'],
+        formula:'I ⊗ D ⊗ A', primary_m2:'m1:Bifurcation', secondary_m2:['m1:Trigger','m2:Threshold','m2:Propagation'],
         narrative:'"Margin calls — forced liquidations cascade"',
         r0_panic:3.0, r0_narr:0.2, r0_regime:'MINSKY MOMENT — R₀>1',
         force:'Margin calls → broker loan recalls → bank strain',
@@ -646,7 +646,7 @@ const BUBBLES = [
     ],
     phases:[
       { date:'1984 – 1986', months:36, v_pct:1.8, vol_norm:1.0, volatility:0,
-        formula:'I ⊗ D', primary_m2:'m2:Event', secondary_m2:['m2:Trigger','m2:Narration','m2:Information'],
+        formula:'I ⊗ D', primary_m2:'m2:Event', secondary_m2:['m1:Trigger','m2:Narration','m2:Information'],
         narrative:'"Japan Inc. — world champion exporter, unstoppable economy"',
         r0_panic:0.05, r0_narr:0.7, r0_regime:'SubThreshold',
         force:'Plaza Accord 1985: yen doubles vs USD; BoJ cuts rates to offset',
@@ -658,13 +658,13 @@ const BUBBLES = [
         force:'Zaitech: corporations use equity as collateral to buy more equity',
         events:[[0,'Black Monday 1987: Japan barely affected'],[12,'Imperial Palace > California value']] },
       { date:'mid 1988 – Dec 29, 1989', months:18, v_pct:4.5, vol_norm:8.0, volatility:1,
-        formula:'A ⊗ S', primary_m2:'m2:Narration', secondary_m2:['m2:Oscillator','m2:Emergence','m2:Identity','m2:Memory'],
+        formula:'A ⊗ S', primary_m2:'m2:Narration', secondary_m2:['m2:Oscillator','m1:Emergence','m2:Identity','m2:Memory'],
         narrative:'"Japan will overtake America — the 21st century belongs to Japan"',
         r0_panic:0.1, r0_narr:4.5, r0_regime:'Supercritical — peak',
         force:'Nikkei: 10K→38,915; Tokyo land = 4× all US land; golf club memberships $3M',
         events:[[0,'Nikkei crosses 30,000 pts'],[15,'Peak: Nikkei 38,915 Dec 29, 1989']] },
       { date:'Jan 1990 – Dec 1990', months:12, v_pct:-4.5, vol_norm:6.0, volatility:2,
-        formula:'I ⊗ D ⊗ A', primary_m2:'m2:Bifurcation', secondary_m2:['m2:Trigger','m2:Threshold','m2:Propagation'],
+        formula:'I ⊗ D ⊗ A', primary_m2:'m1:Bifurcation', secondary_m2:['m1:Trigger','m2:Threshold','m2:Propagation'],
         narrative:'"BoJ hiking — land prices falling — bank collateral worthless"',
         r0_panic:3.0, r0_narr:0.15, r0_regime:'MINSKY MOMENT — R₀>1',
         force:'BoJ raises rates 5 times in 15 months (2.5%→6%); real estate lending capped',
@@ -691,7 +691,7 @@ const BUBBLES = [
     ],
     phases:[
       { date:'1993 – 1996', months:48, v_pct:1.5, vol_norm:1.0, volatility:0,
-        formula:'I ⊗ D', primary_m2:'m2:Event', secondary_m2:['m2:Trigger','m2:Narration','m2:Information'],
+        formula:'I ⊗ D', primary_m2:'m2:Event', secondary_m2:['m1:Trigger','m2:Narration','m2:Information'],
         narrative:'"Internet will transform commerce"',
         r0_panic:0.05, r0_narr:0.6, r0_regime:'SubThreshold',
         force:'Netscape IPO Aug 1995 — $2.9B for unprofitable browser company',
@@ -703,13 +703,13 @@ const BUBBLES = [
         force:'Day trading platforms; VC money floods .com companies',
         events:[[0,'Yahoo! IPO Apr 1996'],[12,'Asian financial crisis barely impacts tech']] },
       { date:'1999 – Mar 10, 2000', months:15, v_pct:6.0, vol_norm:25.0, volatility:2,
-        formula:'A ⊗ S', primary_m2:'m2:Narration', secondary_m2:['m2:Oscillator','m2:Emergence','m2:Identity','m2:Memory'],
+        formula:'A ⊗ S', primary_m2:'m2:Narration', secondary_m2:['m2:Oscillator','m1:Emergence','m2:Identity','m2:Memory'],
         narrative:'"Traditional metrics are obsolete — revenue doesn\'t matter"',
         r0_panic:0.1, r0_narr:5.0, r0_regime:'Supercritical — peak',
         force:'AOL-Time Warner $165B merger (Jan 2000); NASDAQ 2.5B shares/day',
         events:[[0,'NASDAQ 2500→4000'],[12,'AOL-Time Warner Jan 2000'],[14,'Peak Mar 10: 5132']] },
       { date:'Mar 11 – Jun 2000', months:4, v_pct:-8.0, vol_norm:20.0, volatility:2,
-        formula:'I ⊗ D ⊗ A', primary_m2:'m2:Bifurcation', secondary_m2:['m2:Trigger','m2:Threshold','m2:Propagation'],
+        formula:'I ⊗ D ⊗ A', primary_m2:'m1:Bifurcation', secondary_m2:['m1:Trigger','m2:Threshold','m2:Propagation'],
         narrative:'"Earnings misses — these companies have no future"',
         r0_panic:3.5, r0_narr:0.2, r0_regime:'MINSKY MOMENT — R₀>1',
         force:'Institutional sell orders Mar 13; Microsoft antitrust ruling',
@@ -736,7 +736,7 @@ const BUBBLES = [
     ],
     phases:[
       { date:'2001 – 2004', months:48, v_pct:0.6, vol_norm:1.0, volatility:0,
-        formula:'I ⊗ D', primary_m2:'m2:Event', secondary_m2:['m2:Trigger','m2:Narration','m2:Information'],
+        formula:'I ⊗ D', primary_m2:'m2:Event', secondary_m2:['m1:Trigger','m2:Narration','m2:Information'],
         narrative:'"Housing always appreciates — safe as houses"',
         r0_panic:0.05, r0_narr:0.6, r0_regime:'SubThreshold',
         force:'Fed Funds Rate at 1% (2003-04); FSMA 1999; MBS innovation',
@@ -748,13 +748,13 @@ const BUBBLES = [
         force:'MBS/CDO $2.5T/yr issuance; shadow banking leverage 30:1',
         events:[[0,'CDO-squared invented'],[20,'Case-Shiller index peaks']] },
       { date:'Jan – Jul 2007', months:7, v_pct:0.3, vol_norm:1.3, volatility:0,
-        formula:'A ⊗ S', primary_m2:'m2:Narration', secondary_m2:['m2:Oscillator','m2:Emergence','m2:Memory'],
+        formula:'A ⊗ S', primary_m2:'m2:Narration', secondary_m2:['m2:Oscillator','m1:Emergence','m2:Memory'],
         narrative:'"Subprime is contained" — Bernanke, Mar 2007',
         r0_panic:0.2, r0_narr:2.5, r0_regime:'Supercritical — peak',
         force:'S&P 500 peak Oct 2007 at 1565; VIX deceptively low (<15)',
         events:[[0,'Case-Shiller peaks Jul 2007'],[5,'Bear Stearns hedge funds collapse']] },
       { date:'Aug 2007 – Sep 15, 2008', months:14, v_pct:-2.0, vol_norm:2.0, volatility:2,
-        formula:'I ⊗ D ⊗ A', primary_m2:'m2:Bifurcation', secondary_m2:['m2:Trigger','m2:Threshold','m2:Propagation'],
+        formula:'I ⊗ D ⊗ A', primary_m2:'m1:Bifurcation', secondary_m2:['m1:Trigger','m2:Threshold','m2:Propagation'],
         narrative:'"Counterparty risk unknown — who is solvent?"',
         r0_panic:4.0, r0_narr:0.1, r0_regime:'MINSKY MOMENT — R₀>1',
         force:'BNP Paribas freeze → Bear Stearns → Fannie/Freddie → Lehman',
@@ -781,7 +781,7 @@ const BUBBLES = [
     ],
     phases:[
       { date:'Jan 2019 – Oct 2020', months:22, v_pct:7, vol_norm:1.0, volatility:1,
-        formula:'I ⊗ D', primary_m2:'m2:Event', secondary_m2:['m2:Trigger','m2:Narration','m2:Information'],
+        formula:'I ⊗ D', primary_m2:'m2:Event', secondary_m2:['m1:Trigger','m2:Narration','m2:Information'],
         narrative:'"DeFi will replace traditional finance"',
         r0_panic:0.1, r0_narr:0.8, r0_regime:'SubThreshold',
         force:'DeFi protocols launch; Bitcoin halving May 2020; PayPal crypto',
@@ -793,13 +793,13 @@ const BUBBLES = [
         force:'MicroStrategy $1B BTC; Tesla $1.5B; Coinbase IPO April 2021',
         events:[[0,'MicroStrategy buys $1B BTC'],[3,'Tesla $1.5B BTC Feb 2021'],[5,'BTC first peak: $64K Apr 2021']] },
       { date:'Apr – Nov 10, 2021', months:8, v_pct:4, vol_norm:20.0, volatility:3,
-        formula:'A ⊗ S', primary_m2:'m2:Narration', secondary_m2:['m2:Oscillator','m2:Emergence','m2:Duplication','m2:Identity'],
+        formula:'A ⊗ S', primary_m2:'m2:Narration', secondary_m2:['m2:Oscillator','m1:Emergence','m1:Duplication','m2:Identity'],
         narrative:'"Crypto is the future — HODL everything"',
         r0_panic:0.1, r0_narr:5.0, r0_regime:'Supercritical — peak',
         force:'Beeple NFT $69M; El Salvador legal tender; meme coins',
         events:[[0,'Beeple NFT $69M Mar 2021'],[2,'Coinbase IPO Apr 2021'],[4,'El Salvador legal tender'],[8,'Peak: $69,044, Nov 10, 2021']] },
       { date:'Nov 2021 – May 12, 2022', months:6, v_pct:-10, vol_norm:10.0, volatility:3,
-        formula:'I ⊗ D ⊗ A', primary_m2:'m2:Bifurcation', secondary_m2:['m2:Trigger','m2:Threshold','m2:Propagation'],
+        formula:'I ⊗ D ⊗ A', primary_m2:'m1:Bifurcation', secondary_m2:['m1:Trigger','m2:Threshold','m2:Propagation'],
         narrative:'"Stablecoin depeg — systemic contagion"',
         r0_panic:5.0, r0_narr:0.1, r0_regime:'MINSKY MOMENT — R₀>>1',
         force:'Terra/LUNA collapse May 9-12 2022: $40B destroyed in 72h',
