@@ -4,6 +4,8 @@
 **Kind**: HandOver (Smart Prompt §4), **consolidated**: it gathers what is still open in the
 chain of HandOvers of 2026-12-01 → 2026-12-12, so that one document is enough to resume.
 Every item was re-checked at HEAD `097df29f` (2026-12-12); items found done are left out.
+**Updated 2026-12-12 late evening**: layout bare keys done (M1_NetworkTechnology 1.1.0, M2 16.60.0
+with `m2:formula`; frozen M2 D1 1003, M1 D1 1166, M1 G8 394); item VOC-signature added.
 Every number is a *pointer to re-measure at HEAD*, not a fact.
 
 **Replaces as entry point** (all kept in the repository, history only):
@@ -57,26 +59,24 @@ Then read at HEAD: `ontology/M2_GenericConcepts.jsonld`, `ontology/M1_CoreConcep
 
 ## 3. Open — resume here (in Michel's order of the last sessions)
 
-1. **Bare keys left in `layout`** (NetworkArchitecture, M1_NetworkTechnology): `formation`,
-   `formula` (shared with other ValueSpaces), `degree`, `degree_distribution`, `modularity`, and
-   singletons; the phantom `m2:network_metrics`.
-2. **m2:Link** — alone with `St × It × F`; place it (cf. m2:Relation).
-3. **Remaining collision groups (2)**: `A × St` (Resilience, Hierarchy, Invariant, Stase);
+1. **m2:Link** — alone with `St × It × F`; place it (cf. m2:Relation).
+2. **Remaining collision groups (2)**: `A × St` (Resilience, Hierarchy, Invariant, Stase);
    `St × It × A` (Cluster, Polarity, Alignment).
-4. **Michel's reading of texts Claude drafted** during the review (all merged): revised M2
+3. **Michel's reading of texts Claude drafted** during the review (all merged): revised M2
    concepts, the M1 combos created (Emergence, Agent, Action, Trigger, Duplication, Bifurcation,
    Substrate, Hub, Topology), contracts (Agentive, Saturable), Network, NetworkArchitecture.
-5. **Agent-as-nature texts** still at HEAD: m2:Scope `discoveryContext` ("Autonomy as
+4. **Agent-as-nature texts** still at HEAD: m2:Scope `discoveryContext` ("Autonomy as
    GenericConceptCombo(Agent, Scope)"), m2:Context `vs_Observer` ("the agent performing
    observation"), m2:Node example "Agent in multi-agent system".
-6. **Other M2 review axes** (agreed 2026-12-10): declared vocabulary, residual self-evaluation;
+5. **Other M2 review axes** (agreed 2026-12-10): declared vocabulary, residual self-evaluation;
    then M0 instance by instance toward the canonical format.
-7. **WS-1 items**: VOC-traits (named traits from `m2:characteristics`, SKOS scheme, `m2:hasTrait`)
+6. **WS-1 items**: VOC-traits (named traits from `m2:characteristics`, SKOS scheme, `m2:hasTrait`)
    and VOC-valuespace (declare `m2:possibleValues`, `m2:valueType`, `m2:default`,
-   `m2:description`, `m2:usageGuidelines`, `m2:network_metrics`). Lead not discussed yet: the SC-3
+   `m2:description`, `m2:usageGuidelines`). VOC-signature (potential, nothing changed): rename
+   `m2:hasStructuralGrammarFormula` -> `m2:structuralGrammarSignature`, typed by m2:Signature. Lead not discussed yet: the SC-3
    `m3:Facet` mechanism of M1_Cartography (skos:ConceptScheme value-sets). Idea (Michel,
    2026-12-10): ConceptContracts as facets — decide after the M2 review (M3 kept intact for now).
-8. **Outside the review** (re-read their state before resuming): preprint v7 D5 lot 4 and Step 5
+7. **Outside the review** (re-read their state before resuming): preprint v7 D5 lot 4 and Step 5
    (`docs/papers/preprints/v7_sections/00_Plan.md`); SC-9 tensor purge (worksite `current` 2325 =
    gate TENSOR_CHECK); CognitiveBiases poclet Step 3; PietStep.
 
@@ -109,7 +109,8 @@ Then read at HEAD: `ontology/M2_GenericConcepts.jsonld`, `ontology/M1_CoreConcep
 - Extension combos still carrying primitives in `Fm1m2(…)` (against SC-1; e.g. Optics, Photography,
   Electronics, Physics, Mythology).
 - `M1_Extension_README_TEMPLATE.md` stale (`m2:knowledgeField`, primitive formulas).
-- `layout` mixes connectivity statistics and shapes.
+- `layout` mixes connectivity statistics and shapes (its possible values have no bare key since
+  2026-12-12 late evening: shaping, degree, m2:formula, m2:characteristics, skos:example).
 - *Correction*: the 2026-12-12 evening HandOver said M1_Optics had no domain class — wrong:
   `m1:extension:optics:Optics` ⊑ `m1:extension:physics:Physics` (⊑ m1:Domain), as its changelog says.
 
