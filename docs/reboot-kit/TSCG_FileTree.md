@@ -1,6 +1,6 @@
 # TSCG — Repository File Tree
 
-*Generated from `git ls-files` (1720 tracked files). Directory-level map; backup / `node_modules` / `_sim` / cache folders are collapsed to a count. ★ = live authority file, i.e. the canonical layer ontology under `ontology/` (read it from HEAD). Regenerate with `tscg_generate_filetree.py` after structural changes, then reload it into Project Knowledge.*
+*Generated from `git ls-files` (1724 tracked files). Directory-level map; backup / `node_modules` / `_sim` / cache folders are collapsed to a count. ★ = live authority file, i.e. the canonical layer ontology under `ontology/` (read it from HEAD). Regenerate with `tscg_generate_filetree.py` after structural changes, then reload it into Project Knowledge.*
 
 - **.claude/**
   - **skills/**
@@ -161,7 +161,10 @@
     - TSCG_HandOver_2026-12-10_SC-9_prototype-Filter-Interface.md
     - TSCG_M2_Inventory_2026-12-10.md
   - **2026_12_11/**
+    - TSCG_HandOver_2026-12-11_M2-review_group-StL.md
     - TSCG_HandOver_2026-12-11_M2-review_groups.md
+  - **2026_12_12/**
+    - TSCG_HandOver_2026-12-12_M2-review_group-StItF.md
 - **_03_SerendipCrates/**
   - **EpistemologyMaquette/**
     - CRATE.md
@@ -1750,6 +1753,9 @@
     - **mythology/**
       - M1_Mythology.jsonld
       - M1_Mythology_README.md
+    - **network_technology/**
+      - M1_NetworkTechnology.jsonld
+      - M1_NetworkTechnology_README.md
     - **optics/**
       - M1_Optics.jsonld
     - **photography/**

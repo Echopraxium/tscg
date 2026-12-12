@@ -1,0 +1,307 @@
+{
+  "@context": {
+    "@base": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/",
+    "m1": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M1_CoreConcepts.jsonld#",
+    "m2": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M2_GenericConcepts.jsonld#",
+    "m3": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M3_GenesisGrammar.jsonld#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "adms": "http://www.w3.org/ns/adms#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "schema": "https://schema.org/"
+  },
+  "@graph": [
+    {
+      "@id": "m1:extension:network_technology:M1_NetworkTechnology",
+      "@type": "owl:Ontology",
+      "dcterms:title": "TSCG M1 Network Technology Extension",
+      "dcterms:description": "Domain extension for network technology. First concept: NetworkArchitecture = Fm1m2(NetworkTechnology, Network, ValueSpace), carrying the layout ValueSpace moved from m1:Topology (Core), with the properties robustness, clustering and diameter.",
+      "dcterms:creator": {
+        "@id": "https://github.com/Echopraxium"
+      },
+      "dcterms:contributor": "Claude AI (Anthropic)",
+      "dcterms:created": "2026-12-12",
+      "dcterms:modified": "2026-12-12",
+      "owl:versionInfo": "1.0.0",
+      "m3:ontologyType": {
+        "@id": "m3:DomainExtension"
+      },
+      "owl:imports": [
+        {
+          "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M1_CoreConcepts.jsonld"
+        },
+        {
+          "@id": "https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M2_GenericConcepts.jsonld"
+        }
+      ],
+      "m3:changelog": [
+        {
+          "owl:versionInfo": "1.0.0",
+          "dcterms:date": "2026-12-12",
+          "adms:versionNotes": "Creation (Michel, 2026-12-12, M2 review follow-up): domain NetworkTechnology ⊑ m1:Domain; NetworkArchitecture = Fm1m2(NetworkTechnology, Network, ValueSpace), ⊑ m2:DomainConceptCombo and m2:Network, receives the layout ValueSpace moved from m1:Topology (M1_CoreConcepts 2.39.0); the bare keys robustness, clustering, diameter of its 8 possible values declared as owl:DatatypeProperty (comments approved by Michel); range xsd:string for robustness, rdfs:Literal for clustering and diameter (qualitative or numeric — Star diameter 2, Ring clustering 0, Fully-connected 1 / 1 are numbers; Michel). The other bare keys of layout and the phantom m2:network_metrics moved with it, not repaired (WS-1)."
+        }
+      ]
+    },
+    {
+      "@id": "m1:extension:network_technology:NetworkTechnology",
+      "@type": "owl:Class",
+      "rdfs:subClassOf": {
+        "@id": "m1:Domain"
+      },
+      "rdfs:label": "Network Technology",
+      "rdfs:comment": "Network Technology as a Domain for TSCG domain modeling: the design and organisation of technical networks (computer, telecom, data-centre, power and transport infrastructures).",
+      "dcterms:created": "2026-12-12",
+      "dcterms:creator": {
+        "@id": "https://github.com/Echopraxium"
+      },
+      "dcterms:contributor": "Claude AI (Anthropic)"
+    },
+    {
+      "@id": "m1:extension:network_technology:NetworkArchitecture",
+      "@type": "owl:Class",
+      "rdfs:subClassOf": [
+        {
+          "@id": "m2:DomainConceptCombo"
+        },
+        {
+          "@id": "m2:Network"
+        }
+      ],
+      "rdfs:label": "Network Architecture",
+      "rdfs:comment": "The way a technical network is organised, read as a Network taken in the space of its possible configurations (m2:ValueSpace — the variety of architectures among which a design chooses). Its layout attribute makes that space explicit: shapes (star, ring, lattice, hierarchical, fully-connected) and connectivity statistics (scale-free, small-world, random), each characterised by its robustness, clustering and diameter. Examples: a campus LAN (hierarchical core / distribution / access), a data-centre fabric (fully-connected spine-leaf), a telecom backbone (mesh), a token ring (ring). Distinct from m1:Topology (a graph divided into connected domains), which it does not replace.",
+      "m1:structuralGrammarFormula": "Fm1m2(NetworkTechnology, Network, ValueSpace)",
+      "m2:hasAttribute": [
+        {
+          "rdfs:label": "layout",
+          "@type": "m2:ValueSpace",
+          "m2:valueType": "Discrete symbolic",
+          "m2:description": "Structural pattern of network connectivity (graph topology)",
+          "m2:possibleValues": [
+            {
+              "schema:value": "Scale-free",
+              "skos:altLabel": [
+                "Power-law",
+                "Preferential attachment"
+              ],
+              "dcterms:description": "Degree distribution follows power law P(k) ~ k^(-γ), hubs exist",
+              "formula": "P(k) = Ck^(-γ), typically γ ∈ [2, 3]",
+              "skos:example": [
+                "Internet (router connectivity)",
+                "World Wide Web (hyperlinks)",
+                "Protein interaction networks",
+                "Social networks (Twitter, Facebook follows)",
+                "Citation networks (papers citing papers)",
+                "Metabolic networks"
+              ],
+              "m2:characteristics": "Few highly connected hubs, many low-degree nodes, no characteristic scale",
+              "formation": "Preferential attachment (Barabási-Albert model): 'rich get richer'",
+              "m1:extension:network_technology:robustness": "Robust to random failures, vulnerable to targeted hub attacks",
+              "m1:extension:network_technology:clustering": "Moderate clustering coefficient",
+              "m1:extension:network_technology:diameter": "Small (logarithmic scaling)",
+              "degree_distribution": "Heavy-tailed (power law, not Poisson)"
+            },
+            {
+              "schema:value": "Small-world",
+              "skos:altLabel": [
+                "Watts-Strogatz"
+              ],
+              "dcterms:description": "High clustering + short path length (six degrees of separation)",
+              "formula": "L ~ log(N) (small characteristic path length), C >> C_random (high clustering)",
+              "skos:example": [
+                "Social networks (friends-of-friends)",
+                "Neural networks (C. elegans connectome)",
+                "Power grid",
+                "Collaboration networks (Erdős numbers)",
+                "Airline routes"
+              ],
+              "m2:characteristics": "Combines local clustering (cliques) with long-range shortcuts",
+              "formation": "Watts-Strogatz: start with ring lattice, rewire with probability p",
+              "m1:extension:network_technology:robustness": "Moderately robust",
+              "m1:extension:network_technology:clustering": "High (like regular lattice)",
+              "m1:extension:network_technology:diameter": "Small (like random graph)",
+              "phenomenon": "Six degrees of separation (Kevin Bacon game)"
+            },
+            {
+              "schema:value": "Random",
+              "skos:altLabel": [
+                "Erdős-Rényi",
+                "Poisson"
+              ],
+              "dcterms:description": "Edges placed randomly with probability p",
+              "formula": "P(k) ~ Poisson(μ), μ = p(N-1) (degree distribution)",
+              "skos:example": [
+                "Random chemical reactions (early universe)",
+                "Random graphs (mathematical model)",
+                "Baseline/null model for network comparison"
+              ],
+              "m2:characteristics": "Homogeneous, no structure, theoretical baseline",
+              "formation": "Erdős-Rényi: each edge exists independently with probability p",
+              "m1:extension:network_technology:robustness": "Moderate (homogeneous)",
+              "m1:extension:network_technology:clustering": "Low (C ~ p)",
+              "m1:extension:network_technology:diameter": "Small (logarithmic)",
+              "degree_distribution": "Poisson (narrow, bell-shaped)",
+              "phase_transition": "Giant component emerges at p_c = 1/N"
+            },
+            {
+              "schema:value": "Lattice",
+              "skos:altLabel": [
+                "Regular",
+                "Grid",
+                "Crystal"
+              ],
+              "dcterms:description": "Regular spatial arrangement (1D ring, 2D grid, 3D cubic, etc.)",
+              "skos:example": [
+                "Crystal lattice (atoms in solid)",
+                "2D image (pixels in grid)",
+                "Cellular automaton (Conway's Life)",
+                "Finite element mesh"
+              ],
+              "m2:characteristics": "Regular, local connectivity, spatial embedding",
+              "formation": "Regular tiling of space",
+              "m1:extension:network_technology:robustness": "Vulnerable (no redundancy)",
+              "m1:extension:network_technology:clustering": "High (local neighborhoods)",
+              "m1:extension:network_technology:diameter": "Large (scales with √N for 2D, ∛N for 3D)",
+              "degree": "Constant (k = 2d for d-dimensional lattice)",
+              "spatial": "Embedded in Euclidean space"
+            },
+            {
+              "schema:value": "Hierarchical",
+              "skos:altLabel": [
+                "Tree",
+                "Nested",
+                "Modular"
+              ],
+              "dcterms:description": "Nested modules at multiple scales (self-similar hierarchy)",
+              "skos:example": [
+                "Biological taxonomy (kingdom → phylum → class → ...)",
+                "Military/corporate hierarchy",
+                "File system (directory tree)",
+                "Bronchial tree (lungs)",
+                "River networks (tributaries)",
+                "Vascular tree (arteries/veins)"
+              ],
+              "m2:characteristics": "Tree-like or nested modules, self-similar across scales",
+              "formation": "Recursive subdivision or growth",
+              "m1:extension:network_technology:robustness": "Vulnerable at high-level nodes (single point of failure)",
+              "m1:extension:network_technology:clustering": "Modular (high within modules, low between)",
+              "m1:extension:network_technology:diameter": "Logarithmic (tree) or moderate (modular)",
+              "degree_distribution": "Power law possible (scale-free hierarchical)",
+              "modularity": "High Q (Newman modularity)"
+            },
+            {
+              "schema:value": "Star",
+              "dcterms:description": "Central hub connected to all nodes, no edges between periphery",
+              "skos:example": [
+                "Client-server architecture",
+                "Hub airport (spoke-and-hub)",
+                "Broadcast network (radio tower → receivers)"
+              ],
+              "m2:characteristics": "Extreme centralization, single hub",
+              "m1:extension:network_technology:robustness": "Extremely vulnerable (hub is single point of failure)",
+              "m1:extension:network_technology:clustering": "Zero (no triangles)",
+              "m1:extension:network_technology:diameter": 2,
+              "degree": "Hub has degree N-1, others have degree 1"
+            },
+            {
+              "schema:value": "Ring",
+              "skos:altLabel": [
+                "Cycle",
+                "Loop"
+              ],
+              "dcterms:description": "Nodes arranged in closed loop (each connects to 2 neighbors)",
+              "skos:example": [
+                "Token ring network",
+                "Circular DNA (plasmid)",
+                "Periodic boundary conditions (1D)"
+              ],
+              "m2:characteristics": "Regular, periodic, 1D topology",
+              "m1:extension:network_technology:robustness": "Vulnerable (single break disconnects)",
+              "m1:extension:network_technology:clustering": 0,
+              "m1:extension:network_technology:diameter": "N/2 (worst case)",
+              "degree": "k = 2 (constant)"
+            },
+            {
+              "schema:value": "Fully-connected",
+              "skos:altLabel": [
+                "Complete graph",
+                "All-to-all",
+                "Mesh"
+              ],
+              "dcterms:description": "Every node connected to every other node",
+              "formula": "Number of edges = N(N-1)/2",
+              "skos:example": [
+                "Small group communication (everyone knows everyone)",
+                "Fully connected neural layer",
+                "Mesh network (high redundancy)"
+              ],
+              "m2:characteristics": "Maximum connectivity, maximum redundancy",
+              "m1:extension:network_technology:robustness": "Extremely robust (N-1 redundant paths)",
+              "m1:extension:network_technology:clustering": 1,
+              "m1:extension:network_technology:diameter": 1,
+              "degree": "k = N-1 (maximum)",
+              "scalability": "Poor (edges scale as N²)"
+            }
+          ],
+          "m2:default": "Random",
+          "m2:usageGuidelines": "Use Scale-free for biological/social networks with hubs. Use Small-world for clustered networks with shortcuts (neural, social). Use Lattice for spatial systems (grid, crystal). Use Hierarchical for modular/nested systems (taxonomy, organization).",
+          "m2:network_metrics": {
+            "clustering_coefficient": "C = (# of triangles) / (# of connected triples)",
+            "characteristic_path_length": "L = average shortest path between all pairs",
+            "degree_distribution": "P(k) = probability a node has degree k",
+            "modularity": "Q = strength of division into modules"
+          }
+        }
+      ],
+      "dcterms:created": "2026-12-12",
+      "dcterms:creator": {
+        "@id": "https://github.com/Echopraxium"
+      },
+      "dcterms:contributor": "Claude AI (Anthropic)"
+    },
+    {
+      "@id": "m1:extension:network_technology:robustness",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "robustness",
+      "rdfs:comment": "How well a network configuration keeps its connectivity when nodes or links fail — distinguishing random failures from targeted attacks on the most connected nodes (scale-free: robust to random failures, vulnerable to hub attacks; star: the hub is a single point of failure). Qualitative, per possible value of NetworkArchitecture's layout.",
+      "rdfs:range": {
+        "@id": "xsd:string"
+      },
+      "dcterms:created": "2026-12-12",
+      "dcterms:creator": {
+        "@id": "https://github.com/Echopraxium"
+      },
+      "dcterms:contributor": "Claude AI (Anthropic)"
+    },
+    {
+      "@id": "m1:extension:network_technology:clustering",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "clustering",
+      "rdfs:comment": "How much the neighbours of a node are themselves connected to one another — the clustering coefficient C = (number of triangles) / (number of connected triples), from 0 (star, ring: no triangles) to 1 (fully-connected). Qualitative or numeric, per possible value of NetworkArchitecture's layout.",
+      "rdfs:range": {
+        "@id": "rdfs:Literal"
+      },
+      "dcterms:created": "2026-12-12",
+      "dcterms:creator": {
+        "@id": "https://github.com/Echopraxium"
+      },
+      "dcterms:contributor": "Claude AI (Anthropic)"
+    },
+    {
+      "@id": "m1:extension:network_technology:diameter",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "diameter",
+      "rdfs:comment": "The longest of the shortest paths between any two nodes — how many hops separate the most distant nodes (star: 2; ring: N/2; fully-connected: 1; scale-free and small-world: small, logarithmic in N). Distinct from the characteristic path length, which is the average shortest path. Qualitative or numeric, per possible value of NetworkArchitecture's layout.",
+      "rdfs:range": {
+        "@id": "rdfs:Literal"
+      },
+      "dcterms:created": "2026-12-12",
+      "dcterms:creator": {
+        "@id": "https://github.com/Echopraxium"
+      },
+      "dcterms:contributor": "Claude AI (Anthropic)"
+    }
+  ]
+}

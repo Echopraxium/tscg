@@ -3,12 +3,13 @@
 check_M1.py — TSCG M1 Layer Validation & Correction Script
 ===========================================================
 Author  : Echopraxium with the collaboration of Claude AI
-Version : 1.9.1
+Version : 1.9.2
 Date    : 2026-12-12
 Location: ontology/toolchain/check-M1/check_M1.py
 
 Changelog
 ---------
+  1.9.2 (2026-12-12) — M1_FILES: new extension M1_NetworkTechnology (Michel, 2026-12-12).
   1.9.1 (2026-12-12) — WS-1 (Michel, 2026-12-12): the name of a possible value is read from
       schema:value (declared in the apex) — the bare key 'value' was mapped to it in every
       ValueSpace of M2 and M1_CoreConcepts. A possible value still written with the bare key
@@ -135,6 +136,7 @@ M1_FILES = {
     "M1_Electronics.jsonld":       "M1_extensions/electronics/M1_Electronics.jsonld",
     "M1_EnergyGenerators.jsonld":  "M1_extensions/energy_generators/M1_EnergyGenerators.jsonld",
     "M1_Geology.jsonld":           "M1_extensions/geology/M1_Geology.jsonld",
+    "M1_NetworkTechnology.jsonld": "M1_extensions/network_technology/M1_NetworkTechnology.jsonld",
     # The tracked file is "M1_music.jsonld" (LOWERCASE m) — verified with `git ls-files`.
     # ⚠ DO NOT also list "M1_Music.jsonld": on a case-INSENSITIVE filesystem (Windows)
     # both entries resolve to the SAME file, which is then validated TWICE and its errors
