@@ -23,7 +23,7 @@
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-01-14",
       "dcterms:modified": "2026-12-11",
-      "owl:versionInfo": "16.60.0",
+      "owl:versionInfo": "16.61.0",
       "owl:imports": [
         { "@id": "M3_GenesisGrammar.jsonld" }
       ],
@@ -87,6 +87,11 @@
       },
       "m3:changelog": [
         {
+          "owl:versionInfo": "16.61.0",
+          "dcterms:date": "2026-12-12",
+          "adms:versionNotes": "M2 review, m2:Link and m2:Relation (Michel, 2026-12-12). Relation = It × St | Ss | L (was the ill-formed St × Ss): a Relation symbolises a link between distinguishable entities, located relative to one another; nature widely varied (hierarchical, collaborative, semantic, biological, electrical, prerequisite, causal…; in mathematics a subset of a Cartesian product); perspective map -> dual; examples replaced; sphinxView (R + Im) removed. F rejected (without it It × St | L = Node: collision), Ss kept (\"symbolises\"). Link = It × St | Ss | Im | L, now ⊑ m2:Relation: it adds exactly interoperability (Im) — connecting two real nodes requires compatible ends; flow (F) dropped; isStereopsic true (stereopsicInstances 55 -> 56); sphinxView (O + R + Im) removed. Network: m2:implements m2:Pluggable (extensibility; first implementer of Pluggable) — formula unchanged; E (Evolvable in M3) considered and rejected. Collision groups 2 (Link no longer shares St × It × F)."
+        },
+        {
           "owl:versionInfo": "16.60.0",
           "dcterms:date": "2026-12-12",
           "adms:versionNotes": "WS-1 (Michel, 2026-12-12): new property m2:formula (owl:DatatypeProperty, xsd:string, comment approved by Michel) — a mathematical expression characterising a possible value of a ValueSpace, or the attribute itself; the bare key 'formula' of every possible value mapped to it (27 in M2, 4 in M1_NetworkTechnology), which also makes the 4 attribute-level uses in m1:Oscillator a declared term. Distinct from m2:hasStructuralGrammarFormula (a rename to m2:structuralGrammarSignature is logged as the potential worksite WS-1 VOC-signature, nothing changed)."
@@ -95,11 +100,6 @@
           "owl:versionInfo": "16.59.0",
           "dcterms:date": "2026-12-11",
           "adms:versionNotes": "M2 review, group St × It × F (Michel 2026-12-11, branch m2-review; L read as located). Network = St × It × F | R | L, now ⊑ m2:Graph (a Graph on which something circulates); isStereopsic true (stereopsicInstances +Network, 54 -> 55); hasDominantM3 + Representability; comment and examples rewritten (9 domains: metro, food web, vascular, endocrine, neural, power grid, financial market, interbank, Internet); sphinxView (O + R + Im + V) removed as contradicting the formula; semanticSignature structural_topology -> structural_connectivity. Ss rejected (a metro's links carry no signs), Im rejected (Michel); decompositions Fm2(Graph, Channel) and Fm2(Graph, Resource) considered and set aside: Network stays M2. The topology ValueSpace moved to m1:Topology as 'layout' (it duplicated the network topology types placed there). Graph comment: Network formula updated. Collision group St × It × F closed: 3 -> 2 groups; Link now alone with St × It × F. WS-1: the bare key 'value' of every possible value mapped to schema:value (declared in the apex; Michel: a possible value is a value the attribute can take) — 57 occurrences in M2. WS-1: new property m2:characteristics (owl:DatatypeProperty, range xsd:string; comment approved by Michel) — observable or behavioural traits of a possible value; the bare key 'characteristics' declared as it, 50 occurrences in M2. Named traits opened as WS-1 VOC-traits."
-        },
-        {
-          "owl:versionInfo": "16.58.0",
-          "dcterms:date": "2026-12-11",
-          "adms:versionNotes": "M2 review, group St | L (Michel 2026-12-11, branch m2-review; L read as located). Space = St | R | L (located, and can be mapped), perspective territory -> dual (a space can be virtualised); comment rewritten, example 'Monoidal category' replaced by a virtualised space. New concept m2:Graph = St × It | R | L ⊑ m2:Space (candidate filter: decomposition Fm2(Node, Relation) rejected — R not covered, Relation ill-formed; 10 domains; new combination between Node and Path): distinguishable elements located relative to one another, linked, representable. Moved to M1_CoreConcepts: Topology = Fm2(Graph, Segmentation) ⊑ m2:Pattern (a graph divided into connected domains: star, ring, mesh, subnets). Space hasDominantM3: Information -> Representability (It left the formula, R came in). Texts repointed: Context and ValueSpace vs_Space (new Space formula), Pattern vs_Topology (m1:Topology). Family counts re-measured from m2:hasFamily (they had drifted): Structural 12 -> 22 (Topology out, Graph in), Regulatory 6 -> 9, Informational 6 -> 8, Relational 4 -> 5, Thermodynamic gets its count (5); Combo (8) left as is (0 combos in M2, meaning to settle). totalConcepts 74 (Topology out, Graph in), neutral 54; stereopsicInstances: Topology out, Graph in. Collision group St | L closed: 4 -> 3 groups."
         }
       ],
       "metadata": {
@@ -1811,8 +1811,11 @@
       "rdfs:subClassOf": {
         "@id": "m2:Graph"
       },
+      "m2:implements": {
+        "@id": "m2:Pluggable"
+      },
       "rdfs:label": "Network",
-      "rdfs:comment": "A Graph on which something circulates (Michel, 2026-12-11): distinguishable elements (It) located relative to one another (L), linked (St) and representable (R), with a flow (F) running along the links — passengers in a metro, energy and matter in a food web, blood in a vascular network, hormones between glands and target organs in the endocrine system, current in a power grid, transactions between participants in a financial market, money between banks, packets on the Internet. Distinct from m2:Graph (connectivity only, nothing circulates), m2:Path (one route travelled on a graph) and m2:Channel (a single conduit for signals, St × F | Ss).",
+      "rdfs:comment": "A Graph on which something circulates (Michel, 2026-12-11): distinguishable elements (It) located relative to one another (L), linked (St) and representable (R), with a flow (F) running along the links — passengers in a metro, energy and matter in a food web, blood in a vascular network, hormones between glands and target organs in the endocrine system, current in a power grid, transactions between participants in a financial market, money between banks, packets on the Internet. Distinct from m2:Graph (connectivity only, nothing circulates), m2:Path (one route travelled on a graph) and m2:Channel (a single conduit for signals, St × F | Ss). Network implements m2:Pluggable: it is extensible — nodes and links can be plugged in or out through matching Interfaces without transforming the rest (a host joining the Internet, a station added to a metro line, a plant connected to the grid).",
       "m2:hasFamily": "m2:Structural",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Structure",
@@ -3921,10 +3924,10 @@
       "@id": "m2:Link",
       "@type": "owl:Class",
       "rdfs:subClassOf": {
-        "@id": "m2:GenericConcept"
+        "@id": "m2:Relation"
       },
       "rdfs:label": "Link",
-      "rdfs:comment": "Concrete physical connection between nodes enabling actual information or resource transfer (constructive).",
+      "rdfs:comment": "A Relation made real between two nodes (Michel, 2026-12-12): it adds to m2:Relation (It × St | Ss | L) exactly interoperability (Im) — in real systems, connecting two nodes requires that their two ends be compatible; what one end offers, the other can take up. Examples: a network edge between two compatible ports, a synaptic connection (neurotransmitter and receptor), a hyperlink (a shared protocol), a chemical bond (compatible valences), a cable between two matching connectors. Distinct from m2:Relation (no requirement of compatibility), m2:Channel (a conduit for signals, St × F | Ss) and m2:Interface (the place of contact where crossing is decided).",
       "m2:hasFamily": "m2:Relational",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Structure",
@@ -3944,16 +3947,9 @@
         "role": "Measure territory perspective",
         "status": "IMMUTABLE"
       },
-      "m2:sphinxView": {
-        "formulaPrimary": {
-          "basis": "REVOI",
-          "formula": "O + R + Im",
-          "role": "Evaluate map perspective",
-          "status": "PROPOSITION (validation in progress)"
-        }
-      },
       "m3:semanticSignature": "structural_connection + information_transfer + flow_path",
-      "m2:hasStructuralGrammarFormula": "St × It × F"
+      "m2:hasStructuralGrammarFormula": "It × St | Ss | Im | L",
+      "m2:isStereopsic": true
     },
     {
       "@id": "m2:Node",
@@ -3995,7 +3991,7 @@
         "@id": "m2:GenericConcept"
       },
       "rdfs:label": "Relation",
-      "rdfs:comment": "Abstract connection or association between entities, identified through analysis or modeling.",
+      "rdfs:comment": "A Relation symbolises a link between distinguishable entities (Michel, 2026-12-12): elements (It) linked (St), located relative to one another (L), the link standing for something (Ss) — what kind of relation it is. Its nature varies widely: hierarchical (parent–child, chain of command), collaborative (partners, co-authors), semantic (synonymy, is-a in an ontology), biological (predator–prey, symbiosis), electrical (two connected terminals), prerequisite (a course before another), causal, and many more. In mathematics, a relation between two sets is a subset of their Cartesian product: which elements of the one are linked to which elements of the other. Perspective dual: a relation may be observed in the territory or identified through analysis or modelling. Distinct from m2:Node (St × It | L: the elements themselves). m2:Link is a Relation made concrete between two compatible ends.",
       "m2:hasFamily": "m2:Relational",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Structure",
@@ -4003,22 +3999,18 @@
       ],
       "m2:hasPolarity": "neutral",
       "m2:hasExample": [
-        "Causal relation in systems",
-        "Parent-child relation in database",
-        "Semantic relation in ontology",
-        "Association in UML diagram"
+        "Hierarchical — parent–child, chain of command",
+        "Collaborative — partners, co-authors",
+        "Semantic — synonymy, is-a in an ontology",
+        "Biological — predator–prey, symbiosis",
+        "Electrical — two connected terminals",
+        "Prerequisite — a course before another",
+        "Causal — a cause and its effect",
+        "Mathematics — a relation between two sets (a subset of their Cartesian product)"
       ],
-      "m2:perspective": "map",
-      "m2:sphinxView": {
-        "formulaPrimary": {
-          "basis": "REVOI",
-          "formula": "R + Im",
-          "role": "Evaluate map quality",
-          "status": "PROPOSITION (validation in progress)"
-        }
-      },
+      "m2:perspective": "dual",
       "m3:semanticSignature": "structural_association + informational_dependency",
-      "m2:hasStructuralGrammarFormula": "St × Ss",
+      "m2:hasStructuralGrammarFormula": "It × St | Ss | L",
       "m2:isStereopsic": true
     },
     {
@@ -5877,6 +5869,7 @@
         "m2:Interoperability",
         "m2:Language",
         "m2:Layer",
+        "m2:Link",
         "m2:Mediator",
         "m2:Memory",
         "m2:Modelisation",

@@ -6,6 +6,8 @@ chain of HandOvers of 2026-12-01 → 2026-12-12, so that one document is enough 
 Every item was re-checked at HEAD `097df29f` (2026-12-12); items found done are left out.
 **Updated 2026-12-12 late evening**: layout bare keys done (M1_NetworkTechnology 1.1.0, M2 16.60.0
 with `m2:formula`; frozen M2 D1 1003, M1 D1 1166, M1 G8 394); item VOC-signature added.
+Then Link / Relation (M2 16.61.0): Relation = It × St | Ss | L (dual), Link = It × St | Ss | Im | L
+⊑ Relation, Network implements Pluggable.
 Every number is a *pointer to re-measure at HEAD*, not a fact.
 
 **Replaces as entry point** (all kept in the repository, history only):
@@ -59,24 +61,23 @@ Then read at HEAD: `ontology/M2_GenericConcepts.jsonld`, `ontology/M1_CoreConcep
 
 ## 3. Open — resume here (in Michel's order of the last sessions)
 
-1. **m2:Link** — alone with `St × It × F`; place it (cf. m2:Relation).
-2. **Remaining collision groups (2)**: `A × St` (Resilience, Hierarchy, Invariant, Stase);
+1. **Remaining collision groups (2)**: `A × St` (Resilience, Hierarchy, Invariant, Stase);
    `St × It × A` (Cluster, Polarity, Alignment).
-3. **Michel's reading of texts Claude drafted** during the review (all merged): revised M2
+2. **Michel's reading of texts Claude drafted** during the review (all merged): revised M2
    concepts, the M1 combos created (Emergence, Agent, Action, Trigger, Duplication, Bifurcation,
    Substrate, Hub, Topology), contracts (Agentive, Saturable), Network, NetworkArchitecture.
-4. **Agent-as-nature texts** still at HEAD: m2:Scope `discoveryContext` ("Autonomy as
+3. **Agent-as-nature texts** still at HEAD: m2:Scope `discoveryContext` ("Autonomy as
    GenericConceptCombo(Agent, Scope)"), m2:Context `vs_Observer` ("the agent performing
    observation"), m2:Node example "Agent in multi-agent system".
-5. **Other M2 review axes** (agreed 2026-12-10): declared vocabulary, residual self-evaluation;
+4. **Other M2 review axes** (agreed 2026-12-10): declared vocabulary, residual self-evaluation;
    then M0 instance by instance toward the canonical format.
-6. **WS-1 items**: VOC-traits (named traits from `m2:characteristics`, SKOS scheme, `m2:hasTrait`)
+5. **WS-1 items**: VOC-traits (named traits from `m2:characteristics`, SKOS scheme, `m2:hasTrait`)
    and VOC-valuespace (declare `m2:possibleValues`, `m2:valueType`, `m2:default`,
    `m2:description`, `m2:usageGuidelines`). VOC-signature (potential, nothing changed): rename
    `m2:hasStructuralGrammarFormula` -> `m2:structuralGrammarSignature`, typed by m2:Signature. Lead not discussed yet: the SC-3
    `m3:Facet` mechanism of M1_Cartography (skos:ConceptScheme value-sets). Idea (Michel,
    2026-12-10): ConceptContracts as facets — decide after the M2 review (M3 kept intact for now).
-7. **Outside the review** (re-read their state before resuming): preprint v7 D5 lot 4 and Step 5
+6. **Outside the review** (re-read their state before resuming): preprint v7 D5 lot 4 and Step 5
    (`docs/papers/preprints/v7_sections/00_Plan.md`); SC-9 tensor purge (worksite `current` 2325 =
    gate TENSOR_CHECK); CognitiveBiases poclet Step 3; PietStep.
 
@@ -90,10 +91,11 @@ Then read at HEAD: `ontology/M2_GenericConcepts.jsonld`, `ontology/M1_CoreConcep
 - Ss written "Sign?" in M3_OdinsWisdom (2 places) — Michel: Ss = la Symbolique.
 
 **M2**
-- `m2:Relation = St × Ss` ill-formed (× is intra-Gt, Ss is Gs). F9: Ss with × also in Code
-  (`It × Ss`), Signature (`It × Ss | V`), Language (`Ss × F | K`).
+- F9: Ss used with × in Code (`It × Ss`), Signature (`It × Ss | V`), Language (`Ss × F | K`)
+  (Relation repaired 2026-12-12: `It × St | Ss | L`).
 - Trajectory `A × D × F` has no T although "over time"; Dissipation has a lone pole `_$`.
-- Contracts with no implementer: **Agentive, Saturable, Pluggable** (0 `m2:implements`).
+- Contracts with no implementer: **Agentive, Saturable** (Pluggable: implemented by Network since
+  2026-12-12).
 - `m2:progress` stale (`genericConceptsDefined 92`, `completionPercentage 100`); Combo family
   `genericConceptCount` 8 while M2 holds no combo.
 - Layer `eagleView.dimensionSemantics` lacks Im and L; Step `sphinxView` stale.
