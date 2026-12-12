@@ -1,6 +1,6 @@
 # TSCG — Repository File Tree
 
-*Generated from `git ls-files` (1726 tracked files). Directory-level map; backup / `node_modules` / `_sim` / cache folders are collapsed to a count. ★ = live authority file, i.e. the canonical layer ontology under `ontology/` (read it from HEAD). Regenerate with `tscg_generate_filetree.py` after structural changes, then reload it into Project Knowledge.*
+*Generated from `git ls-files` (1732 tracked files). Directory-level map; backup / `node_modules` / `_sim` / cache folders are collapsed to a count. ★ = live authority file, i.e. the canonical layer ontology under `ontology/` (read it from HEAD). Regenerate with `tscg_generate_filetree.py` after structural changes, then reload it into Project Knowledge.*
 
 - **.claude/**
   - **skills/**
@@ -150,6 +150,8 @@
   - **2026_11_22/**
     - TSCG_HandOver_2026-11-22_ontology-lots.md
     - TSCG_HandOver_2026-11-22_preprint-v7.md
+  - **2026_12_01/**
+    - TSCG_HandOver_2026-12-01_cognitive-biases-ws3.md
   - **2026_12_05/**
     - TSCG_HandOver_2026-12-05_D5-no-scores.md
   - **2026_12_09/**
@@ -160,14 +162,20 @@
     - m2_inventory.py
     - TSCG_HandOver_2026-12-10_SC-9_prototype-Filter-Interface.md
     - TSCG_M2_Inventory_2026-12-10.md
+    - TSCG_M2_Review_Group-StItD_2026-12-10.md
   - **2026_12_11/**
     - TSCG_HandOver_2026-12-11_M2-review_group-StL.md
     - TSCG_HandOver_2026-12-11_M2-review_groups.md
   - **2026_12_12/**
+    - TSCG_HandOver_2026-12-12_consolidated.md
     - TSCG_HandOver_2026-12-12_M1-NetworkTechnology.md
     - TSCG_HandOver_2026-12-12_M2-review_group-StItF.md
     - TSCG_M2-M1_Changes_since_2026-12-01.md
 - **_03_SerendipCrates/**
+  - **3DTradeHistory/**
+    - CRATE.md
+    - TSCG_HandOver_2026-11-29_trading-workbench.md
+    - TSCG_HandOver_2026-11-29_volume-landscape.md
   - **EpistemologyMaquette/**
     - CRATE.md
     - Note_InvariantsWithoutMetric_2026-10-22.md
