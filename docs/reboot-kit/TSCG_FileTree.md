@@ -1,6 +1,6 @@
 # TSCG — Repository File Tree
 
-*Generated from `git ls-files` (1724 tracked files). Directory-level map; backup / `node_modules` / `_sim` / cache folders are collapsed to a count. ★ = live authority file, i.e. the canonical layer ontology under `ontology/` (read it from HEAD). Regenerate with `tscg_generate_filetree.py` after structural changes, then reload it into Project Knowledge.*
+*Generated from `git ls-files` (1725 tracked files). Directory-level map; backup / `node_modules` / `_sim` / cache folders are collapsed to a count. ★ = live authority file, i.e. the canonical layer ontology under `ontology/` (read it from HEAD). Regenerate with `tscg_generate_filetree.py` after structural changes, then reload it into Project Knowledge.*
 
 - **.claude/**
   - **skills/**
@@ -164,6 +164,7 @@
     - TSCG_HandOver_2026-12-11_M2-review_group-StL.md
     - TSCG_HandOver_2026-12-11_M2-review_groups.md
   - **2026_12_12/**
+    - TSCG_HandOver_2026-12-12_M1-NetworkTechnology.md
     - TSCG_HandOver_2026-12-12_M2-review_group-StItF.md
 - **_03_SerendipCrates/**
   - **EpistemologyMaquette/**
