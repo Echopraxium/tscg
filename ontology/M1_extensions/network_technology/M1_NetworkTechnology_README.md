@@ -1,7 +1,7 @@
 # M1_NetworkTechnology.jsonld — README
 
 **Author**: Echopraxium with the collaboration of Claude AI
-**Version**: 1.0.0
+**Version**: 1.1.0
 **Date**: 2026-12-12
 **Layer**: M1 — Domain Extension
 **Status**: Active
@@ -37,7 +37,7 @@ primitive or monoidal operator inside.
 |---|---|---|
 | `NetworkTechnology` | domain class, ⊑ `m1:Domain` (SC-5) | |
 | `NetworkArchitecture` | `Fm1m2(NetworkTechnology, Network, ValueSpace)`, ⊑ `m2:DomainConceptCombo`, `m2:Network` | a Network taken in the space of its possible configurations; carries the `layout` ValueSpace (8 possible values) |
-| `robustness`, `clustering`, `diameter` | `owl:DatatypeProperty`; range `xsd:string` (robustness), `rdfs:Literal` (clustering, diameter: qualitative or numeric) | qualitative metrics of each layout value; comments approved by Michel |
+| `robustness`, `clustering`, `diameter`, `shaping`, `degree` | `owl:DatatypeProperty`; range `rdfs:Literal` for clustering and diameter (qualitative or numeric), `xsd:string` for the others | qualitative metrics of each layout value; comments approved by Michel |
 
 ---
 
@@ -48,10 +48,9 @@ primitive or monoidal operator inside.
 
 ---
 
-## Known debt (logged, not fixed at creation)
+## Known debt (logged, not fixed)
 
-- The other keys of the `layout` possible values (`formation`, `formula`, `degree`,
-  `degree_distribution`, `modularity` and singletons) are bare keys, and `m2:network_metrics` is a
-  phantom predicate: they moved here with the ValueSpace (WS-1, VOC-valuespace).
 - `layout` mixes shapes (star, ring, lattice…) and connectivity statistics (scale-free,
   small-world, random).
+- The attribute-level keys `m2:valueType`, `m2:description`, `m2:default`, `m2:usageGuidelines`
+  are phantom predicates shared by every ValueSpace (WS-1, VOC-valuespace).

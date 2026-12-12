@@ -23,7 +23,7 @@
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-01-14",
       "dcterms:modified": "2026-12-11",
-      "owl:versionInfo": "16.59.0",
+      "owl:versionInfo": "16.60.0",
       "owl:imports": [
         { "@id": "M3_GenesisGrammar.jsonld" }
       ],
@@ -87,6 +87,11 @@
       },
       "m3:changelog": [
         {
+          "owl:versionInfo": "16.60.0",
+          "dcterms:date": "2026-12-12",
+          "adms:versionNotes": "WS-1 (Michel, 2026-12-12): new property m2:formula (owl:DatatypeProperty, xsd:string, comment approved by Michel) — a mathematical expression characterising a possible value of a ValueSpace, or the attribute itself; the bare key 'formula' of every possible value mapped to it (27 in M2, 4 in M1_NetworkTechnology), which also makes the 4 attribute-level uses in m1:Oscillator a declared term. Distinct from m2:hasStructuralGrammarFormula (a rename to m2:structuralGrammarSignature is logged as the potential worksite WS-1 VOC-signature, nothing changed)."
+        },
+        {
           "owl:versionInfo": "16.59.0",
           "dcterms:date": "2026-12-11",
           "adms:versionNotes": "M2 review, group St × It × F (Michel 2026-12-11, branch m2-review; L read as located). Network = St × It × F | R | L, now ⊑ m2:Graph (a Graph on which something circulates); isStereopsic true (stereopsicInstances +Network, 54 -> 55); hasDominantM3 + Representability; comment and examples rewritten (9 domains: metro, food web, vascular, endocrine, neural, power grid, financial market, interbank, Internet); sphinxView (O + R + Im + V) removed as contradicting the formula; semanticSignature structural_topology -> structural_connectivity. Ss rejected (a metro's links carry no signs), Im rejected (Michel); decompositions Fm2(Graph, Channel) and Fm2(Graph, Resource) considered and set aside: Network stays M2. The topology ValueSpace moved to m1:Topology as 'layout' (it duplicated the network topology types placed there). Graph comment: Network formula updated. Collision group St × It × F closed: 3 -> 2 groups; Link now alone with St × It × F. WS-1: the bare key 'value' of every possible value mapped to schema:value (declared in the apex; Michel: a possible value is a value the attribute can take) — 57 occurrences in M2. WS-1: new property m2:characteristics (owl:DatatypeProperty, range xsd:string; comment approved by Michel) — observable or behavioural traits of a possible value; the bare key 'characteristics' declared as it, 50 occurrences in M2. Named traits opened as WS-1 VOC-traits."
@@ -95,11 +100,6 @@
           "owl:versionInfo": "16.58.0",
           "dcterms:date": "2026-12-11",
           "adms:versionNotes": "M2 review, group St | L (Michel 2026-12-11, branch m2-review; L read as located). Space = St | R | L (located, and can be mapped), perspective territory -> dual (a space can be virtualised); comment rewritten, example 'Monoidal category' replaced by a virtualised space. New concept m2:Graph = St × It | R | L ⊑ m2:Space (candidate filter: decomposition Fm2(Node, Relation) rejected — R not covered, Relation ill-formed; 10 domains; new combination between Node and Path): distinguishable elements located relative to one another, linked, representable. Moved to M1_CoreConcepts: Topology = Fm2(Graph, Segmentation) ⊑ m2:Pattern (a graph divided into connected domains: star, ring, mesh, subnets). Space hasDominantM3: Information -> Representability (It left the formula, R came in). Texts repointed: Context and ValueSpace vs_Space (new Space formula), Pattern vs_Topology (m1:Topology). Family counts re-measured from m2:hasFamily (they had drifted): Structural 12 -> 22 (Topology out, Graph in), Regulatory 6 -> 9, Informational 6 -> 8, Relational 4 -> 5, Thermodynamic gets its count (5); Combo (8) left as is (0 combos in M2, meaning to settle). totalConcepts 74 (Topology out, Graph in), neutral 54; stereopsicInstances: Topology out, Graph in. Collision group St | L closed: 4 -> 3 groups."
-        },
-        {
-          "owl:versionInfo": "16.57.0",
-          "dcterms:date": "2026-12-11",
-          "adms:versionNotes": "M2 review, group F × It (Michel 2026-12-11, branch m2-review). System = St × It × D | O + Im | T | L (no F: not necessarily flows; observable, organised by shared conventions, lasting, located), perspective dual, does not implement Boundable. Environment = A × St × It × F × D | O + Im | T | L: the suprasystem containing the system, coupled to it by flows (F) and exerting a pressure on it (A) — the only concept with the five Gt primitives; perspective dual. Signal = It × F | Ss | T (coded meaning, propagation in time). No concept moved, nothing to repoint. Collision groups 5 -> 4."
         }
       ],
       "metadata": {
@@ -1462,7 +1462,7 @@
             {
               "schema:value": "Negative",
               "dcterms:description": "Stabilizing feedback, reduces deviation from setpoint",
-              "formula": "Error reduction: e(t+1) < e(t)",
+              "m2:formula": "Error reduction: e(t+1) < e(t)",
               "skos:example": [
                 "Thermostat (temperature control)",
                 "RAAS homeostasis (blood pressure regulation)",
@@ -1475,7 +1475,7 @@
             {
               "schema:value": "Positive",
               "dcterms:description": "Reinforcing feedback, amplifies deviation",
-              "formula": "Error amplification: e(t+1) > e(t)",
+              "m2:formula": "Error amplification: e(t+1) > e(t)",
               "skos:example": [
                 "Nuclear chain reaction",
                 "Viral/epidemic spread",
@@ -1488,7 +1488,7 @@
             {
               "schema:value": "Mixed",
               "dcterms:description": "Combination of positive and negative feedback (context-dependent)",
-              "formula": "Polarity switches based on state/threshold",
+              "m2:formula": "Polarity switches based on state/threshold",
               "skos:example": [
                 "Hysteresis loop (bistability)",
                 "Schmitt trigger",
@@ -1511,7 +1511,7 @@
               "schema:value": "Proportional",
               "abbreviation": "P",
               "dcterms:description": "Output proportional to current error",
-              "formula": "u(t) = Kₚ·e(t)",
+              "m2:formula": "u(t) = Kₚ·e(t)",
               "skos:example": [
                 "Simple thermostat (on when cold, off when hot)",
                 "Spring restoring force (F = -kx)",
@@ -1526,7 +1526,7 @@
               "schema:value": "Integral",
               "abbreviation": "I",
               "dcterms:description": "Output proportional to accumulated error over time",
-              "formula": "u(t) = Kᵢ·∫e(τ)dτ",
+              "m2:formula": "u(t) = Kᵢ·∫e(τ)dτ",
               "skos:example": [
                 "Water tank level control (integral of flow error)",
                 "Position control with zero steady-state error"
@@ -1539,7 +1539,7 @@
               "schema:value": "Derivative",
               "abbreviation": "D",
               "dcterms:description": "Output proportional to rate of change of error",
-              "formula": "u(t) = Kd·de/dt",
+              "m2:formula": "u(t) = Kd·de/dt",
               "skos:example": [
                 "Damper responding to velocity",
                 "Anticipatory braking (responds to rate of approach)"
@@ -1552,7 +1552,7 @@
               "schema:value": "PI",
               "abbreviation": "PI",
               "dcterms:description": "Proportional + Integral control",
-              "formula": "u(t) = Kₚ·e(t) + Kᵢ·∫e(τ)dτ",
+              "m2:formula": "u(t) = Kₚ·e(t) + Kᵢ·∫e(τ)dτ",
               "skos:example": [
                 "Temperature control (most thermostats)",
                 "Speed control (motor drives)"
@@ -1565,7 +1565,7 @@
               "schema:value": "PD",
               "abbreviation": "PD",
               "dcterms:description": "Proportional + Derivative control",
-              "formula": "u(t) = Kₚ·e(t) + Kd·de/dt",
+              "m2:formula": "u(t) = Kₚ·e(t) + Kd·de/dt",
               "skos:example": [
                 "Position control with damping",
                 "Antenna tracking"
@@ -1578,7 +1578,7 @@
               "schema:value": "PID",
               "abbreviation": "PID",
               "dcterms:description": "Proportional + Integral + Derivative control (full 3-term)",
-              "formula": "u(t) = Kₚ·e(t) + Kᵢ·∫e(τ)dτ + Kd·de/dt",
+              "m2:formula": "u(t) = Kₚ·e(t) + Kᵢ·∫e(τ)dτ + Kd·de/dt",
               "skos:example": [
                 "Industrial process control (>95% of control loops)",
                 "Cruise control (automotive)",
@@ -1593,7 +1593,7 @@
               "schema:value": "Bang-bang",
               "abbreviation": "On-Off",
               "dcterms:description": "Binary on/off control (discontinuous)",
-              "formula": "u(t) = {U_max if e>0; U_min if e<0}",
+              "m2:formula": "u(t) = {U_max if e>0; U_min if e<0}",
               "skos:example": [
                 "Refrigerator compressor (on when warm, off when cold)",
                 "Simple home heating (furnace on/off)",
@@ -2500,7 +2500,7 @@
             {
               "schema:value": "Continuous",
               "dcterms:description": "Continuous-time evolution (differential equations)",
-              "formula": "dx/dt = f(x,t) or ẋ = f(x)",
+              "m2:formula": "dx/dt = f(x,t) or ẋ = f(x)",
               "skos:example": [
                 "Chemical reaction kinetics (RAAS cascade)",
                 "Heat diffusion",
@@ -2513,7 +2513,7 @@
             {
               "schema:value": "Discrete",
               "dcterms:description": "Discrete-time evolution (difference equations)",
-              "formula": "x[n+1] = f(x[n]) or x_{k+1} = f(x_k)",
+              "m2:formula": "x[n+1] = f(x[n]) or x_{k+1} = f(x_k)",
               "skos:example": [
                 "Digital control system",
                 "Generational biological evolution",
@@ -2526,7 +2526,7 @@
             {
               "schema:value": "Hybrid",
               "dcterms:description": "Mixed continuous and discrete dynamics",
-              "formula": "Continuous between events, discrete jumps at events",
+              "m2:formula": "Continuous between events, discrete jumps at events",
               "skos:example": [
                 "Sampled-data control (continuous plant, discrete controller)",
                 "Hybrid automaton",
@@ -3118,7 +3118,7 @@
             {
               "schema:value": "Linear",
               "dcterms:description": "Constant rate of change (straight line)",
-              "formula": "f(x) = mx + b, df/dx = m (constant slope)",
+              "m2:formula": "f(x) = mx + b, df/dx = m (constant slope)",
               "skos:example": [
                 "Temperature gradient in metal rod (steady-state conduction)",
                 "Concentration gradient (Fick's law diffusion)",
@@ -3134,7 +3134,7 @@
             {
               "schema:value": "Exponential",
               "dcterms:description": "Rate of change proportional to current value (growth/decay)",
-              "formula": "f(x) = A·e^(kx), df/dx = k·f(x) (proportional derivative)",
+              "m2:formula": "f(x) = A·e^(kx), df/dx = k·f(x) (proportional derivative)",
               "skos:example": [
                 "Atmospheric pressure vs altitude (barometric formula)",
                 "Radioactive decay (N(t) = N₀·e^(-λt))",
@@ -3156,7 +3156,7 @@
                 "Tanh"
               ],
               "dcterms:description": "Smooth transition between two plateaus (saturation at extremes)",
-              "formula": "f(x) = L/(1 + e^(-k(x-x₀))) (logistic) or tanh((x-x₀)/w)",
+              "m2:formula": "f(x) = L/(1 + e^(-k(x-x₀))) (logistic) or tanh((x-x₀)/w)",
               "skos:example": [
                 "Logistic growth (population with carrying capacity)",
                 "Dose-response curve (pharmacology)",
@@ -3184,7 +3184,7 @@
                 "Discontinuous"
               ],
               "dcterms:description": "Abrupt jump from one level to another (discontinuous)",
-              "formula": "f(x) = H(x - x₀) = {0 if x<x₀; 1 if x≥x₀} (Heaviside)",
+              "m2:formula": "f(x) = H(x - x₀) = {0 if x<x₀; 1 if x≥x₀} (Heaviside)",
               "skos:example": [
                 "Phase transition (1st order: discontinuous jump at T_c)",
                 "Digital logic threshold (low → high at V_th)",
@@ -3201,7 +3201,7 @@
             {
               "schema:value": "Power-law",
               "dcterms:description": "Polynomial scaling f(x) = Ax^n",
-              "formula": "f(x) = A·x^n, df/dx = nA·x^(n-1)",
+              "m2:formula": "f(x) = A·x^n, df/dx = nA·x^(n-1)",
               "skos:example": [
                 "Gravitational/electrostatic potential (∝ 1/r)",
                 "Diffusion profile (∝ x²)",
@@ -3219,7 +3219,7 @@
                 "Bell curve"
               ],
               "dcterms:description": "Bell-shaped curve centered at mean",
-              "formula": "f(x) = A·exp(-(x-μ)²/(2σ²))",
+              "m2:formula": "f(x) = A·exp(-(x-μ)²/(2σ²))",
               "skos:example": [
                 "Normal distribution (statistics)",
                 "Diffusion from point source (heat kernel)",
@@ -3721,7 +3721,7 @@
             {
               "schema:value": "Monotonic",
               "dcterms:description": "Steady approach without oscillation (overdamped)",
-              "formula": "x(t) = x_eq + (x₀ - x_eq)·e^(-t/τ) (exponential decay, no overshoot)",
+              "m2:formula": "x(t) = x_eq + (x₀ - x_eq)·e^(-t/τ) (exponential decay, no overshoot)",
               "skos:example": [
                 "Exponential decay (RC circuit discharge)",
                 "First-order system step response",
@@ -3737,7 +3737,7 @@
             {
               "schema:value": "Oscillatory",
               "dcterms:description": "Damped oscillation around target (underdamped)",
-              "formula": "x(t) = x_eq + A·e^(-ζωₙt)·cos(ωd·t + φ) (decaying sinusoid)",
+              "m2:formula": "x(t) = x_eq + A·e^(-ζωₙt)·cos(ωd·t + φ) (decaying sinusoid)",
               "skos:example": [
                 "Underdamped spring-mass system (ζ < 1)",
                 "RLC circuit (underdamped)",
@@ -3753,7 +3753,7 @@
             {
               "schema:value": "Critical",
               "dcterms:description": "Fastest non-oscillatory convergence (critically damped)",
-              "formula": "x(t) = x_eq + (x₀ - x_eq)·(1 + t/τ)·e^(-t/τ) (no overshoot, fastest)",
+              "m2:formula": "x(t) = x_eq + (x₀ - x_eq)·(1 + t/τ)·e^(-t/τ) (no overshoot, fastest)",
               "skos:example": [
                 "Critically damped shock absorber (car suspension)",
                 "Analog meter needle (galvanometer)",
@@ -3768,7 +3768,7 @@
             {
               "schema:value": "Undamped Oscillatory",
               "dcterms:description": "Sustained oscillation without decay (conservative system)",
-              "formula": "x(t) = A·cos(ω₀·t + φ) (constant amplitude)",
+              "m2:formula": "x(t) = A·cos(ω₀·t + φ) (constant amplitude)",
               "skos:example": [
                 "Ideal pendulum (no friction)",
                 "Ideal LC circuit (no resistance)",
@@ -3783,7 +3783,7 @@
             {
               "schema:value": "Divergent",
               "dcterms:description": "Moving away from equilibrium (unstable)",
-              "formula": "x(t) = x_eq + (x₀ - x_eq)·e^(+t/τ) (exponential growth)",
+              "m2:formula": "x(t) = x_eq + (x₀ - x_eq)·e^(+t/τ) (exponential growth)",
               "skos:example": [
                 "Inverted pendulum (uncontrolled)",
                 "Positive feedback system",
@@ -5396,7 +5396,7 @@
             {
               "schema:value": "Amplifying",
               "dcterms:description": "Gain > 1, increase in magnitude",
-              "formula": "G > 1",
+              "m2:formula": "G > 1",
               "skos:example": [
                 "Op-amp (voltage gain = 100)",
                 "Enzymatic cascade (substrate multiplication)",
@@ -5409,7 +5409,7 @@
             {
               "schema:value": "Attenuating",
               "dcterms:description": "0 < Gain < 1, decrease in magnitude",
-              "formula": "0 < G < 1",
+              "m2:formula": "0 < G < 1",
               "skos:example": [
                 "Resistor network (voltage divider)",
                 "Optical filter (absorption)",
@@ -5422,7 +5422,7 @@
             {
               "schema:value": "Unity",
               "dcterms:description": "Gain = 1, no magnitude change (buffer)",
-              "formula": "G = 1",
+              "m2:formula": "G = 1",
               "skos:example": [
                 "Buffer amplifier (impedance matching)",
                 "Isolation transformer (1:1 ratio)",
@@ -5918,6 +5918,20 @@
       "@type": "owl:DatatypeProperty",
       "rdfs:label": "characteristics",
       "rdfs:comment": "Observable or behavioural traits of a possible value of a ValueSpace — what one notices when the attribute takes this value (Negative feedback: error-correcting, stabilizing, damping; Sharp threshold: binary output, no intermediate states, deterministic). Free text, traits separated by commas. Distinct from dcterms:description, which says what the value is. Raw material for named traits (WS-1 VOC-traits).",
+      "rdfs:range": {
+        "@id": "xsd:string"
+      },
+      "dcterms:created": "2026-12-12",
+      "dcterms:creator": {
+        "@id": "https://github.com/Echopraxium"
+      },
+      "dcterms:contributor": "Claude AI (Anthropic)"
+    },
+    {
+      "@id": "m2:formula",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "formula",
+      "rdfs:comment": "A mathematical expression characterising a possible value of a ValueSpace, or the attribute itself (u(t) = Kₚ·e(t) for proportional control; P(k) = Ck^(−γ) for a scale-free network; f = 1/T for a frequency). Free text in usual mathematical notation. Distinct from m2:hasStructuralGrammarFormula, which is the concept's TSCG formula over the M3 primitives.",
       "rdfs:range": {
         "@id": "xsd:string"
       },
