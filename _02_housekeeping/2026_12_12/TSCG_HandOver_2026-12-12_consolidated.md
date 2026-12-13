@@ -8,6 +8,8 @@ Every item was re-checked at HEAD `097df29f` (2026-12-12); items found done are 
 with `m2:formula`; frozen M2 D1 1003, M1 D1 1166, M1 G8 394); item VOC-signature added.
 Then Link / Relation (M2 16.61.0): Relation = It × St | Ss | L (dual), Link = It × St | Ss | Im | L
 ⊑ Relation, Network implements Pluggable.
+Then group A × St (M2 16.62.0, 2026-12-13): Invariant = St × It | V | K | _=, Stase = St × It × A | T | _=,
+Resilience = St × It × A × D × F | E | T ⊑ Identity, Hierarchy = A × St × D | O + E | L.
 Every number is a *pointer to re-measure at HEAD*, not a fact.
 
 **Replaces as entry point** (all kept in the repository, history only):
@@ -61,8 +63,7 @@ Then read at HEAD: `ontology/M2_GenericConcepts.jsonld`, `ontology/M1_CoreConcep
 
 ## 3. Open — resume here (in Michel's order of the last sessions)
 
-1. **Remaining collision groups (2)**: `A × St` (Resilience, Hierarchy, Invariant, Stase);
-   `St × It × A` (Cluster, Polarity, Alignment).
+1. **Remaining collision group (1)**: `St × It × A` (Cluster, Polarity, Alignment).
 2. **Michel's reading of texts Claude drafted** during the review (all merged): revised M2
    concepts, the M1 combos created (Emergence, Agent, Action, Trigger, Duplication, Bifurcation,
    Substrate, Hub, Topology), contracts (Agentive, Saturable), Network, NetworkArchitecture.
