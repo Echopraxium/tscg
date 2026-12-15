@@ -2,7 +2,7 @@
 checks/axis.py — AXIS family: Facet-mechanism conformance (gates SC-3).
 
 Author : Echopraxium with the collaboration of Claude AI
-Version: 0.1.0
+Version: 0.2.0
 Home   : ontology/toolchain/validator/checks/axis.py
 
 The measuring family for WS-0 / SC-3 (see SC-3 draft v2). It makes the graving of
@@ -25,11 +25,15 @@ Scope is decided per file by relpath:
 
 REGISTRY NOTE
 -------------
-_FACET_VALUES mirrors SC-3 draft v2 §2 (Audience: KitArchitect/KitCrafter/KitUser).
-It is held here in the same spirit as ctx.py's _CANON — a small, ratified, stable
-set verified against the draft/HEAD. The SOURCE OF TRUTH is the M3 registry once
-graved; a later lot should replace this literal with a load from M3_GenesisGrammar
-(the same file AXIS-4/AXIS-5 already parse), so the two can never drift.
+The registered facet values are READ FROM M3 (ontology/M3_GenesisGrammar.jsonld, the
+same file AXIS-4 / AXIS-5 parse), through the validator's own source (head / local /
+github): load_registry() is called by tscg_validator.run_validation() before any file
+is checked, so the registry and the instances are always read from the same place and
+can never drift (Michel, 2026-12-15 — replaces the literal that mirrored SC-3 draft v2
+§2). Only m3:FacetValue individuals of M3 are registered: values declared in other
+layers (e.g. the M1_Cartography facets) remain AXIS-2 until a lot decides otherwise.
+If the registry could not be loaded, every M0 file reports AXIS-0 (a check that did
+not run must not look like success).
 """
 
 from __future__ import annotations
@@ -38,13 +42,12 @@ import json
 import re
 from typing import Any, Dict, List, Tuple
 
-# Ratified facet-value local names (SC-3 draft v2 §2). Local name = part after the
-# last ':' or '#'. Absolute or prefixed IRI forms both reduce to these.
-_FACET_VALUES = {
-    "audience.KitArchitect",
-    "audience.KitCrafter",
-    "audience.KitUser",
-}
+# Where the registry lives (relpath, as read by the validator's Source).
+REGISTRY_FILE = "ontology/M3_GenesisGrammar.jsonld"
+
+# Registered facet-value local names (part after the last ':' or '#'), loaded from
+# M3 by load_registry(). None = not loaded: AXIS-0 on every M0 file.
+_FACET_VALUES: set | None = None
 
 # Legacy apparatus removed by SC-3 (draft v2 §3). Any USE in an instance = unmigrated.
 _LEGACY_KEYS = {
@@ -130,9 +133,32 @@ def _types_of(node: Dict[str, Any]) -> List[str]:
 
 # --------------------------------------------------------------------------- M0
 
+def registry_values(doc: Any) -> set:
+    """Local names of the m3:FacetValue individuals declared in an M3 document."""
+    return {
+        _local_name(node["@id"]) for node in _iter_nodes(doc)
+        if node.get("@id") and any(_local_name(t) in _FACETVALUE_TYPE_LOCALS
+                                   for t in _types_of(node))
+    }
+
+
+def load_registry(m3_text: str | None) -> None:
+    """Load the registered facet values from the text of M3_GenesisGrammar.jsonld.
+    None or unparseable text leaves the registry unloaded (AXIS-0)."""
+    global _FACET_VALUES
+    try:
+        _FACET_VALUES = registry_values(json.loads(m3_text)) if m3_text else None
+    except json.JSONDecodeError:
+        _FACET_VALUES = None
+
+
 def _run_m0_instance(relpath: str, doc: Any) -> List[Dict[str, Any]]:
     findings: List[Dict[str, Any]] = []
     nodes = _iter_nodes(doc)
+    if _FACET_VALUES is None:
+        return [_finding("AXIS-0", "ERROR", relpath, "-",
+                         "facet registry not loaded from M3_GenesisGrammar.jsonld; "
+                         "AXIS-1/2/3 did not run.")]
 
     for node in nodes:
         node_id = node.get("@id", "-")

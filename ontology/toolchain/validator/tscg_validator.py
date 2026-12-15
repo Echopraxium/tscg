@@ -87,6 +87,12 @@ def _select_files(source: Source, layers: List[str], single: str | None) -> List
 
 def run_validation(source: Source, files: List[str]) -> List[Dict[str, Any]]:
     findings: List[Dict[str, Any]] = []
+    # AXIS registry: the facet values registered in M3, read from the same source as the
+    # files (a failed read leaves it unloaded: AXIS-0, never a silent pass).
+    try:
+        axis_check.load_registry(source.read(axis_check.REGISTRY_FILE))
+    except (FileNotFoundError, OSError):
+        axis_check.load_registry(None)
     for rel in files:
         try:
             text = source.read(rel)
