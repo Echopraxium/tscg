@@ -40,8 +40,10 @@ What the file contains (see also `../M0_WellsFargo_README.md`):
   *Reporting workflow* and `m2:generates` *Picture of performance* (an `m2:Pattern`);
 - the public **sources** (U.S. Department of Justice, AP/NPR).
 
-The sample also loads the TSCG **M2 GenericConcepts** (`ontology/M2_GenericConcepts.jsonld`),
-so that one query can join the Case Study with the generic layer it rests on.
+The sample also loads the TSCG **M2 GenericConcepts** (`ontology/M2_GenericConcepts.jsonld`)
+and **M1 CoreConcepts** (`ontology/M1_CoreConcepts.jsonld`), so that one query can join the
+Case Study with the generic layers it rests on. (M1 since 2026-12-17: Agent and Bifurcation
+moved from M2 to M1 on 2026-12-10/11, and query 5 would otherwise drop them silently.)
 
 ---
 
@@ -135,7 +137,7 @@ python wellsfargo_sparql_sample.py --local --rev <commit-hash>
 ```
 
 `--local` also works with **the script alone**, outside a clone of the repository: it
-then reads the two files from the public GitHub repository (network needed).
+then reads the three files from the public GitHub repository (network needed).
 
 The two modes must print the same table, headers included (only the graph names in the
 "Loaded …" lines differ: `file:///…` in local mode).
@@ -147,7 +149,8 @@ If they do not, that is a finding worth reporting.
 Server http://127.0.0.1:8000: ok, 0 graph(s) already loaded
 
 Loaded M0_WellsFargo.jsonld: 265 triples -> graph <.../instances/case-studies/WellsFargo/M0_WellsFargo.jsonld>
-Loaded M2_GenericConcepts.jsonld: 2977 triples -> graph <.../ontology/M2_GenericConcepts.jsonld>
+Loaded M2_GenericConcepts.jsonld: 3038 triples -> graph <.../ontology/M2_GenericConcepts.jsonld>
+Loaded M1_CoreConcepts.jsonld: 881 triples -> graph <.../ontology/M1_CoreConcepts.jsonld>
 
 1. The Case Study itself (type and domains)
    ?label                                                         ?type         ?domains
@@ -174,10 +177,13 @@ Loaded M2_GenericConcepts.jsonld: 2977 triples -> graph <.../ontology/M2_Generic
    M0 (Case Study)       Management   implementsProcess  Reporting workflow
    ...
 
-5. Cross-graph: the structural-grammar formula of each concept used (from M2)
-   Observer       It × A | O + Im | K
-   Threshold      A × It × D | L
-   Signal         It × F
+5. Cross-graph: the structural-grammar formula of each concept used (from M2 and M1)
+   M1     Agent          Fm2(System, Role)
+   M1     Inertia        Fm2(Storage, Entropy)
+   ...
+   M2     Observer       It × A | O + Im | K
+   M2     Signal         It × F | Ss | T
+   M2     Workflow       St × D × F | R + V
    ...
 
 6. The public sources of the Case Study
@@ -186,7 +192,7 @@ Loaded M2_GenericConcepts.jsonld: 2977 triples -> graph <.../ontology/M2_Generic
 7. ASK: is the customer survey channel an m2:Channel? -> True
 ```
 
-The triple counts and formulas are those of the repository on 2026-11-29; they change as
+The triple counts and formulas are those of the repository on 2026-12-17; they change as
 the ontology evolves — the repository is the authority, not this README.
 
 ---

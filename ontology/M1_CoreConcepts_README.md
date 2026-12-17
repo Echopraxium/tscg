@@ -1,7 +1,7 @@
 # M1_CoreConcepts.jsonld — README
 
 **Author**: Echopraxium with the collaboration of Claude AI
-**Version**: 2.9.0
+**Version**: 2.9.1
 **Date**: 2026-07-17
 **Layer**: M1 — Domain-Neutral Core Concepts
 **Status**: Active
@@ -77,15 +77,15 @@ rationale.
 | ID | Label | Formula | Parents |
 |---|---|---|---|
 | `m1:Cascade` | Cascade | `Fm2(Process, Step, Trajectory)` | Process, Step, Trajectory |
-| `m1:Oscillator` | Oscillator | `Fm2(Component, Process, Trajectory) \| trajectoryShape=Circular` | Component, Process, Trajectory |
-| `m1:LocalActivationLateralInhibition` | LALI | `Fm2(Amplification, Regulation) \| range(F_A) << range(F_R)` | Amplification, Regulation |
-| `m1:ButterflyEffect` | ButterflyEffect | `Fm2(Amplification, Trajectory) \| trajectoryShape=Chaotic ∧ λ > 0` | Amplification, Trajectory |
-| `m1:Propagation` | Propagation | `Fm1m2(Cascade, Duplication, Network)` | Cascade (M1), Duplication, Network |
+| `m1:Oscillator` | Oscillator | `Fm2(Component, Process, Trajectory { properties: [shape: Circular, final: true] })` | Component, Process, Trajectory |
+| `m1:LocalActivationLateralInhibition` | LALI | `Fm2(Amplification, Regulation { constraints: [range(Amplification.F) << range(F)] })` | Amplification, Regulation |
+| `m1:ButterflyEffect` | ButterflyEffect | `Fm2(Amplification, Trajectory { properties: [shape: Chaotic, final: true] })` | Amplification, Trajectory |
+| `m1:Propagation` | Propagation | `Fm2(Cascade, Duplication, Network)` | Cascade (M1), Duplication, Network |
 | `m1:Narration` | Narration | `Fm2(Transformation, Representation, Relation)` | Transformation, Representation, Relation |
 | `m1:StratifiedDissipation` | StratifiedDissipation | `Fm2(Layer, Dissipation)` | Layer, Dissipation |
-| `m1:CascadeAmplification` | CascadeAmplification | `Fm1m2(Cascade, Amplification) \| gain_per_stage > 1` | Cascade (M1), Amplification |
-| `m1:TopologicalDefect` | Topological Defect | `Fm2(Coherence, Invariant)` | Coherence, Invariant |
-| `m1:Inertia` | Inertia | `Fm2(Memory, Entropy)` | Memory, Entropy |
+| `m1:CascadeAmplification` | CascadeAmplification | `Fm2(Cascade, Amplification)` | Cascade (M1), Amplification |
+| `m1:TopologicalDefect` | Topological Defect | `Fm2(Incoherence, Invariant)` | Incoherence, Invariant |
+| `m1:Inertia` | Inertia | `Fm2(Storage, Entropy)` | Storage, Entropy |
 | `m1:AbsorbingState` | Absorbing State | `Fm2(Stase, Entropy)` | Stase, Entropy |
 | `m1:Permeability` | Permeability (Permeability/Impermeability) | `Fm2(Channel, Interface, Gradient)` | Channel, Interface, Gradient |
 | `m1:ConstraintBalance` | Constraint Balance | `Fm2(TriadicBalance, Constraint)` | TriadicBalance, Constraint |
@@ -112,7 +112,7 @@ single parent.
 ### m1:Oscillator
 
 ```
-Formula  : Fm2(Component, Process, Trajectory) | trajectoryShape=Circular
+Formula  : Fm2(Component, Process, Trajectory { properties: [shape: Circular, final: true] })
 Parents  : Component, Process, Trajectory
 ```
 
@@ -126,7 +126,7 @@ distinguishing it from a transient oscillation.
 ### m1:LocalActivationLateralInhibition (LALI)
 
 ```
-Formula  : Fm2(Amplification, Regulation) | range(F_A) << range(F_R)
+Formula  : Fm2(Amplification, Regulation { constraints: [range(Amplification.F) << range(F)] })
 Parents  : Amplification, Regulation
 ```
 
@@ -142,7 +142,7 @@ neural lateral inhibition, market concentration dynamics.
 ### m1:ButterflyEffect
 
 ```
-Formula  : Fm2(Amplification, Trajectory) | trajectoryShape=Chaotic ∧ λ > 0
+Formula  : Fm2(Amplification, Trajectory { properties: [shape: Chaotic, final: true] })
 Parents  : Amplification, Trajectory
 ```
 
@@ -157,7 +157,7 @@ staged) — ButterflyEffect is topologically chaotic, not merely cumulative.
 ### m1:Propagation
 
 ```
-Formula  : Fm1m2(Cascade, Duplication, Network)
+Formula  : Fm2(Cascade, Duplication, Network)
 Parents  : Cascade, Duplication, Network
 ```
 
@@ -204,7 +204,7 @@ Dissipation alone.
 ### m1:CascadeAmplification
 
 ```
-Formula  : Fm1m2(Cascade, Amplification) | gain_per_stage > 1
+Formula  : Fm2(Cascade, Amplification)
 Parents  : Cascade, Amplification
 ```
 
@@ -220,7 +220,7 @@ cascade, enzymatic signalling cascade, compound interest, nuclear chain reaction
 ### m1:TopologicalDefect *(migrated from M2 v2.5.0)*
 
 ```
-Formula  : Fm2(Coherence, Invariant)
+Formula  : Fm2(Incoherence, Invariant)
 ```
 
 Localized Incoherence whose singularity is topologically protected by a
@@ -240,12 +240,12 @@ Neuroscience (phase singularity in neural oscillations), Biology
 ### m1:Inertia *(moved from M2, preprint v7 lot B)*
 
 ```
-Formula  : Fm2(Memory, Entropy)
+Formula  : Fm2(Storage, Entropy)
 ```
 
-Structural resistance to state reversal, emerging from the temporal
-integration of accumulated Entropy (thermodynamic memory). The former M2
-monoidal formula is gone: a combo has no monoidal expansion.
+Structural resistance to state reversal: a Storage that accumulates Entropy.
+In a Memory the past can be restored; in Inertia the past weighs, but cannot be
+restored (WS-3 GS-9, Michel 2026-12-09). A combo has no monoidal expansion.
 
 ---
 
@@ -462,6 +462,7 @@ Full rationale: `StructuralGrammar/Functional_Grammar_Model.md`.
 
 | Version | Date | Changes |
 |---|---|---|
+| **2.9.1** | 2026-12-17 | Synchronisation (after Tei Brown's review of 2026-12-17): the formulas copied in the summary table and in the per-combo `Formula` blocks re-read from `M1_CoreConcepts.jsonld` at HEAD — `m1:Oscillator`, `m1:LocalActivationLateralInhibition`, `m1:ButterflyEffect`, `m1:Propagation`, `m1:CascadeAmplification`, `m1:TopologicalDefect`, `m1:Inertia` had drifted. `m1:Inertia` text rewritten after WS-3 GS-9 (`Fm2(Storage, Entropy)`: the past weighs but cannot be restored; no longer "temporal integration"). Not done here: the table lists 13 combos, M1 holds more (the M2→M1 migrations are not described) — a completeness gap, not a copy. |
 | **2.9.0** | 2026-07-17 | SC-6 (partial) — **physically removed** the retired D8 property family from all 12 GenericConceptCombos: `m1:structuralGrammarFormulaExpanded`, `m1:structuralGrammarFormulaTeX`, `m1:structuralGrammarFormulaRawText`. A combo has no monoidal expansion; the live `m1:structuralGrammarFormula` (Fm2/Fm1m2 signature) carries all information (verified: 0 nodes left formula-less; 6 still held the obsolete `×⇒`/`(x)=>` residue, now gone). Also removed `m1:hasEpistemicGap` — a scalar δ₁ is an **M0** measurement (a modelled system), not a property of an abstract combo **type**: an M0 quantity leaking into M1. **Not touched**: the domain-less `Fm1m2` of Propagation/CascadeAmplification (separate SC-6 semantic repair). Golden: EXP001 drops 12 → 0 in `run_all_layers` (deliberate → `--update-golden`). Noted SHACL blind spot: `hasEpistemicGap` and the TeX/RawText siblings had no shape (SHAPE 10 covered only `Expanded`) → SC-5 hardening candidate. |
 | **2.8.0** | 2026-07-14 | SC-1.5 — **@context COERCION**: added `{"@type": "@id"}` for `rdfs:subClassOf` (and `rdfs:domain`, `rdfs:range`). All 19 `subClassOf` values were serialised as string literals instead of IRIs, so Pellet **ignored the entire class hierarchy** (the file was *unanalysable*, not merely inconsistent) and this was the root of most pre-existing SHACL `subClassOf` violations. Three `@context` lines fix all of it — no data migration. `owl:imports` **deliberately left un-coerced**: coercing it makes reasoners try to resolve it over the network and die; the import stays inert until the import graph is actually wired up. |
 | **2.7.0** | 2026-07-12 | SC-1 FUNCTIONAL GRAMMAR MODEL. RENAME (hard): `m2:DomainConceptCombo` → `m2:DomainConceptCombo`, **re-defined** by its `Fm1m2` formula (hybrid ≥1 Domain + ≥1 GenericConcept — domain qualification, NOT parent provenance). ⚠️ The v1.4.0 "CORRECTION" (Propagation/CascadeAmplification `Fm2`→`Fm1m2` *"because parent m1:Cascade is M1"*) **is itself erroneous** and traces back to a wrong `Fm1m2` definition in M3_GrammarFoundation (now fixed, v2.4.0). `Fm2` arguments may legitimately come from M1_CoreConcepts. Flagged by SHACL v1.1.0, **repair = SC-6**. Also retired: `m1:structuralGrammarFormulaExpanded` (no monoidal expansion) and the scalar guards. |

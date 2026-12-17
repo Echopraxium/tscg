@@ -10,7 +10,7 @@
                  script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com;
                  style-src  'self' 'unsafe-inline';
                  img-src    'self' data: blob:;
-                 connect-src http://127.0.0.1:* ws://127.0.0.1:*;">
+                 connect-src http://127.0.0.1:* ws://127.0.0.1:* https://raw.githubusercontent.com;">
   <title>TSCG &mdash; Wells Fargo: metric capture (Case Study)</title>
   <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -270,23 +270,25 @@ const PHASES = [
 ];
 const T0 = 1998, T1 = 2020.99;
 
+// Formulas are not copied here: they are read at load time from M2 / M1 at HEAD
+// (WS-0 / SC-9b practice, as in ColorSynthesis). A copy always goes stale.
 const CONCEPTS = [
-  ['m2:Observer', 'It × A | O + Im | K', 'Management: reads the branches through a reporting Workflow and generates the picture of performance.', true],
-  ['m2:Threshold', 'A × It × D | L', 'The cross-sell goal: a pole whose approach and crossing change the branches\' trajectory.', true],
-  ['m2:Signal', 'It × F', 'The reported account count — produced by the measured agents themselves.', true],
-  ['m2:Pattern', 'St × It × A | K | _^ / _$', 'The picture of performance; it drifts until it is the bare count.', true],
-  ['m2:FeedbackLoop', 'm2:Process × m2:Alignment × m2:Homeostasis', 'goals → pressure → gaming → good figures → higher goals (positive).', true],
-  ['m2:Amplification', 'F × D × It | R + O | _^', 'Escalation of the goals and of the gaming.', false],
-  ['m2:Channel', 'St × F | Ss', 'The customer survey route — the independent conduit kept by the maquette (a simplification).', true],
-  ['m2:Activation', 'A × D | _^ / _$', 'Negative pole on the survey channel during lock-in (inhibition).', false],
-  ['m2:Workflow', 'St × D × F', 'The reporting process through which management observes.', false],
-  ['m1:Agent', 'Fm2(System, Role)', 'Branch employees; later, external regulators and courts.', false],
-  ['m2:Regulation', 'A × St × F', 'The management control loop — corrupted: its sensor is fed by the regulated.', false],
-  ['m2:Alignment', 'It × A × St', 'Its failure: indicator and intended value diverge.', false],
-  ['m1:Bifurcation', 'Fm2(Trajectory, Threshold, Polarity)', 'Public exposure: the qualitative break.', false],
-  ['m2:Trajectory', 'A × D × F', 'The six-phase path.', false],
-  ['m1:Inertia', 'Fm2(Storage, Entropy)', 'Lock-in: resistance to reversal from inside (reversed from outside).', false],
-  ['m1:Narration', 'Fm2(Transformation, Representation, Relation)', 'The public "needs-based" story, contradicting the volume model.', false]
+  ['m2:Observer', 'Management: reads the branches through a reporting Workflow and generates the picture of performance.', true],
+  ['m2:Threshold', 'The cross-sell goal: a pole whose approach and crossing change the branches\' trajectory.', true],
+  ['m2:Signal', 'The reported account count — produced by the measured agents themselves.', true],
+  ['m2:Pattern', 'The picture of performance; it drifts until it is the bare count.', true],
+  ['m2:FeedbackLoop', 'goals → pressure → gaming → good figures → higher goals (positive).', true],
+  ['m2:Amplification', 'Escalation of the goals and of the gaming.', false],
+  ['m2:Channel', 'The customer survey route — the independent conduit kept by the maquette (a simplification).', true],
+  ['m2:Activation', 'Negative pole on the survey channel during lock-in (inhibition).', false],
+  ['m2:Workflow', 'The reporting process through which management observes.', false],
+  ['m1:Agent', 'Branch employees; later, external regulators and courts.', false],
+  ['m2:Regulation', 'The management control loop — corrupted: its sensor is fed by the regulated.', false],
+  ['m2:Alignment', 'Its failure: indicator and intended value diverge.', false],
+  ['m1:Bifurcation', 'Public exposure: the qualitative break.', false],
+  ['m2:Trajectory', 'The six-phase path.', false],
+  ['m1:Inertia', 'Lock-in: resistance to reversal from inside (reversed from outside).', false],
+  ['m1:Narration', 'The public "needs-based" story, contradicting the volume model.', false]
 ];
 
 const S = {
@@ -385,13 +387,43 @@ function refreshUI() {
 }
 
 /* ── Concepts tab ──────────────────────────────────────────────────────────────── */
+const M2_URL = 'https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M2_GenericConcepts.jsonld';
+const M1_URL = 'https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/M1_CoreConcepts.jsonld';
+let formulas = null, formulaState = 'loading';   // Map id -> [formula, ...] (a polar pair has two)
+function formulaOf(id) {
+  if (formulaState === 'loading') return '…';
+  if (formulaState === 'error')   return '(ontology unreachable)';
+  if (!formulas.has(id)) return id.startsWith('m1:') ? '(not in M1 at HEAD)' : '(not in M2 at HEAD)';
+  const f = formulas.get(id);
+  return f.length === 1 ? f[0] : '[' + f.join(', ') + ']';   // a polar pair as M2 holds it
+}
 const gcList = document.getElementById('gc-list');
-CONCEPTS.forEach(([name, f, role, primary]) => {
-  const d = document.createElement('div');
-  d.className = 'gc-item' + (primary ? ' primary' : '');
-  d.innerHTML = `<div class="gc-head"><span class="gc-name">${name}</span><span class="gc-formula">${f}</span></div><div class="gc-role">${role}</div>`;
-  gcList.appendChild(d);
-});
+function renderConcepts() {
+  gcList.innerHTML = '';
+  CONCEPTS.forEach(([name, role, primary]) => {
+    const d = document.createElement('div');
+    d.className = 'gc-item' + (primary ? ' primary' : '');
+    d.innerHTML = `<div class="gc-head"><span class="gc-name">${name}</span><span class="gc-formula">${formulaOf(name)}</span></div><div class="gc-role">${role}</div>`;
+    gcList.appendChild(d);
+  });
+}
+async function loadFormulas() {
+  try {
+    const rs = await Promise.all([fetch(M2_URL, { cache: 'no-cache' }), fetch(M1_URL, { cache: 'no-cache' })]);
+    if (!rs.every(r => r.ok)) throw new Error('HTTP');
+    const [d2, d1] = await Promise.all(rs.map(r => r.json()));
+    formulas = new Map();
+    for (const [doc, key] of [[d2, 'm2:hasStructuralGrammarFormula'], [d1, 'm1:structuralGrammarFormula']])
+      for (const n of (doc['@graph'] || [])) {
+        const v = n[key];
+        if (n['@id'] && v != null) formulas.set(n['@id'], (Array.isArray(v) ? v : [v]).map(String));
+      }
+    formulaState = 'ok';
+  } catch (e) { formulaState = 'error'; }
+  renderConcepts();
+}
+renderConcepts();
+loadFormulas();
 
 /* ── Controls ──────────────────────────────────────────────────────────────────── */
 const btnPlay = document.getElementById('btn-play');

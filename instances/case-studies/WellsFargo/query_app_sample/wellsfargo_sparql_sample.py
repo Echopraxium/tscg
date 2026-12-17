@@ -41,7 +41,8 @@ REPO_ROOT = HERE.parents[3] if len(HERE.parents) > 3 else HERE
 RAW = "https://raw.githubusercontent.com/Echopraxium/tscg/{rev}/"
 FILES = [
     REPO_ROOT / "instances" / "case-studies" / "WellsFargo" / "M0_WellsFargo.jsonld",
-    REPO_ROOT / "ontology" / "M2_GenericConcepts.jsonld",   # labels and formulas of the concepts
+    REPO_ROOT / "ontology" / "M2_GenericConcepts.jsonld",   # labels and formulas of the M2 concepts
+    REPO_ROOT / "ontology" / "M1_CoreConcepts.jsonld",      # formulas of the M1 combos (Agent, Inertia...)
 ]
 
 PREFIXES = """
@@ -99,15 +100,18 @@ WHERE { GRAPH ?g {
 }
 ORDER BY DESC(?layer) ?subject ?relation
 """),
-    ("5. Cross-graph: the structural-grammar formula of each concept used (from M2)",
+    ("5. Cross-graph: the structural-grammar formula of each concept used (from M2 and M1)",
      """
-SELECT DISTINCT ?concept ?formula
+SELECT DISTINCT ?layer ?concept ?formula
 WHERE {
-  GRAPH ?case { ?c a owl:NamedIndividual ; a ?t . FILTER(STRSTARTS(STR(?t), STR(m2:))) }
-  GRAPH ?m2   { ?t m2:hasStructuralGrammarFormula ?formula . }
+  GRAPH ?case { ?c a owl:NamedIndividual ; a ?t .
+                FILTER(STRSTARTS(STR(?t), STR(m2:)) || STRSTARTS(STR(?t), STR(m1:))) }
+  GRAPH ?onto { { ?t m2:hasStructuralGrammarFormula ?formula . }
+                UNION { ?t m1:structuralGrammarFormula ?formula . } }
   BIND(REPLACE(STR(?t), "^.*#", "") AS ?concept)
+  BIND(IF(STRSTARTS(STR(?t), STR(m1:)), "M1", "M2") AS ?layer)
 }
-ORDER BY ?concept
+ORDER BY ?layer ?concept
 """),
     ("6. The public sources of the Case Study",
      """

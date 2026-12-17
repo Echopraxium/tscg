@@ -16,7 +16,7 @@
     {
       "@id": "m3:grammar_foundation:GrammarFoundation",
       "@type": "owl:Ontology",
-      "owl:versionInfo": "2.26.0",
+      "owl:versionInfo": "2.26.1",
       "dcterms:created": "2026-05-12",
       "dcterms:modified": "2026-12-17",
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
@@ -55,6 +55,11 @@
       },
       "m3:changelog": [
         {
+          "owl:versionInfo": "2.26.1",
+          "dcterms:date": "2026-12-17",
+          "adms:versionNotes": "Synchronisation lot (Michel 2026-12-17, after Tei Brown's review of 2026-12-17): the Fm2 example 'Fm2(Memory, Entropy) = Inertia' (twice: m2_functions_and_morphisms.Fm2.example_1 and the skos:example of m3:grammar_foundation:Fm2) corrected to 'Fm2(Storage, Entropy) = Inertia', the formula of m1:Inertia since WS-3 GS-9 (2026-12-09). The other examples are illustrative combos, not copies of a live formula; unchanged."
+        },
+        {
           "owl:versionInfo": "2.26.0",
           "dcterms:date": "2026-12-17",
           "adms:versionNotes": "M3 lot « Gs » (Michel, 2026-12-16/17; decisions: HandOver 2026-12-16 evening §4, lot inventory claude/TSCG_Lot_M3_Gs_Inventory_2026-12-16.md). (1) The law of external composition ** is declared: node m3:grammar_foundation:ExternalCompositionLaw, a partial law on 𝒟 ⊂ {A, D, St, F, T, L} × the Gs constants (𝒟 = the pairs given a reading in the table; every other pair of the 30 is written 'invalid': St**_=, and _{} / _* on A, D, St, T, L), with the central marks table (new property m3:grammar_foundation:marksTable: one entry per admitted pair, bare readings included), formation rule, canonical form, scope rule for T; precedence ** > × > + > |. (2) Axioms: stereopsis_commutativity (a | b = b | a, already stated by the associativity field) and stereopsis_absorbent (x | _* = _*) added; no_metric made precise — no vector-space structure; ** is the only external law and carries no axiom. (3) Constants _{} and _* are primitive constants of 𝕂: their 'Defined as' texts and the key m3:grammar_foundation:definition are deleted, the former definitions kept as readings (a neutral is specific to its monoid; a union would need | idempotent). (4) TSCG alphabet Σ = 𝕋₀ ∪ 𝕂 (16 generators + 4 constants = 20) and the governed extension of 𝕋₀ (anti-overfitting filter AND ≥ 3 M0 poclets) in TypeSystem; 'Base16' is the TriskeleToolchain encoding name only. (5) Poles: FirstPole / LastPole replace PositivePole / NegativePole — an arbitrary pair, first / last, reading fixed by position or declared labels; onset / terminus wording removed. (6) Transcendental questions: Ss 'Sign?' → 'Represents?' (Ss is the Symbol), L 'Converging?' → 'Where?'; 𝕋₀(×) written {A, St, F, It, D}."
@@ -83,11 +88,6 @@
           "owl:versionInfo": "2.21.0",
           "dcterms:date": "2026-11-18",
           "adms:versionNotes": "WS-15 SF-3 (Michel, 2026-11-18, decision record positions 17-18): δ₁ removed from the Curry-Howard reading ('Poclet = proof term', no degree of proof) and from StereopsisEmptySet / StereopsisUniversalSet (epistemicGap keys deleted, 'δ₁ = max' and the SpectralClass Coherent comparison dropped from the comments). The qualitative Divergent / Convergent Strabismus semantics are kept."
-        },
-        {
-          "owl:versionInfo": "2.20.0",
-          "dcterms:date": "2026-11-16",
-          "adms:versionNotes": "Lot D1 of the Ontology Encoding Review (WS-15 SF-7), decided by Michel 2026-11-16: dcterms:creator is now an IRI, <https://github.com/Echopraxium> (a dcterms:Agent declared in the apex), as DCMI recommends; the collaboration is kept, separately, as dcterms:contributor \"Claude AI (Anthropic)\" (4 node(s)). Declared here (ExternalVocabularyPolicy, RULE 1): dcterms:contributor (owl:AnnotationProperty), dcterms:Agent (owl:Class) and the agent <https://github.com/Echopraxium> (owl:NamedIndividual, dcterms:Agent); RULE 2: its example removed (it cited the former literal use of dcterms:creator)."
         }
       ],
       "three_alphabets": {
@@ -158,7 +158,7 @@
         "Fm2": {
           "signature": "Fm2 : GenericConcept²⁺ → GenericConceptCombo",
           "dcterms:description": "GenericConcept composition. Replaces former ⊗⇒ notation.",
-          "example_1": "Fm2(Memory, Entropy) = Inertia",
+          "example_1": "Fm2(Storage, Entropy) = Inertia",
           "example_2": "Fm2(Incoherence, Invariant) = TopologicalDefect",
           "example_3": "Fm2(Process, Step, Trajectory) = PipelineProcess",
           "kind": "function (not a morphism, not a functor) — emergence is non-compositional",
@@ -814,7 +814,7 @@
       "@type": "owl:DatatypeProperty",
       "rdfs:label": "Fm2 — GenericConcept Combination (function)",
       "rdfs:comment": "Producing FUNCTION for GenericConceptCombos. Fm2 : GenericConcept²⁺ → GenericConceptCombo. Fm2 is NOT a morphism and NOT a functor: its essence is combination with EMERGENCE, which is non-compositional, while a morphism/functor must preserve composition. Consequently a combo has NO monoidal expansion: its formula IS this signature. Arguments are ≥2 NAMED CONCEPTS declared in M2_GenericConcepts.jsonld or M1_CoreConcepts.jsonld — never primitive types, never a monoidal expression, juxtaposed by comma and never joined by a grammar operator (×, +, |). An argument may be followed by a block in braces, attached to that argument: { properties: [name: value, final: true|false], constraints: [expr, …] } — properties bind an m2:hasAttribute of the argument to one of its possibleValues (final: true = fixed, absent = false = a default value), constraints relate dimensions of the arguments (Fm2(Amplification, Regulation { constraints: [range(Amplification.F) << range(F)] })). Nothing follows the closing parenthesis. Grammar: ontology/toolchain/grammars/Fm2_notation.ebnf (Michel, 2026-11-08; resolves D11). Supersedes the retired ⊗⇒ notation.",
-      "skos:example": "Fm2(Memory, Entropy) = Inertia  |  Fm2(Incoherence, Invariant) = TopologicalDefect  |  Fm2(Process, Step, Trajectory) = PipelineProcess",
+      "skos:example": "Fm2(Storage, Entropy) = Inertia  |  Fm2(Incoherence, Invariant) = TopologicalDefect  |  Fm2(Process, Step, Trajectory) = PipelineProcess",
       "m3:grammar_foundation:signature": "Fm2 : GenericConcept²⁺ → GenericConceptCombo",
       "m3:grammar_foundation:operatesAt": "𝕋₁ (GenericConcept level — not 𝕋₀ primitive level)",
       "rdfs:domain": {
