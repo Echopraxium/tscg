@@ -1,7 +1,7 @@
 # Wells Fargo sales-quota scandal — TSCG Case Study
 
 **Author**: Echopraxium with the collaboration of Claude AI
-**Version**: 1.1.1 — 2026-12-17
+**Version**: 1.1.2 — 2026-12-17
 **Type**: `m3:CaseStudy` (first instance of this type)
 **File**: `instances/case-studies/WellsFargo/M0_WellsFargo.jsonld`
 **Analysis**: `M0_WellsFargo_analysis.md` (Step 2)
@@ -92,6 +92,10 @@ M1: Agent, Bifurcation (both moved from M2 to M1 by the M2 review, 2026-12-10/11
 Their formulas are deliberately not copied here: a copy goes stale each time M2 or M1
 evolves. Query 5 of the SPARQL sample (`query_app_sample/`) prints them as they stand in
 the repository, and the simulation's Concepts tab reads them from M2 / M1 at HEAD.
+
+**Alignment, in failure.** The quota loop is an m2:Alignment that fails: the gap to the intended value (real customer needs) is measured only by the system itself, on figures produced by the measured agents; the observers' validation (V) runs through the survey channel, which is cut; so nothing reports that the trajectory diverges (L). (Reading updated after the redefinition of
+m2:Alignment on 2026-12-15: a process of approach to an Attractor, driven by the gap that
+the system and its observers measure, its position validated by those observers.)
 Formulas as read at HEAD on 2026-11-28 — re-read them at HEAD.
 
 ## Key Insights
