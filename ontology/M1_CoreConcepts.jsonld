@@ -32,7 +32,7 @@
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-01-22",
       "dcterms:modified": "2026-12-11",
-      "owl:versionInfo": "2.41.0",
+      "owl:versionInfo": "2.41.1",
       "m3:ontologyType": {
         "@id": "m3:DomainExtension"
       },
@@ -159,6 +159,11 @@
       },
       "m3:changelog": [
         {
+          "owl:versionInfo": "2.41.1",
+          "dcterms:date": "2026-12-17",
+          "adms:versionNotes": "Hysteresis scope (Michel 2026-12-17, option a, after Tei Brown's review: continuous and minor-loop hysteresis go beyond a two-threshold switch). m1:Hysteresis rdfs:comment: scope = bistable switching between two thresholds (Schmitt trigger as reference); continuous hysteresis and nested minor loops (return-point memory, Preisach model) out of scope for now, candidates for a distinct concept; shape: Piecewise stated as provisional. skos:example: the ferromagnetic B-H loop qualified (square-loop approximation; the full continuous loop is out of scope). Formula unchanged. Examples (Michel 2026-12-17): 'Economics — unemployment hysteresis' (path dependence, not a two-threshold switch) and 'Materials — shape-memory alloys' (transformation over a temperature range, with minor loops) removed as out of scope; added Economics — market entry/exit under sunk costs (Dixit 1989) and Cognition — bistable apparent motion (Hock, Kelso & Schöner 1993), both two-threshold switches. m1:Inertia rdfs:comment: 'temporal integration of accumulated Entropy' replaced by its GS-9 reading (a Storage that accumulates Entropy; the past weighs but cannot be restored). M2 candidate filter (Michel 2026-12-17): Hysteresis stays in M1 — clean Fm2 decomposition with an emergent property (the dead band and its bistability)."
+        },
+        {
           "owl:versionInfo": "2.41.0",
           "dcterms:date": "2026-12-13",
           "adms:versionNotes": "m1:AbsorbingState: the text vs_Stase copies the new formula of m2:Stase (St × It × A | T | _=; was St × A, 'a-temporal') — M2 16.62.0, Michel 2026-12-13."
@@ -167,11 +172,6 @@
           "owl:versionInfo": "2.40.0",
           "dcterms:date": "2026-12-12",
           "adms:versionNotes": "m1:Narration: the copied formula of its parent m2:Relation updated to It × St | Ss | L (M2 16.61.0, Michel 2026-12-12); its uniqueContribution / contribution texts still describe the old formula (debt, with the other copied parent formulas)."
-        },
-        {
-          "owl:versionInfo": "2.39.0",
-          "dcterms:date": "2026-12-12",
-          "adms:versionNotes": "m1:Topology: the layout ValueSpace (scale-free, small-world, random, lattice, hierarchical, star, ring, fully-connected, with its metrics) moves to the new extension M1_NetworkTechnology, carried by NetworkArchitecture = Fm1m2(NetworkTechnology, Network, ValueSpace) (Michel, 2026-12-12). m1:Topology stays Fm2(Graph, Segmentation), ⊑ m2:Pattern. The header list m1:extensionOntologies is deleted (Michel, 2026-12-12, option b): its entries were bare sub-keys (ontology, namespace, domain, status, patterns), it was stale (13 entries for 16 extensions: BusinessModeling, Cartography, NetworkTechnology missing), and the list is derivable — every extension declares m3:ontologyType m3:DomainExtension, imports M1_CoreConcepts and carries its own dcterms:description and domain class. The two 'proposed' entries (Philosophy, PoliticalScience) are logged in the HandOver."
         }
       ]
     },
@@ -1530,17 +1530,17 @@
         "@id": "m2:GenericConceptCombo"
       },
       "rdfs:label": "Hysteresis",
-      "rdfs:comment": "A switching threshold whose crossing value depends on the direction of travel: it switches up at one value and back down at another, and between the two edges (the dead band) both states are stable. Combination of m2:Threshold (a critical value triggering a qualitative change), m2:State (the present configuration the system is in — history matters only through it: Markovian, WS-13 D3) and m2:Trajectory with shape Piecewise (the loop: two branches and two jumps, closed). Emergent property, absent from the parents: the dead band and the bistability inside it, with path dependence. A threshold alone switches at the same value both ways; a state alone does not switch. Distinct from m1:Oscillator: an oscillator loops on its own (its cycle is its final regime, around one attractor); a hysteresis loops only when its driving input goes back and forth (two attractors, the two stable states) — hence no final: true. Not a m2:Memory (GS-9, 2026-12-09): nothing is encoded and nothing can be read back; but hysteresis is the physical substrate that makes many memories possible (magnetic tape through the B-H loop, a latch retaining one bit). Dual polarity: the up branch and the down branch. Distinct from the value 'Hysteretic' of the m2:Threshold attribute threshold_behavior, which describes the observed behaviour of a threshold. shape: Piecewise is kept until further notice (Michel, 2026-12-09): Trajectory.shape has no closed-loop value, and one is not added for a single phenomenon.",
+      "rdfs:comment": "A switching threshold whose crossing value depends on the direction of travel: it switches up at one value and back down at another, and between the two edges (the dead band) both states are stable. Combination of m2:Threshold (a critical value triggering a qualitative change), m2:State (the present configuration the system is in — history matters only through it: Markovian, WS-13 D3) and m2:Trajectory with shape Piecewise (the loop: two branches and two jumps, closed). Emergent property, absent from the parents: the dead band and the bistability inside it, with path dependence. A threshold alone switches at the same value both ways; a state alone does not switch. Distinct from m1:Oscillator: an oscillator loops on its own (its cycle is its final regime, around one attractor); a hysteresis loops only when its driving input goes back and forth (two attractors, the two stable states) — hence no final: true. Not a m2:Memory (GS-9, 2026-12-09): nothing is encoded and nothing can be read back; but hysteresis is the physical substrate that makes many memories possible (magnetic tape through the B-H loop, a latch retaining one bit). Dual polarity: the up branch and the down branch. Distinct from the value 'Hysteretic' of the m2:Threshold attribute threshold_behavior, which describes the observed behaviour of a threshold. Scope (Michel, 2026-12-17, after Tei Brown's review): bistable switching between two thresholds — the Schmitt trigger is the reference case. Continuous hysteresis (a smooth loop with no sharp switching value) and nested minor loops, whose return-point memory (Preisach model) recalls past extrema of the input, are out of scope for now: candidates for a distinct concept, to be examined against concrete cases. shape: Piecewise (by pieces: two branches and two jumps) is provisional, kept until further notice (Michel, 2026-12-09): Trajectory.shape has no closed-loop value, and one is not added for a single phenomenon.",
       "m1:structuralGrammarFormula": "Fm2(Threshold, State, Trajectory { properties: [shape: Piecewise] })",
       "skos:example": [
-        "Physics — ferromagnetic B-H loop",
+        "Physics — ferromagnetic B-H loop, in its square-loop approximation (two switching fields); the full continuous loop with minor loops is out of scope",
         "Electronics — Schmitt trigger (different thresholds up and down)",
         "Engineering — on/off thermostat with a dead band (TSCG Kit, M0_Thermostat)",
         "Mechanics — latch, ratchet, stick-slip friction",
         "Biology — bistable gene switch (lambda phage)",
         "Ecology — regime shifts with different tipping points forward and back",
-        "Economics — unemployment hysteresis",
-        "Materials — shape-memory alloys (NiTi): the phase transformation temperatures differ on heating and on cooling"
+        "Economics — market entry and exit under sunk costs (Dixit 1989): a pair of trigger prices, one to enter and a lower one to exit; between them an active firm stays active and an idle firm stays idle",
+        "Cognition — bistable apparent motion (motion quartet; Hock, Kelso & Schöner 1993): horizontal or vertical motion is perceived, never both, and the switch happens at different parameter values depending on the direction of change"
       ],
       "dcterms:created": "2026-11-08",
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
@@ -2002,7 +2002,7 @@
       "@type": "owl:Class",
       "rdfs:subClassOf": "m2:GenericConceptCombo",
       "rdfs:label": "Inertia",
-      "rdfs:comment": "Structural resistance to state reversal, emerging from temporal integration of accumulated Entropy. Stored Entropy: the more Entropy a system has produced, the greater its resistance to inversion. Instance blockchain: M_eff^(phen) = S_PoW/e_ref = ∫Pnet·dt/e_ref.",
+      "rdfs:comment": "Structural resistance to state reversal: a Storage that accumulates Entropy (Fm2(Storage, Entropy), WS-3 GS-9). The more Entropy a system has produced and stored, the greater its resistance to inversion. In a Memory the past can be restored; in Inertia the past weighs, but cannot be restored. Instance blockchain: M_eff^(phen) = S_PoW/e_ref = ∫Pnet·dt/e_ref.",
       "m1:comboOf": [
         "m2:Storage",
         "m2:Entropy"

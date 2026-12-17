@@ -1,7 +1,7 @@
 # M2 Formulas Review with Gs — Worksite README
 
 **Author**: Echopraxium with the collaboration of Claude AI
-**Version**: 1.9.0
+**Version**: 1.10.0
 **Date**: 2026-12-09
 **Status**: OPEN — decisions recorded, execution pending
 **Layer**: M2 (`M2_GenericConcepts.jsonld`, v16.17.0 at time of audit)
@@ -469,6 +469,31 @@ shape-memory alloys (NiTi) — transformation temperatures differ on heating and
 Noted, not acted on: a shape-memory alloy retains a shape and restores it (identifiable,
 degraded by fatigue) without being a Storage or a Memory — a test case for `m2:Restorable`.
 
+**Scope, 2026-12-17 (Michel, option a; trigger: Tei Brown's review of 2026-12-17).**
+`m1:Hysteresis` covers bistable switching between two thresholds — the Schmitt trigger is the
+reference case. Continuous hysteresis (a smooth loop, no sharp switching value) and nested
+minor loops are out of scope for now. Their return-point memory (Preisach model: the system
+recalls past extrema of its input) does not fit the Markovian reading of `m2:State` above,
+and would reopen the link with `m2:Memory` settled in GS-9: an **open candidate for a
+distinct concept**, to be examined against concrete cases (B-H loop with minor loops,
+shape-memory alloys). Considered and not kept: option b, widening Hysteresis to cover them.
+`shape: Piecewise` stays provisional. Executed in M1_CoreConcepts 2.41.1 (comment, B-H example
+qualified as the square-loop approximation; formula unchanged).
+
+Examples revised the same day (Michel): unemployment hysteresis (path dependence) and
+shape-memory alloys (a transformation range with minor loops) removed as out of scope;
+market entry and exit under sunk costs (Dixit 1989) and bistable apparent motion (Hock,
+Kelso & Schöner 1993) added — both two-threshold switches.
+
+**M2 candidate filter, 2026-12-17 (question: move Hysteresis back to M2, now that the `**`
+marks exist?).** Test 1 (decomposability): GS-10's `Fm2(Threshold, State, Trajectory)` is a
+clean decomposition with an emergent property (the dead band and its bistability) → stays in
+**M1** (Michel). A primitive formula such as `A × A**_$ × It × D**_^ × D**_$ | L**_=` was
+considered; it would also have needed the governance base (at least 3 M2 texts per marked
+token; none is used in M2 yet). **Open lead**: the `**` marks as a possible successor of the
+provisional `shape: Piecewise` — through the arguments' M2 formulas or an extension of the
+Fm2 notation (a property value cannot carry a marked token today).
+
 Formula parsed by `fm2_notation.py`; collision check (M1_Core: Cascade, Oscillator,
 ButterflyEffect are the only other combos using Trajectory): none. Gate: PASS, no count
 moved. Reasoner (Java 25, VM): M1_CoreConcepts PASSED.
@@ -626,7 +651,8 @@ Not yet examined; listed so the worksite has a work front rather than a wish.
 
 | Version | Date | Changes |
 |---|---|---|
-| **1.9.0** | 2026-12-09 | GS-9 lot 3: instances aligned with GS-9 / GS-10 (ExposureTriangle, Thermostat, ButterflyMetamorphosis, CellSignalingModes, M1_Education; Thermostat and WellsFargo docs); residues still open listed in GS-9. |
+| **1.10.0** | 2026-12-17 | GS-10 scope (Michel, option a, after Tei Brown's review): Hysteresis = bistable two-threshold switching; continuous and minor-loop hysteresis (return-point memory) out of scope, open candidate for a distinct concept; `Piecewise` provisional; examples revised; M2 candidate filter: stays in M1, `**` marks noted as a lead for `Piecewise` (M1_CoreConcepts 2.41.1). |
+| 1.9.0 | 2026-12-09 | GS-9 lot 3: instances aligned with GS-9 / GS-10 (ExposureTriangle, Thermostat, ButterflyMetamorphosis, CellSignalingModes, M1_Education; Thermostat and WellsFargo docs); residues still open listed in GS-9. |
 | **1.8.0** | 2026-12-09 | GS-10 `m1:Hysteresis = Fm2(Threshold, State, Trajectory { properties: [shape: Piecewise] })` DECIDED and executed (M1_CoreConcepts 2.32.0); `shape: Piecewise` until further notice; driven loop vs `m1:Oscillator`; example shape-memory alloys. |
 | **1.7.0** | 2026-12-09 | GS-9 `Memory = It × St \| R + Im \| Ss \| T` DECIDED and executed (M2 16.52.0, M1_CoreConcepts 2.31.0): Memory ⊂ Representation, perspective map; new contract `m2:Restorable` (Storage, Memory); `m2:Stateful` rewritten per WS-13 D3; family Energetic → Thermodynamic; `m1:Inertia = Fm2(Storage, Entropy)`; Entropy generativeChain fixed. Trigger: poclet CognitiveBiases; evidence PietStep. |
 | **1.6.0** | 2026-12-05 | GS-8 `Workflow = St × D × F \| R + V` DECIDED and executed (M2 16.50.0): Behavior / Workflow collision resolved; R4 count 10 groups / 32 concepts. `OntologyModeling_Guidelines.md` Guideline 4 reversed to "Identical Formulas Are Debt" (1.6.0). Trigger: Case Study WellsFargo (Tei Brown's review). |
