@@ -2,13 +2,13 @@
 # M2_MonoidalFormula_Schema_shacl.ttl
 #
 # Author  : Echopraxium with the collaboration of Claude AI
-# Version : 0.1.1
-# Date    : 2026-07-24
+# Version : 0.2.0
+# Date    : 2026-12-17
 # Worksite: WS-0 / SC-2 / step 3
 #
 # SCOPE — READ THIS BEFORE TRUSTING A GREEN RESULT
 #
-# This file is NOT the M2 grammar. It carries two targeted constraints on
+# This file is NOT the M2 grammar. It carries three targeted constraints on
 # monoidal formulas and makes NO claim of coverage over M2.
 #
 # A full M2 grammar is blocked by WS-1 (VOC): 1695 of the 3480 key/value pairs
@@ -115,7 +115,53 @@ m2:NoTeXSerialisationShape
 .
 
 #############################################################################
+# SHAPE M2-3 — MarkDomainShape
+#
+# The law of external composition ** (M3_GrammarFoundation 2.26.0, node
+# m3:grammar_foundation:ExternalCompositionLaw) is defined ONLY on the six types
+# A, D, St, F, T and L. A ** after anything else is ill-formed: another
+# generator (It**_^, Im**_$, Ss**_=), a constant or a pole (stacking:
+# A**_$**_$), a closing parenthesis or nothing.
+#
+# REGEX — XPath/SPARQL regex, no lookahead, so the bad left operand is
+# enumerated instead of the good one being excluded:
+#   (^|[^A-Za-z0-9_])   a token boundary, then an OPTIONAL identifier that is
+#   [A-Za-z0-9_]{3,}                 3+ characters long, or
+#   [BCEGHIJKMNOPQRSUVWXYZa-z0-9_]   1 character other than A, D, F, L, T, or
+#   [A-RT-Za-z0-9_][A-Za-z0-9_]      2 characters not starting with S, or
+#   S[A-Za-su-z0-9_]                 S followed by anything but t,
+#   then \*\*. With no identifier, it matches ** after a non-identifier
+#   character ( ')', '$', '^', '}', '=', '*', a space) or at the start.
+#
+# WHAT THIS SHAPE DOES NOT SAY (decision Michel, 2026-12-17, lot « Gs » Q5).
+# It checks the DOMAIN only. Whether a pair (type, value) has an entry in the
+# central marks table (e.g. St**_= has none) is NOT checked here: a regex would
+# need a second copy of the table. That check belongs to the M2 formula parser,
+# which will read the table in M3 at HEAD. Until then no M2 formula uses **
+# (the M2 lot comes after the parser), so this shape reports 0 on HEAD; its
+# bite is proven by test_shacl_runner.py.
+#############################################################################
+
+m2:MarkDomainShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf m2:hasStructuralGrammarFormula ;
+    sh:property [
+        sh:path m2:hasStructuralGrammarFormula ;
+        sh:datatype xsd:string ;
+        sh:not [ sh:pattern "(^|[^A-Za-z0-9_])([A-Za-z0-9_]{3,}|[BCEGHIJKMNOPQRSUVWXYZa-z0-9_]|[A-RT-Za-z0-9_][A-Za-z0-9_]|S[A-Za-su-z0-9_])?\\*\\*" ] ;
+        sh:severity sh:Violation ;
+        sh:name "law of external composition **, domain" ;
+        sh:message "Lot « Gs »: ** (law of external composition) is defined only on A, D, St, F, T and L (M3 m3:grammar_foundation:ExternalCompositionLaw). Here it follows another type, a constant, a pole (stacking) or a parenthesis. Whether the pair has an entry in the marks table is checked by the M2 formula parser, not here." ;
+    ] ;
+.
+
+#############################################################################
 # CHANGELOG
+#
+# 0.2.0 (2026-12-17) — SHAPE M2-3 MarkDomainShape (M3 lot « Gs », decision
+#   Michel 2026-12-17 Q5): ** only after A, D, St, F, T or L. Domain only — the
+#   marks-table check waits for the M2 formula parser. Mapped to G7 in
+#   run_all_layers.py; negative tests in validator/tests/test_shacl_runner.py.
 #
 # 0.1.1 (2026-11-25) — Header only, no shape changed: the RUNNER paragraph
 #   brought up to date (executed by the gate since WS-5 step 3, code G7;

@@ -16,13 +16,13 @@
     {
       "@id": "m3:grammar_foundation:GrammarFoundation",
       "@type": "owl:Ontology",
-      "owl:versionInfo": "2.25.0",
+      "owl:versionInfo": "2.26.0",
       "dcterms:created": "2026-05-12",
-      "dcterms:modified": "2026-12-09",
+      "dcterms:modified": "2026-12-17",
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:title": "TSCG M3 Grammar Foundation",
-      "dcterms:description": "Apex ontology of the TSCG hierarchy — it imports nothing, and every other TSCG ontology depends on it. It defines the mathematical foundation — the commutative Lambek calculus (Lambek 1958, commutative variant) and free commutative monoidal categories (MacLane 1963) — with the three operators × (Gt), + (Gm) and | (Gs), precedence × > + > |; the abstract classes M3Grammar and MonoidalType; the TSCG type system hierarchy (𝕋₀ → 𝕄₀); the defeasibility status property; and the vocabulary shared by every layer (m3:changelog, m3:ontologyType and its scheme, m3:metaphoricLabel). The operators are monoidal products, not algebraic tensor products: no metric, no Hilbert space, no scalar multiplication. Imported by M3_EagleEye, M3_SphinxEye, M3_OdinsWisdom and M3_GenesisGrammar.",
+      "dcterms:description": "Apex ontology of the TSCG hierarchy — it imports nothing, and every other TSCG ontology depends on it. It defines the mathematical foundation — the commutative Lambek calculus (Lambek 1958, commutative variant) and free commutative monoidal categories (MacLane 1963) — with the three operators × (Gt), + (Gm) and | (Gs), precedence × > + > |, and the law of external composition ** (marks on A, D, St, F, T, L; binds tightest); the abstract classes M3Grammar and MonoidalType; the TSCG type system hierarchy (𝕋₀ → 𝕄₀); the defeasibility status property; and the vocabulary shared by every layer (m3:changelog, m3:ontologyType and its scheme, m3:metaphoricLabel). The operators are monoidal products, not algebraic tensor products: no metric, no Hilbert space, no scalar multiplication. Imported by M3_EagleEye, M3_SphinxEye, M3_OdinsWisdom and M3_GenesisGrammar.",
       "rdfs:label": "M3 Grammar Foundation — TSCG Apex Ontology",
       "m3:ontologyType": {
         "@id": "m3:Genesis"
@@ -55,6 +55,11 @@
       },
       "m3:changelog": [
         {
+          "owl:versionInfo": "2.26.0",
+          "dcterms:date": "2026-12-17",
+          "adms:versionNotes": "M3 lot « Gs » (Michel, 2026-12-16/17; decisions: HandOver 2026-12-16 evening §4, lot inventory claude/TSCG_Lot_M3_Gs_Inventory_2026-12-16.md). (1) The law of external composition ** is declared: node m3:grammar_foundation:ExternalCompositionLaw, a partial law on 𝒟 ⊂ {A, D, St, F, T, L} × the Gs constants (𝒟 = the pairs given a reading in the table; every other pair of the 30 is written 'invalid': St**_=, and _{} / _* on A, D, St, T, L), with the central marks table (new property m3:grammar_foundation:marksTable: one entry per admitted pair, bare readings included), formation rule, canonical form, scope rule for T; precedence ** > × > + > |. (2) Axioms: stereopsis_commutativity (a | b = b | a, already stated by the associativity field) and stereopsis_absorbent (x | _* = _*) added; no_metric made precise — no vector-space structure; ** is the only external law and carries no axiom. (3) Constants _{} and _* are primitive constants of 𝕂: their 'Defined as' texts and the key m3:grammar_foundation:definition are deleted, the former definitions kept as readings (a neutral is specific to its monoid; a union would need | idempotent). (4) TSCG alphabet Σ = 𝕋₀ ∪ 𝕂 (16 generators + 4 constants = 20) and the governed extension of 𝕋₀ (anti-overfitting filter AND ≥ 3 M0 poclets) in TypeSystem; 'Base16' is the TriskeleToolchain encoding name only. (5) Poles: FirstPole / LastPole replace PositivePole / NegativePole — an arbitrary pair, first / last, reading fixed by position or declared labels; onset / terminus wording removed. (6) Transcendental questions: Ss 'Sign?' → 'Represents?' (Ss is the Symbol), L 'Converging?' → 'Where?'; 𝕋₀(×) written {A, St, F, It, D}."
+        },
+        {
           "owl:versionInfo": "2.25.0",
           "dcterms:date": "2026-12-09",
           "adms:versionNotes": "Named constants lot, step 2 (Michel 2026-12-05: \"je veux nommer les 3\", \"ok pour StereopsisUniversalSet = _*\"; confirmed 2026-12-09): the special elements get a symbol (m3:symbol, notation only) — EmptyTerritory _1 (neutral of ×, as 1 for multiplication), EmptyMap _0 (neutral of +; _0 was freed in step 1, the equilibrium element being now _=), StereopsisEmptySet _{} (neutral of |), StereopsisUniversalSet _* (pseudo-absorbent of |)."
@@ -83,17 +88,12 @@
           "owl:versionInfo": "2.20.0",
           "dcterms:date": "2026-11-16",
           "adms:versionNotes": "Lot D1 of the Ontology Encoding Review (WS-15 SF-7), decided by Michel 2026-11-16: dcterms:creator is now an IRI, <https://github.com/Echopraxium> (a dcterms:Agent declared in the apex), as DCMI recommends; the collaboration is kept, separately, as dcterms:contributor \"Claude AI (Anthropic)\" (4 node(s)). Declared here (ExternalVocabularyPolicy, RULE 1): dcterms:contributor (owl:AnnotationProperty), dcterms:Agent (owl:Class) and the agent <https://github.com/Echopraxium> (owl:NamedIndividual, dcterms:Agent); RULE 2: its example removed (it cited the former literal use of dcterms:creator)."
-        },
-        {
-          "owl:versionInfo": "2.19.0",
-          "dcterms:date": "2026-11-16",
-          "adms:versionNotes": "Lot E1 of the Ontology Encoding Review (WS-15 SF-7), decision Michel 2026-11-16: in m3:TscgOntologyTypeScheme, skos:related removed where it contradicted the hierarchy (SKOS Reference: skos:related is disjoint with skos:broaderTransitive). m3:GenesisExtension loses related m3:Genesis (its broader); m3:TransDisclet loses related m3:Poclet (its broader) and related m3:DomainExtension (broader of m3:Poclet, hence in its transitive hierarchy). skos:broader unchanged: it is read on the child (m3:Genesis is broader than m3:GenesisExtension; an extension is a specialization). Deferred, Michel's call: 9 concepts with a skos:broader are still skos:topConceptOf the scheme."
         }
       ],
       "three_alphabets": {
         "dcterms:description": "Three primitive alphabets — one per monoidal operator.",
         "territory": {
-          "notation": "𝕋₀(×) = {A, S, F, I, D}",
+          "notation": "𝕋₀(×) = {A, St, F, It, D}",
           "grammar": "Territory Grammar Gt — Eagle Eye",
           "operator": "×",
           "neutral": "m3:grammar_foundation:EmptyTerritory",
@@ -113,15 +113,15 @@
           "neutral": "m3:grammar_foundation:StereopsisEmptySet",
           "perspective": "How Territory and Map CORRESPOND",
           "cardinality": 6,
-          "asymmetry_note": "5-5-6 asymmetry: Gs has 6 primitives because the inter-grammar axis requires encoding convergence discrimination (L) that presupposes both Gt and Gm",
+          "asymmetry_note": "5-5-6 asymmetry: Gs has 6 primitives because the inter-grammar axis carries the correspondence questions (When?, What?, Represents?, Where?) and the pair of poles, which presuppose both Gt and Gm",
           "acronym": "TKSL — the 4 nominal Gs primitives (T=Temporality, K=Knowledge, Ss=Symbol, L=Localizability). Poles _^/_$ are polarity modifiers, not nominal primitives.",
           "transcendental_questions": {
             "T": "When?",
             "K": "What?",
-            "Ss": "Sign?",
-            "L": "Converging?"
+            "Ss": "Represents?",
+            "L": "Where?"
           },
-          "primitives_note": "T=Temporality, _^=PositivePole, _$=NegativePole, K=Knowledge, Ss=Symbol(Stereopsic), L=Localizability. Symbols _^/_$ are string notations only — OWL identifiers: m3:odins_wisdom.PositivePole, m3:odins_wisdom.NegativePole",
+          "primitives_note": "T=Temporality, _^=FirstPole, _$=LastPole, K=Knowledge, Ss=Symbol(Stereopsic), L=Localizability. Symbols _^/_$ are string notations only — OWL identifiers: m3:odins_wisdom.FirstPole, m3:odins_wisdom.LastPole",
           "see_also": "M3_OdinsWisdom.jsonld"
         }
       },
@@ -147,7 +147,7 @@
             "associativity": "| is associative: (a | b) | c = a | (b | c)",
             "pole_pattern_positive": "expr_Territory | expr_Map | _^  (e.g. Coherence)",
             "pole_pattern_negative": "expr_Territory | expr_Map | _$  (e.g. Incoherence)",
-            "precedence": "× > + > |  (highest to lowest)",
+            "precedence": "** > × > + > |  (highest to lowest; ** is the law of external composition, see m3:grammar_foundation:ExternalCompositionLaw)",
             "see_also": "ontology/docs/OntologyModeling_Guidelines.md Guideline 8"
           }
         }
@@ -223,15 +223,17 @@
         "map_commutativity": "R + E = E + R",
         "map_neutral": "R + EmptyMap = R",
         "stereopsis_associativity": "(a | b) | c = a | (b | c)",
+        "stereopsis_commutativity": "a | b = b | a",
         "stereopsis_neutral": "x | StereopsisEmptySet = x",
-        "no_metric": "no norm, no inner product, no scalar multiplication"
+        "stereopsis_absorbent": "x | StereopsisUniversalSet = StereopsisUniversalSet",
+        "no_metric": "no norm, no inner product, no vector-space structure (no field of scalars acting by scalar multiplication). The only external law is ** (see marking), which carries no axiom."
       },
       "m3:grammar_foundation:operatorForms": {
         "territory": "×  — Territory structural product (intra-Gt, closed within ASFID)",
         "map": "+  — Map structural sum (intra-Gm, closed within REVOI)",
         "stereopsis": "|  — Stereopsic fusion (inter-grammar, always produces Gs)"
       },
-      "m3:grammar_foundation:precedence": "× > + > |  (highest to lowest binding strength)",
+      "m3:grammar_foundation:precedence": "** > × > + > |  (highest to lowest binding strength; ** is the law of external composition, see m3:grammar_foundation:ExternalCompositionLaw)",
       "m3:grammar_foundation:associativity": "All three are associative and commutative",
       "skos:example": "D × F = Process  |  O + R + Im + E = Context  |  A × St × It | R + O | _^ = Coherence"
     },
@@ -239,7 +241,7 @@
       "@id": "m3:grammar_foundation:dualityOperator",
       "@type": "owl:DatatypeProperty",
       "rdfs:label": "Pole Primitives _^ and _$  (replaces former ^op)",
-      "rdfs:comment": "Stereopsis Grammar Gs primitives _^ (PositivePole) and _$ (NegativePole). Applied as: formula | _^  (positive pole)  or  formula | _$  (negative pole). Replaces former duality operator _^ / _$ (vestige of tensor algebra). Defined in M3_OdinsWisdom.jsonld.",
+      "rdfs:comment": "Stereopsis Grammar Gs primitives _^ (FirstPole) and _$ (LastPole) — an arbitrary pair, first / last. Applied as: formula | _^  (first pole)  or  formula | _$  (last pole). Replaces former duality operator _^ / _$ (vestige of tensor algebra). Defined in M3_OdinsWisdom.jsonld.",
       "rdfs:domain": {
         "@id": "m3:grammar_foundation:M3Grammar"
       },
@@ -248,13 +250,100 @@
       },
       "skos:definition": "Dual type operator: maps a concept type to its structural opposite. Corresponds to negation in propositional logic via the Curry-Howard correspondence.",
       "m3:grammar_foundation:pole_forms": {
-        "positive": "_^  — PositivePole — applied as: formula | _^",
-        "negative": "_$  — NegativePole — applied as: formula | _$",
+        "positive": "_^  — FirstPole — applied as: formula | _^",
+        "negative": "_$  — LastPole — applied as: formula | _$",
         "skos:note": "Both _^ and _$ are primitives of 𝕋₀(|) — string notations only, not URIs"
       },
-      "skos:example": "A × S × It | R + O | _^  = Coherence  (positive pole)\nA × S × It | R + O | _$  = Incoherence  (negative pole)",
-      "m3:grammar_foundation:positivePolePrimitive": "_^  — PositivePole — onset/amplifying pole of a GenericConcept pair",
-      "m3:grammar_foundation:negativePolePrimitive": "_$  — NegativePole — terminus/attenuating pole of a GenericConcept pair"
+      "skos:example": "A × S × It | R + O | _^  = Coherence  (first pole)\nA × S × It | R + O | _$  = Incoherence  (last pole)",
+      "m3:grammar_foundation:positivePolePrimitive": "_^  — FirstPole — the first of an arbitrary pair (0/1, true/false, first/last, min/max, +/−; mnemonic: ^ is the regex start anchor). Its reading is fixed by syntactic position or by the declared labels of the polar concept, never by prose.",
+      "m3:grammar_foundation:negativePolePrimitive": "_$  — LastPole — the last of an arbitrary pair (mnemonic: $ is the regex end anchor). Its reading is fixed by syntactic position or by the declared labels of the polar concept, never by prose. Alone (| _$, no _^ counterpart) it carries irreversibility."
+    },
+    {
+      "@id": "m3:grammar_foundation:ExternalCompositionLaw",
+      "@type": "owl:NamedIndividual",
+      "rdfs:label": "Law of external composition ** (marks)",
+      "rdfs:comment": "** — law of external composition, partial: 𝒟 → marked tokens, with 𝒟 ⊂ {A, D, St, F, T, L} × Ω, Ω = the Gs constants {_^, _$, _=, _{}, _*}, and 𝒟 = the pairs given a reading in the marks table; written a**ω. Outside 𝒟 — a pair marked 'invalid' in the table, or absent from it — a**ω is undefined (ill-formed). No stacking. No equation links it to ×, + or |: a marked token is a new factor, distinct from the bare type (a mark, not a fusion: a**ω ≠ a | ω).",
+      "m3:symbol": "**",
+      "m3:grammar_foundation:marksTable": [
+        "A : attractive (stable)",
+        "A**_^ : written bare, A (canonical form)",
+        "A**_$ : repulsive (unstable)",
+        "A**_= : indifferent (on the indifference curve)",
+        "A**_{} : invalid",
+        "A**_* : invalid",
+        "D : motion",
+        "D**_^ : forward / up",
+        "D**_$ : backward / down",
+        "D**_= : neither — on the spot (oscillation, rotation)",
+        "D**_{} : invalid",
+        "D**_* : invalid",
+        "St : structure",
+        "St**_^ : global / external view (black box)",
+        "St**_$ : internal view (components, white box)",
+        "St**_= : invalid",
+        "St**_{} : invalid",
+        "St**_* : invalid",
+        "F : flow, direction unspecified",
+        "F**_^ : outgoing",
+        "F**_$ : incoming",
+        "F**_= : through-flow (in = out, non-empty)",
+        "F**_{} : zero flow (a path exists, nothing passes: jam, clot, choking)",
+        "F**_* : leak / diffusion (not confined)",
+        "T : when",
+        "T**_^ : the motion intensifies (|v| grows, whatever its orientation)",
+        "T**_$ : the motion slows down",
+        "T**_= : constant rate (neither acceleration nor slowing down)",
+        "T**_{} : invalid",
+        "T**_* : invalid",
+        "L : position (of an object, a target, a destination; also a rank)",
+        "L**_^ : inside",
+        "L**_$ : outside",
+        "L**_= : on the boundary",
+        "L**_{} : invalid",
+        "L**_* : invalid"
+      ],
+      "skos:note": [
+        "Completeness: every pair of {A, D, St, F, T, L} × Ω has an entry in the marks table — a reading or 'invalid' (Michel, 2026-12-17). An 'invalid' entry is reopened only under the governance rule (at least 3 M2 texts), never by default.",
+        "Formation rule: ** is defined only on A, D, St, F, T and L; no stacking (A**_$**_$ is ill-formed); a pair (a, ω) marked 'invalid' in the marks table (St**_=) or absent from it is ill-formed; a marked token is one factor, distinct from the bare type, in normalization. The monoids stay free: marks are names, no equation is added.",
+        "Precedence: ** > × > + > |  (highest to lowest binding strength).",
+        "Canonical form: a mark whose reading equals the bare reading is written bare (A**_^ is written A, as +5 is written 5) — a parser accepts it, the normalizer rewrites it, a check may warn.",
+        "Scope: in St × D × F | T**_^ the mark on T qualifies the whole term left of |, not D alone.",
+        "Convention for T: T**_^ means that |v| grows, whatever the orientation of the motion, which D gives. Without this rule an accelerating decline would read, as in mechanics, as a negative acceleration.",
+        "Absence of a type is also read: no D = immobile; no F = no exchange.",
+        "Use in M2 requires at least 3 M2 texts (comments or attributes of concepts whose formula contains the type) per marked token — governance rule; the declaration here does not."
+      ],
+      "skos:example": [
+        "D**_^ | T**_^ — accelerating progress (exponential growth)",
+        "D**_^ | T**_= — steady progress (on a sigmoid: the inflection)",
+        "D**_^ | T**_$ — slowing progress (logistic after the inflection)",
+        "D**_$ | T**_^ — accelerating decline (crash, collapse)",
+        "D**_$ | T**_$ — slowing decline (damping)",
+        "D**_= | T**_^ — runaway oscillation or rotation",
+        "D**_= | T**_$ — damped oscillation",
+        "Sigmoid: D**_^ | T**_^, then D**_^ | T**_=, then D**_^ | T**_$",
+        "A / A**_$ / A**_= — the mechanical triplet stable / unstable / indifferent",
+        "F**_$ × F**_^ — an input and an output",
+        "St**_^ × St**_$ — container × contained"
+      ],
+      "dcterms:created": "2026-12-17",
+      "dcterms:creator": {
+        "@id": "https://github.com/Echopraxium"
+      },
+      "dcterms:contributor": "Claude AI (Anthropic)"
+    },
+    {
+      "@id": "m3:grammar_foundation:marksTable",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:label": "marks table",
+      "rdfs:comment": "One entry per admitted pair of the law of external composition ** (m3:grammar_foundation:ExternalCompositionLaw), written 'X**ω : reading', plus the reading of the bare type, written 'X : reading'. A pair written 'X**ω : invalid', or without an entry, is ill-formed. Single source of the readings: the type comments point here and do not copy them.",
+      "rdfs:range": {
+        "@id": "xsd:string"
+      },
+      "dcterms:created": "2026-12-17",
+      "dcterms:creator": {
+        "@id": "https://github.com/Echopraxium"
+      },
+      "dcterms:contributor": "Claude AI (Anthropic)"
     },
     {
       "@id": "m3:grammar_foundation:TypeSystem",
@@ -262,10 +351,15 @@
       "rdfs:label": "TSCG Type System",
       "rdfs:comment": "Complete type hierarchy of the TSCG Structural Grammar across all layers.",
       "skos:definition": "Four-level type hierarchy derived from the 16 primitive types of 𝕋₀ via the 3 grammar operators (×, +, |).",
+      "skos:note": [
+        "TSCG alphabet Σ = 𝕋₀ ∪ 𝕂 — the 16 generators of 𝕋₀ and the 4 constants 𝕂 = {_1, _0, _{}, _*} (m3:grammar_foundation:SpecialElements): 20 symbols. Not counted: the operators (×, +, |, **) and the derived elements (_=, marked tokens a**ω).",
+        "Governed extension of 𝕋₀: a new generator is admitted only if the candidate passes the anti-overfitting filter (docs/CoreHypotheses/OntologicalOverfitting.md) AND at least 3 M0 poclets show that what exists is insufficient. No fixed count of 𝕋₀ is an axiom of M3.",
+        "'Base16' names the TriskeleToolchain encoding (one 4-bit nibble per generator of 𝕋₀), not this alphabet and not an M3 limit."
+      ],
       "m3:grammar_foundation:levels": {
         "T0": {
           "rdfs:label": "Primitive Types",
-          "notation": "𝕋₀ = 16 primitives (Base16): {A,St,F,It,D} ∪ {R,E,V,O,Im} ∪ {T,_^,_$,K,Ss,L}  (symbolic — _^ _$ are string notations)",
+          "notation": "𝕋₀ = 16 generators: {A,St,F,It,D} ∪ {R,E,V,O,Im} ∪ {T,_^,_$,K,Ss,L}  (symbolic — _^ _$ are string notations)",
           "cardinality": 16,
           "layer": "M3",
           "role": "generators of the TSCG Structural Grammar",
@@ -273,12 +367,12 @@
             "territory": "ASFID — Attractor, Structure, Flow, Information, Dynamics",
             "map": "REVOI — Representability, Evolvability, Verifiability, Observability, Interoperability",
             "stereopsis_nominal": "TKSL — Temporality, Knowledge, Symbol(Ss), Localizability",
-            "stereopsis_poles": "_^/_$ — PositivePole / NegativePole (polarity modifiers)"
+            "stereopsis_poles": "_^/_$ — FirstPole / LastPole (an arbitrary pair, first / last)"
           },
           "subsets": {
             "territory": "{A, St, F, It, D} — 𝕋₀(×) Gt  (5 primitives — ASFID)",
             "map": "{R, E, V, O, Im} — 𝕋₀(+) Gm  (5 primitives — REVOI)",
-            "stereopsis": "𝕋₀(|) Gs — 6 primitives: T (Temporality), _^ (PositivePole), _$ (NegativePole), K (Knowledge), Ss (Symbol/Stereopsic), L (Localizability)  [TKSL + poles]"
+            "stereopsis": "𝕋₀(|) Gs — 6 primitives: T (Temporality), _^ (FirstPole), _$ (LastPole), K (Knowledge), Ss (Symbol/Stereopsic), L (Localizability)  [TKSL + poles]"
           },
           "notation_convention": "SC-2 rule (supersedes the former hybrid-only convention): S and I are monoid-subscripted in EVERY monoidal formula — St (Structure/Gt) vs Ss (Symbol/Gs), It (Information/Gt) vs Im (Interoperability/Gm); A, F and D stay bare. Authority: m3:notation_disambiguation in M3_OdinsWisdom.jsonld."
         },
@@ -341,7 +435,7 @@
       "@id": "m3:MonoidalType",
       "@type": "owl:Class",
       "rdfs:label": "Monoidal Type",
-      "rdfs:comment": "Abstract class for all primitive types of the TSCG free monoidal grammars. Replaces former m3:M3Dimension (vestige of Hilbert-space / tensor formalism). Subclasses: types of Gt (ASFID — ×), types of Gm (REVOI — +), types of Gs (TKSL + poles: T, K, Ss, L, _^, _$ — |). A MonoidalType is a generator of the free monoid 𝕋* on 𝕋₀. Total: 16 primitives (Base16).",
+      "rdfs:comment": "Abstract class for all primitive types of the TSCG free monoidal grammars. Replaces former m3:M3Dimension (vestige of Hilbert-space / tensor formalism). Subclasses: types of Gt (ASFID — ×), types of Gm (REVOI — +), types of Gs (TKSL + poles: T, K, Ss, L, _^, _$ — |). A MonoidalType is a generator of the free monoid 𝕋* on 𝕋₀. Total: 16 generators (𝕋₀); with the 4 constants 𝕂, the TSCG alphabet Σ = 𝕋₀ ∪ 𝕂 (m3:grammar_foundation:TypeSystem).",
       "skos:definition": "A generator of one of the three TSCG free monoidal grammars (Gt, Gm, Gs). MonoidalTypes are the atomic, irreducible elements from which all structural formula expressions are built via ×, +, and |.",
       "owl:equivalentClass": {
         "rdfs:comment": "Formerly named m3:M3Dimension — renamed to reflect Lambek/monoidal formalism"
@@ -755,7 +849,7 @@
       "@id": "m3:grammar_foundation:SpecialElements",
       "@type": "owl:NamedIndividual",
       "rdfs:label": "TSCG Special Elements — Neutral and Limit Elements",
-      "rdfs:comment": "Registry of the four special elements of the TSCG monoidal grammar system: neutral elements of ×, +, | and the pseudo-absorbent of |.",
+      "rdfs:comment": "Registry of the four special elements — the constants 𝕂 = {_1, _0, _{}, _*} of the TSCG alphabet Σ = 𝕋₀ ∪ 𝕂: neutral elements of ×, +, | and the pseudo-absorbent of |. Primitive constants, not derived: a neutral is specific to its monoid.",
       "dcterms:created": "2026-05-20",
       "EmptyTerritory": {
         "@id": "m3:grammar_foundation:EmptyTerritory",
@@ -781,25 +875,23 @@
         "@id": "m3:odins_wisdom.StereopsisEmptySet",
         "rdfs:label": "Stereopsis Empty Set",
         "m3:symbol": "_{}",
-        "rdfs:comment": "Neutral element of |. Defined as EmptyTerritory | EmptyMap. Divergent Strabismus. x | StereopsisEmptySet = x for all x.",
+        "rdfs:comment": "Neutral element of |: x | StereopsisEmptySet = x for all x. A primitive constant of 𝕂, not derived: _1 and _0 are neutral for × and + only, so EmptyTerritory | EmptyMap is a reading, not a definition.",
         "m3:grammar_foundation:grammar": "Gs",
         "m3:grammar_foundation:operator": "|",
         "m3:grammar_foundation:role": "neutral_element",
         "m3:grammar_foundation:visual": "Black + Empty pentagon",
-        "m3:grammar_foundation:definition": "EmptyTerritory | EmptyMap",
-        "m3:grammar_foundation:semantics": "Divergent Strabismus — Territory and Map share nothing"
+        "m3:grammar_foundation:semantics": "Divergent Strabismus — Territory and Map share nothing; read as EmptyTerritory | EmptyMap (_1 | _0)"
       },
       "StereopsisUniversalSet": {
         "@id": "m3:odins_wisdom.StereopsisUniversalSet",
         "rdfs:label": "Stereopsis Universal Set",
         "m3:symbol": "_*",
-        "rdfs:comment": "Pseudo-absorbent of |. Defined as 𝕋₀(×) ∪ 𝕋₀(+) ∪ 𝕋₀(|) = 𝕋₀ (16 primitives — Base16). StereopsisUniversalSet | a = StereopsisUniversalSet for all a. Degenerate limit — Borges 1:1 map paradox.",
+        "rdfs:comment": "Pseudo-absorbent of |: StereopsisUniversalSet | a = StereopsisUniversalSet for all a (axiom stereopsis_absorbent). A primitive constant of 𝕂, not derived: 'all of 𝕋₀ at once' (𝕋₀(×) ∪ 𝕋₀(+) ∪ 𝕋₀(|)) is a reading — as a definition it would need | to be idempotent. Degenerate limit — Borges 1:1 map paradox.",
         "m3:grammar_foundation:grammar": "Gs",
         "m3:grammar_foundation:operator": "|",
         "m3:grammar_foundation:role": "pseudo_absorbent",
         "m3:grammar_foundation:visual": "White + Full pentagon",
-        "m3:grammar_foundation:definition": "𝕋₀(×) ∪ 𝕋₀(+) ∪ 𝕋₀(|)",
-        "m3:grammar_foundation:semantics": "Convergent Strabismus — degenerate limit, not a semantic ideal"
+        "m3:grammar_foundation:semantics": "Convergent Strabismus — degenerate limit, not a semantic ideal; read as all of 𝕋₀ at once (𝕋₀(×) ∪ 𝕋₀(+) ∪ 𝕋₀(|))"
       }
     },
     {

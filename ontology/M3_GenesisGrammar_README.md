@@ -95,7 +95,7 @@ scoring era, WS-15 SF-5).
 
 | Grammar | File | Primitives | Operator | Perspective |
 |---|---|---|---|---|
-| Gt (Territory) | M3_EagleEye.jsonld | {A, S, F, I, D} | × | What systems ARE |
+| Gt (Territory) | M3_EagleEye.jsonld | {A, St, F, It, D} | × | What systems ARE |
 | Gm (Map) | M3_SphinxEye.jsonld | {R, E, V, O, Im} | + | How models QUALIFY |
 | Gs (Stereopsis) | M3_OdinsWisdom.jsonld | {T, _^, _$} | \| | How they CORRESPOND |
 

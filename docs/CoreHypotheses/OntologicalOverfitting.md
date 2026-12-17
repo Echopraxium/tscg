@@ -118,7 +118,7 @@ TSCG's layered architecture is specifically designed to prevent
 Ontological Overfitting:
 
 ```
-M3  — 16 primitives (Base16)     HARD LIMIT — immutable generators
+M3  — 16 generators (𝕋₀)        GOVERNED — filter AND ≥ 3 M0 poclets
 M2  — ~80 atomic concepts        GUARDED — strict triple filter
 M1  — unlimited combos           SAFETY VALVE — absorbs non-atomic patterns
 M0  — unlimited instances        OPEN — concrete system models
@@ -130,9 +130,13 @@ pressure to "promote" them to M2 inappropriately.
 
 The **M2 Triple Filter** (see Section 5) is the operational guard.
 
-The **Base16 Hard Limit** is the ultimate constraint: M3 primitives are
-never added lightly. A proposed new primitive requires demonstrating that
-it cannot be derived from the 16 existing ones.
+The **governed extension of 𝕋₀** is the ultimate constraint (M3 lot « Gs »,
+Michel, 2026-12-17): M3 generators are never added lightly. A proposed new
+generator is admitted only if it passes the filter of this essay (it cannot be
+derived from the existing generators) AND at least 3 M0 poclets show that what
+exists is insufficient. No fixed count is an axiom of M3: the former « Base16
+Hard Limit » rested on the 4-bit encoding of TriskeleToolchain, an M0 instance,
+and *Base16* now names only that encoding (`m3:grammar_foundation:TypeSystem`).
 
 ---
 

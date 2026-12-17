@@ -26,12 +26,12 @@ Stereopsis = the depth perception born from binocular fusion
 the foundational metaphor — two eyes, two perspectives. Stereopsis is the
 **synergy** that emerges from their fusion. Gs **reifies** that synergy as a
 first-class algebraic structure with its own operator (|), neutral element
-(EmptyStereopsis), and **Base16 primitive alphabet** — 6 primitives:
+(EmptyStereopsis), and its **primitive alphabet 𝕋₀(|)** — 6 primitives:
 `{T, _^, _$, K, Ss, L}` (acronym: **TKSL** for the 4 nominal primitives + poles).
 
 ---
 
-## 📐 Stereopsis Grammar Gs — Base16
+## 📐 Stereopsis Grammar Gs — 𝕋₀(|)
 
 **Gs monoidal operator | :**
 ```
@@ -41,34 +41,34 @@ first-class algebraic structure with its own operator (|), neutral element
 | operates universally across all three grammars, always producing
 a stereopsic (Gs) type expression.
 
-**𝕋₀(|) = {T, _^, _$, K, Ss, L} — 6 primitives (Base16)**
+**𝕋₀(|) = {T, _^, _$, K, Ss, L} — 6 primitives**
 
 | Idx | Symbol | Name | Question | Role |
 |---|---|---|---|---|
 | 0 | **T** | Temporality | When? | Temporal interface Gt↔Gm |
-| 1 | **_^** | PositivePole | *(polarity)* | Onset/amplifying modifier |
-| 2 | **_$** | NegativePole | *(polarity)* | Terminus/attenuating modifier |
+| 1 | **_^** | FirstPole | *(pair)* | First of an arbitrary pair — reading fixed by position or declared labels |
+| 2 | **_$** | LastPole | *(pair)* | Last of an arbitrary pair — alone, carries irreversibility |
 | 3 | **K** | Knowledge | What? | Cognitive contextualisation of It |
-| 4 | **Ss** | Symbol *(Stereopsic)* | Sign? | Semiotic bridge signifier↔signified |
-| 5 | **L** | Localizability | Converging? | Cybernetic convergence toward A |
+| 4 | **Ss** | Symbol *(Stereopsic)* | Represents? | What the symbol stands for |
+| 5 | **L** | Localizability | Where? | Position relative to a reference — never metric |
 
 **TKSL acronym** — the 4 nominal Gs primitives (T, K, Ss, L). The poles _^/_$
-are polarity modifiers and not included in the acronym.
+are an arbitrary pair (first / last) and not included in the acronym.
 
 **Example formulas (with St/It/O indexation):**
 ```
-A × St × It | R + O | _^  =  Coherence      (Gs + positive pole)
+A × St × It | R + O | _^  =  Coherence      (Gs + first pole)
 F × T                      =  Gradient        (Territory × Gs primitive T)
 It | V + O + R + Im       =  ValueSpace      (Territory | Map)
-St × It | L                =  Node/Component  (structure+info, converging)
+St × It | L                =  Node/Component  (structure+info, located)
 It × Ss                    =  Code            (information encoded as symbol)
 Ss × F | K                 =  Language        (symbol-flow in knowledge context)
-A × St × F | L             =  Homeostasis     (attractor+structure+flow, converging)
+A × St × F | L             =  Homeostasis     (attractor+structure+flow, located)
 A × St × F | _=            =  Balance         (equilibrium — _= = _^ | _$)
 A × F × D | _=             =  TriadicBalance  (3-state optimum)
 ```
 
-**Neutral element:** `m3:odins_wisdom.StereopsisEmptySet` = `_{}` = EmptyTerritory | EmptyMap (`_1 | _0`)
+**Neutral element:** `m3:odins_wisdom.StereopsisEmptySet` = `_{}` — a primitive constant, read as EmptyTerritory | EmptyMap (`_1 | _0`)
 
 ---
 
@@ -78,7 +78,7 @@ A × F × D | _=             =  TriadicBalance  (3-state optimum)
 
 A **DerivedGsElement** is a named constant of the Gs monoide that is expressible
 from primitives of 𝕋₀(|) via the `|` operator. It is **not a primitive** —
-it does not extend Base16.
+it does not extend 𝕋₀.
 
 ```
 DerivedGsElement  ≠  new primitive
@@ -88,7 +88,7 @@ Analogy in Gt:  F × D  names  m2:Process   (derived expression, not new primiti
 Analogy in Gs:  _^ | _$  names  _=         (derived element, not new primitive)
 ```
 
-Base16 is **preserved** when adding DerivedGsElements.
+𝕋₀ is **unchanged** when adding DerivedGsElements.
 
 ### _= — EquilibriumPole
 
@@ -102,20 +102,18 @@ _=  =  _^ | _$   (EquilibriumPole)
 | Name | EquilibriumPole |
 | Definition | `_^ | _$` |
 | Type | `m3:DerivedGsElement` |
-| Base16 impact | None — derived, not primitive |
+| 𝕋₀ impact | None — derived, not primitive |
 
-**Semantics**: The stereopsic fusion of the two poles produces their synthesis —
-not their average (quantitative) but their qualitative resolution.
-The PositivePole (_^) encodes excess / onset; the NegativePole (_$) encodes
-deficit / terminus. Their fusion `_=` encodes the **optimal calibration** between
-Territory and Map — the point where neither excess nor deficit dominates.
+**Semantics**: one common reading for every use of `_=` — **equilibrium: neither one
+pole nor the other**. Not their average (quantitative) nor a mixture, but the central
+position between them.
 
 **Triadic pattern** — the three states of any system with a qualitative optimum:
 
 ```
-_^   →  Under-pole   (insufficient constraint, excess openness)
-_=   →  Equilibrium  (_^ | _$  — qualitative optimum, emergent from tension)
-_$   →  Over-pole    (excessive constraint, excess closure)
+_^   →  first pole   (e.g. under-constraint, excess openness)
+_=   →  neither one nor the other (e.g. balanced constraint)
+_$   →  last pole    (e.g. over-constraint, excess closure)
 ```
 
 **Usage in M2:**
@@ -125,13 +123,13 @@ _$   →  Over-pole    (excessive constraint, excess closure)
 **Open question (deferred)**: Does _= require a new Gs primitive (C=Calibration,
 As=Adjustment, N=Normativity) to fully encode the *degree* of Territory/Map fit?
 Current solution (_= as DerivedGsElement) is sufficient for the current M0 corpus.
-Base16→Base17 transition requires ≥3 M0 poclets demonstrating insufficiency.
+Any new generator of 𝕋₀ follows the governed extension (`m3:grammar_foundation:TypeSystem`).
 
 ---
 
 ## 🔭 T — Temporality
 
-**T (Temporality)** answers: *When?*
+**T (Temporality)** answers: *When?* — its marks (`T**_^` / `T**_$` / `T**_=`: the motion intensifies / slows down / keeps a constant rate) are in the central marks table, `m3:grammar_foundation:ExternalCompositionLaw`.
 
 The temporal inter-grammar mediator — bridges Territory's dynamic `D` (state
 evolution) with Map's recording of temporal observations. Key: `T` is a
@@ -147,15 +145,19 @@ Gradient captures variation of a flux **in time** (temporal derivative F→Gm).
 
 ---
 
-## 🔭 _^ and _$ — PositivePole and NegativePole
+## 🔭 _^ and _$ — FirstPole and LastPole
 
-**_^ (PositivePole)** and **_$ (NegativePole)** are polarity modifiers.
+**_^ (FirstPole)** and **_$ (LastPole)** are an **arbitrary pair** — 0/1, true/false, first/last,
+min/max, +/− (mnemonic: `^` and `$` are the regex anchors). Their reading is fixed by syntactic
+position or by the declared labels of the polar concept, never by prose. The readings are
+instances of the pair, not rival definitions; the fourth is a passage and its return
+(encode / decode, fusion / fission, composition / decomposition). Alone, `| _$` carries irreversibility.
 
 They appear as suffixes in formula expressions:
 
 ```
-expr | _^   →  positive/amplifying/onset pole
-expr | _$   →  negative/attenuating/terminus pole
+expr | _^   →  first pole
+expr | _$   →  last pole
 ```
 
 **Key distinction from T, K, Ss, L**: The poles are not inter-grammar
@@ -186,7 +188,7 @@ Theoretical basis: Maturana/Varela (cognition as enaction), Husserl
 
 ## 🔭 Ss — Symbol (Stereopsic)
 
-**Ss (Symbol/Stereopsic)** answers: *Sign?*
+**Ss (Symbol/Stereopsic)** answers: *Represents?* — what the symbol stands for.
 
 The semiotic inter-grammar mediator — the sign-relation between a Territory
 entity (signifier) and a Map meaning (signified). Formalises Peirce's triad
@@ -218,20 +220,21 @@ primitives — no subscript applies there. ASFID/REVOI scoring terminology is un
 
 ## 🔭 L — Localizability
 
-**L (Localizability)** answers: *Converging?*
+**L (Localizability)** answers: *Where?*
 
-The cybernetic inter-grammar mediator — ordinal discrimination of convergence
-direction toward an Attractor (A). L answers *converging or diverging?* without
-requiring a metric (purely ordinal, not quantitative).
+Position — where something is (an object, a target, a destination; also a rank),
+relative to a reference: inside, outside or on the boundary (marks `L**_^` / `L**_$` /
+`L**_=`, central marks table). Topological or ordinal, **never metric** (no distance,
+no coordinates).
 
 ```
-A  (Territory)  =  the goal state
-V  (Map)        =  the model's verifiability
-L  (Gs)         =  "is the system converging toward A as defined in the Map?"
+St  (Territory)  =  how parts are arranged among themselves
+A   (Territory)  =  that a target attracts (A) or repels (A**_$)
+L   (Gs)         =  where one given thing is, relative to a reference
 ```
 
-Theoretical basis: Wiener (1948 cybernetics), Ashby (1956 regulation),
-Conant & Ashby (good regulator theorem), Powers (perceptual control theory).
+The former reading of L as convergence toward an Attractor (Wiener, Ashby) moved to
+A and its marks (M3 lot « Gs », 2026-12-17).
 
 ---
 
@@ -240,8 +243,8 @@ Conant & Ashby (good regulator theorem), Powers (perceptual control theory).
 ### Neutral element — StereopsisEmptySet `_{}`
 
 ```
-EmptyStereopsis  =  EmptyTerritory | EmptyMap   (neutral of |)
 x | EmptyStereopsis  =  x  for all x       (x | _{} = x)
+A primitive constant of 𝕂, read as EmptyTerritory | EmptyMap — a reading, not a definition.
 ```
 
 *Divergent Strabismus* — Territory and Map share nothing. Opposite of Universal.
@@ -249,8 +252,8 @@ x | EmptyStereopsis  =  x  for all x       (x | _{} = x)
 ### Pseudo-absorbent — StereopsisUniversalSet `_*`
 
 ```
-StereopsisUniversalSet  =  𝕋₀(×) ∪ 𝕋₀(+) ∪ 𝕋₀(|)  =  all 16 Base16 primitives
 StereopsisUniversalSet | a  =  StereopsisUniversalSet     (_* | a = _*)
+A primitive constant of 𝕂, read as 𝕋₀(×) ∪ 𝕋₀(+) ∪ 𝕋₀(|) — all 16 generators at once.
 ```
 
 *Convergent Strabismus* — degenerate limit: everything is said, nothing means
@@ -317,7 +320,7 @@ This reading of the myth is an interpretation, in the metaphoric vocabulary.
 1. **Reification of stereopsis** — not a third head, but the formal algebraic
    structure of what two heads produce together
 2. **Gs monoid** (Gs, |, EmptyStereopsis) — closes the structural gap
-3. **Base16 alphabet** — 𝕋₀(|) = {T, _^, _$, K, Ss, L} — **6 primitives**
+3. **Gs alphabet** — 𝕋₀(|) = {T, _^, _$, K, Ss, L} — **6 primitives**
 4. **TKSL acronym** — 4 nominal Gs primitives (T, K, Ss, L), each answering
    a transcendental question
 5. **5-5-6 asymmetry** — Gs has 6 primitives vs 5 for Gt/Gm; semantically justified
@@ -325,7 +328,7 @@ This reading of the myth is an interpretation, in the metaphoric vocabulary.
    (`St`/`Ss`, `It`/`Im`); `A`/`F`/`D` bare; ASFID/REVOI scoring unaffected
 7. **| is universal** — operates across all three grammars, always produces Gs types
 8. **DerivedGsElement** (v1.3.0) — named Gs constants derived from primitives;
-   Base16 preserved. First instance: `_= = _^ | _$` (EquilibriumPole)
+   𝕋₀ unchanged. First instance: `_= = _^ | _$` (EquilibriumPole)
 9. **Divergent/Convergent Strabismus** — documentation metaphors for Empty/Universal
 
 **Stereopsis is where Territory and Map fuse into something neither is alone.** 🔭

@@ -130,7 +130,7 @@ from tscg_paths import REPO_ROOT, ONTOLOGY_DIR, TOOLCHAIN_DIR, verify_layout  # 
 import path_check  # noqa: E402
 import tensor_check  # noqa: E402
 
-__version__ = "1.11.0"  # 2026-12-09: TENSOR_CHECK section (SC-9a, live ⊗ occurrences in instances and M1/M2) (1.11.0); 2026-11-29: a reasoner ERROR is retried alone, and its cause is shown (1.10.2); 1.10.1 2026-11-28: untracked new ontology files count as changed (1.10.1); the reasoner runs BY ITSELF on the changed ontology files when Java >= 25 and owlready2 are present (--no-reasoner to skip); 1.9.0 2026-11-16: --reasoner also on the changed files outside instances/, reminder lists only the files not reasoned; 1.8.0 2026-11-15: PATH_CHECK, reasoner file list from git; 1.7.0 M0 reasoner sweep; 1.6.0 reasoner reminder; 1.5.0 K0 engine plane, G8
+__version__ = "1.11.1"  # 2026-12-17: MarkDomainShape (lot « Gs ») mapped to G7 (1.11.1); 2026-12-09: TENSOR_CHECK section (SC-9a, live ⊗ occurrences in instances and M1/M2) (1.11.0); 2026-11-29: a reasoner ERROR is retried alone, and its cause is shown (1.10.2); 1.10.1 2026-11-28: untracked new ontology files count as changed (1.10.1); the reasoner runs BY ITSELF on the changed ontology files when Java >= 25 and owlready2 are present (--no-reasoner to skip); 1.9.0 2026-11-16: --reasoner also on the changed files outside instances/, reminder lists only the files not reasoned; 1.8.0 2026-11-15: PATH_CHECK, reasoner file list from git; 1.7.0 M0 reasoner sweep; 1.6.0 reasoner reminder; 1.5.0 K0 engine plane, G8
 
 GOLDEN_FILE = TOOLCHAIN_DIR / "golden_values.json"
 
@@ -291,7 +291,7 @@ _SHAPE_TO_G = {
     "OntologyHeaderShape": "G1", "TermDocumentationShape": "G2",
     "NoLiteralAxiomObjectShape": "G3", "IriOnlyObjectShape": "G3",
     "ChangelogEntryShape": "G4",
-    "MonoidalFormulaShape": "G7", "NoTeXSerialisationShape": "G7",
+    "MonoidalFormulaShape": "G7", "NoTeXSerialisationShape": "G7", "MarkDomainShape": "G7",
 }
 
 

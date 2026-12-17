@@ -73,17 +73,21 @@ foundation imported by EagleEye, SphinxEye, Stereopsis, and GenesisGrammar.
 
 ---
 
-## 📐 Three Primitive Alphabets — Base16
+## 📐 Three Primitive Alphabets — 𝕋₀ and the TSCG alphabet Σ
 
-TSCG defines **three alphabets** — one per monoidal operator, **16 primitives total (Base16)**:
+TSCG defines **three alphabets** — one per monoidal operator, **16 generators in total (𝕋₀)**:
 
 ```
 𝕋₀(×) = {A, St, F, It, D}           5 Territory primitives   (Eagle Eye  — ASFID)
 𝕋₀(+) = {R, E, V, O, Im}           5 Map primitives         (Sphinx Eye — REVOI)
 𝕋₀(|) = {T, _^, _$, K, Ss, L}       6 Stereopsis primitives  (Gs — TKSL + poles)
 
-𝕋₀ = 𝕋₀(×) ∪ 𝕋₀(+) ∪ 𝕋₀(|)  =  16 primitives total
+𝕋₀ = 𝕋₀(×) ∪ 𝕋₀(+) ∪ 𝕋₀(|)  =  16 generators
+𝕂  = {_1, _0, _{}, _*}                4 constants (neutrals of ×, +, | and the pseudo-absorbent of |)
+Σ  = 𝕋₀ ∪ 𝕂                          the TSCG alphabet — 20 symbols
 ```
+
+Not counted in Σ: the operators (×, +, |, **) and the derived elements (`_=`, marked tokens `a**ω`). 𝕋₀ has no fixed count as an axiom: a new generator is admitted only by the **governed extension** (anti-overfitting filter AND ≥ 3 M0 poclets showing that what exists is insufficient — `m3:grammar_foundation:TypeSystem`). *Base16* names the TriskeleToolchain encoding (one 4-bit nibble per generator), not this alphabet.
 
 | Alphabet | Operator | Neutral | Acronym | Perspective |
 |---|---|---|---|---|
@@ -91,8 +95,8 @@ TSCG defines **three alphabets** — one per monoidal operator, **16 primitives 
 | 𝕋₀(+) | `+` | EmptyMap `_0` | **REVOI** | How models QUALIFY |
 | 𝕋₀(\|) | `\|` | EmptyStereopsis `_{}` | **TKSL** (+ poles _^/_$) | How Territory and Map CORRESPOND |
 
-**Why 5-5-6 asymmetry?** Gs carries 6 primitives because the inter-grammar axis encodes
-convergence discrimination (L) that presupposes both Gt and Gm to make sense.
+**Why 5-5-6 asymmetry?** Gs carries 6 primitives because the inter-grammar axis carries the
+correspondence questions (When?, What?, Represents?, Where?) and the pair of poles, which presuppose both Gt and Gm.
 The asymmetry is semantically justified, not an artefact.
 
 ### TKSL — Gs Nominal Primitives
@@ -103,11 +107,16 @@ The 4 nominal Gs primitives each answer a **transcendental question** about Terr
 |---|---|---|---|
 | **T** | Temporality | When? | Pure temporal interface Gt↔Gm |
 | **K** | Knowledge | What? | Cognitive contextualisation of It into meaning |
-| **Ss** | Symbol *(Stereopsic)* | Sign? | Semiotic bridge signifier(Gt)↔signified(Gm) — Peirce |
-| **L** | Localizability | Converging? | Cybernetic convergence toward A — Wiener 1948, Ashby 1956 |
+| **Ss** | Symbol *(Stereopsic)* | Represents? | What the symbol stands for, Gt↔Gm — Peirce |
+| **L** | Localizability | Where? | Position relative to a reference (inside / outside / boundary; a rank) — topological or ordinal, never metric |
 
-The poles **_^** (PositivePole) and **_$** (NegativePole) are polarity modifiers — they
-mark onset/terminus of a conceptual pair but do not answer a transcendental question.
+The poles **_^** (FirstPole) and **_$** (LastPole) are an **arbitrary pair**, first / last (mnemonic: `^` and `$`
+are the regex anchors); their reading is fixed by syntactic position or by the declared labels of the
+polar concept, never by prose. They do not answer a transcendental question.
+
+### `**` — law of external composition (marks)
+
+`**` marks one of the six types **A, D, St, F, T, L** with a Gs constant (`_^`, `_$`, `_=`, `_{}`, `_*`): `D**_^`, `F**_$`, `T**_=` … It binds tightest (`** > × > + > |`), applies to a bare type only (no stacking), and is a mark, not a fusion (`a**ω ≠ a | ω`). The readings of the bare types and of every admitted pair are in **one central marks table**, node `m3:grammar_foundation:ExternalCompositionLaw` (property `m3:grammar_foundation:marksTable`) — read them there; this README does not copy them. A pair without an entry (e.g. `St**_=`) is ill-formed.
 
 ---
 
@@ -198,11 +207,14 @@ This convention is **backward-compatible** — only hybrid formulas are affected
 | `StereopsisUniversalSet` | `_*` | Pseudo-absorbent of \| | White + Full pentagon |
 
 ```
-EmptyStereopsis        =  EmptyTerritory | EmptyMap          (neutral of |)
-StereopsisUniversalSet =  𝕋₀(×) ∪ 𝕋₀(+) ∪ 𝕋₀(|) = 𝕋₀      (pseudo-absorbent of |)
+x | EmptyStereopsis          =  x                            (neutral of |)
+StereopsisUniversalSet | a   =  StereopsisUniversalSet       (pseudo-absorbent of |)
 
-StereopsisUniversalSet | a  =  StereopsisUniversalSet  for all a
-→ "empty of meaning" — contains ALL 16 types (Base16), discriminates nothing
+Both are primitive constants of 𝕂, not derived (a neutral is specific to its monoid):
+EmptyStereopsis        read as  EmptyTerritory | EmptyMap
+StereopsisUniversalSet read as  𝕋₀(×) ∪ 𝕋₀(+) ∪ 𝕋₀(|) = 𝕋₀
+
+→ "empty of meaning" — read as ALL 16 generators at once, discriminates nothing
 → Borges 1:1 paradox — a DEGENERATE LIMIT, not a semantic ideal
 
 EmptyStereopsis        →  Divergent Strabismus  — neutral
@@ -242,7 +254,8 @@ Hilbert Space  ← former (abandoned) TSCG formalism
 ```
 
 Monoidal categories are **minimal** — just enough for composition, nothing
-artificial. No scalar multiplication, no metric, no inner product required.
+artificial. No vector-space structure (no field of scalars), no metric, no inner product required.
+The only external law is `**` (marks), which carries no axiom.
 
 ---
 
@@ -250,7 +263,7 @@ artificial. No scalar multiplication, no metric, no inner product required.
 
 1. **Apex ontology** — imported by all M3 grammars, no dependencies
 2. **Three operators** × (Territory), + (Map), | (Stereopsis)
-3. **Three alphabets** — 𝕋₀(×), 𝕋₀(+), 𝕋₀(|) — **16 primitives total (Base16)**
+3. **Three alphabets** — 𝕋₀(×), 𝕋₀(+), 𝕋₀(|) — **16 generators (𝕋₀)**; with the 4 constants 𝕂, the TSCG alphabet Σ (20)
 4. **Three acronyms** — ASFID (Gt/5), REVOI (Gm/5), TKSL (Gs nominal/4) + poles _^/_$
 5. **Three monoids** with explicit neutral elements
 6. **Lambek Calculus** — free commutative monoidal categories

@@ -3,7 +3,7 @@
 test_shacl_runner.py — negative tests for the generic SHACL runner (WS-5 step 1).
 
 Author : Echopraxium with the collaboration of Claude AI
-Version: 0.1.0
+Version: 0.2.0  (2026-12-17: MarkDomainShape tests, M3 lot « Gs »)
 Home   : ontology/toolchain/validator/tests/test_shacl_runner.py
 
 A grammar is worth something only if it can FAIL. Each test below mutates real data
@@ -74,6 +74,33 @@ def test_tex_guard_bites():
     f, s = _run(SRC.read(M2_GRAMMAR), [(M2, json.dumps(doc))], M2_GRAMMAR)
     v = _ids(f, "SHACL-V")
     assert len(v) == 1 and v[0]["shape"] == "NoTeXSerialisationShape", v
+
+
+def _with_formula(formula):
+    # fixture: m2:Channel's formula, replaced in memory only
+    text = SRC.read(M2)
+    assert text.count('"St × F | Ss"') == 1, "fixture formula moved: update the test"
+    return text.replace('"St × F | Ss"', json.dumps(formula, ensure_ascii=False), 1)
+
+
+def test_mark_outside_domain_is_one_result():
+    # It is not in the domain {A, D, St, F, T, L} of **
+    f, s = _run(SRC.read(M2_GRAMMAR), [(M2, _with_formula("It**_^ × A | R"))], M2_GRAMMAR)
+    v = _ids(f, "SHACL-V")
+    assert len(v) == 1 and v[0]["shape"] == "MarkDomainShape", v
+
+
+def test_mark_stacking_and_parenthesis_are_caught():
+    for bad in ["A**_$**_$ × It | R", "(D × F)**_^ | T"]:
+        f, s = _run(SRC.read(M2_GRAMMAR), [(M2, _with_formula(bad))], M2_GRAMMAR)
+        v = _ids(f, "SHACL-V")
+        assert len(v) == 1 and v[0]["shape"] == "MarkDomainShape", (bad, v)
+
+
+def test_marks_on_the_six_types_pass():
+    good = "A**_$ × St**_^ × St**_$ × F**_$ × F**_^ × D**_^ | T**_^ | L**_= | F**_{} | F**_*"
+    f, s = _run(SRC.read(M2_GRAMMAR), [(M2, _with_formula(good))], M2_GRAMMAR)
+    assert s["results"] == 0, (s, _ids(f, "SHACL-V"))
 
 
 def test_blind_shape_is_reported():

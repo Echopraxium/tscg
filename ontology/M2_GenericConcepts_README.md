@@ -22,19 +22,19 @@ as **structural grammar formulas**.
 
 ---
 
-## 📐 Three Primitive Alphabets in M2 Formulas — Base16
+## 📐 Three Primitive Alphabets in M2 Formulas — 𝕋₀
 
-M2 formulas draw from all three M3 alphabets, **16 primitives total (Base16)**:
+M2 formulas draw from all three M3 alphabets, **16 generators in total (𝕋₀)**:
 
 ```
-𝕋₀(×) = {A, S, F, I, D}        Territory (Eagle Eye / Gt)  — ASFID
+𝕋₀(×) = {A, St, F, It, D}      Territory (Eagle Eye / Gt)  — ASFID
 𝕋₀(+) = {R, E, V, O, Im}       Map       (Sphinx Eye / Gm)  — REVOI
 𝕋₀(|) = {T, _^, _$, K, Ss, L}  Stereopsis (Gs)             — TKSL + poles
 
-𝕋₀ = 16 primitives total (Base16)
+𝕋₀ = 16 generators; with the 4 constants 𝕂 = {_1, _0, _{}, _*}, the TSCG alphabet Σ = 𝕋₀ ∪ 𝕂 (20)
 ```
 
-**Derived Gs elements (v16.14.0)** — not primitives, Base16 preserved:
+**Derived Gs elements (v16.14.0)** — not primitives, 𝕋₀ unchanged:
 
 ```
 _=  =  _^ | _$   (EquilibriumPole — see M3_OdinsWisdom v1.3.0)
@@ -277,8 +277,8 @@ from both extremes via its own dynamic (`D`).
 
 **Open question**: Does `_=` require a new Gs primitive (C=Calibration,
 As=Adjustment, N=Normativity) for the degree of Territory/Map fit?
-Deferred — Base16 preserved. Revisit when ≥3 M0 poclets demonstrate
-insufficiency of `_=` as DerivedGsElement.
+Deferred — 𝕋₀ unchanged. Any new generator follows the governed extension of M3
+(filter AND ≥ 3 M0 poclets demonstrating insufficiency of `_=` as DerivedGsElement).
 
 **Validated ≥7 domains**: Machine Learning, Mechanics, Management,
 Immunology, TSCG Ontology, Ecology, Chemistry.
@@ -293,8 +293,8 @@ The 4 nominal Gs primitives (TKSL) each appear in M2 formulas as inter-grammar m
 |---|---|---|---|
 | **T** | When? | Temporal interface Gt↔Gm | `F × T` (Gradient) |
 | **K** | What? | Cognitive contextualisation of It | `Ss × F \| K` (Language), `St × It × D \| K` (Agent), `St × It × A \| K` (Pattern), `F × It \| K` (Mediator), `Ss \| K` (Role) |
-| **Ss** | Sign? | Semiotic bridge signifier↔signified | `It × Ss` (Code), `It × Ss \| V` (Signature), `St × Ss` (Relation), `St × F \| Ss` (Channel) |
-| **L** | Converging? | Cybernetic convergence toward A | `St × It \| L` (Node/Component/Capacity), `St \| L` (Topology/Space), `A × St × F \| L` (Homeostasis), `D × F \| L` (Bifurcation) |
+| **Ss** | Represents? | What the symbol stands for | `It × Ss` (Code), `It × Ss \| V` (Signature), `St × Ss` (Relation), `St × F \| Ss` (Channel) |
+| **L** | Where? | Position relative to a reference (inside / outside / boundary) | `St × It \| L` (Node/Component/Capacity), `St \| L` (Topology/Space), `A × St × F \| L` (Homeostasis), `D × F \| L` (Bifurcation) |
 
 T supersedes the former approximation `F × D / I × D` for Gradient by isolating
 the temporal component precisely.
@@ -367,7 +367,7 @@ Both ASFID and REVOI have an "I" type — M2 distinguishes them explicitly:
 | `isStereopsic=true` | 39 GenericConcepts |
 | Dual-polarity pairs (`[f\|_^, f\|_$]`) | 11 |
 | Ternary-polarity (`_^`, `_=`, `_$`) | 1 (TriadicBalance) |
-| M3 primitives available | 16 — Base16 (𝕋₀) |
+| M3 generators available | 16 (𝕋₀) |
 | Functionally stereopsic | 1 (Modelisation) |
 | Bare `S`/`I` in monoidal formulas (NOT-1) | **0** (was 43 pre-SC-2) |
 | Monoidal formulas migrated (SC-2, v16.19.0) | 76 — 58 Gt (`St`/`It`), 18 Gm (`Im`) |
@@ -459,14 +459,14 @@ via M3_GenesisGrammar — no direct import of M3_OdinsWisdom needed.
 
 1. **M2 = Transdisciplinary patterns** as structural grammar formulas
 2. **Three operators** ×, +, | — three alphabets from three M3 grammars
-3. **16 primitives (Base16)** in 𝕋₀ — ASFID(5) + REVOI(5) + TKSL+poles(6)
+3. **16 generators** in 𝕋₀ — ASFID(5) + REVOI(5) + TKSL+poles(6)
 4. **It/Im distinction is crucial** for hybrid formulas
 5. **Notation convention** — `S`/`I` always subscripted (`St`/`It`/`Ss`/`Im`) in every monoidal formula; `A`/`F`/`D` bare (v16.19.0, SC-2)
 6. **38 stereopsic GenericConcepts** use `|` or a Gs primitive
 7. **11 dual-polarity pairs** — `hasStructuralGrammarFormula` is a 2-element array
 8. **1 ternary-polarity** — TriadicBalance with `_^/_=/_$` (v16.14.0)
 9. **1 functionally stereopsic** — Modelisation reifies Φ: Gt→Gm (v16.14.0)
-10. **_= = _^ | _$** — DerivedGsElement, Base16 preserved (v16.14.0)
+10. **_= = _^ | _$** — DerivedGsElement, 𝕋₀ unchanged (v16.14.0)
 11. **Triple Filter** guards M2 against Ontological Overfitting
 12. **Atoms carry monoidal formulas; combos carry function signatures** — never both (v16.17.0)
 13. **Fm2 / Fm1m2 are functions, not functors** — emergence is non-compositional, so a combo has **no** monoidal expansion (v16.17.0)
