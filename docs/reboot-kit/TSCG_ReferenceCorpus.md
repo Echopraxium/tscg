@@ -36,8 +36,12 @@ the three specialised files**, not the aggregator.
 | **Gs** — Stereopsis | `ontology/M3_OdinsWisdom.jsonld` | `\|` | T, K, Ss, L, _^, _$ (6) |
 
 **= 5 + 5 + 6 = 16.** Notes: Gm's 5th is `Im`, never a bare `I` (the `{R,E,V,O,I}`
-form was a corrected defect). Gs's 6 = 4 nominal (TKSL) + 2 poles (`_^`/`_$`, polarity
-modifiers); `_=` (EquilibriumPole) `= _^ | _$` is a **derived** element, not a primitive.
+form was a corrected defect). Gs's 6 = 4 nominal (TKSL) + the 2 options of the **Choice** (`_^` Instinctive / `_$`
+Considered — an arbitrary pair; the names are a metaphorical choice, not a reading).
+`_=` (Ambivalence, one and the other) `= _^ | _$` is a **derived** element, not a primitive;
+`_<>` (Indifference, neither one nor the other) is a primitive constant of 𝕂. Alphabet:
+Σ = 𝕋₀ ∪ 𝕂 (read it in `M3_GrammarFoundation.jsonld`, `TypeSystem` / `SpecialElements`).
+Marks `**` (A, D, St, F, T, L): one central table, `ExternalCompositionLaw` in the same file.
 
 ---
 

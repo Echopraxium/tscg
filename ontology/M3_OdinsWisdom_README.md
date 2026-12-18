@@ -27,7 +27,7 @@ the foundational metaphor — two eyes, two perspectives. Stereopsis is the
 **synergy** that emerges from their fusion. Gs **reifies** that synergy as a
 first-class algebraic structure with its own operator (|), neutral element
 (EmptyStereopsis), and its **primitive alphabet 𝕋₀(|)** — 6 primitives:
-`{T, _^, _$, K, Ss, L}` (acronym: **TKSL** for the 4 nominal primitives + poles).
+`{T, _^, _$, K, Ss, L}` (acronym: **TKSL** for the 4 nominal primitives + the Choice _^/_$).
 
 ---
 
@@ -46,14 +46,14 @@ a stereopsic (Gs) type expression.
 | Idx | Symbol | Name | Question | Role |
 |---|---|---|---|---|
 | 0 | **T** | Temporality | When? | Temporal interface Gt↔Gm |
-| 1 | **_^** | FirstPole | *(pair)* | First of an arbitrary pair — reading fixed by position or declared labels |
-| 2 | **_$** | LastPole | *(pair)* | Last of an arbitrary pair — alone, carries irreversibility |
+| 1 | **_^** | Instinctive | *(Choice)* | First of an arbitrary pair — reading fixed by position or declared labels |
+| 2 | **_$** | Considered | *(Choice)* | Last of an arbitrary pair — alone, carries irreversibility |
 | 3 | **K** | Knowledge | What? | Cognitive contextualisation of It |
 | 4 | **Ss** | Symbol *(Stereopsic)* | Represents? | What the symbol stands for |
 | 5 | **L** | Localizability | Where? | Position relative to a reference — never metric |
 
-**TKSL acronym** — the 4 nominal Gs primitives (T, K, Ss, L). The poles _^/_$
-are an arbitrary pair (first / last) and not included in the acronym.
+**TKSL acronym** — the 4 nominal Gs primitives (T, K, Ss, L). The Choice options _^/_$
+(Instinctive / Considered, an arbitrary pair) are not included in the acronym.
 
 **Example formulas (with St/It/O indexation):**
 ```
@@ -90,35 +90,39 @@ Analogy in Gs:  _^ | _$  names  _=         (derived element, not new primitive)
 
 𝕋₀ is **unchanged** when adding DerivedGsElements.
 
-### _= — EquilibriumPole
+### _= — Ambivalence, and _<> — Indifference
 
 ```
-_=  =  _^ | _$   (EquilibriumPole)
+_=   =  _^ | _$   (Ambivalence — one AND the other; derived)
+_<>               (Indifference — neither one nor the other; primitive constant of 𝕂)
 ```
 
 | Property | Value |
 |---|---|
 | Symbol | `_=` |
-| Name | EquilibriumPole |
+| Name | Ambivalence |
 | Definition | `_^ | _$` |
 | Type | `m3:DerivedGsElement` |
 | 𝕋₀ impact | None — derived, not primitive |
 
-**Semantics**: one common reading for every use of `_=` — **equilibrium: neither one
-pole nor the other**. Not their average (quantitative) nor a mixture, but the central
-position between them.
+**Semantics**: `_=` reads **one and the other** (both options at once — its definition
+`_^ | _$`). Its counterpart `_<>` (**Indifference**) reads **neither one nor the other**; it has
+no derivation (Gs has no complement), so it is a primitive constant of 𝕂 (Michel, 2026-12-18).
+Together with `_^` (Instinctive) and `_$` (Considered) they form the **Choice** of Gs (replaces « pole »).
 
 **Triadic pattern** — the three states of any system with a qualitative optimum:
 
 ```
-_^   →  first pole   (e.g. under-constraint, excess openness)
-_=   →  neither one nor the other (e.g. balanced constraint)
-_$   →  last pole    (e.g. over-constraint, excess closure)
+_^   →  first option (e.g. under-constraint, excess openness)
+_<>  →  neither one nor the other (e.g. balanced constraint)
+_$   →  last option  (e.g. over-constraint, excess closure)
 ```
 
 **Usage in M2:**
-- `m2:Balance = A × St × F | _=` — static equilibrium state (Territory/Map optimal correspondence)
-- `m2:TriadicBalance = A × F × D | _=` — structural topology with intrinsic 3-state optimum
+- `m2:Balance = A × St × F | _=`
+- `m2:TriadicBalance = A × F × D | _=`
+
+(Whether a « neither » reading of these concepts should be written `_<>` is an M2 question.)
 
 **Open question (deferred)**: Does _= require a new Gs primitive (C=Calibration,
 As=Adjustment, N=Normativity) to fully encode the *degree* of Territory/Map fit?
@@ -145,9 +149,11 @@ Gradient captures variation of a flux **in time** (temporal derivative F→Gm).
 
 ---
 
-## 🔭 _^ and _$ — FirstPole and LastPole
+## 🔭 _^ and _$ — Instinctive and Considered (the Choice)
 
-**_^ (FirstPole)** and **_$ (LastPole)** are an **arbitrary pair** — 0/1, true/false, first/last,
+**_^ (Instinctive)** and **_$ (Considered)** are the two options of a **Choice** — Odin's choices, a hot / cold choice (instinct first,
+consideration last). The names are a choice made to preserve the metaphorical vocabulary of Gs,
+**not a reading**: it remains an **arbitrary pair** — 0/1, true/false, first/last,
 min/max, +/− (mnemonic: `^` and `$` are the regex anchors). Their reading is fixed by syntactic
 position or by the declared labels of the polar concept, never by prose. The readings are
 instances of the pair, not rival definitions; the fourth is a passage and its return
@@ -156,15 +162,15 @@ instances of the pair, not rival definitions; the fourth is a passage and its re
 They appear as suffixes in formula expressions:
 
 ```
-expr | _^   →  first pole
-expr | _$   →  last pole
+expr | _^   →  first option
+expr | _$   →  last option
 ```
 
-**Key distinction from T, K, Ss, L**: The poles are not inter-grammar
-mediators answering a transcendental question — they are **polarity discriminators**
-applied to an already-complete expression. Hence excluded from TKSL acronym.
+**Key distinction from T, K, Ss, L**: the Choice options are not inter-grammar
+mediators answering a transcendental question — they **select an option**
+of an already-complete expression. Hence excluded from TKSL acronym.
 
-**Derived element**: `_= = _^ | _$` — the equilibrium pole (v1.3.0).
+**Combinations**: `_= = _^ | _$` — Ambivalence, one and the other (derived, v1.3.0); `_<>` — Indifference, neither one nor the other (primitive constant of 𝕂, 1.19.0).
 
 ---
 
@@ -259,10 +265,10 @@ A primitive constant of 𝕂, read as 𝕋₀(×) ∪ 𝕋₀(+) ∪ 𝕋₀(|) 
 *Convergent Strabismus* — degenerate limit: everything is said, nothing means
 anything (Borges 1:1 map paradox). NOT a semantic ideal.
 
-### DerivedGsElement — EquilibriumPole _= (v1.3.0)
+### DerivedGsElement — Ambivalence _= (v1.3.0; renamed 1.19.0)
 
 ```
-_=  =  _^ | _$   (EquilibriumPole — named derived constant)
+_=  =  _^ | _$   (Ambivalence — named derived constant)
 ```
 
 See [v1.3.0 section](#-v130--derived-gs-elements) above.
@@ -328,7 +334,7 @@ This reading of the myth is an interpretation, in the metaphoric vocabulary.
    (`St`/`Ss`, `It`/`Im`); `A`/`F`/`D` bare; ASFID/REVOI scoring unaffected
 7. **| is universal** — operates across all three grammars, always produces Gs types
 8. **DerivedGsElement** (v1.3.0) — named Gs constants derived from primitives;
-   𝕋₀ unchanged. First instance: `_= = _^ | _$` (EquilibriumPole)
+   𝕋₀ unchanged. First instance: `_= = _^ | _$` (Ambivalence)
 9. **Divergent/Convergent Strabismus** — documentation metaphors for Empty/Universal
 
 **Stereopsis is where Territory and Map fuse into something neither is alone.** 🔭

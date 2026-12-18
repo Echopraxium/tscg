@@ -15,9 +15,9 @@
     {
       "@id": "m3:odins_wisdom.OdinsWisdom",
       "@type": "owl:Ontology",
-      "owl:versionInfo": "1.18.0",
+      "owl:versionInfo": "1.19.0",
       "dcterms:created": "2026-05-18",
-      "dcterms:modified": "2026-12-17",
+      "dcterms:modified": "2026-12-18",
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
       "owl:imports": [
@@ -26,7 +26,7 @@
         }
       ],
       "dcterms:title": "TSCG M3 Stereopsis Grammar — Odin's Wisdom",
-      "dcterms:description": "Stereopsis Grammar Gs — the Stereopsis perspective of TSCG (the synergy of Territory and Map; metaphoric name: Odin's Wisdom), reified as a third grammar with operator |. Gs alphabet 𝕋₀(|): 6 primitives — T (Temporality), _^ (FirstPole), _$ (LastPole), K (Knowledge), Ss (Symbol/Stereopsic), L (Localizability); TKSL names the 4 nominal ones, the two poles are an arbitrary pair, first / last. Each Gs primitive is an irreducible inter-grammar mediator, derivable neither from ASFID (Gt) nor from REVOI (Gm). Derived element: EquilibriumPole _= = _^ | _$ (m3:DerivedGsElement, not a primitive; 𝕋₀ unchanged).",
+      "dcterms:description": "Stereopsis Grammar Gs — the Stereopsis perspective of TSCG (the synergy of Territory and Map; metaphoric name: Odin's Wisdom), reified as a third grammar with operator |. Gs alphabet 𝕋₀(|): 6 primitives — T (Temporality), _^ (Instinctive), _$ (Considered), K (Knowledge), Ss (Symbol/Stereopsic), L (Localizability); TKSL names the 4 nominal ones, _^ and _$ are the two options of a Choice (an arbitrary pair, first / last). Each Gs primitive is an irreducible inter-grammar mediator, derivable neither from ASFID (Gt) nor from REVOI (Gm). Derived element: Ambivalence _= = _^ | _$ (m3:DerivedGsElement, not a primitive; 𝕋₀ unchanged).",
       "rdfs:label": "Odin's Wisdom — Stereopsis Grammar Gs",
       "m3:ontologyType": {
         "@id": "m3:GenesisExtension"
@@ -36,17 +36,17 @@
         "grammar_name": "Stereopsis Grammar Gs",
         "grammar_type": "free_commutative_monoidal",
         "acronym": "TKSL",
-        "acronym_note": "TKSL = T (Temporality), K (Knowledge), Ss (Symbol/Stereopsic), L (Localizability). Poles _^/_$ are an arbitrary pair (first / last), not nominal primitives.",
+        "acronym_note": "TKSL = T (Temporality), K (Knowledge), Ss (Symbol/Stereopsic), L (Localizability). _^/_$ are the two options of a Choice (Instinctive / Considered, an arbitrary pair), not nominal primitives.",
         "primitives": [
           "Temporality",
-          "FirstPole",
-          "LastPole",
+          "Instinctive",
+          "Considered",
           "Knowledge",
           "Symbol",
           "Localizability"
         ],
         "primitives_count": 6,
-        "primitives_symbols_note": "Symbolic notation: T (Temporality), _^ (FirstPole), _$ (LastPole), K (Knowledge), Ss (Symbol/Stereopsic — subscript s to distinguish from St/Structure/Territory), L (Localizability). _^ and _$ are string notations only — not URIs.",
+        "primitives_symbols_note": "Symbolic notation: T (Temporality), _^ (Instinctive), _$ (Considered), K (Knowledge), Ss (Symbol/Stereopsic — subscript s to distinguish from St/Structure/Territory), L (Localizability). _^ and _$ are string notations only — not URIs.",
         "product": "|",
         "neutral": "m3:odins_wisdom.StereopsisEmptySet",
         "primitive_role": "Gs type generators — inter-grammar relational types between Territory and Map",
@@ -63,17 +63,17 @@
           "Ss": "Represents?",
           "L": "Where?"
         },
-        "transcendental_questions_note": "4 of the 6 Gs primitives answer transcendental questions about the Territory/Map correspondence. The poles _^/_$ are an arbitrary pair (first / last) rather than the answer to a transcendental question.",
+        "transcendental_questions_note": "4 of the 6 Gs primitives answer transcendental questions about the Territory/Map correspondence. The two options of a Choice, _^/_$ (Instinctive / Considered), do not answer a transcendental question.",
         "asymmetry_justification": "5-5-6 asymmetry: Gs carries 6 primitives vs 5 for Gt and Gm. This is semantically justified — Gs is the inter-grammar axis by nature; the 6th primitive L (Localizability) answers Where? — a position relative to a reference, read on both Territory and Map.",
         "derived_elements": {
           "dcterms:description": "Named derived elements of Gs — not primitives, 𝕋₀ unchanged",
           "elements": [
             {
               "symbol": "_=",
-              "rdfs:label": "EquilibriumPole",
+              "rdfs:label": "Ambivalence",
               "skos:definition": "_^ | _$",
-              "semantics": "Equilibrium — neither one pole nor the other (one common reading for every use of _=). Encodes the central state of a triadic pattern.",
-              "analogy": "As StereopsisEmptySet = EmptyTerritory | EmptyMap is the neutral element, _= = _^ | _$ is the equilibrium element",
+              "semantics": "Ambivalence — one AND the other (_= = _^ | _$). Its counterpart Indifference (_<>, a primitive constant of 𝕂) reads neither one nor the other.",
+              "analogy": "As StereopsisEmptySet = EmptyTerritory | EmptyMap is the neutral element, _= = _^ | _$ is the ambivalence element — one and the other",
               "usage": "TriadicBalance | _= (optimal state), Balance | _= (equilibrium point)"
             }
           ]
@@ -103,6 +103,11 @@
       },
       "m3:changelog": [
         {
+          "owl:versionInfo": "1.19.0",
+          "dcterms:date": "2026-12-18",
+          "adms:versionNotes": "Corrective lot « Gs-2 » (Michel, 2026-12-18): « pole » → « Choice » in Gs. New class m3:odins_wisdom.Choice; m3:odins_wisdom.FirstPole / LastPole renamed Instinctive / Considered (subclasses of Choice, role choice_option; names chosen to preserve the metaphorical vocabulary, not a reading — Michel, 2026-12-18); EquilibriumPole renamed Ambivalence (_= = _^ | _$, one AND the other — the 1.18.0 reading « neither » is withdrawn); new node Indifference (_<>, neither one nor the other, a primitive constant of 𝕂, role choice_neither), which now carries the triadic pattern (first / neither / last). Usage lines of _= keep the attested formulas without the « neither » glosses."
+        },
+        {
           "owl:versionInfo": "1.18.0",
           "dcterms:date": "2026-12-17",
           "adms:versionNotes": "M3 lot « Gs » (Michel, 2026-12-16/17; decisions: HandOver 2026-12-16 evening §4, lot inventory). (1) Poles renamed: m3:odins_wisdom.PositivePole → FirstPole, NegativePole → LastPole (IRIs, labels, m3:pairWith, primitives list); definitions rewritten — an arbitrary pair, first / last, reading fixed by syntactic position or by declared labels, four readings as instances of the pair; onset / amplifying / terminus / attenuating removed; the lone _$ carries irreversibility. (2) _= has one common reading for every use: equilibrium — neither one pole nor the other (fusion / calibration / Territory excess–deficit wording removed). (3) typeL: L is position (Where?) — inside / outside / on the boundary, a rank; topological or ordinal, never metric; the convergence reading, its cybernetic references and examples move to A and its marks. (4) typeT and typeL point to the central marks table (m3:grammar_foundation:ExternalCompositionLaw). (5) Ss: transcendental question 'Sign?' → 'Represents?' (Ss is the Symbol). (6) StereopsisEmptySet: 'Defined as EmptyTerritory | EmptyMap' and m3:definition removed — a primitive constant, the former definition kept as a reading. (7) 'Base16' wording replaced by 𝕋₀ / the governed extension of m3:grammar_foundation:TypeSystem."
@@ -131,11 +136,6 @@
           "owl:versionInfo": "1.13.0",
           "dcterms:date": "2026-11-16",
           "adms:versionNotes": "Lot D1 of the Ontology Encoding Review (WS-15 SF-7), decided by Michel 2026-11-16: dcterms:creator is now an IRI, <https://github.com/Echopraxium> (a dcterms:Agent declared in the apex), as DCMI recommends; the collaboration is kept, separately, as dcterms:contributor \"Claude AI (Anthropic)\" (10 node(s))."
-        },
-        {
-          "owl:versionInfo": "1.12.0",
-          "dcterms:date": "2026-10-11",
-          "adms:versionNotes": "RENAME LOT R (Michel, 2026-10-10/11): M3_BicephalousPerspective.jsonld → M3_OdinsWisdom.jsonld; prefix m3:bicephalous:X → m3:odins_wisdom.X (no colon inside a namespace path); 'bicephalous' retired as a metaphor — three perspectives, named in three coexisting terminology contexts (monoidal Gt/Gm/Gs, epistemological Territory/Map/Stereopsis, metaphoric Eagle Eye/Sphinx Eye/Odin's Wisdom); acronyms suffixed in prose (AStFItD, REVOIm, TKSsL). This file: renamed; ontology IRI m3:odins_wisdom.OdinsWisdom; label 'Odin's Wisdom — Stereopsis Grammar Gs'; all Gs terms m3:odins_wisdom.X (typeT, typeK, typeSs, typeL, PositivePole, NegativePole, StereopsisEmptySet…)."
         }
       ]
     },
@@ -169,44 +169,46 @@
       "dcterms:contributor": "Claude AI (Anthropic)"
     },
     {
-      "@id": "m3:odins_wisdom.FirstPole",
+      "@id": "m3:odins_wisdom.Instinctive",
       "@type": [
         "owl:Class",
         "m3:MonoidalType"
       ],
-      "rdfs:label": "First Pole (_^)",
-      "rdfs:subClassOf": {
-        "@id": "m3:MonoidalType"
-      },
+      "rdfs:label": "Instinctive (_^)",
+      "rdfs:subClassOf": [
+        { "@id": "m3:MonoidalType" },
+        { "@id": "m3:odins_wisdom.Choice" }
+      ],
       "m3:typeSymbol": "_^",
       "m3:typeIndex": 1,
       "m3:grammar": "Gs",
-      "m3:role": "polarity_modifier",
-      "skos:definition": "First pole primitive of 𝕋₀(|) — the first of an arbitrary pair (0/1, true/false, first/last, min/max, +/−; mnemonic: ^ is the regex start anchor). Applied as suffix: formula | _^. Its reading is fixed by syntactic position or by the declared labels of the polar concept, never by prose; the readings are instances of the pair, not rival definitions — the fourth is a passage and its return (encode / decode, fusion / fission, composition / decomposition). Replaces former ^op notation.",
-      "rdfs:comment": "String notation _^ only — not a URI. OWL identifier: m3:odins_wisdom.FirstPole. Used in: A × St × It | R + O | _^ = Coherence (first pole).",
-      "m3:pairWith": "m3:odins_wisdom.LastPole",
+      "m3:role": "choice_option",
+      "skos:definition": "Instinctive — first option of a Choice (m3:odins_wisdom.Choice) — a primitive of 𝕋₀(|): the first of an arbitrary pair (0/1, true/false, first/last, min/max, +/−; mnemonic: ^ is the regex start anchor). Applied as suffix: formula | _^. Its reading is fixed by syntactic position or by the declared labels of the concept, never by prose; the readings are instances of the pair, not rival definitions — the fourth is a passage and its return (encode / decode, fusion / fission, composition / decomposition). Replaces former ^op notation. The names Instinctive / Considered are a choice made to preserve the metaphorical vocabulary of Gs (Odin's choices: a hot / cold choice — instinct first, consideration last), not a reading: the pair stays arbitrary and the names only carry its order (^ start / $ end).",
+      "rdfs:comment": "String notation _^ only — not a URI. OWL identifier: m3:odins_wisdom.Instinctive. Used in: A × St × It | R + O | _^ = Coherence (first option).",
+      "m3:pairWith": "m3:odins_wisdom.Considered",
       "m3:notation_note": "_^ is a STRING NOTATION used in formula values only — never an OWL/RDF URI.",
       "dcterms:created": "2026-05-20",
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)"
     },
     {
-      "@id": "m3:odins_wisdom.LastPole",
+      "@id": "m3:odins_wisdom.Considered",
       "@type": [
         "owl:Class",
         "m3:MonoidalType"
       ],
-      "rdfs:label": "Last Pole (_$)",
-      "rdfs:subClassOf": {
-        "@id": "m3:MonoidalType"
-      },
+      "rdfs:label": "Considered (_$)",
+      "rdfs:subClassOf": [
+        { "@id": "m3:MonoidalType" },
+        { "@id": "m3:odins_wisdom.Choice" }
+      ],
       "m3:typeSymbol": "_$",
       "m3:typeIndex": 2,
       "m3:grammar": "Gs",
-      "m3:role": "polarity_modifier",
-      "skos:definition": "Last pole primitive of 𝕋₀(|) — the last of an arbitrary pair (0/1, true/false, first/last, min/max, +/−; mnemonic: $ is the regex end anchor). Applied as suffix: formula | _$. Its reading is fixed by syntactic position or by the declared labels of the polar concept, never by prose; the readings are instances of the pair, not rival definitions — the fourth is a passage and its return (encode / decode, fusion / fission, composition / decomposition). Alone (| _$ with no _^ counterpart) it carries irreversibility. Replaces former ^op notation.",
-      "rdfs:comment": "String notation _$ only — not a URI. OWL identifier: m3:odins_wisdom.LastPole. Used in: A × St × It | R + O | _$ = Incoherence (last pole).",
-      "m3:pairWith": "m3:odins_wisdom.FirstPole",
+      "m3:role": "choice_option",
+      "skos:definition": "Considered — last option of a Choice (m3:odins_wisdom.Choice) — a primitive of 𝕋₀(|): the last of an arbitrary pair (0/1, true/false, first/last, min/max, +/−; mnemonic: $ is the regex end anchor). Applied as suffix: formula | _$. Its reading is fixed by syntactic position or by the declared labels of the concept, never by prose; the readings are instances of the pair, not rival definitions — the fourth is a passage and its return (encode / decode, fusion / fission, composition / decomposition). Alone (| _$ with no _^ counterpart) it carries irreversibility. Replaces former ^op notation. The names Instinctive / Considered are a choice made to preserve the metaphorical vocabulary of Gs (Odin's choices: a hot / cold choice — instinct first, consideration last), not a reading: the pair stays arbitrary and the names only carry its order (^ start / $ end).",
+      "rdfs:comment": "String notation _$ only — not a URI. OWL identifier: m3:odins_wisdom.Considered. Used in: A × St × It | R + O | _$ = Incoherence (last option).",
+      "m3:pairWith": "m3:odins_wisdom.Instinctive",
       "m3:notation_note": "_$ is a STRING NOTATION used in formula values only — never an OWL/RDF URI.",
       "dcterms:created": "2026-05-20",
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
@@ -344,39 +346,35 @@
       "dcterms:contributor": "Claude AI (Anthropic)"
     },
     {
-      "@id": "m3:odins_wisdom.EquilibriumPole",
+      "@id": "m3:odins_wisdom.Ambivalence",
       "@type": [
         "owl:NamedIndividual",
-        "m3:odins_wisdom.DerivedGsElement"
+        "m3:odins_wisdom.DerivedGsElement",
+        "m3:odins_wisdom.Choice"
       ],
-      "rdfs:label": "Equilibrium Pole (_=)",
-      "rdfs:comment": "Named derived element of Gs — the equilibrium pole. One common reading for every use: equilibrium — neither one pole nor the other. Written _^ | _$; not a primitive of 𝕋₀(|) — 𝕋₀ unchanged.",
+      "rdfs:label": "Ambivalence (_=)",
+      "rdfs:comment": "Named derived element of Gs — Ambivalence: one AND the other, _= = _^ | _$ (one common reading for every use). Not a primitive of 𝕋₀(|) — 𝕋₀ unchanged. Its counterpart Indifference (_<>) reads neither one nor the other.",
       "m3:symbol": "_=",
       "m3:grammar": "Gs",
-      "m3:role": "derived_equilibrium_constant",
+      "m3:role": "choice_both",
       "m3:definition": "_^ | _$",
       "m3:derivation": {
         "operator": "|",
         "operands": [
-          "_^  (FirstPole)",
-          "_$  (LastPole)"
+          "_^  (Instinctive)",
+          "_$  (Considered)"
         ],
-        "result": "_=  (EquilibriumPole)",
+        "result": "_=  (Ambivalence)",
         "algebraic_note": "Associativity of | ensures (_^ | _$) is well-defined in the free monoide Gs"
       },
-      "m3:semantics": "Neither one pole nor the other — not their average (quantitative) nor a mixture, but the central position between them.",
-      "m3:analogyInGs": "As StereopsisEmptySet is read EmptyTerritory | EmptyMap, _= = _^ | _$ is the equilibrium element — neither one pole nor the other.",
+      "m3:semantics": "One and the other — both options at once (the stereopsic fusion of _^ and _$).",
+      "m3:analogyInGs": "As StereopsisEmptySet is read EmptyTerritory | EmptyMap, _= = _^ | _$ is the ambivalence element — one and the other.",
       "m3:analogyInGt": "As F × D names m2:Process (a frequently used derived expression in Gt), _^ | _$ names _= (a frequently used derived expression in Gs).",
       "m3:usage": [
-        "m2:Balance = A × St × F | _=  (static equilibrium state)",
-        "m2:TriadicBalance | _=  (optimal central state of a triadic system)",
-        "m1:ConstraintBalance | _=  (BalancedConstraint — neither over nor under)"
+        "m2:Balance = A × St × F | _=",
+        "m2:TriadicBalance | _=",
+        "m1:ConstraintBalance | _="
       ],
-      "m3:triadicPattern": {
-        "underPole": "_^  — first pole (e.g. under-constraint: excess of openness)",
-        "equilibriumPole": "_=  — neither one nor the other (e.g. balanced constraint)",
-        "overPole": "_$  — last pole (e.g. over-constraint: excess of closure)"
-      },
       "m3:openQuestion": {
         "question": "Does _= require a new Gs primitive (C=Calibration, As=Adjustment, N=Normativity) to fully encode the degree of Territory/Map fit?",
         "status": "Deferred — _= as derived element is sufficient for current corpus. Any new generator of 𝕋₀ follows the governed extension of m3:grammar_foundation:TypeSystem.",
@@ -387,10 +385,48 @@
       "dcterms:contributor": "Claude AI (Anthropic)"
     },
     {
+      "@id": "m3:odins_wisdom.Choice",
+      "@type": "owl:Class",
+      "rdfs:label": "Choice",
+      "rdfs:subClassOf": {
+        "@id": "owl:Thing"
+      },
+      "rdfs:comment": "The binary choice of Gs — Odin's Wisdom vocabulary, replaces « pole » (Michel, 2026-12-18). Two options, Instinctive (_^) and Considered (_$) — an arbitrary pair whose reading is fixed by syntactic position or by the declared labels of the concept, never by prose — and their two combinations: Ambivalence (_=, one and the other = _^ | _$) and Indifference (_<>, neither one nor the other). The names Instinctive / Considered are a choice made to preserve the metaphorical vocabulary of Gs (Odin's choices: a hot / cold choice — instinct first, consideration last), not a reading: the pair stays arbitrary and the names only carry its order (^ start / $ end).",
+      "dcterms:created": "2026-12-18",
+      "dcterms:creator": {
+        "@id": "https://github.com/Echopraxium"
+      },
+      "dcterms:contributor": "Claude AI (Anthropic)"
+    },
+    {
+      "@id": "m3:odins_wisdom.Indifference",
+      "@type": [
+        "owl:NamedIndividual",
+        "m3:odins_wisdom.Choice"
+      ],
+      "rdfs:label": "Indifference (_<>)",
+      "m3:symbol": "_<>",
+      "m3:grammar": "Gs",
+      "m3:role": "choice_neither",
+      "rdfs:comment": "Primitive constant of Gs (𝕂, m3:grammar_foundation:SpecialElements) — neither one nor the other: neither _^ nor _$. Not derived: Gs has no complement, so _<> cannot be written from _^ and _$ with |. Counterpart of Ambivalence (_= = _^ | _$). As a value of ** (a**_<>), its reading per type is in the marks table (m3:grammar_foundation:ExternalCompositionLaw).",
+      "m3:semantics": "Neither one option nor the other — not their average nor a mixture: the position where neither applies.",
+      "m3:triadicPattern": {
+        "underPole": "_^  — first option (e.g. under-constraint: excess of openness)",
+        "equilibriumPole": "_<>  — neither one nor the other (e.g. balanced constraint)",
+        "overPole": "_$  — last option (e.g. over-constraint: excess of closure)"
+      },
+      "m3:notation_note": "_<> is a STRING NOTATION used in formula values only — never an OWL/RDF URI.",
+      "dcterms:created": "2026-12-18",
+      "dcterms:creator": {
+        "@id": "https://github.com/Echopraxium"
+      },
+      "dcterms:contributor": "Claude AI (Anthropic)"
+    },
+    {
       "@id": "m3:role",
       "@type": "owl:AnnotationProperty",
       "rdfs:label": "role",
-      "rdfs:comment": "Documentary label for the functional role a primitive plays in a formula (e.g. 'polarity_modifier'). TSCG-native: distinct from prov:hadRole (role of an agent in an activity), verified 2026-07-22 — foreign ontology, not reused.",
+      "rdfs:comment": "Documentary label for the functional role a primitive plays in a formula (e.g. 'choice_option'). TSCG-native: distinct from prov:hadRole (role of an agent in an activity), verified 2026-07-22 — foreign ontology, not reused.",
       "dcterms:created": "2026-07-22"
     },
     {
@@ -467,14 +503,14 @@
       "@id": "m3:pairWith",
       "@type": "owl:AnnotationProperty",
       "rdfs:label": "pairWith",
-      "rdfs:comment": "Links a pole to its complementary pole. NOTE: currently carries a string ('m3:odins_wisdom.LastPole') where an @id reference is expected — flagged as a latent reference defect (VOC/STR), declared here as AnnotationProperty pending a decision to promote it to owl:ObjectProperty.",
+      "rdfs:comment": "Links a Choice option to its complementary option. NOTE: currently carries a string ('m3:odins_wisdom.Considered') where an @id reference is expected — flagged as a latent reference defect (VOC/STR), declared here as AnnotationProperty pending a decision to promote it to owl:ObjectProperty.",
       "dcterms:created": "2026-07-22"
     },
     {
       "@id": "m3:triadicPattern",
       "@type": "owl:AnnotationProperty",
       "rdfs:label": "triadicPattern",
-      "rdfs:comment": "Structured description of an under-pole / equilibrium-pole / over-pole triad for a Gs polarity axis.",
+      "rdfs:comment": "Structured description of a first / neither / last triad of a Gs Choice (keys underPole / equilibriumPole / overPole kept for compatibility).",
       "dcterms:created": "2026-07-22"
     },
     {
@@ -509,7 +545,7 @@
       "@id": "m3:notation_note",
       "@type": "owl:AnnotationProperty",
       "rdfs:label": "notation_note",
-      "rdfs:comment": "Clarification about notation conventions (e.g. that a pole string is used in formula values only, never as a URI).",
+      "rdfs:comment": "Clarification about notation conventions (e.g. that a Choice string is used in formula values only, never as a URI).",
       "dcterms:created": "2026-07-22"
     },
     {

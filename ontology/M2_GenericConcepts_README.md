@@ -29,15 +29,16 @@ M2 formulas draw from all three M3 alphabets, **16 generators in total (𝕋₀)
 ```
 𝕋₀(×) = {A, St, F, It, D}      Territory (Eagle Eye / Gt)  — ASFID
 𝕋₀(+) = {R, E, V, O, Im}       Map       (Sphinx Eye / Gm)  — REVOI
-𝕋₀(|) = {T, _^, _$, K, Ss, L}  Stereopsis (Gs)             — TKSL + poles
+𝕋₀(|) = {T, _^, _$, K, Ss, L}  Stereopsis (Gs)             — TKSL + Choice
 
-𝕋₀ = 16 generators; with the 4 constants 𝕂 = {_1, _0, _{}, _*}, the TSCG alphabet Σ = 𝕋₀ ∪ 𝕂 (20)
+𝕋₀ = 16 generators; with the 5 constants 𝕂 = {_1, _0, _{}, _*, _<>}, the TSCG alphabet Σ = 𝕋₀ ∪ 𝕂 (21)
 ```
 
 **Derived Gs elements (v16.14.0)** — not primitives, 𝕋₀ unchanged:
 
 ```
-_=  =  _^ | _$   (EquilibriumPole — see M3_OdinsWisdom v1.3.0)
+_=  =  _^ | _$   (Ambivalence, one and the other — see M3_OdinsWisdom 1.19.0)
+_<>              (Indifference, neither one nor the other — a primitive constant of 𝕂)
 ```
 
 **Notation convention — hybrid formulas (with `|`):**
@@ -459,7 +460,7 @@ via M3_GenesisGrammar — no direct import of M3_OdinsWisdom needed.
 
 1. **M2 = Transdisciplinary patterns** as structural grammar formulas
 2. **Three operators** ×, +, | — three alphabets from three M3 grammars
-3. **16 generators** in 𝕋₀ — ASFID(5) + REVOI(5) + TKSL+poles(6)
+3. **16 generators** in 𝕋₀ — ASFID(5) + REVOI(5) + TKSL+Choice(6)
 4. **It/Im distinction is crucial** for hybrid formulas
 5. **Notation convention** — `S`/`I` always subscripted (`St`/`It`/`Ss`/`Im`) in every monoidal formula; `A`/`F`/`D` bare (v16.19.0, SC-2)
 6. **38 stereopsic GenericConcepts** use `|` or a Gs primitive

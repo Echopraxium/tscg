@@ -80,23 +80,23 @@ TSCG defines **three alphabets** — one per monoidal operator, **16 generators 
 ```
 𝕋₀(×) = {A, St, F, It, D}           5 Territory primitives   (Eagle Eye  — ASFID)
 𝕋₀(+) = {R, E, V, O, Im}           5 Map primitives         (Sphinx Eye — REVOI)
-𝕋₀(|) = {T, _^, _$, K, Ss, L}       6 Stereopsis primitives  (Gs — TKSL + poles)
+𝕋₀(|) = {T, _^, _$, K, Ss, L}       6 Stereopsis primitives  (Gs — TKSL + Choice)
 
 𝕋₀ = 𝕋₀(×) ∪ 𝕋₀(+) ∪ 𝕋₀(|)  =  16 generators
-𝕂  = {_1, _0, _{}, _*}                4 constants (neutrals of ×, +, | and the pseudo-absorbent of |)
-Σ  = 𝕋₀ ∪ 𝕂                          the TSCG alphabet — 20 symbols
+𝕂  = {_1, _0, _{}, _*, _<>}           5 constants (neutrals of ×, +, |, the pseudo-absorbent of | and Indifference)
+Σ  = 𝕋₀ ∪ 𝕂                          the TSCG alphabet — 21 symbols
 ```
 
-Not counted in Σ: the operators (×, +, |, **) and the derived elements (`_=`, marked tokens `a**ω`). 𝕋₀ has no fixed count as an axiom: a new generator is admitted only by the **governed extension** (anti-overfitting filter AND ≥ 3 M0 poclets showing that what exists is insufficient — `m3:grammar_foundation:TypeSystem`). *Base16* names the TriskeleToolchain encoding (one 4-bit nibble per generator), not this alphabet.
+Not counted in Σ: the operators (×, +, |, **) and the derived elements (`_= = _^ | _$`, marked tokens `a**ω`). 𝕋₀ has no fixed count as an axiom: a new generator is admitted only by the **governed extension** (anti-overfitting filter AND ≥ 3 M0 poclets showing that what exists is insufficient — `m3:grammar_foundation:TypeSystem`). *Base16* names the TriskeleToolchain encoding (one 4-bit nibble per generator), not this alphabet.
 
 | Alphabet | Operator | Neutral | Acronym | Perspective |
 |---|---|---|---|---|
 | 𝕋₀(×) | `×` | EmptyTerritory `_1` | **ASFID** | What systems ARE |
 | 𝕋₀(+) | `+` | EmptyMap `_0` | **REVOI** | How models QUALIFY |
-| 𝕋₀(\|) | `\|` | EmptyStereopsis `_{}` | **TKSL** (+ poles _^/_$) | How Territory and Map CORRESPOND |
+| 𝕋₀(\|) | `\|` | EmptyStereopsis `_{}` | **TKSL** (+ Choice _^/_$) | How Territory and Map CORRESPOND |
 
 **Why 5-5-6 asymmetry?** Gs carries 6 primitives because the inter-grammar axis carries the
-correspondence questions (When?, What?, Represents?, Where?) and the pair of poles, which presuppose both Gt and Gm.
+correspondence questions (When?, What?, Represents?, Where?) and the Choice (_^ / _$), which presuppose both Gt and Gm.
 The asymmetry is semantically justified, not an artefact.
 
 ### TKSL — Gs Nominal Primitives
@@ -110,13 +110,16 @@ The 4 nominal Gs primitives each answer a **transcendental question** about Terr
 | **Ss** | Symbol *(Stereopsic)* | Represents? | What the symbol stands for, Gt↔Gm — Peirce |
 | **L** | Localizability | Where? | Position relative to a reference (inside / outside / boundary; a rank) — topological or ordinal, never metric |
 
-The poles **_^** (FirstPole) and **_$** (LastPole) are an **arbitrary pair**, first / last (mnemonic: `^` and `$`
+**_^** (Instinctive) and **_$** (Considered) are the two options of a **Choice** (Gs vocabulary, replaces « pole »), an **arbitrary pair**, first / last (mnemonic: `^` and `$`
 are the regex anchors); their reading is fixed by syntactic position or by the declared labels of the
-polar concept, never by prose. They do not answer a transcendental question.
+polar concept, never by prose. They do not answer a transcendental question. The names (a hot / cold choice: instinct first, consideration last) are a choice made to
+preserve the metaphorical vocabulary of Gs, **not a reading**: the pair stays arbitrary. Their two combinations are
+**Ambivalence** `_=` = `_^ | _$` (one and the other) and **Indifference** `_<>` (neither one nor the other,
+a primitive constant of 𝕂 — Gs has no complement).
 
 ### `**` — law of external composition (marks)
 
-`**` marks one of the six types **A, D, St, F, T, L** with a Gs constant (`_^`, `_$`, `_=`, `_{}`, `_*`): `D**_^`, `F**_$`, `T**_=` … It binds tightest (`** > × > + > |`), applies to a bare type only (no stacking), and is a mark, not a fusion (`a**ω ≠ a | ω`). The readings of the bare types and of every admitted pair are in **one central marks table**, node `m3:grammar_foundation:ExternalCompositionLaw` (property `m3:grammar_foundation:marksTable`) — read them there; this README does not copy them. A pair without an entry (e.g. `St**_=`) is ill-formed.
+`**` marks one of the six types **A, D, St, F, T, L** with a Gs constant (`_^`, `_$`, `_=`, `_<>`, `_{}`, `_*`): `D**_^`, `F**_$`, `T**_=` … It binds tightest (`** > × > + > |`), applies to a bare type only (no stacking), and is a mark, not a fusion (`a**ω ≠ a | ω`). The readings of the bare types and of every admitted pair are in **one central marks table**, node `m3:grammar_foundation:ExternalCompositionLaw` (property `m3:grammar_foundation:marksTable`) — read them there; this README does not copy them. A pair without an entry (e.g. `St**_=`) is ill-formed.
 
 ---
 
@@ -163,11 +166,11 @@ right side = Map/Bicephalous expression.
 _(×⇒ and +⇒ removed — no corpus usage. See PotentialRefinements_MonoidalOperators.md Refinement 8.)_
 ```
 
-### _^ / _$ — Pole primitives (replaces former ^op)
+### _^ / _$ — Choice primitives (replaces former ^op)
 
 ```
-A × St × It | R + O | _^   =  Coherence    (positive pole)
-A × St × It | R + O | _$   =  Incoherence  (negative pole)
+A × St × It | R + O | _^   =  Coherence    (first option)
+A × St × It | R + O | _$   =  Incoherence  (last option)
 ```
 
 `^op` was a vestige of tensor algebra — abandoned. `_^` and `_$` are proper primitives of 𝕋₀(|).
@@ -263,8 +266,8 @@ The only external law is `**` (marks), which carries no axiom.
 
 1. **Apex ontology** — imported by all M3 grammars, no dependencies
 2. **Three operators** × (Territory), + (Map), | (Stereopsis)
-3. **Three alphabets** — 𝕋₀(×), 𝕋₀(+), 𝕋₀(|) — **16 generators (𝕋₀)**; with the 4 constants 𝕂, the TSCG alphabet Σ (20)
-4. **Three acronyms** — ASFID (Gt/5), REVOI (Gm/5), TKSL (Gs nominal/4) + poles _^/_$
+3. **Three alphabets** — 𝕋₀(×), 𝕋₀(+), 𝕋₀(|) — **16 generators (𝕋₀)**; with the 5 constants 𝕂, the TSCG alphabet Σ (21)
+4. **Three acronyms** — ASFID (Gt/5), REVOI (Gm/5), TKSL (Gs nominal/4) + Choice _^/_$
 5. **Three monoids** with explicit neutral elements
 6. **Lambek Calculus** — free commutative monoidal categories
 7. **Notation convention** — St/It/O in hybrid formulas (containing |)

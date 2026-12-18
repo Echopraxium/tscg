@@ -16,9 +16,9 @@
     {
       "@id": "m3:grammar_foundation:GrammarFoundation",
       "@type": "owl:Ontology",
-      "owl:versionInfo": "2.26.1",
+      "owl:versionInfo": "2.27.0",
       "dcterms:created": "2026-05-12",
-      "dcterms:modified": "2026-12-17",
+      "dcterms:modified": "2026-12-18",
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:title": "TSCG M3 Grammar Foundation",
@@ -55,6 +55,11 @@
       },
       "m3:changelog": [
         {
+          "owl:versionInfo": "2.27.0",
+          "dcterms:date": "2026-12-18",
+          "adms:versionNotes": "Corrective lot « Gs-2 » (Michel, 2026-12-18): (1) _= reads « one AND the other » (= _^ | _$, its definition); the new constant _<> (Indifference) reads « neither one nor the other » — a primitive constant of 𝕂 (no complement in Gs): 𝕂 = {_1, _0, _{}, _*, _<>}, Σ = 21, SpecialElements lists five constants, Ω of ** gains _<>. (2) Marks table: 6 × 6 = 36 pairs (23 readings, 13 invalid); _= entries re-sorted and a _<> column added — A**_= saddle / A**_<> indifferent; D**_= oscillation / D**_<> on the spot; F**_= through-flow / F**_<> held, latent; T**_= pulsed / T**_<> constant rate; L**_= on the boundary / L**_<> invalid; St**_= and St**_<> invalid; examples follow (inflection D**_^ | T**_<>). (3) Vocabulary: « pole » → « Choice » in Gs — Instinctive / Considered (m3:odins_wisdom, formerly FirstPole / LastPole; names chosen to preserve the metaphorical vocabulary — a hot / cold choice — not a reading), Ambivalence (_=, formerly EquilibriumPole), Indifference (_<>)."
+        },
+        {
           "owl:versionInfo": "2.26.1",
           "dcterms:date": "2026-12-17",
           "adms:versionNotes": "Synchronisation lot (Michel 2026-12-17, after Tei Brown's review of 2026-12-17): the Fm2 example 'Fm2(Memory, Entropy) = Inertia' (twice: m2_functions_and_morphisms.Fm2.example_1 and the skos:example of m3:grammar_foundation:Fm2) corrected to 'Fm2(Storage, Entropy) = Inertia', the formula of m1:Inertia since WS-3 GS-9 (2026-12-09). The other examples are illustrative combos, not copies of a live formula; unchanged."
@@ -83,11 +88,6 @@
           "owl:versionInfo": "2.22.0",
           "dcterms:date": "2026-11-18",
           "adms:versionNotes": "WS-15 SF-3 batches B-C (Michel, 2026-11-18, decision record position 17: Q2-7, D17, D20): m3:grammar_foundation:intersubjectiveBenchmark DELETED (nothing left to calibrate). defeasibilityStatus generalised: every TSCG model is provisional and refutable (revision triggers: refuted_by_an_observer, model_superseded, domain_expansion, corpus_maturation). MonoidalType_base: role (2) is now 'at M0, a qualitative reading grid of the instance, with no numeric value'. Header: 'the intersubjective benchmark properties' -> 'the defeasibility status property'."
-        },
-        {
-          "owl:versionInfo": "2.21.0",
-          "dcterms:date": "2026-11-18",
-          "adms:versionNotes": "WS-15 SF-3 (Michel, 2026-11-18, decision record positions 17-18): δ₁ removed from the Curry-Howard reading ('Poclet = proof term', no degree of proof) and from StereopsisEmptySet / StereopsisUniversalSet (epistemicGap keys deleted, 'δ₁ = max' and the SpectralClass Coherent comparison dropped from the comments). The qualitative Divergent / Convergent Strabismus semantics are kept."
         }
       ],
       "three_alphabets": {
@@ -113,15 +113,15 @@
           "neutral": "m3:grammar_foundation:StereopsisEmptySet",
           "perspective": "How Territory and Map CORRESPOND",
           "cardinality": 6,
-          "asymmetry_note": "5-5-6 asymmetry: Gs has 6 primitives because the inter-grammar axis carries the correspondence questions (When?, What?, Represents?, Where?) and the pair of poles, which presuppose both Gt and Gm",
-          "acronym": "TKSL — the 4 nominal Gs primitives (T=Temporality, K=Knowledge, Ss=Symbol, L=Localizability). Poles _^/_$ are polarity modifiers, not nominal primitives.",
+          "asymmetry_note": "5-5-6 asymmetry: Gs has 6 primitives because the inter-grammar axis carries the correspondence questions (When?, What?, Represents?, Where?) and the Choice (_^ / _$), which presuppose both Gt and Gm",
+          "acronym": "TKSL — the 4 nominal Gs primitives (T=Temporality, K=Knowledge, Ss=Symbol, L=Localizability). _^/_$ are the two options of a Choice (Instinctive / Considered), not nominal primitives.",
           "transcendental_questions": {
             "T": "When?",
             "K": "What?",
             "Ss": "Represents?",
             "L": "Where?"
           },
-          "primitives_note": "T=Temporality, _^=FirstPole, _$=LastPole, K=Knowledge, Ss=Symbol(Stereopsic), L=Localizability. Symbols _^/_$ are string notations only — OWL identifiers: m3:odins_wisdom.FirstPole, m3:odins_wisdom.LastPole",
+          "primitives_note": "T=Temporality, _^=Instinctive, _$=Considered, K=Knowledge, Ss=Symbol(Stereopsic), L=Localizability. Symbols _^/_$ are string notations only — OWL identifiers: m3:odins_wisdom.Instinctive, m3:odins_wisdom.Considered (the two options of m3:odins_wisdom.Choice)",
           "see_also": "M3_OdinsWisdom.jsonld"
         }
       },
@@ -240,8 +240,8 @@
     {
       "@id": "m3:grammar_foundation:dualityOperator",
       "@type": "owl:DatatypeProperty",
-      "rdfs:label": "Pole Primitives _^ and _$  (replaces former ^op)",
-      "rdfs:comment": "Stereopsis Grammar Gs primitives _^ (FirstPole) and _$ (LastPole) — an arbitrary pair, first / last. Applied as: formula | _^  (first pole)  or  formula | _$  (last pole). Replaces former duality operator _^ / _$ (vestige of tensor algebra). Defined in M3_OdinsWisdom.jsonld.",
+      "rdfs:label": "Choice primitives _^ and _$  (replaces former ^op)",
+      "rdfs:comment": "Stereopsis Grammar Gs primitives _^ (Instinctive) and _$ (Considered) — the two options of a Choice, an arbitrary pair. Applied as: formula | _^  (first option)  or  formula | _$  (last option). Their two combinations are Ambivalence _= (one and the other = _^ | _$) and Indifference _<> (neither one nor the other). Replaces former duality operator _^ / _$ (vestige of tensor algebra). Defined in M3_OdinsWisdom.jsonld.",
       "rdfs:domain": {
         "@id": "m3:grammar_foundation:M3Grammar"
       },
@@ -250,60 +250,66 @@
       },
       "skos:definition": "Dual type operator: maps a concept type to its structural opposite. Corresponds to negation in propositional logic via the Curry-Howard correspondence.",
       "m3:grammar_foundation:pole_forms": {
-        "positive": "_^  — FirstPole — applied as: formula | _^",
-        "negative": "_$  — LastPole — applied as: formula | _$",
+        "positive": "_^  — Instinctive — applied as: formula | _^",
+        "negative": "_$  — Considered — applied as: formula | _$",
         "skos:note": "Both _^ and _$ are primitives of 𝕋₀(|) — string notations only, not URIs"
       },
-      "skos:example": "A × S × It | R + O | _^  = Coherence  (first pole)\nA × S × It | R + O | _$  = Incoherence  (last pole)",
-      "m3:grammar_foundation:positivePolePrimitive": "_^  — FirstPole — the first of an arbitrary pair (0/1, true/false, first/last, min/max, +/−; mnemonic: ^ is the regex start anchor). Its reading is fixed by syntactic position or by the declared labels of the polar concept, never by prose.",
-      "m3:grammar_foundation:negativePolePrimitive": "_$  — LastPole — the last of an arbitrary pair (mnemonic: $ is the regex end anchor). Its reading is fixed by syntactic position or by the declared labels of the polar concept, never by prose. Alone (| _$, no _^ counterpart) it carries irreversibility."
+      "skos:example": "A × S × It | R + O | _^  = Coherence  (first option)\nA × S × It | R + O | _$  = Incoherence  (last option)",
+      "m3:grammar_foundation:positivePolePrimitive": "_^  — Instinctive — the first option of a Choice, an arbitrary pair (0/1, true/false, first/last, min/max, +/−; mnemonic: ^ is the regex start anchor). Its reading is fixed by syntactic position or by the declared labels of the concept, never by prose. The name is a metaphorical choice, not a reading (see m3:odins_wisdom.Choice).",
+      "m3:grammar_foundation:negativePolePrimitive": "_$  — Considered — the last option of a Choice (mnemonic: $ is the regex end anchor). Its reading is fixed by syntactic position or by the declared labels of the concept, never by prose. Alone (| _$, no _^ counterpart) it carries irreversibility. The name is a metaphorical choice, not a reading (see m3:odins_wisdom.Choice)."
     },
     {
       "@id": "m3:grammar_foundation:ExternalCompositionLaw",
       "@type": "owl:NamedIndividual",
       "rdfs:label": "Law of external composition ** (marks)",
-      "rdfs:comment": "** — law of external composition, partial: 𝒟 → marked tokens, with 𝒟 ⊂ {A, D, St, F, T, L} × Ω, Ω = the Gs constants {_^, _$, _=, _{}, _*}, and 𝒟 = the pairs given a reading in the marks table; written a**ω. Outside 𝒟 — a pair marked 'invalid' in the table, or absent from it — a**ω is undefined (ill-formed). No stacking. No equation links it to ×, + or |: a marked token is a new factor, distinct from the bare type (a mark, not a fusion: a**ω ≠ a | ω).",
+      "rdfs:comment": "** — law of external composition, partial: 𝒟 → marked tokens, with 𝒟 ⊂ {A, D, St, F, T, L} × Ω, Ω = the Gs constants {_^, _$, _=, _<>, _{}, _*}, and 𝒟 = the pairs given a reading in the marks table; written a**ω. Outside 𝒟 — a pair marked 'invalid' in the table, or absent from it — a**ω is undefined (ill-formed). No stacking. No equation links it to ×, + or |: a marked token is a new factor, distinct from the bare type (a mark, not a fusion: a**ω ≠ a | ω).",
       "m3:symbol": "**",
       "m3:grammar_foundation:marksTable": [
         "A : attractive (stable)",
         "A**_^ : written bare, A (canonical form)",
         "A**_$ : repulsive (unstable)",
-        "A**_= : indifferent (on the indifference curve)",
+        "A**_= : saddle — attractive along one direction, repulsive along another",
+        "A**_<> : indifferent (on the indifference curve)",
         "A**_{} : invalid",
         "A**_* : invalid",
         "D : motion",
         "D**_^ : forward / up",
         "D**_$ : backward / down",
-        "D**_= : neither — on the spot (oscillation, rotation)",
+        "D**_= : oscillation — forward and backward in alternation",
+        "D**_<> : on the spot — motion without progression (rotation, spinning)",
         "D**_{} : invalid",
         "D**_* : invalid",
         "St : structure",
         "St**_^ : global / external view (black box)",
         "St**_$ : internal view (components, white box)",
         "St**_= : invalid",
+        "St**_<> : invalid",
         "St**_{} : invalid",
         "St**_* : invalid",
         "F : flow, direction unspecified",
         "F**_^ : outgoing",
         "F**_$ : incoming",
         "F**_= : through-flow (in = out, non-empty)",
+        "F**_<> : held / latent — the content is there and ready but neither enters nor leaves (charged capacitor left unconnected, gag, jack-in-the-box, dormant virus, sleeper agent)",
         "F**_{} : zero flow (a path exists, nothing passes: jam, clot, choking)",
         "F**_* : leak / diffusion (not confined)",
         "T : when",
         "T**_^ : the motion intensifies (|v| grows, whatever its orientation)",
         "T**_$ : the motion slows down",
-        "T**_= : constant rate (neither acceleration nor slowing down)",
+        "T**_= : pulsed — the motion intensifies and slows in turn (stop-and-go, bursts)",
+        "T**_<> : constant rate (neither acceleration nor slowing down)",
         "T**_{} : invalid",
         "T**_* : invalid",
         "L : position (of an object, a target, a destination; also a rank)",
         "L**_^ : inside",
         "L**_$ : outside",
-        "L**_= : on the boundary",
+        "L**_= : on the boundary (inside and outside at once)",
+        "L**_<> : invalid",
         "L**_{} : invalid",
         "L**_* : invalid"
       ],
       "skos:note": [
-        "Completeness: every pair of {A, D, St, F, T, L} × Ω has an entry in the marks table — a reading or 'invalid' (Michel, 2026-12-17). An 'invalid' entry is reopened only under the governance rule (at least 3 M2 texts), never by default.",
+        "Completeness: every pair of {A, D, St, F, T, L} × Ω (6 × 6 = 36) has an entry in the marks table — a reading or 'invalid' (Michel, 2026-12-17; _= / _<> columns 2026-12-18). Column _= reads « one and the other », column _<> « neither one nor the other ». An 'invalid' entry is reopened only under the governance rule (at least 3 M2 texts), never by default.",
         "Formation rule: ** is defined only on A, D, St, F, T and L; no stacking (A**_$**_$ is ill-formed); a pair (a, ω) marked 'invalid' in the marks table (St**_=) or absent from it is ill-formed; a marked token is one factor, distinct from the bare type, in normalization. The monoids stay free: marks are names, no equation is added.",
         "Precedence: ** > × > + > |  (highest to lowest binding strength).",
         "Canonical form: a mark whose reading equals the bare reading is written bare (A**_^ is written A, as +5 is written 5) — a parser accepts it, the normalizer rewrites it, a check may warn.",
@@ -314,14 +320,16 @@
       ],
       "skos:example": [
         "D**_^ | T**_^ — accelerating progress (exponential growth)",
-        "D**_^ | T**_= — steady progress (on a sigmoid: the inflection)",
+        "D**_^ | T**_<> — steady progress (on a sigmoid: the inflection)",
         "D**_^ | T**_$ — slowing progress (logistic after the inflection)",
         "D**_$ | T**_^ — accelerating decline (crash, collapse)",
         "D**_$ | T**_$ — slowing decline (damping)",
-        "D**_= | T**_^ — runaway oscillation or rotation",
+        "D**_= | T**_^ — runaway oscillation",
+        "D**_<> | T**_^ — a rotation that spins up",
+        "D**_^ | T**_= — progress by bursts (stop-and-go)",
         "D**_= | T**_$ — damped oscillation",
-        "Sigmoid: D**_^ | T**_^, then D**_^ | T**_=, then D**_^ | T**_$",
-        "A / A**_$ / A**_= — the mechanical triplet stable / unstable / indifferent",
+        "Sigmoid: D**_^ | T**_^, then D**_^ | T**_<>, then D**_^ | T**_$",
+        "A / A**_$ / A**_<> — the mechanical triplet stable / unstable / indifferent; A**_= — a saddle",
         "F**_$ × F**_^ — an input and an output",
         "St**_^ × St**_$ — container × contained"
       ],
@@ -352,7 +360,7 @@
       "rdfs:comment": "Complete type hierarchy of the TSCG Structural Grammar across all layers.",
       "skos:definition": "Four-level type hierarchy derived from the 16 primitive types of 𝕋₀ via the 3 grammar operators (×, +, |).",
       "skos:note": [
-        "TSCG alphabet Σ = 𝕋₀ ∪ 𝕂 — the 16 generators of 𝕋₀ and the 4 constants 𝕂 = {_1, _0, _{}, _*} (m3:grammar_foundation:SpecialElements): 20 symbols. Not counted: the operators (×, +, |, **) and the derived elements (_=, marked tokens a**ω).",
+        "TSCG alphabet Σ = 𝕋₀ ∪ 𝕂 — the 16 generators of 𝕋₀ and the 5 constants 𝕂 = {_1, _0, _{}, _*, _<>} (m3:grammar_foundation:SpecialElements): 21 symbols. Not counted: the operators (×, +, |, **) and the derived elements (_= = _^ | _$, marked tokens a**ω).",
         "Governed extension of 𝕋₀: a new generator is admitted only if the candidate passes the anti-overfitting filter (docs/CoreHypotheses/OntologicalOverfitting.md) AND at least 3 M0 poclets show that what exists is insufficient. No fixed count of 𝕋₀ is an axiom of M3.",
         "'Base16' names the TriskeleToolchain encoding (one 4-bit nibble per generator of 𝕋₀), not this alphabet and not an M3 limit."
       ],
@@ -367,12 +375,12 @@
             "territory": "ASFID — Attractor, Structure, Flow, Information, Dynamics",
             "map": "REVOI — Representability, Evolvability, Verifiability, Observability, Interoperability",
             "stereopsis_nominal": "TKSL — Temporality, Knowledge, Symbol(Ss), Localizability",
-            "stereopsis_poles": "_^/_$ — FirstPole / LastPole (an arbitrary pair, first / last)"
+            "stereopsis_poles": "_^/_$ — Instinctive / Considered: the two options of a Choice (an arbitrary pair)"
           },
           "subsets": {
             "territory": "{A, St, F, It, D} — 𝕋₀(×) Gt  (5 primitives — ASFID)",
             "map": "{R, E, V, O, Im} — 𝕋₀(+) Gm  (5 primitives — REVOI)",
-            "stereopsis": "𝕋₀(|) Gs — 6 primitives: T (Temporality), _^ (FirstPole), _$ (LastPole), K (Knowledge), Ss (Symbol/Stereopsic), L (Localizability)  [TKSL + poles]"
+            "stereopsis": "𝕋₀(|) Gs — 6 primitives: T (Temporality), _^ (Instinctive), _$ (Considered), K (Knowledge), Ss (Symbol/Stereopsic), L (Localizability)  [TKSL + Choice]"
           },
           "notation_convention": "SC-2 rule (supersedes the former hybrid-only convention): S and I are monoid-subscripted in EVERY monoidal formula — St (Structure/Gt) vs Ss (Symbol/Gs), It (Information/Gt) vs Im (Interoperability/Gm); A, F and D stay bare. Authority: m3:notation_disambiguation in M3_OdinsWisdom.jsonld."
         },
@@ -435,7 +443,7 @@
       "@id": "m3:MonoidalType",
       "@type": "owl:Class",
       "rdfs:label": "Monoidal Type",
-      "rdfs:comment": "Abstract class for all primitive types of the TSCG free monoidal grammars. Replaces former m3:M3Dimension (vestige of Hilbert-space / tensor formalism). Subclasses: types of Gt (ASFID — ×), types of Gm (REVOI — +), types of Gs (TKSL + poles: T, K, Ss, L, _^, _$ — |). A MonoidalType is a generator of the free monoid 𝕋* on 𝕋₀. Total: 16 generators (𝕋₀); with the 4 constants 𝕂, the TSCG alphabet Σ = 𝕋₀ ∪ 𝕂 (m3:grammar_foundation:TypeSystem).",
+      "rdfs:comment": "Abstract class for all primitive types of the TSCG free monoidal grammars. Replaces former m3:M3Dimension (vestige of Hilbert-space / tensor formalism). Subclasses: types of Gt (ASFID — ×), types of Gm (REVOI — +), types of Gs (TKSL + poles: T, K, Ss, L, _^, _$ — |). A MonoidalType is a generator of the free monoid 𝕋* on 𝕋₀. Total: 16 generators (𝕋₀); with the 5 constants 𝕂, the TSCG alphabet Σ = 𝕋₀ ∪ 𝕂 (m3:grammar_foundation:TypeSystem).",
       "skos:definition": "A generator of one of the three TSCG free monoidal grammars (Gt, Gm, Gs). MonoidalTypes are the atomic, irreducible elements from which all structural formula expressions are built via ×, +, and |.",
       "owl:equivalentClass": {
         "rdfs:comment": "Formerly named m3:M3Dimension — renamed to reflect Lambek/monoidal formalism"
@@ -849,7 +857,7 @@
       "@id": "m3:grammar_foundation:SpecialElements",
       "@type": "owl:NamedIndividual",
       "rdfs:label": "TSCG Special Elements — Neutral and Limit Elements",
-      "rdfs:comment": "Registry of the four special elements — the constants 𝕂 = {_1, _0, _{}, _*} of the TSCG alphabet Σ = 𝕋₀ ∪ 𝕂: neutral elements of ×, +, | and the pseudo-absorbent of |. Primitive constants, not derived: a neutral is specific to its monoid.",
+      "rdfs:comment": "Registry of the five special elements — the constants 𝕂 = {_1, _0, _{}, _*, _<>} of the TSCG alphabet Σ = 𝕋₀ ∪ 𝕂: neutral elements of ×, +, |, the pseudo-absorbent of | and Indifference (_<>, neither one nor the other). Primitive constants, not derived: a neutral is specific to its monoid; _<> has no derivation because Gs has no complement.",
       "dcterms:created": "2026-05-20",
       "EmptyTerritory": {
         "@id": "m3:grammar_foundation:EmptyTerritory",
@@ -892,6 +900,15 @@
         "m3:grammar_foundation:role": "pseudo_absorbent",
         "m3:grammar_foundation:visual": "White + Full pentagon",
         "m3:grammar_foundation:semantics": "Convergent Strabismus — degenerate limit, not a semantic ideal; read as all of 𝕋₀ at once (𝕋₀(×) ∪ 𝕋₀(+) ∪ 𝕋₀(|))"
+      },
+      "Indifference": {
+        "@id": "m3:odins_wisdom.Indifference",
+        "rdfs:label": "Indifference",
+        "m3:symbol": "_<>",
+        "rdfs:comment": "Neither one nor the other: neither _^ nor _$. A primitive constant of 𝕂 (Michel, 2026-12-18): Gs has no complement, so _<> cannot be derived from _^ and _$ with |. Counterpart of Ambivalence (_= = _^ | _$, one and the other). Also a value of the law of external composition ** (see the marks table).",
+        "m3:grammar_foundation:grammar": "Gs",
+        "m3:grammar_foundation:operator": "|",
+        "m3:grammar_foundation:role": "choice_neither"
       }
     },
     {
@@ -1030,7 +1047,7 @@
       "skos:example": [
         "M3_EagleEye.jsonld (Territory — Gt, ASFID)",
         "M3_SphinxEye.jsonld (Map — Gm, REVOI)",
-        "M3_OdinsWisdom.jsonld (Stereopsis — Gs, TKSL + poles; target name M3_OdinsWisdom)"
+        "M3_OdinsWisdom.jsonld (Stereopsis — Gs, TKSL + Choice; target name M3_OdinsWisdom)"
       ],
       "skos:scopeNote": "Exactly 3 ontologies in this category: M3_EagleEye, M3_SphinxEye, M3_OdinsWisdom. Closed set.",
       "m3:layerOrder": 1,

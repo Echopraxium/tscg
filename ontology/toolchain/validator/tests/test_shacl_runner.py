@@ -98,7 +98,7 @@ def test_mark_stacking_and_parenthesis_are_caught():
 
 
 def test_marks_on_the_six_types_pass():
-    good = "A**_$ × St**_^ × St**_$ × F**_$ × F**_^ × D**_^ | T**_^ | L**_= | F**_{} | F**_*"
+    good = "A**_$ × St**_^ × St**_$ × F**_$ × F**_^ × D**_^ | T**_^ | L**_= | F**_{} | F**_* | F**_<> | T**_<>"
     f, s = _run(SRC.read(M2_GRAMMAR), [(M2, _with_formula(good))], M2_GRAMMAR)
     assert s["results"] == 0, (s, _ids(f, "SHACL-V"))
 
