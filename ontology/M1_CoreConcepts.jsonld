@@ -31,8 +31,8 @@
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-01-22",
-      "dcterms:modified": "2026-12-11",
-      "owl:versionInfo": "2.41.1",
+      "dcterms:modified": "2026-12-20",
+      "owl:versionInfo": "2.42.0",
       "m3:ontologyType": {
         "@id": "m3:DomainExtension"
       },
@@ -159,6 +159,11 @@
       },
       "m3:changelog": [
         {
+          "owl:versionInfo": "2.42.0",
+          "dcterms:date": "2026-12-20",
+          "adms:versionNotes": "Copied parent formulas removed (Michel 2026-12-20: an M1 combo carries no formula, only its Fm2 / Fm1m2 signature). The bare sub-key formula is deleted from every m1:parentGenericConcepts entry: 25 copies in 10 combos (22 of M2 parents, 3 of M1 parents m1:Cascade / m1:Duplication); at 547bdcd, 18 of the 22 M2 copies no longer matched the parent's formula at HEAD (e.g. m2:Constraint copied as St | L). The parent's formula is read from M2 (or from the parent combo's signature), never copied. The contribution / uniqueContribution texts are unchanged (some still describe old formulas: debt, WS-3 M1-COMBOS)."
+        },
+        {
           "owl:versionInfo": "2.41.1",
           "dcterms:date": "2026-12-17",
           "adms:versionNotes": "Hysteresis scope (Michel 2026-12-17, option a, after Tei Brown's review: continuous and minor-loop hysteresis go beyond a two-threshold switch). m1:Hysteresis rdfs:comment: scope = bistable switching between two thresholds (Schmitt trigger as reference); continuous hysteresis and nested minor loops (return-point memory, Preisach model) out of scope for now, candidates for a distinct concept; shape: Piecewise stated as provisional. skos:example: the ferromagnetic B-H loop qualified (square-loop approximation; the full continuous loop is out of scope). Formula unchanged. Examples (Michel 2026-12-17): 'Economics — unemployment hysteresis' (path dependence, not a two-threshold switch) and 'Materials — shape-memory alloys' (transformation over a temperature range, with minor loops) removed as out of scope; added Economics — market entry/exit under sunk costs (Dixit 1989) and Cognition — bistable apparent motion (Hock, Kelso & Schöner 1993), both two-threshold switches. m1:Inertia rdfs:comment: 'temporal integration of accumulated Entropy' replaced by its GS-9 reading (a Storage that accumulates Entropy; the past weighs but cannot be restored). M2 candidate filter (Michel 2026-12-17): Hysteresis stays in M1 — clean Fm2 decomposition with an emergent property (the dead band and its bistability)."
@@ -167,11 +172,6 @@
           "owl:versionInfo": "2.41.0",
           "dcterms:date": "2026-12-13",
           "adms:versionNotes": "m1:AbsorbingState: the text vs_Stase copies the new formula of m2:Stase (St × It × A | T | _=; was St × A, 'a-temporal') — M2 16.62.0, Michel 2026-12-13."
-        },
-        {
-          "owl:versionInfo": "2.40.0",
-          "dcterms:date": "2026-12-12",
-          "adms:versionNotes": "m1:Narration: the copied formula of its parent m2:Relation updated to It × St | Ss | L (M2 16.61.0, Michel 2026-12-12); its uniqueContribution / contribution texts still describe the old formula (debt, with the other copied parent formulas)."
         }
       ]
     },
@@ -579,17 +579,14 @@
       "m1:parentGenericConcepts": [
         {
           "@id": "m2:Process",
-          "formula": "D × F",
           "contribution": "Temporal evolution with flow - provides continuous dynamics and material/energy/signal flow through cascade"
         },
         {
           "@id": "m2:Step",
-          "formula": "S × I × D",
           "contribution": "Structured sequential stages with information transfer - provides discrete stage decomposition and inter-stage signal transfer"
         },
         {
           "@id": "m2:Trajectory",
-          "formula": "A × D × F",
           "contribution": "Goal-directed evolution through state space - provides attractor (target state) toward which cascade evolves"
         }
       ]
@@ -862,17 +859,14 @@
       "m1:parentGenericConcepts": [
         {
           "@id": "m2:Component",
-          "formula": "S × I",
           "contribution": "Structural identity within a larger system + functional role — provides S (the Oscillator as a bounded, identifiable part) and reinforces I (functional information encoding what the component does)"
         },
         {
           "@id": "m2:Process",
-          "formula": "D × I × F",
           "contribution": "Temporal evolution with flow — provides continuous dynamics and energy/signal flow through each cycle"
         },
         {
           "@id": "m2:Trajectory",
-          "formula": "A × D × F",
           "contribution": "Goal-directed path through state space constrained to Circular shape — the attractor closes the path back to its origin, producing periodicity"
         }
       ]
@@ -981,13 +975,11 @@
       "m1:parentGenericConcepts": [
         {
           "@id": "m2:Amplification",
-          "formula": "Ft → D → It → R → O",
           "contribution": "Provides local positive feedback: small perturbation self-amplifies. Acts at SHORT range. Creates local concentration peaks.",
           "role": "Activator dynamics"
         },
         {
           "@id": "m2:Regulation",
-          "formula": "A × S × F",
           "contribution": "Provides inhibitory negative feedback. Acts at LONG range via flow (F). Prevents global runaway and constrains pattern spacing.",
           "role": "Lateral inhibitor dynamics"
         }
@@ -1091,13 +1083,11 @@
       "m1:parentGenericConcepts": [
         {
           "@id": "m2:Amplification",
-          "formula": "Ft → D → It → R → O",
           "contribution": "Provides the positive feedback mechanism: perturbation δ₀ grows as exp(λt). Operates WITHOUT spatial range constraint (unlike LALI where range(F_A) << range(F_R)).",
           "role": "Mechanism of initial-condition sensitivity"
         },
         {
           "@id": "m2:Trajectory",
-          "formula": "A × D × F",
           "contribution": "Provides the chaotic phase-space path: strange attractor (A) bounds the trajectory (F) which evolves deterministically but never repeats (D). trajectoryShape=Chaotic, λ > 0.",
           "role": "Geometric structure of chaos (strange attractor)"
         }
@@ -1222,19 +1212,16 @@
       "m1:parentGenericConcepts": [
         {
           "@id": "m1:Cascade",
-          "formula": "S × I × A × D × F",
           "uniqueContribution": "A (Attractor)",
           "contribution": "Sequential chain mechanics + propagation threshold (R₀=1) and saturation attractor (herd immunity, network saturation)"
         },
         {
           "@id": "m1:Duplication",
-          "formula": "S × I × F × D | V",
           "uniqueContribution": "V (Verifiability of fidelity)",
           "contribution": "1→N branching copy: each receiver becomes a new emitter. V = fidelity discriminant — distinguishes propagation from random diffusion"
         },
         {
           "@id": "m2:Network",
-          "formula": "St × It × F | R | L",
           "contribution": "Substrate of the propagation: a graph whose relations carry a flow; It characterises the nature of what transits in that flow — the copied entity passed from node to node."
         }
       ]
@@ -1411,19 +1398,16 @@
       "m1:parentGenericConcepts": [
         {
           "@id": "m2:Transformation",
-          "formula": "S × I × D × F | V",
           "uniqueContribution": "D (Dynamics), F (Flow)",
           "contribution": "The process evolving the semantic network over time. D = temporal unfolding (beginning, middle, end). F = narrative flux (what flows from one representation to the next). Without Transformation, the semantic network is static — a map, not a narration."
         },
         {
           "@id": "m2:Representation",
-          "formula": "S × I | V + R",
           "uniqueContribution": "R (Representability)",
           "contribution": "The nodes of the semantic network — decodable semantic units (words, images, symbols, events). R = semantic encodability/decodability of each node."
         },
         {
           "@id": "m2:Relation",
-          "formula": "It × St | Ss | L",
           "uniqueContribution": "A (Attractor), Im (Interoperability)",
           "contribution": "The arcs of the semantic network (causality, temporality, contrast, analogy). A = narrative telos (resolution, moral, conclusion). Im = shared understanding between emitter and receiver."
         }
@@ -1444,12 +1428,10 @@
       "m1:parentGenericConcepts": [
         {
           "@id": "m2:Layer",
-          "formula": "S × I × A | R",
           "contribution": "Structural partition (S), stratum identity (I), positional order (A), representability (R)"
         },
         {
           "@id": "m2:Dissipation",
-          "formula": "F × D",
           "contribution": "Energy/matter flux (F) and temporal dynamics of loss (D)"
         }
       ],
@@ -1494,12 +1476,10 @@
       "m1:parentGenericConcepts": [
         {
           "@id": "m1:Cascade",
-          "formula": "S × I × A × D × F",
           "contribution": "Stage-by-stage propagation structure (S, I, A, D, F)"
         },
         {
           "@id": "m2:Amplification",
-          "formula": "Ft × D × It | R + O",
           "contribution": "Gain > 1 per stage, with representability (R) and observability (O)"
         }
       ],
@@ -1561,19 +1541,16 @@
       "m1:parentGenericConcepts": [
         {
           "@id": "m2:Channel",
-          "formula": "St × F | Ss",
           "uniqueContribution": "Ss (semiotic selectivity)",
           "contribution": "Structural conduit with semiotic selectivity — what type of flux is allowed through"
         },
         {
           "@id": "m2:Interface",
-          "formula": "St × It × F | V + E",
           "uniqueContribution": "It (selection criteria information), V (verifiability), E (evolvability)",
           "contribution": "Boundary with information-bearing criteria for passage, verifiable and evolvable over time"
         },
         {
           "@id": "m2:Gradient",
-          "formula": "F × T",
           "uniqueContribution": "T (temporal variation)",
           "contribution": "Temporal variation of flux — permeability changes as flux accumulates (papier huilé, membrane saturation)"
         }
@@ -2101,12 +2078,10 @@
       "m1:parentGenericConcepts": [
         {
           "@id": "m2:TriadicBalance",
-          "formula": "A × F × D | _=",
           "contribution": "3-state topology with qualitative central optimum — the structural pattern"
         },
         {
           "@id": "m2:Constraint",
-          "formula": "St | L",
           "contribution": "The structural dimension being balanced — constraints applied to the system"
         }
       ],

@@ -1,8 +1,8 @@
 # M1_CoreConcepts.jsonld — README
 
 **Author**: Echopraxium with the collaboration of Claude AI
-**Version**: 2.9.1
-**Date**: 2026-07-17
+**Version**: 2.9.2
+**Date**: 2026-12-20
 **Layer**: M1 — Domain-Neutral Core Concepts
 **Status**: Active
 
@@ -264,7 +264,6 @@ which reactivation is structurally impossible.
 
 ```
 Formula  : Fm2(Channel, Interface, Gradient)
-Expanded : St × It × F × T | Ss × (V + E)
 Polarity : dual (_^ Permeability / _$ Impermeability)
 Regime   : Static | Threshold-dependent | History-dependent
 ```
@@ -281,9 +280,9 @@ Permeability        (_^)  →  regime: open
 ```
 
 **Distinct from:**
-- `m2:Boundary` (S×A) — static existence of a frontier
-- `m2:Channel` (St×F|Ss) — dedicated open conduit, no blocking capacity
-- `m2:Constraint` (St|L) — static opposition to flux
+- `m2:Boundary` — static existence of a frontier
+- `m2:Channel` — dedicated open conduit, no blocking capacity
+- `m2:Constraint` — static opposition to flux
 
 **Validated ≥7 domains**: Physics (osmosis, Darcy law), Biology (membranes,
 aquaporins), Finance (capital markets, credit scoring), Epistemology
@@ -296,7 +295,6 @@ Computing (API/firewall), Geology (aquifers, petroleum reservoirs).
 
 ```
 Formula  : Fm2(TriadicBalance, Constraint)
-Expanded : A × F × D × St | _=
 Polarity : ternary (_^, _=, _$)
 ```
 
@@ -462,10 +460,9 @@ Full rationale: `StructuralGrammar/Functional_Grammar_Model.md`.
 
 | Version | Date | Changes |
 |---|---|---|
+| **2.9.2** | 2026-12-20 | Copied formulas removed (Michel 2026-12-20: an M1 combo carries only its `Fm2` / `Fm1m2` signature). The two `Expanded :` lines (Permeability, ConstraintBalance) and the three M2 formulas copied in Permeability's « Distinct from » list are deleted. Mirrors `M1_CoreConcepts.jsonld` 2.42.0 (25 copied parent formulas deleted from `m1:parentGenericConcepts`). |
 | **2.9.1** | 2026-12-17 | Synchronisation (after Tei Brown's review of 2026-12-17): the formulas copied in the summary table and in the per-combo `Formula` blocks re-read from `M1_CoreConcepts.jsonld` at HEAD — `m1:Oscillator`, `m1:LocalActivationLateralInhibition`, `m1:ButterflyEffect`, `m1:Propagation`, `m1:CascadeAmplification`, `m1:TopologicalDefect`, `m1:Inertia` had drifted. `m1:Inertia` text rewritten after WS-3 GS-9 (`Fm2(Storage, Entropy)`: the past weighs but cannot be restored; no longer "temporal integration"). Not done here: the table lists 13 combos, M1 holds more (the M2→M1 migrations are not described) — a completeness gap, not a copy. |
 | **2.9.0** | 2026-07-17 | SC-6 (partial) — **physically removed** the retired D8 property family from all 12 GenericConceptCombos: `m1:structuralGrammarFormulaExpanded`, `m1:structuralGrammarFormulaTeX`, `m1:structuralGrammarFormulaRawText`. A combo has no monoidal expansion; the live `m1:structuralGrammarFormula` (Fm2/Fm1m2 signature) carries all information (verified: 0 nodes left formula-less; 6 still held the obsolete `×⇒`/`(x)=>` residue, now gone). Also removed `m1:hasEpistemicGap` — a scalar δ₁ is an **M0** measurement (a modelled system), not a property of an abstract combo **type**: an M0 quantity leaking into M1. **Not touched**: the domain-less `Fm1m2` of Propagation/CascadeAmplification (separate SC-6 semantic repair). Golden: EXP001 drops 12 → 0 in `run_all_layers` (deliberate → `--update-golden`). Noted SHACL blind spot: `hasEpistemicGap` and the TeX/RawText siblings had no shape (SHAPE 10 covered only `Expanded`) → SC-5 hardening candidate. |
-| **2.8.0** | 2026-07-14 | SC-1.5 — **@context COERCION**: added `{"@type": "@id"}` for `rdfs:subClassOf` (and `rdfs:domain`, `rdfs:range`). All 19 `subClassOf` values were serialised as string literals instead of IRIs, so Pellet **ignored the entire class hierarchy** (the file was *unanalysable*, not merely inconsistent) and this was the root of most pre-existing SHACL `subClassOf` violations. Three `@context` lines fix all of it — no data migration. `owl:imports` **deliberately left un-coerced**: coercing it makes reasoners try to resolve it over the network and die; the import stays inert until the import graph is actually wired up. |
-| **2.7.0** | 2026-07-12 | SC-1 FUNCTIONAL GRAMMAR MODEL. RENAME (hard): `m2:DomainConceptCombo` → `m2:DomainConceptCombo`, **re-defined** by its `Fm1m2` formula (hybrid ≥1 Domain + ≥1 GenericConcept — domain qualification, NOT parent provenance). ⚠️ The v1.4.0 "CORRECTION" (Propagation/CascadeAmplification `Fm2`→`Fm1m2` *"because parent m1:Cascade is M1"*) **is itself erroneous** and traces back to a wrong `Fm1m2` definition in M3_GrammarFoundation (now fixed, v2.4.0). `Fm2` arguments may legitimately come from M1_CoreConcepts. Flagged by SHACL v1.1.0, **repair = SC-6**. Also retired: `m1:structuralGrammarFormulaExpanded` (no monoidal expansion) and the scalar guards. |
 
 ---
 
