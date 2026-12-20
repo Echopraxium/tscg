@@ -46,7 +46,7 @@ rather than Hilbert spaces or tensor algebra.
 ```
 Gt  (Eagle Eye)              ×   𝕋₀(×) = {A, S, F, I, D}
 Gm  (Sphinx Eye)             +   𝕋₀(+) = {R, E, V, O, Im}
-Gs  (Stereopsis)            |   𝕋₀(|) = {T, _^, _$}
+Gs  (Stereopsis)            |   𝕋₀(|) = {T, _<, _>}
 
 𝕋₀ = 13 primitives total
 ```
@@ -79,7 +79,7 @@ Michel Kern's 2022 Braille Structural Grammar (recently updated May 2026)— cre
 
 ```
 Braille : {S, A}  +  {+, −, SymH, SymV, Rot}  →  26 glyphs (complete)
-TSCG M2 : 𝕋₀(×) ∪ 𝕋₀(+) ∪ 𝕋₀(|)  +  {×, +, |, _^, _$}  (^op replaced by _^ and _$)  →  80+ GenericConcepts
+TSCG M2 : 𝕋₀(×) ∪ 𝕋₀(+) ∪ 𝕋₀(|)  +  {×, +, |, _<, _>}  (^op replaced by _< and _>)  →  80+ GenericConcepts
 ```
 
 Both are **Structural Grammars**. Neither requires a Hilbert space.

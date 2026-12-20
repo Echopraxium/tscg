@@ -85,20 +85,20 @@ def _with_formula(formula):
 
 def test_mark_outside_domain_is_one_result():
     # It is not in the domain {A, D, St, F, T, L} of **
-    f, s = _run(SRC.read(M2_GRAMMAR), [(M2, _with_formula("It**_^ × A | R"))], M2_GRAMMAR)
+    f, s = _run(SRC.read(M2_GRAMMAR), [(M2, _with_formula("It**_< × A | R"))], M2_GRAMMAR)
     v = _ids(f, "SHACL-V")
     assert len(v) == 1 and v[0]["shape"] == "MarkDomainShape", v
 
 
 def test_mark_stacking_and_parenthesis_are_caught():
-    for bad in ["A**_$**_$ × It | R", "(D × F)**_^ | T"]:
+    for bad in ["A**_>**_> × It | R", "(D × F)**_< | T"]:
         f, s = _run(SRC.read(M2_GRAMMAR), [(M2, _with_formula(bad))], M2_GRAMMAR)
         v = _ids(f, "SHACL-V")
         assert len(v) == 1 and v[0]["shape"] == "MarkDomainShape", (bad, v)
 
 
 def test_marks_on_the_six_types_pass():
-    good = "A**_$ × St**_^ × St**_$ × F**_$ × F**_^ × D**_^ | T**_^ | L**_= | F**_{} | F**_* | F**_<> | T**_<>"
+    good = "A**_> × St**_< × St**_> × F**_> × F**_< × D**_< | T**_< | L**_<> | F**_{} | F**_* | F**_<> | T**_<> | D**_(.) | St**_(.) | T**_(.) | A**_>< | T**_><"
     f, s = _run(SRC.read(M2_GRAMMAR), [(M2, _with_formula(good))], M2_GRAMMAR)
     assert s["results"] == 0, (s, _ids(f, "SHACL-V"))
 

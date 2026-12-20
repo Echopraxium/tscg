@@ -824,7 +824,7 @@ outside the model (`docs/CoreHypotheses/LayerCake_Models_The_Kit.md` §6). Defin
 ### 8.1 S5-1 — primitives always suffixed
 
 Rule: the ambiguous letters are always qualified by their monoid —
-Gt **A St F It D**, Gm **R E V O Im**, Gs **T K Ss L** (plus the poles `_^ _$`).
+Gt **A St F It D**, Gm **R E V O Im**, Gs **T K Ss L** (plus the Choice options `_< _>`).
 No bare `S` or `I` anywhere: formulas, alphabet listings, prose.
 
 - Related: **SC-2** "monoid-qualification of atoms" is marked *done* in

@@ -24,7 +24,7 @@ grammars/M2_formula_notation.ebnf + grammars/m2_formula.py (tokens read from M3)
     MF005  collision: two formulas with the same normal form (different concepts, or
            the two poles of one pair) — one per colliding formula beyond the first
   warnings
-    MF004  a canonical mark written marked (A**_^ for A) — one per formula string
+    MF004  a canonical mark written marked (A**_< for A) — one per formula string
     MF007  m2:hasPolarity other than « neutral » without a polar form (no pair, no
            Choice element) — one per concept. Severity to confirm (parser Q4).
 

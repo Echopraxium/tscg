@@ -14,7 +14,7 @@ description: >
 
 Guard against **Ontological Overfitting** when proposing new M2 or M1_CoreConcepts.
 
-**Formal definition**: Ontological Overfitting = m1:ConstraintBalance | _$
+**Formal definition**: Ontological Overfitting = m1:ConstraintBalance | _>
 applied to m2:Modelisation — adding one M2 concept per observed phenomenon,
 sacrificing E (Evolvability) and V (Verifiability) for local R (Representability).
 
@@ -202,7 +202,7 @@ S          |           |     ✓     |     ✓     |
 F          |     ✓     |     ✓     |     ✓     |     ✓
 I          |     ✓     |           |     ✓     |
 D          |     ✓     |           |           |     ✓
-_=         |     ✓     |           |           |
+_<>        |     ✓     |           |           |
 ```
 
 ### 4.2 Unique dimensional combination
@@ -210,7 +210,7 @@ _=         |     ✓     |           |           |
 Identify what the candidate adds that no existing M2 concept has:
 
 ```
-Unique combination : <e.g. "A × F × D | _= — no existing M2 encodes
+Unique combination : <e.g. "A × F × D | _<> — no existing M2 encodes
                       3-state topology with qualitative central optimum">
 Absent from        : <list related concepts and why they don't capture it>
 ```

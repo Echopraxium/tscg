@@ -8,11 +8,15 @@
 **Pipeline phase**: Phase 0 (change request) + Phase 4 (semantic decisions) of
 `tscg-ontology-diagnosis-pipeline`. Phases 2/3/5 not yet run.
 
+> **Notation (lot Gs-3a, 2026-12-21)**: the Choice tokens of §2–§5 are written in the notation of 2026-12-20
+> (`_<` Instinctive, `_>` Considered, `_<>` Ambivalence, `_><` Neutral, `_(.)` Oscillation); the records were
+> made in the former notation (`_^`, `_$`, `_=`, `_<>`). The §9 changelog keeps the former tokens.
+
 ---
 
 ## 1. Purpose
 
-The Stereopsis monoid **Gs** (`𝕋₀(|) = {T, _^, _$, K, Ss, L}`, plus the derived
+The Stereopsis monoid **Gs** (`𝕋₀(|) = {T, _<, _>, K, Ss, L}`, plus the derived
 element `_0`) was introduced *after* most M2 canonical formulas were written.
 Those formulas have **never been systematically re-examined** in its light.
 
@@ -35,7 +39,7 @@ attested residue in both. See §5.
 | …already SC-2 conformant (no bare `S`/`I`) | 54 |
 | …carrying bare `S` or `I` (SC-2 perimeter) | 43 |
 | …using **any** Gs primitive (`T`, `K`, `Ss`, `L`) | **18** (≈19 %) |
-| …using an oriented pole (`_^` / `_$`) | 11 concepts |
+| …using an oriented pole (`_<` / `_>`) | 11 concepts |
 | …using the equilibrium element `_0` | 2 (`Balance`, `TriadicBalance`) |
 | …using `T` | **1**, and it is malformed (`Gradient`, see F3) |
 | …using `\| T` (correct stereopsic form) | **0** |
@@ -78,13 +82,13 @@ them. They are recorded here because they *ground* the decisions in §5 — no f
 below is improvised.
 
 **R1 — Poles are orientation; `_0` is non-orientation.**
-All 11 concepts carrying `_^`/`_$` are **directed pairs**: Encoding/Decoding,
+All 11 concepts carrying `_<`/`_>` are **directed pairs**: Encoding/Decoding,
 Recognition/Reuse, Positive/Negative Synergy, Fusion/Fission,
 Activation/Inhibition, Convergence/Divergence, Composition/Decomposition,
 Amplification/Attenuation, Entropy/Negentropy, Coherence/Incoherence,
-Potentialization/Depotentialization. `_^` marks the onset/amplifying/constructive
-direction, `_$` the terminus/attenuating/destructive one. Therefore
-`_0 = _^ | _$` is the fusion of both directions — i.e. **the absence of a
+Potentialization/Depotentialization. `_<` marks the onset/amplifying/constructive
+direction, `_>` the terminus/attenuating/destructive one. Therefore
+`_0 = _< | _>` is the fusion of both directions — i.e. **the absence of a
 privileged direction**.
 
 **R2 — Absence of `D` encodes reversibility by construction.**
@@ -109,7 +113,7 @@ GS-5, 11 after GS-7, **10 after GS-8 (32 concepts, M2 16.50.0)**. A shared *Terr
 (e.g. `It × St × D` is shared by Emergence, Path, Segmentation, Step,
 Transformation; `A × St` by Hierarchy, Invariant, Resilience, Stase). Formula
 collision is therefore **not disqualifying**. Precedent for discrimination resting
-entirely on the Gs suffix: `Synergy = It × D | _^ / _$` shares its Territory core
+entirely on the Gs suffix: `Synergy = It × D | _< / _>` shares its Territory core
 with Event, Trigger and Action.
 
 **R5 — Gs primitives are irreducible.** Each Gs primitive carries an explicit
@@ -156,7 +160,7 @@ per millennium).
 
 **Collision check**: no exact collision, verified across 17 files (M2 +
 M1_CoreConcepts + all M1 extensions). Territory-core neighbours sharing `{D, It}`:
-Event, Trigger, Action (`D × It`) and Synergy (`It × D | _^/_$`). Discrimination
+Event, Trigger, Action (`D × It`) and Synergy (`It × D | _</_>`). Discrimination
 rests on `| T`, which is legitimate per R4.
 
 **First correct use of `T` in the corpus** — see F3.
@@ -183,7 +187,7 @@ map onto rules already attested in the corpus:
 
 | Criterion | Formal encoding | Source |
 |---|---|---|
-| non-oriented | `\| _0` (fusion of `_^` and `_$` = no privileged direction) | R1 |
+| non-oriented | `\| _0` (fusion of `_<` and `_>` = no privileged direction) | R1 |
 | reversible | **absence of `D`** in the formula | R2 (Stase) |
 
 `St | _0` satisfies both — the second one *by construction*, with nothing to add.
@@ -237,13 +241,13 @@ state comparison (Wiener, Ashby, Conant & Ashby, Powers). `m3:rejected_names` re
 | `Regulation` | `A × St × F` | absent — L *is* cybernetic regulation |
 | `Alignment` | `It × A × St` | absent — "progressively reduce discrepancy" |
 | `Tropism` | `A × St × D × F` | absent — "orientation toward an Attractor" |
-| `Convergence` | `F × D \| _^` / `F × D \| _$` | absent — converge/diverge encoded by poles |
+| `Convergence` | `F × D \| _<` / `F × D \| _>` | absent — converge/diverge encoded by poles |
 
 L is present where its **rejected** reading applies and absent where its **definition**
 applies. Michel's hypothesis: L is under-analysed; the name ("Localizability" = place)
 drove the attributions more than the definition (convergence).
 
-### GS-3 — `m2:Convergence` : `F × D | _^ / _$` → `A × F × D | L`
+### GS-3 — `m2:Convergence` : `F × D | _< / _>` → `A × F × D | L`
 
 **Status**: DECIDED by Michel (2026-10-10). Execution pending.
 
@@ -262,7 +266,7 @@ TSCG usage: an Attractor is not necessarily a goal.
 | `F × D` | flows / trajectories that evolve (kept from HEAD) |
 | `\| L` | ordinal discrimination: getting closer or farther |
 
-**Open within GS-3**: do the poles `_^` / `_$` stay (the two values L discriminates) or
+**Open within GS-3**: do the poles `_<` / `_>` stay (the two values L discriminates) or
 become redundant with L? Collision check (§7.3) to run before execution.
 
 **Remaining work when executed**: rewrite `rdfs:comment` (convergence *toward an
@@ -304,7 +308,7 @@ the relation stays binary. `m2:produces` (phantom, used once on Dissipation) ren
 **Status**: DECIDED by Michel (2026-11-28) — executed in M2 16.47.0, right after GS-5.
 
 Michel's reading: *"a Threshold is a pole whose approach and crossing induce a change of
-trajectory"*, the pole being **A** (not a Gs pole: `_^` / `_$` mark the onset / terminus of
+trajectory"*, the pole being **A** (not a Gs pole: `_<` / `_>` mark the onset / terminus of
 a concept pair, `_0` the centre of a triadic balance). `It` the critical value (signature
 `information_criticality`) · `D` the change of dynamics · `L` the approach (converging)
 versus the crossing (direction reversed). Threshold is the *place*, `m2:Bifurcation`
@@ -395,8 +399,8 @@ sensorimotor memory (waggle dance, taste of a fruit, conjuring trick).
 | `\| Ss` | symbolic nature of what is retained (notes, events, Patterns) |
 | `\| T` | gives a past back later |
 
-Not in the formula: F (nothing is exchanged), D (inert until read), poles (writing `_^` /
-reading `_$` belong to `m2:Coding`), the loss (the Map is not the Territory: it is produced
+Not in the formula: F (nothing is exchanged), D (inert until read), poles (writing `_<` /
+reading `_>` belong to `m2:Coding`), the loss (the Map is not the Territory: it is produced
 by `m2:Dissipation`, and what is lost — typically the Signature — is an instance property),
 V (a Memory is not necessarily verified; integrity is carried by an `m2:Signature` when it
 is needed — composition, not a wider formula).
@@ -488,7 +492,7 @@ Kelso & Schöner 1993) added — both two-threshold switches.
 **M2 candidate filter, 2026-12-17 (question: move Hysteresis back to M2, now that the `**`
 marks exist?).** Test 1 (decomposability): GS-10's `Fm2(Threshold, State, Trajectory)` is a
 clean decomposition with an emergent property (the dead band and its bistability) → stays in
-**M1** (Michel). A primitive formula such as `A × A**_$ × It × D**_^ × D**_$ | L**_=` was
+**M1** (Michel). A primitive formula such as `A × A**_> × It × D**_< × D**_> | L**_<>` was
 considered; it would also have needed the governance base (at least 3 M2 texts per marked
 token; none is used in M2 yet). **Open lead**: the `**` marks as a possible successor of the
 provisional `shape: Piecewise` — through the arguments' M2 formulas or an extension of the
@@ -512,7 +516,7 @@ does not invite this. **Wording to harden in M3.**
 
 **F2 — `_0` carries two readings in the corpus.**
 Its `rdfs:comment` gives the general one — *"the optimal central state in a triadic
-balance: neither excess (`_^`) nor deficit (`_$`)"* — which supports "structure at
+balance: neither excess (`_<`) nor deficit (`_>`)"* — which supports "structure at
 equilibrium". Its `m3:semantics` gives a narrower one — *"Territory excess and
 Territory deficit fuse into Map-Territory correspondence […] optimal Territory/Map
 calibration"* — which is about model/reality fit. This ambivalence produced a

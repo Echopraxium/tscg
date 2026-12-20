@@ -33,13 +33,14 @@ the three specialised files**, not the aggregator.
 |---|---|---|---|
 | **Gt** — Territory / Eagle Eye | `ontology/M3_EagleEye.jsonld` | `×` | A, St, F, It, D — ASFID (5) |
 | **Gm** — Map / Sphinx Eye | `ontology/M3_SphinxEye.jsonld` | `+` | R, E, V, O, **Im** — REVOI (5) |
-| **Gs** — Stereopsis | `ontology/M3_OdinsWisdom.jsonld` | `\|` | T, K, Ss, L, _^, _$ (6) |
+| **Gs** — Stereopsis | `ontology/M3_OdinsWisdom.jsonld` | `\|` | T, K, Ss, L, _<, _> (6) |
 
 **= 5 + 5 + 6 = 16.** Notes: Gm's 5th is `Im`, never a bare `I` (the `{R,E,V,O,I}`
-form was a corrected defect). Gs's 6 = 4 nominal (TKSL) + the 2 options of the **Choice** (`_^` Instinctive / `_$`
+form was a corrected defect). Gs's 6 = 4 nominal (TKSL) + the 2 options of the **Choice** (`_<` Instinctive / `_>`
 Considered — an arbitrary pair; the names are a metaphorical choice, not a reading).
-`_=` (Ambivalence, one and the other) `= _^ | _$` is a **derived** element, not a primitive;
-`_<>` (Indifference, neither one nor the other) is a primitive constant of 𝕂. Alphabet:
+`_<>` (Ambivalence, one and the other) `= _< | _>` is a **derived** element, not a primitive;
+`_><` (Neutral, neither one nor the other) and `_(.)` (Oscillation, one and the other in turn) are primitive constants
+of 𝕂 — with Ambivalence, the three equilibria of the Choice (2026-12-20). Alphabet:
 Σ = 𝕋₀ ∪ 𝕂 (read it in `M3_GrammarFoundation.jsonld`, `TypeSystem` / `SpecialElements`).
 Marks `**` (A, D, St, F, T, L): one central table, `ExternalCompositionLaw` in the same file.
 

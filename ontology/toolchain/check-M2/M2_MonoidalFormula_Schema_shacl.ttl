@@ -2,8 +2,8 @@
 # M2_MonoidalFormula_Schema_shacl.ttl
 #
 # Author  : Echopraxium with the collaboration of Claude AI
-# Version : 0.2.0
-# Date    : 2026-12-17
+# Version : 0.2.1
+# Date    : 2026-12-21
 # Worksite: WS-0 / SC-2 / step 3
 #
 # SCOPE — READ THIS BEFORE TRUSTING A GREEN RESULT
@@ -120,8 +120,8 @@ m2:NoTeXSerialisationShape
 # The law of external composition ** (M3_GrammarFoundation 2.26.0, node
 # m3:grammar_foundation:ExternalCompositionLaw) is defined ONLY on the six types
 # A, D, St, F, T and L. A ** after anything else is ill-formed: another
-# generator (It**_^, Im**_$, Ss**_=), a constant or a pole (stacking:
-# A**_$**_$), a closing parenthesis or nothing.
+# generator (It**_<, Im**_>, Ss**_<>), a constant or a Choice token (stacking:
+# A**_>**_>), a closing parenthesis or nothing.
 #
 # REGEX — XPath/SPARQL regex, no lookahead, so the bad left operand is
 # enumerated instead of the good one being excluded:
@@ -131,11 +131,11 @@ m2:NoTeXSerialisationShape
 #   [A-RT-Za-z0-9_][A-Za-z0-9_]      2 characters not starting with S, or
 #   S[A-Za-su-z0-9_]                 S followed by anything but t,
 #   then \*\*. With no identifier, it matches ** after a non-identifier
-#   character ( ')', '$', '^', '}', '=', '*', a space) or at the start.
+#   character ( ')', '<', '>', '}', '*', a space) or at the start.
 #
 # WHAT THIS SHAPE DOES NOT SAY (decision Michel, 2026-12-17, lot « Gs » Q5).
 # It checks the DOMAIN only. Whether a pair (type, value) has an entry in the
-# central marks table (e.g. St**_= is marked 'invalid') is NOT checked here: a regex would
+# central marks table (e.g. St**_<> is marked 'invalid') is NOT checked here: a regex would
 # need a second copy of the table. That check belongs to the M2 formula parser,
 # which will read the table in M3 at HEAD. Until then no M2 formula uses **
 # (the M2 lot comes after the parser), so this shape reports 0 on HEAD; its
@@ -157,6 +157,10 @@ m2:MarkDomainShape
 
 #############################################################################
 # CHANGELOG
+#
+# 0.2.1 (2026-12-21) — Comments only (lot Gs-3a, new Choice notation _< _> _<> _><
+#   _(.)): the examples of SHAPE M2-3 rewritten. The regex is unchanged: '<', '>'
+#   and ')' are non-identifier characters, so A**_>**_> and A**_(.)**_< stay caught.
 #
 # 0.2.0 (2026-12-17) — SHAPE M2-3 MarkDomainShape (M3 lot « Gs », decision
 #   Michel 2026-12-17 Q5): ** only after A, D, St, F, T or L. Domain only — the

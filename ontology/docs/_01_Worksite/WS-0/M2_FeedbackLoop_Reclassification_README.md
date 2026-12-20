@@ -174,6 +174,6 @@ underfitting) and is explicitly out of scope here.
 ## 9. References
 
 - `OntologicalOverfitting.md` — Triple Filter (Decomposability / Transdisciplinarity / Atomicity), M1 Safety Valve.
-- `M1_CoreConcepts.jsonld` — `m1:ConstraintBalance` triad; overfitting = OverConstrained (`_$`) pole.
+- `M1_CoreConcepts.jsonld` — `m1:ConstraintBalance` triad; overfitting = OverConstrained (`_>`) pole.
 - `M2_GenericConcepts.jsonld` — current `m2:FeedbackLoop`, `m2:Process`, `m2:Alignment`, `m2:Homeostasis` fiches.
 - Base URI (all ontology IRIs): `https://raw.githubusercontent.com/Echopraxium/tscg/main/ontology/` (via `@base`).

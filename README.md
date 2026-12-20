@@ -76,7 +76,7 @@ TSCG formalizes this through **three grammars — three monoids** (M3):
 |------------------|-------------|----------|-------------------|------------|
 | **Gt** (×) — 🦅 Eagle Eye (ASFID) | **Territory** | The bat's echo | What exists empirically | **A**ttractor, **St**ructure, **F**low, **It** (information), **D**ynamics |
 | **Gm** (+) — 🦁 Sphinx Eye (REVOI) | **Map** | The bat's emission | How we represent it | **R**epresentability, **E**volvability, **V**erifiability, **O**bservability, **Im** (interoperability) |
-| **Gs** (\|) — Odin's Wisdom (Stereopsis) | **Both views combined** | Two eyes, one image | What appears only when the two views are composed | **T**emporality, **K**nowledge, **Ss** (symbol), **L**ocalizability, and two poles **_^** / **_$** |
+| **Gs** (\|) — Odin's Wisdom (Stereopsis) | **Both views combined** | Two eyes, one image | What appears only when the two views are composed | **T**emporality, **K**nowledge, **Ss** (symbol), **L**ocalizability, and two poles **_<** / **_>** |
 
 **Why three grammars?**
 - **Gt** asks: *"What is the system doing?"* (observation)

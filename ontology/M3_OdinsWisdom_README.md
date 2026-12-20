@@ -27,7 +27,7 @@ the foundational metaphor — two eyes, two perspectives. Stereopsis is the
 **synergy** that emerges from their fusion. Gs **reifies** that synergy as a
 first-class algebraic structure with its own operator (|), neutral element
 (EmptyStereopsis), and its **primitive alphabet 𝕋₀(|)** — 6 primitives:
-`{T, _^, _$, K, Ss, L}` (acronym: **TKSL** for the 4 nominal primitives + the Choice _^/_$).
+`{T, _<, _>, K, Ss, L}` (acronym: **TKSL** for the 4 nominal primitives + the Choice _</_>).
 
 ---
 
@@ -41,34 +41,34 @@ first-class algebraic structure with its own operator (|), neutral element
 | operates universally across all three grammars, always producing
 a stereopsic (Gs) type expression.
 
-**𝕋₀(|) = {T, _^, _$, K, Ss, L} — 6 primitives**
+**𝕋₀(|) = {T, _<, _>, K, Ss, L} — 6 primitives**
 
 | Idx | Symbol | Name | Question | Role |
 |---|---|---|---|---|
 | 0 | **T** | Temporality | When? | Temporal interface Gt↔Gm |
-| 1 | **_^** | Instinctive | *(Choice)* | First of an arbitrary pair — reading fixed by position or declared labels |
-| 2 | **_$** | Considered | *(Choice)* | Last of an arbitrary pair — alone, carries irreversibility |
+| 1 | **_<** | Instinctive | *(Choice)* | First of an arbitrary pair — reading fixed by position or declared labels |
+| 2 | **_>** | Considered | *(Choice)* | Last of an arbitrary pair — alone, carries irreversibility |
 | 3 | **K** | Knowledge | What? | Cognitive contextualisation of It |
 | 4 | **Ss** | Symbol *(Stereopsic)* | Represents? | What the symbol stands for |
 | 5 | **L** | Localizability | Where? | Position relative to a reference — never metric |
 
-**TKSL acronym** — the 4 nominal Gs primitives (T, K, Ss, L). The Choice options _^/_$
+**TKSL acronym** — the 4 nominal Gs primitives (T, K, Ss, L). The Choice options _</_>
 (Instinctive / Considered, an arbitrary pair) are not included in the acronym.
 
 **Example formulas (with St/It/O indexation):**
 ```
-A × St × It | R + O | _^  =  Coherence      (Gs + first pole)
+A × St × It | R + O | _<  =  Coherence      (Gs + first pole)
 F × T                      =  Gradient        (Territory × Gs primitive T)
 It | V + O + R + Im       =  ValueSpace      (Territory | Map)
 St × It | L                =  Node/Component  (structure+info, located)
 It × Ss                    =  Code            (information encoded as symbol)
 Ss × F | K                 =  Language        (symbol-flow in knowledge context)
 A × St × F | L             =  Homeostasis     (attractor+structure+flow, located)
-A × St × F | _=            =  Balance         (equilibrium — _= = _^ | _$)
-A × F × D | _=             =  TriadicBalance  (3-state optimum)
+A × St × F | _<>            =  Balance         (equilibrium — _<> = _< | _>)
+A × F × D | _<>             =  TriadicBalance  (3-state optimum)
 ```
 
-**Neutral element:** `m3:odins_wisdom.StereopsisEmptySet` = `_{}` — a primitive constant, read as EmptyTerritory | EmptyMap (`_1 | _0`)
+**Neutral element:** `m3:odins_wisdom.StereopsisEmptySet` = `_{}` — a primitive constant, no reading in `_1` / `_0`
 
 ---
 
@@ -85,55 +85,59 @@ DerivedGsElement  ≠  new primitive
                   =  named expression in 𝕋₀(|)
 
 Analogy in Gt:  F × D  names  m2:Process   (derived expression, not new primitive)
-Analogy in Gs:  _^ | _$  names  _=         (derived element, not new primitive)
+Analogy in Gs:  _< | _>  names  _<>         (derived element, not new primitive)
 ```
 
 𝕋₀ is **unchanged** when adding DerivedGsElements.
 
-### _= — Ambivalence, and _<> — Indifference
+### _<> — Ambivalence, _>< — Neutral, _(.) — Oscillation (the three equilibria)
 
 ```
-_=   =  _^ | _$   (Ambivalence — one AND the other; derived)
-_<>               (Indifference — neither one nor the other; primitive constant of 𝕂)
+_<>   =  _< | _>   (Ambivalence — one AND the other at once; derived)
+_><               (Neutral — neither one nor the other; primitive constant of 𝕂)
+_(.)              (Oscillation — one and the other in turn; primitive constant of 𝕂)
 ```
 
 | Property | Value |
 |---|---|
-| Symbol | `_=` |
+| Symbol | `_<>` |
 | Name | Ambivalence |
-| Definition | `_^ | _$` |
+| Definition | `_< | _>` |
 | Type | `m3:DerivedGsElement` |
 | 𝕋₀ impact | None — derived, not primitive |
 
-**Semantics**: `_=` reads **one and the other** (both options at once — its definition
-`_^ | _$`). Its counterpart `_<>` (**Indifference**) reads **neither one nor the other**; it has
-no derivation (Gs has no complement), so it is a primitive constant of 𝕂 (Michel, 2026-12-18).
-Together with `_^` (Instinctive) and `_$` (Considered) they form the **Choice** of Gs (replaces « pole »).
+**Semantics** (Michel, 2026-12-20 — three equilibria, one reading each): `_<>` reads **one and the other at once**
+(its definition `_< | _>`: forces present and compensated, no motion). Its antonym `_><` (**Neutral**, « point mort »;
+was Indifference) reads **neither one nor the other** — no force, no motion; it has no derivation (Gs has no complement),
+so it is a primitive constant of 𝕂. `_(.)` (**Oscillation**) reads **one and the other in turn** — a bounded motion
+around a centre (the dot), within a perimeter (the parentheses), without effect outside; no derivation either (Gs has no
+operator of succession), a primitive constant of 𝕂. Together with `_<` (Instinctive) and `_>` (Considered) they form the
+**Choice** of Gs (replaces « pole »).
 
-**Triadic pattern** — the three states of any system with a qualitative optimum:
+**Triadic pattern** — a gearbox:
 
 ```
-_^   →  first option (e.g. under-constraint, excess openness)
-_<>  →  neither one nor the other (e.g. balanced constraint)
-_$   →  last option  (e.g. over-constraint, excess closure)
+_<   →  first option (e.g. forward gear)
+_><  →  neither one nor the other (e.g. neutral: no gear engaged)
+_>   →  last option  (e.g. reverse gear)
 ```
 
 **Usage in M2:**
-- `m2:Balance = A × St × F | _=`
-- `m2:TriadicBalance = A × F × D | _=`
+- `m2:Balance = A × St × F | _<>`
+- `m2:TriadicBalance = A × F × D | _<>`
 
-(Whether a « neither » reading of these concepts should be written `_<>` is an M2 question.)
+(Both read « one and the other at once »: the opposed tendencies compensate.)
 
-**Open question (deferred)**: Does _= require a new Gs primitive (C=Calibration,
+**Open question (deferred)**: Does _<> require a new Gs primitive (C=Calibration,
 As=Adjustment, N=Normativity) to fully encode the *degree* of Territory/Map fit?
-Current solution (_= as DerivedGsElement) is sufficient for the current M0 corpus.
+Current solution (_<> as DerivedGsElement) is sufficient for the current M0 corpus.
 Any new generator of 𝕋₀ follows the governed extension (`m3:grammar_foundation:TypeSystem`).
 
 ---
 
 ## 🔭 T — Temporality
 
-**T (Temporality)** answers: *When?* — its marks (`T**_^` / `T**_$` / `T**_=`: the motion intensifies / slows down / keeps a constant rate) are in the central marks table, `m3:grammar_foundation:ExternalCompositionLaw`.
+**T (Temporality)** answers: *When?* — its marks (`T**_<` / `T**_>` / `T**_<>`: the motion intensifies / slows down / keeps a constant rate) are in the central marks table, `m3:grammar_foundation:ExternalCompositionLaw`.
 
 The temporal inter-grammar mediator — bridges Territory's dynamic `D` (state
 evolution) with Map's recording of temporal observations. Key: `T` is a
@@ -149,28 +153,28 @@ Gradient captures variation of a flux **in time** (temporal derivative F→Gm).
 
 ---
 
-## 🔭 _^ and _$ — Instinctive and Considered (the Choice)
+## 🔭 _< and _> — Instinctive and Considered (the Choice)
 
-**_^ (Instinctive)** and **_$ (Considered)** are the two options of a **Choice** — Odin's choices, a hot / cold choice (instinct first,
+**_< (Instinctive)** and **_> (Considered)** are the two options of a **Choice** — Odin's choices, a hot / cold choice (instinct first,
 consideration last). The names are a choice made to preserve the metaphorical vocabulary of Gs,
 **not a reading**: it remains an **arbitrary pair** — 0/1, true/false, first/last,
-min/max, +/− (mnemonic: `^` and `$` are the regex anchors). Their reading is fixed by syntactic
+min/max, +/− (mnemonic: `<` start, `>` end). Their reading is fixed by syntactic
 position or by the declared labels of the polar concept, never by prose. The readings are
 instances of the pair, not rival definitions; the fourth is a passage and its return
-(encode / decode, fusion / fission, composition / decomposition). Alone, `| _$` carries irreversibility.
+(encode / decode, fusion / fission, composition / decomposition). Alone, `| _>` carries irreversibility.
 
 They appear as suffixes in formula expressions:
 
 ```
-expr | _^   →  first option
-expr | _$   →  last option
+expr | _<   →  first option
+expr | _>   →  last option
 ```
 
 **Key distinction from T, K, Ss, L**: the Choice options are not inter-grammar
 mediators answering a transcendental question — they **select an option**
 of an already-complete expression. Hence excluded from TKSL acronym.
 
-**Combinations**: `_= = _^ | _$` — Ambivalence, one and the other (derived, v1.3.0); `_<>` — Indifference, neither one nor the other (primitive constant of 𝕂, 1.19.0).
+**Equilibria**: `_<> = _< | _>` — Ambivalence, one and the other at once (derived, v1.3.0); `_><` — Neutral, neither one nor the other (primitive constant of 𝕂, 1.19.0; renamed 1.20.0); `_(.)` — Oscillation, one and the other in turn (primitive constant of 𝕂, 1.20.0).
 
 ---
 
@@ -229,13 +233,13 @@ primitives — no subscript applies there. ASFID/REVOI scoring terminology is un
 **L (Localizability)** answers: *Where?*
 
 Position — where something is (an object, a target, a destination; also a rank),
-relative to a reference: inside, outside or on the boundary (marks `L**_^` / `L**_$` /
-`L**_=`, central marks table). Topological or ordinal, **never metric** (no distance,
+relative to a reference: inside, outside or on the boundary (marks `L**_<` / `L**_>` /
+`L**_<>`, central marks table). Topological or ordinal, **never metric** (no distance,
 no coordinates).
 
 ```
 St  (Territory)  =  how parts are arranged among themselves
-A   (Territory)  =  that a target attracts (A) or repels (A**_$)
+A   (Territory)  =  that a target attracts (A) or repels (A**_>)
 L   (Gs)         =  where one given thing is, relative to a reference
 ```
 
@@ -250,10 +254,10 @@ A and its marks (M3 lot « Gs », 2026-12-17).
 
 ```
 x | EmptyStereopsis  =  x  for all x       (x | _{} = x)
-A primitive constant of 𝕂, read as EmptyTerritory | EmptyMap — a reading, not a definition.
+A primitive constant of 𝕂 — nothing is fused.
 ```
 
-*Divergent Strabismus* — Territory and Map share nothing. Opposite of Universal.
+*Divergent Strabismus* — nothing is fused. Opposite of Universal.
 
 ### Pseudo-absorbent — StereopsisUniversalSet `_*`
 
@@ -265,10 +269,10 @@ A primitive constant of 𝕂, read as 𝕋₀(×) ∪ 𝕋₀(+) ∪ 𝕋₀(|) 
 *Convergent Strabismus* — degenerate limit: everything is said, nothing means
 anything (Borges 1:1 map paradox). NOT a semantic ideal.
 
-### DerivedGsElement — Ambivalence _= (v1.3.0; renamed 1.19.0)
+### DerivedGsElement — Ambivalence _<> (v1.3.0; renamed 1.19.0)
 
 ```
-_=  =  _^ | _$   (Ambivalence — named derived constant)
+_<>  =  _< | _>   (Ambivalence — named derived constant)
 ```
 
 See [v1.3.0 section](#-v130--derived-gs-elements) above.
@@ -326,7 +330,7 @@ This reading of the myth is an interpretation, in the metaphoric vocabulary.
 1. **Reification of stereopsis** — not a third head, but the formal algebraic
    structure of what two heads produce together
 2. **Gs monoid** (Gs, |, EmptyStereopsis) — closes the structural gap
-3. **Gs alphabet** — 𝕋₀(|) = {T, _^, _$, K, Ss, L} — **6 primitives**
+3. **Gs alphabet** — 𝕋₀(|) = {T, _<, _>, K, Ss, L} — **6 primitives**
 4. **TKSL acronym** — 4 nominal Gs primitives (T, K, Ss, L), each answering
    a transcendental question
 5. **5-5-6 asymmetry** — Gs has 6 primitives vs 5 for Gt/Gm; semantically justified
@@ -334,7 +338,7 @@ This reading of the myth is an interpretation, in the metaphoric vocabulary.
    (`St`/`Ss`, `It`/`Im`); `A`/`F`/`D` bare; ASFID/REVOI scoring unaffected
 7. **| is universal** — operates across all three grammars, always produces Gs types
 8. **DerivedGsElement** (v1.3.0) — named Gs constants derived from primitives;
-   𝕋₀ unchanged. First instance: `_= = _^ | _$` (Ambivalence)
+   𝕋₀ unchanged. First instance: `_<> = _< | _>` (Ambivalence)
 9. **Divergent/Convergent Strabismus** — documentation metaphors for Empty/Universal
 
 **Stereopsis is where Territory and Map fuse into something neither is alone.** 🔭

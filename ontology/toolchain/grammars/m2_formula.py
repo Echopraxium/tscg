@@ -15,7 +15,7 @@ elements) and the marks table of ** are read from the M3 files of the same tree
 (load_alphabet), so the lot Gs-3 (new Choice notation) changes the input of this
 parser, not its code.
 
-    python m2_formula.py "A × St × It | R + O | _^"
+    python m2_formula.py "A × St × It | R + O | _<"
     python m2_formula.py --alphabet
 """
 

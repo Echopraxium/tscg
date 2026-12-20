@@ -264,7 +264,7 @@ which reactivation is structurally impossible.
 
 ```
 Formula  : Fm2(Channel, Interface, Gradient)
-Polarity : dual (_^ Permeability / _$ Impermeability)
+Polarity : dual (_< Permeability / _> Impermeability)
 Regime   : Static | Threshold-dependent | History-dependent
 ```
 
@@ -274,9 +274,9 @@ inheritance) encodes that permeability changes as flux accumulates — the
 paper absorbing oil, the cell membrane gating, the market opening to capital.
 
 ```
-Impermeability      (_$)  ←  regime: closed
-SelectivePermeability(_=) ←  selective — neither fully open nor closed
-Permeability        (_^)  →  regime: open
+Impermeability      (_>)  ←  regime: closed
+SelectivePermeability(_<>) ←  selective — open and closed at once
+Permeability        (_<)  →  regime: open
 ```
 
 **Distinct from:**
@@ -295,7 +295,7 @@ Computing (API/firewall), Geology (aquifers, petroleum reservoirs).
 
 ```
 Formula  : Fm2(TriadicBalance, Constraint)
-Polarity : ternary (_^, _=, _$)
+Polarity : ternary (_<, _<>, _>)
 ```
 
 Instance of `m2:TriadicBalance` in the context of system design and
@@ -303,11 +303,11 @@ ontological modelling. Three qualitatively distinct states:
 
 | State | Symbol | Semantics | Examples |
 |---|---|---|---|
-| UnderConstrained | `_^` | Too open — loses precision | ML underfitting, legal vacuum, M2 concept too vague |
-| BalancedConstraint | `_=` | Optimal — generalizes AND is precise | Good ML model, clear law, validated M2 concept |
-| OverConstrained | `_$` | Too rigid — loses generalizability | ML overfitting, hyper-legalism, **Ontological Overfitting** |
+| UnderConstrained | `_<` | Too open — loses precision | ML underfitting, legal vacuum, M2 concept too vague |
+| BalancedConstraint | `_<>` | Optimal — generalizes AND is precise | Good ML model, clear law, validated M2 concept |
+| OverConstrained | `_>` | Too rigid — loses generalizability | ML overfitting, hyper-legalism, **Ontological Overfitting** |
 
-**Ontological Overfitting** is the instance of `OverConstrained (_$)` applied
+**Ontological Overfitting** is the instance of `OverConstrained (_>)` applied
 to `m2:Modelisation` — adding one M2 concept per phenomenon instead of
 composing existing ones.
 
@@ -470,7 +470,7 @@ Full rationale: `StructuralGrammar/Functional_Grammar_Model.md`.
 
 - `M2_GenericConcepts.jsonld` — M2 atomic concepts (source of Fm2 parents)
 - `M2_GenericConcepts_README.md` — M2 formulas reference
-- `M3_OdinsWisdom.jsonld` — DerivedGsElement _= = _^ | _$
+- `M3_OdinsWisdom.jsonld` — DerivedGsElement _<> = _< | _>
 - `M1_Domains.jsonld` — Domain registry
 - `docs/CoreHypotheses/OntologicalOverfitting.md` — anti-pattern documentation
 - `skills/tscg-m2-candidate-filter/SKILL.md` — candidate evaluation pipeline

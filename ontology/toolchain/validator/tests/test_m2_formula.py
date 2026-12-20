@@ -41,7 +41,7 @@ import check_M2  # noqa: E402
 EBNF = TOOLCHAIN / "grammars" / "M2_formula_notation.ebnf"
 A = mf.load_alphabet(ONTOLOGY)
 
-# Gs symbols by ROLE, never by spelling: lot Gs-3 renames them (_^ _$ _= _<> -> _< _> _<> _=)
+# Gs symbols by ROLE, never by spelling: lot Gs-3 renamed them (_^ _$ _= _<> -> _< _> _<> _><, new _(.))
 _ROLE = {s.role: s.text for s in A.symbols.values() if s.role}
 OPT_A, OPT_B = sorted(s.text for s in A.symbols.values() if s.role == "choice_option")  # the two options, no order implied
 BOTH, NEITHER = _ROLE["choice_both"], _ROLE["choice_neither"]

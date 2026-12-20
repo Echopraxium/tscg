@@ -346,7 +346,7 @@ alongside the Territory and Map alphabets.
 ```
 Alphabet ×  =  {A, S, F, I, D}      6 types (5 primitives + EmptyTerritory)
 Alphabet +  =  {R, E, V, O, Im}     6 types (5 primitives + EmptyMap)
-Alphabet |  =  {T, _^, _$}                   2 types (1 primitive + EmptyStereopsis)
+Alphabet |  =  {T, _<, _>}                   2 types (1 primitive + EmptyStereopsis)
 ```
 
 ### T — Temporality (first Gs primitive)
@@ -402,7 +402,7 @@ An apparent asymmetry exists between the three operators:
 grammar. | is **open** by definition — its constitutive role is to connect
 two structurally separate grammars (Gt and Map Gm) to produce types in Gs.
 
-If | could only operate on 𝕋₀(|) = {T, _^, _$}, it could not traverse the
+If | could only operate on 𝕋₀(|) = {T, _<, _>}, it could not traverse the
 Gt/Gm boundary — it would lose its defining purpose.
 
 ```
@@ -530,37 +530,37 @@ It is now formally documented here and in:
 
 ---
 
-## Pole Primitives _^ and _$ (formalized 2026-05-20)
+## Pole Primitives _< and _> (formalized 2026-05-20)
 
-### 𝕋₀(|) = {T, _^, _$}
+### 𝕋₀(|) = {T, _<, _>}
 
 Two new primitives of the Stereopsis Grammar Gs:
 
 | Symbol | Name | Role |
 |---|---|---|
-| `_^` | Positive Pole | onset/amplifying pole of a GenericConcept pair |
-| `_$` | Negative Pole | terminus/attenuating pole of a GenericConcept pair |
+| `_<` | Positive Pole | onset/amplifying pole of a GenericConcept pair |
+| `_>` | Negative Pole | terminus/attenuating pole of a GenericConcept pair |
 
 ### Usage in structural formulas
 
 ```
-formula | _^   →  positive pole  (e.g. Coherence)
-formula | _$   →  negative pole  (e.g. Incoherence)
+formula | _<   →  positive pole  (e.g. Coherence)
+formula | _>   →  negative pole  (e.g. Incoherence)
 ```
 
 **Examples:**
 ```
-A × S × It | R + O | _^   =  Coherence
-A × S × It | R + O | _$   =  Incoherence
-A × S × F  | _^           =  Homeostasis
-A × S × F  | _$           =  Dysregulation
+A × S × It | R + O | _<   =  Coherence
+A × S × It | R + O | _>   =  Incoherence
+A × S × F  | _<           =  Homeostasis
+A × S × F  | _>           =  Dysregulation
 ```
 
-### Why _^ and _$ replace ^op
+### Why _< and _> replace ^op
 
 `^op` was a vestige of the former tensor algebra formalism.
 In the structural grammar, types cannot have their polarity "inverted"
-(types are not vectors). `_^` and `_$` are proper type primitives of
+(types are not vectors). `_<` and `_>` are proper type primitives of
 𝕋₀(|) — they select a pole without inverting anything.
 
 ### It / Im disambiguation rule

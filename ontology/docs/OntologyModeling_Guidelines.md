@@ -136,7 +136,7 @@ no tool, query or reasoner can read as structure. The formula must carry the dif
 - A **shared Territory core with a different Map or Gs segment is not a collision**:
   that is the normal way to tell neighbours apart (`Layer = St × It × A | R`,
   `Scope = St × It × A | R + V`).
-- The two pole variants of one concept (`… | _^` / `… | _$`) are one concept, not a
+- The two pole variants of one concept (`… | _<` / `… | _>`) are one concept, not a
   collision.
 
 ### How to repair
@@ -342,40 +342,40 @@ and makes the grammar of each side explicit.
 
 ---
 
-## Guideline 10 — Pole Primitives _^ and _$
+## Guideline 10 — Pole Primitives _< and _>
 
 ### Principle
 
-> **Use _^ and _$ (primitives of 𝕋₀(|)) to select the positive or
+> **Use _< and _> (primitives of 𝕋₀(|)) to select the positive or
 > negative pole of a GenericConcept pair — applied via | after the
 > full formula.**
 
 ```
-formula | _^   →  positive/onset/amplifying pole
-formula | _$   →  negative/terminus/attenuating pole
+formula | _<   →  positive/onset/amplifying pole
+formula | _>   →  negative/terminus/attenuating pole
 ```
 
 ### Why not ^op
 
 `^op` was a vestige of the tensor algebra formalism. In the structural
 grammar, types are not vectors — their polarity cannot be "inverted".
-`_^` and `_$` are proper type primitives of Gs that SELECT a pole
+`_<` and `_>` are proper type primitives of Gs that SELECT a pole
 without any inversion.
 
 ### Usage
 
 ```
-A × S × It | R + O | _^   =  Coherence      (positive pole)
-A × S × It | R + O | _$   =  Incoherence    (negative pole)
-A × S × F  | _^           =  Homeostasis    (positive pole)
-A × S × F  | _$           =  Dysregulation  (negative pole)
+A × S × It | R + O | _<   =  Coherence      (positive pole)
+A × S × It | R + O | _>   =  Incoherence    (negative pole)
+A × S × F  | _<           =  Homeostasis    (positive pole)
+A × S × F  | _>           =  Dysregulation  (negative pole)
 ```
 
 ### Notation rationale
 
-`_^` and `_$` are valid identifiers in Python, JavaScript, SPARQL,
-and most programming languages. The underscore prefix signals
-"special reserved type", distinct from operators (×, +, |).
+`_<` and `_>` are string notations, not identifiers: the underscore prefix signals
+"special reserved type", distinct from operators (×, +, |), and the chevrons carry the
+order of the Choice (mnemonic: `<` start, `>` end; notation of 2026-12-20, formerly `_^` / `_$`).
 
 
 ---
@@ -390,7 +390,7 @@ and most programming languages. The underscore prefix signals
 ### The single TSCG free monoid
 
 ```
-𝕋₀  =  {A, S, F, I, D, R, E, V, O, Im, T, _^, _$}   13 generators
+𝕋₀  =  {A, S, F, I, D, R, E, V, O, Im, T, _<, _>}   13 generators
 𝕋*  =  free monoid on 𝕋₀ via ×, +, |                 all well-formed expressions
 
 𝕋ₙ  =  expressions of complexity n

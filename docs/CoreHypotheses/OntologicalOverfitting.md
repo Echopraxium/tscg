@@ -39,7 +39,7 @@ Formally, Ontological Overfitting is the instance of **m1:OverConstrained**
 applied to **m2:Modelisation**:
 
 ```
-Ontological Overfitting  =  m1:ConstraintBalance | _$
+Ontological Overfitting  =  m1:ConstraintBalance | _>
                              applied to m2:Modelisation
 ```
 
@@ -250,21 +250,21 @@ Ontological Overfitting is itself the central instance of the
 **m1:ConstraintBalance** triad:
 
 ```
-UnderConstrained (_^):
+UnderConstrained (_<):
   M2 too vague — concepts cover everything but predict nothing
   Example: a single concept "Change" covering all dynamics
 
-BalancedConstraint (_=):
+BalancedConstraint (_<>):
   M2 correctly calibrated — ~80 atomic concepts, composable, generative
   Each concept validated ≥6 domains, irréductible, accessible
 
-OverConstrained (_$):  ← Ontological Overfitting lives here
+OverConstrained (_>):  ← Ontological Overfitting lives here
   M2 too specific — one concept per phenomenon
   Example: adding m2:Viscosity, m2:FickDiffusion, m2:FourierConduction
   as separate M2 concepts instead of composing from Gradient+Dissipation
 ```
 
-The optimal point `_=` is not a number — it is the quality of
+The optimal point `_<>` is not a number — it is the quality of
 **generative compositionality**: can the M2 layer model new phenomena
 it has never explicitly seen, using only existing concepts?
 

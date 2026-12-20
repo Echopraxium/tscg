@@ -31,8 +31,8 @@
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-01-22",
-      "dcterms:modified": "2026-12-20",
-      "owl:versionInfo": "2.42.0",
+      "dcterms:modified": "2026-12-21",
+      "owl:versionInfo": "2.42.1",
       "m3:ontologyType": {
         "@id": "m3:DomainExtension"
       },
@@ -159,6 +159,11 @@
       },
       "m3:changelog": [
         {
+          "owl:versionInfo": "2.42.1",
+          "dcterms:date": "2026-12-21",
+          "adms:versionNotes": "Lot Gs-3a (Michel, 2026-12-18/20): Choice tokens written in the new notation (_^ → _<, _$ → _>, _= → _<>): ConstraintBalance triadic states and emergentProperty, Permeability, Hub, the Ontological Overfitting description; AbsorbingState vs_Stase follows m2:Stase (| T | _><)."
+        },
+        {
           "owl:versionInfo": "2.42.0",
           "dcterms:date": "2026-12-20",
           "adms:versionNotes": "Copied parent formulas removed (Michel 2026-12-20: an M1 combo carries no formula, only its Fm2 / Fm1m2 signature). The bare sub-key formula is deleted from every m1:parentGenericConcepts entry: 25 copies in 10 combos (22 of M2 parents, 3 of M1 parents m1:Cascade / m1:Duplication); at 547bdcd, 18 of the 22 M2 copies no longer matched the parent's formula at HEAD (e.g. m2:Constraint copied as St | L). The parent's formula is read from M2 (or from the parent combo's signature), never copied. The contribution / uniqueContribution texts are unchanged (some still describe old formulas: debt, WS-3 M1-COMBOS)."
@@ -167,11 +172,6 @@
           "owl:versionInfo": "2.41.1",
           "dcterms:date": "2026-12-17",
           "adms:versionNotes": "Hysteresis scope (Michel 2026-12-17, option a, after Tei Brown's review: continuous and minor-loop hysteresis go beyond a two-threshold switch). m1:Hysteresis rdfs:comment: scope = bistable switching between two thresholds (Schmitt trigger as reference); continuous hysteresis and nested minor loops (return-point memory, Preisach model) out of scope for now, candidates for a distinct concept; shape: Piecewise stated as provisional. skos:example: the ferromagnetic B-H loop qualified (square-loop approximation; the full continuous loop is out of scope). Formula unchanged. Examples (Michel 2026-12-17): 'Economics — unemployment hysteresis' (path dependence, not a two-threshold switch) and 'Materials — shape-memory alloys' (transformation over a temperature range, with minor loops) removed as out of scope; added Economics — market entry/exit under sunk costs (Dixit 1989) and Cognition — bistable apparent motion (Hock, Kelso & Schöner 1993), both two-threshold switches. m1:Inertia rdfs:comment: 'temporal integration of accumulated Entropy' replaced by its GS-9 reading (a Storage that accumulates Entropy; the past weighs but cannot be restored). M2 candidate filter (Michel 2026-12-17): Hysteresis stays in M1 — clean Fm2 decomposition with an emergent property (the dead band and its bistability)."
-        },
-        {
-          "owl:versionInfo": "2.41.0",
-          "dcterms:date": "2026-12-13",
-          "adms:versionNotes": "m1:AbsorbingState: the text vs_Stase copies the new formula of m2:Stase (St × It × A | T | _=; was St × A, 'a-temporal') — M2 16.62.0, Michel 2026-12-13."
         }
       ]
     },
@@ -1531,7 +1531,7 @@
       "@type": "owl:Class",
       "rdfs:subClassOf": "m2:GenericConceptCombo",
       "rdfs:label": "Permeability (Permeability/Impermeability)",
-      "rdfs:comment": "Structural property of a boundary that modulates flux passage — combining the conduit selectivity of Channel, the evolvable interface semantics of Interface, and the temporal flow variation of Gradient. Permeability is neither purely static (a Boundary) nor fully open (a Channel) — it is the dynamic, context-dependent capacity of a boundary to allow, filter, or block flow. Dual polarity: Permeability (_^, open regime) / Impermeability (_$, closed regime). Regime is state-dependent and history-sensitive (paper absorbing oil, cell membrane gating, market opening to capital).",
+      "rdfs:comment": "Structural property of a boundary that modulates flux passage — combining the conduit selectivity of Channel, the evolvable interface semantics of Interface, and the temporal flow variation of Gradient. Permeability is neither purely static (a Boundary) nor fully open (a Channel) — it is the dynamic, context-dependent capacity of a boundary to allow, filter, or block flow. Dual polarity: Permeability (_<, open regime) / Impermeability (_>, closed regime). Regime is state-dependent and history-sensitive (paper absorbing oil, cell membrane gating, market opening to capital).",
       "m1:comboOf": [
         "m2:Channel",
         "m2:Interface",
@@ -1909,7 +1909,7 @@
         }
       ],
       "rdfs:label": "Hub",
-      "rdfs:comment": "Highly connected node where flows converge then disperse — redistribution without copy and without active processing (Michel, 2026-12-10: moved from M2). Convergence is taken as the whole polar pair (_^ then _$). A Hub is a component of a Network: membership of a given network is a composition relation in the instance, not an ingredient of the combo.",
+      "rdfs:comment": "Highly connected node where flows converge then disperse — redistribution without copy and without active processing (Michel, 2026-12-10: moved from M2). Convergence is taken as the whole polar pair (_< then _>). A Hub is a component of a Network: membership of a given network is a composition relation in the instance, not an ingredient of the combo.",
       "m1:structuralGrammarFormula": "Fm2(Node, Convergence)",
       "m1:emergentProperty": "Redistribution: a Node alone is a point of a network; Convergence alone focuses or disperses flows; combined, the point concentrates incoming flows and sends them out in other directions.",
       "skos:example": [
@@ -2043,7 +2043,7 @@
       "m1:hasPolarity": "neutral",
       "m1:perspective": "territory",
       "m1:distinctionFromRelated": {
-        "vs_Stase": "Stase (St × It × A | T | _=) has F=0 reversible (D absent — it lasts without changing), with reactivation still possible; Absorbing State has F=0 sealed by Entropy (D present via the Entropy component — temporal sealing, irreversible)",
+        "vs_Stase": "Stase (St × It × A | T | _><) has F=0 reversible (D absent — it lasts without changing), with reactivation still possible; Absorbing State has F=0 sealed by Entropy (D present via the Entropy component — temporal sealing, irreversible)",
         "vs_Attractor": "Attractor admits reversible basin trajectories; Absorbing State is strictly unidirectional (no return trajectory possible)",
         "vs_Constraint": "Constraint bounds accessible states; Absorbing State permanently forecloses all states except the terminal one"
       },
@@ -2087,7 +2087,7 @@
       ],
       "m1:triadicStates": {
         "underConstrained": {
-          "symbol": "_^",
+          "symbol": "_<",
           "rdfs:label": "UnderConstrained",
           "semantics": "Insufficient constraints — system too open, vague, loses precision and specificity",
           "skos:example": [
@@ -2099,8 +2099,8 @@
           ]
         },
         "balancedConstraint": {
-          "symbol": "_=",
-          "rdfs:label": "BalancedConstraint  (_^ | _$)",
+          "symbol": "_<>",
+          "rdfs:label": "BalancedConstraint  (_< | _>)",
           "semantics": "Optimal constraint level — system generalizes AND is precise. The qualitative optimum emergent from the tension of both poles.",
           "skos:example": [
             "ML: well-fitted model (good bias-variance tradeoff)",
@@ -2111,7 +2111,7 @@
           ]
         },
         "overConstrained": {
-          "symbol": "_$",
+          "symbol": "_>",
           "rdfs:label": "OverConstrained",
           "semantics": "Excessive constraints — system too rigid, over-specified, loses generalizability and composability",
           "skos:example": [
@@ -2124,11 +2124,11 @@
         }
       },
       "m1:ontologicalOverfittingConnection": {
-        "dcterms:description": "Ontological Overfitting is the instance of OverConstrained (_$) applied to m2:Modelisation. It occurs when a modeller adds one M2 concept per observed phenomenon instead of composing existing concepts — sacrificing E (Evolvability) and V (Verifiability) for local R (Representability).",
+        "dcterms:description": "Ontological Overfitting is the instance of OverConstrained (_>) applied to m2:Modelisation. It occurs when a modeller adds one M2 concept per observed phenomenon instead of composing existing concepts — sacrificing E (Evolvability) and V (Verifiability) for local R (Representability).",
         "antiPattern": "See OntologicalOverfitting.md in CoreHypotheses/",
         "remedy": "Apply tscg-m2-candidate-filter skill: decomposability test + transdisciplinary test + atomicity test"
       },
-      "m1:emergentProperty": "The BalancedConstraint state (_=) is qualitatively irreducible to its poles — it is not \"a little UnderConstrained AND a little OverConstrained\" but the stereopsic fusion of both: a system that simultaneously generalizes (_^) and specifies (_$). This emergent quality is absent from either pole individually.",
+      "m1:emergentProperty": "The BalancedConstraint state (_<>) is qualitatively irreducible to its poles — it is not \"a little UnderConstrained AND a little OverConstrained\" but the stereopsic fusion of both: a system that simultaneously generalizes (_<) and specifies (_>). This emergent quality is absent from either pole individually.",
       "m1:hasPolarity": "ternary",
       "m1:perspective": "dual",
       "m1:transdisciplinaryValidation": {

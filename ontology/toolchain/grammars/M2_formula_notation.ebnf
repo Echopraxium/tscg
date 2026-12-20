@@ -14,7 +14,7 @@
 
    The TOKENS are NOT written here. Generators, constants, derived elements and the
    marks table are read from the M3 files of the SAME tree (no copy), so that a
-   change of notation in M3 (lot Gs-3: _^ _$ _= _<> -> _< _> _<> _=) changes the
+   change of notation in M3 (lot Gs-3: _^ _$ _= _<> -> _< _> _<> _><, new _(.)) changes the
    parser's input, not its code:
      generator  m3:typeSymbol of the type nodes (M3_EagleEye = Gt, M3_SphinxEye = Gm,
                 M3_OdinsWisdom with m3:grammar "Gs");
@@ -51,7 +51,7 @@ mark_value  = constant | derived | choice_option ;   (* the values Ω of the tab
    MF003 mark      — ** only after a symbol of the marks table, with a value of its
                      row; an « invalid » entry or a pair absent from the table is
                      ill-formed; no stacking (A**v**w).
-   MF004 canonical — a mark whose entry says it is written bare (A**_^ is written A)
+   MF004 canonical — a mark whose entry says it is written bare (A**_< is written A)
                      — a warning, the normal form rewrites it.
    MF005 collision — two formulas of different concepts, or the two poles of one
                      polar pair, with the same normal form.
@@ -71,8 +71,10 @@ mark_value  = constant | derived | choice_option ;   (* the values Ω of the tab
 
    Examples (the test suite parses every one of them, at HEAD notation):
      D × F | T
-     A × St × It | R + O | _^
-     St × It | V | K | _=
-     St × It × F**_$ × F**_^ × D | T
-     (D × F | T) | _$
+     A × St × It | R + O | _<
+     St × It | V | K | _><
+     St × It × F**_> × F**_< × D | T
+     (D × F | T) | _>
+     St × F | T | _(.)
+     St × It × F × D | T**_<>
 *)
