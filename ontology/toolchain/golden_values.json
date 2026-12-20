@@ -1,5 +1,5 @@
 {
-  "_measured": "2026-12-18, real repository (--update-golden)",
+  "_measured": "2026-12-20, real repository (--update-golden)",
   "_note": "Reference values, TriskeleVM-style. EXACT match required. A count that DROPS is as suspicious as one that rises: either a deliberate fix (then --update-golden, and the drop is recorded under '_previous'/'_delta') or a validator that stopped biting. A silently shrinking count is the most dangerous signal in this repo — it looks like progress.",
   "M3": {
     "status": "INSTRUMENTED",
@@ -54,6 +54,21 @@
     },
     "_updated": "2026-12-13",
     "_delta_reason": "M2 review, groups St × F and St × It | L (2026-12-10, Michel, branch m2-review): errors 147 -> 141 (G8 146 -> 140), warnings 1327 -> 1238 (D1 1327 -> 1238) = DATA REMOVED WITH ITS NODES, checked: the 89 D1 are exactly the nested bare sub-keys of the 5 GenericConcepts that left M2 (Capacity -> contract m2:Saturable; Duplication, Bifurcation, Substrate, Hub -> M1 combos), and the G8 drop is the undeclared predicates those nodes used (m2:fidelitySpectrum and m2:specializationOf no longer appear anywhere). The new nodes (m2:Saturable, the 4 M1 combos, m1:requiresSubstrate, m0:partOf) carry no bare sub-key and no undeclared predicate; M1 and M0 counts unchanged. Content of the removed nodes not carried over (e.g. Bifurcation's hasAttribute, Duplication's fidelitySpectrum) stays in git history (2a18b5b7). Reasoner: 10 changed files PASSED; M0_Yggdrasil ERROR pre-existing (checked at origin/main, same Java error, frozen in M0_REASONER)."
+  },
+  "M2_FORMULAS": {
+    "status": "INSTRUMENTED",
+    "note": "M2_FORMULAS (check-M2/check_M2.py, 2026-12-20, WS-3 step « Parser » / WS-0 SC-11): every m2:hasStructuralGrammarFormula parsed by grammars/m2_formula.py (grammar grammars/M2_formula_notation.ebnf; tokens and marks table read from M3). errors = MF001 unparseable + MF002 typing (× Gt only, + Gm only) + MF003 marks + MF005 collisions of normal forms; warnings = MF004 canonical mark written marked + MF007 m2:hasPolarity without polar form (severity to confirm). One finding per formula string (MF001-MF004), per extra colliding formula (MF005), per concept (MF007). Detail: python ontology/toolchain/check-M2/check_M2.py. Lower ONLY by repairing formulas (« Formulas » step, one concept per lot), never by loosening the parser.",
+    "_delta_reason": "First capture (2026-12-20, Michel: parser brought forward). MF001 2 = Gradient (« or ») and FeedbackLoop (concept names), frozen as debt (parser Q2); MF002 3 = Code, Language, Signature (Ss under ×), frozen as debt (parser Q1); MF007 8 = Polarity, Imbrication, Identity, Behavior, Tropism, Workflow, ValueSpace, FeedbackLoop (parser Q4). MF003 = MF004 = MF005 = 0.",
+    "errors": 5,
+    "warnings": 8,
+    "by_code": {
+      "MF001": 2,
+      "MF002": 3,
+      "MF007": 8
+    },
+    "_previous": null,
+    "_delta": "first capture",
+    "_updated": "2026-12-20"
   },
   "M1": {
     "status": "INSTRUMENTED",
