@@ -97,22 +97,22 @@
       "shacl_violations": 272
     },
     "_delta": {
-      "engine.D1": "1191 -> 1166",
-      "engine.G8": "396 -> 394"
+      "engine.D1": "1166 -> 1141"
     },
-    "_updated": "2026-12-12",
+    "_updated": "2026-12-20",
     "engine": {
       "errors": 398,
-      "warnings": 1166,
+      "warnings": 1141,
       "by_code": {
-        "D1": 1166,
+        "D1": 1141,
         "D5": 2,
         "G5": 1,
         "G6": 1,
         "G8": 394
       }
     },
-    "_delta_reason_engine": "Lot K0 (2026-11-01, Michel: reveal the vocabulary debt, never mask it): the engine gains G8 — a TSCG-namespace predicate used in the expanded graph but declared AS A PROPERTY nowhere (OWL 2: an entity's type comes from its declaration). It closes the escape hatch of D1: a bare key 'fixed' by a @context entry alone becomes a G8. M1 and M0 were counted only by check_M1/check_m0, which never see the document plane nor the cross-file checks: their engine view (doc + ext, no SHACL) is now frozen as a SEPARATE 'engine' section — the historical counters keep their meaning. First capture M1: D1 1268, D5 2, G5 1, G6 1, G8 397.",
+    "_delta_reason_engine": "M1 copied-formula cleanup (2026-12-20, Michel: an M1 combo carries only its Fm2 / Fm1m2 signature): engine D1 1166 -> 1141 = DATA DELETED, not moved — the bare sub-key formula removed from the 25 m1:parentGenericConcepts entries of 10 combos in M1_CoreConcepts 2.42.0 (18 of the 22 M2 copies no longer matched M2 at 547bdcd). G8 unchanged (394), no other count moved. Reasoner on the changed file: M1_CoreConcepts.jsonld PASSED (VM, Java 25).",
+    "_delta_reason_engine_previous_K0": "Lot K0 (2026-11-01, Michel: reveal the vocabulary debt, never mask it): the engine gains G8 — a TSCG-namespace predicate used in the expanded graph but declared AS A PROPERTY nowhere (OWL 2: an entity's type comes from its declaration). It closes the escape hatch of D1: a bare key 'fixed' by a @context entry alone becomes a G8. M1 and M0 were counted only by check_M1/check_m0, which never see the document plane nor the cross-file checks: their engine view (doc + ext, no SHACL) is now frozen as a SEPARATE 'engine' section — the historical counters keep their meaning. First capture M1: D1 1268, D5 2, G5 1, G6 1, G8 397.",
     "engine_note": "Lot K0: the validator engine's view of this layer (tscg_validator.py --doc --ext, no SHACL — this layer's SHACL is counted by its own checker above). by_code compared EXACTLY. D1 = bare-key OCCURRENCES; G8 = DISTINCT phantom predicates. A D1 repair is valid only if G8 does not rise (declare the key as a property, map it to an existing one, or delete it).",
     "_delta_reason_previous_SC-5b": "Lot SC-5b (2026-10-22, approved by Michel after review): errors 133 -> 132 and shacl_violations 296 -> 294 = DATA REPAIRED, not a loosened check. One combo formula repaired: m1:extension:education:InstructionalDesign (renamed InstructionalDesignProcess, so that the new domain class Instructional Design takes the discipline's name) had the monoidal signature Fm1m2(Education, S × D × F); it is now Fm1m2(Education, Workflow, Composition), the two GenericConcepts its own comment names. That removes one DCC006 (check_M1) and one ComboFormulaShape result (counted twice by check_M1 = 2). Per-file, per-shape comparison against HEAD a1c5bcf over the 14 changed M1 files: every other shape unchanged. SC-5b also created 32 domain classes, relinked 4, deleted the stored subdomain lists and 3 adjective classes: no count moved for them.",
     "_delta_reason": "SC-9 / D5 lot 4 (2026-12-10, Michel): errors 127 -> 126 (DCC006 126 -> 125) and shacl_violations 274 -> 272 = DATA REPAIRED: m1:extension:electronics:Filter signature Fm1m2(Electronics, S × A × I × F) (a monoidal formula inside a combo signature) -> Fm1m2(Electronics, Filter), the named concept m1:Filter (new in M1_CoreConcepts 2.33.0). Checked: the only DCC006 that left is this one; the 7 other electronics combos keep theirs (backlog). Reasoner PASSED on the 4 changed M1/M2 files."
