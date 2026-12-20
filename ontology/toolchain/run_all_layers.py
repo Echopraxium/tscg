@@ -100,6 +100,18 @@ TR1 instance JSON-LD, TR2 instance pages and scripts, TR3 instance documents, TR
 ontology files — history (m3:changelog, backups, dated notes) and the files that define,
 detect or explain the notation excluded. Frozen like a layer; every repair shows.
 
+M2_FORMULAS (1.12.0, 2026-12-20)
+--------------------------------
+WS-3 M3_Gs_Operators_upgrade, step « Parser » (WS-0 SC-11). Until now the M2 formulas
+were read only by three SHACL regex shapes (G7): nothing parsed them, so typing (× takes
+Gt only, + Gm only), the marks of ** and collisions were measured nowhere. check-M2/
+check_M2.py parses every m2:hasStructuralGrammarFormula with grammars/m2_formula.py
+(grammar: grammars/M2_formula_notation.ebnf; tokens and marks table read from M3, no
+copy) and counts MF001 unparseable, MF002 typing, MF003 marks, MF005 collisions
+(errors), MF004 canonical marks, MF007 polarity without polar form (warnings). Frozen
+like a layer; lower ONLY by repairing formulas (« Formulas » step), never by loosening
+the parser.
+
 THE M0 REASONER SWEEP (1.7.0, 2026-11-08)
 -----------------------------------------
 Until 2026-11-08 the OWL consistency of the M0 corpus was measured nowhere: the first
@@ -129,8 +141,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from tscg_paths import REPO_ROOT, ONTOLOGY_DIR, TOOLCHAIN_DIR, verify_layout  # noqa: E402
 import path_check  # noqa: E402
 import tensor_check  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent / "check-M2"))
+import check_M2  # noqa: E402
 
-__version__ = "1.11.1"  # 2026-12-17: MarkDomainShape (lot « Gs ») mapped to G7 (1.11.1); 2026-12-09: TENSOR_CHECK section (SC-9a, live ⊗ occurrences in instances and M1/M2) (1.11.0); 2026-11-29: a reasoner ERROR is retried alone, and its cause is shown (1.10.2); 1.10.1 2026-11-28: untracked new ontology files count as changed (1.10.1); the reasoner runs BY ITSELF on the changed ontology files when Java >= 25 and owlready2 are present (--no-reasoner to skip); 1.9.0 2026-11-16: --reasoner also on the changed files outside instances/, reminder lists only the files not reasoned; 1.8.0 2026-11-15: PATH_CHECK, reasoner file list from git; 1.7.0 M0 reasoner sweep; 1.6.0 reasoner reminder; 1.5.0 K0 engine plane, G8
+__version__ = "1.12.0"  # 2026-12-20: M2_FORMULAS section (check-M2/check_M2.py, the M2 formula parser) (1.12.0); 2026-12-17: MarkDomainShape (lot « Gs ») mapped to G7 (1.11.1); 2026-12-09: TENSOR_CHECK section (SC-9a, live ⊗ occurrences in instances and M1/M2) (1.11.0); 2026-11-29: a reasoner ERROR is retried alone, and its cause is shown (1.10.2); 1.10.1 2026-11-28: untracked new ontology files count as changed (1.10.1); the reasoner runs BY ITSELF on the changed ontology files when Java >= 25 and owlready2 are present (--no-reasoner to skip); 1.9.0 2026-11-16: --reasoner also on the changed files outside instances/, reminder lists only the files not reasoned; 1.8.0 2026-11-15: PATH_CHECK, reasoner file list from git; 1.7.0 M0 reasoner sweep; 1.6.0 reasoner reminder; 1.5.0 K0 engine plane, G8
 
 GOLDEN_FILE = TOOLCHAIN_DIR / "golden_values.json"
 
@@ -795,9 +809,10 @@ def main() -> int:
 
     results["PATH_CHECK"] = path_check.run()
     results["TENSOR_CHECK"] = tensor_check.run()
+    results["M2_FORMULAS"] = check_M2.run()
 
     ok = True
-    for layer in ("M3", "M2", "M1", "M0", "PATH_CHECK", "TENSOR_CHECK"):
+    for layer in ("M3", "M2", "M2_FORMULAS", "M1", "M0", "PATH_CHECK", "TENSOR_CHECK"):
         layer_ok = compare(layer, results.get(layer), golden, args.verbose)
         ok &= layer_ok
         fs = (results.get(layer) or {}).get("_findings")

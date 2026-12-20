@@ -1,0 +1,78 @@
+(* ==========================================================================
+   M2_formula_notation.ebnf — the notation of an M2 structural formula
+   ==========================================================================
+   Author  : Echopraxium with the collaboration of Claude AI
+   Version : 0.1.0  (2026-12-20)
+   Home    : ontology/toolchain/grammars/M2_formula_notation.ebnf
+   Worksite: WS-3 M3_Gs_Operators_upgrade, step « Parser » (WS-0 SC-11 « M2 grammar »);
+             inventory claude/TSCG_M2_FormulaParser_Inventory_2026-12-17.md
+
+   SINGLE SOURCE of the notation of m2:hasStructuralGrammarFormula. Derived from it:
+     - m2_formula.py   the parser (one function per production below, same names),
+                       the typing, the marks check and the normal form;
+     - check_M2.py     the checker counted by the gate (section M2_FORMULAS).
+
+   The TOKENS are NOT written here. Generators, constants, derived elements and the
+   marks table are read from the M3 files of the SAME tree (no copy), so that a
+   change of notation in M3 (lot Gs-3: _^ _$ _= _<> -> _< _> _<> _=) changes the
+   parser's input, not its code:
+     generator  m3:typeSymbol of the type nodes (M3_EagleEye = Gt, M3_SphinxEye = Gm,
+                M3_OdinsWisdom with m3:grammar "Gs");
+     constant   m3:symbol of the entries of m3:grammar_foundation:SpecialElements
+                (with their grammar and role);
+     derived    m3:symbol of the m3:odins_wisdom.DerivedGsElement individuals, with
+                their m3:derivation (operands);
+     mark       the entries « X**v : reading » of m3:grammar_foundation:marksTable.
+
+   ISO/IEC 14977 conventions: "," concatenation, "|" alternative, [ ] option,
+   { } repetition, "..." terminal. Spaces are allowed between tokens.
+   ========================================================================== *)
+
+(* precedence, from the tightest:  **  >  ×  >  +  >  |                       *)
+formula     = sum , { "|" , sum } ;                  (* Gs: stereopsic fusion    *)
+sum         = product , { "+" , product } ;          (* Gm: Map sum              *)
+product     = factor , { "×" , factor } ;            (* Gt: Territory product    *)
+factor      = symbol , [ "**" , mark_value ]         (* a mark on ONE symbol     *)
+            | "(" , formula , ")" ;
+symbol      = generator | constant | derived ;       (* read from M3, see above  *)
+mark_value  = constant | derived | choice_option ;   (* the values Ω of the table*)
+
+(* A polar concept carries TWO formulas (a JSON array [f1, f2]); each is a formula.
+   Concept names (m2:Process), free words (« or ») and unknown symbols are not
+   tokens: the formula does not parse (MF001).
+
+   RULES CHECKED ON THE PARSED FORMULA (not by the productions):
+   MF002 typing    — a product of two factors or more takes Gt operands only, a sum
+                     of two terms or more Gm operands only (a term of a sum is a
+                     single factor); | takes any operand and yields Gs. A marked
+                     token keeps the grammar of its symbol (T**v is Gs). A neutral
+                     belongs to its own monoid only (_1 under +, _0 under × are
+                     ill-typed). Decided: Michel 2026-12-18 (parser Q1), 2026-12-20.
+   MF003 mark      — ** only after a symbol of the marks table, with a value of its
+                     row; an « invalid » entry or a pair absent from the table is
+                     ill-formed; no stacking (A**v**w).
+   MF004 canonical — a mark whose entry says it is written bare (A**_^ is written A)
+                     — a warning, the normal form rewrites it.
+   MF005 collision — two formulas of different concepts, or the two poles of one
+                     polar pair, with the same normal form.
+   MF007 polarity  — m2:hasPolarity other than « neutral » and no polar form (neither
+                     a pair [f1, f2] nor a Choice element in the formula) — a warning
+                     (severity to confirm, parser Q4).
+
+   NORMAL FORM (parser Q3, Michel 2026-12-18; addendum 2026-12-20):
+     × , + , | are associative and commutative: factors, terms and operands are
+     sorted; nested | are flattened; a derived element is expanded into its
+     derivation (Ambivalence -> its two options); a neutral is dropped in its own
+     monoid (_1 in a product, _0 in a sum); _{} is dropped from a |-expression only
+     if what remains is already in Gs (a Gs operand, or two operands or more) — a
+     lone x | _{} with x in Gt or Gm is the framing of x into Gs and is kept
+     (QE4 = (b)); the absorbent _* swallows the whole |-expression; a canonical
+     mark is written bare; a marked token is ONE factor, distinct from its symbol.
+
+   Examples (the test suite parses every one of them, at HEAD notation):
+     D × F | T
+     A × St × It | R + O | _^
+     St × It | V | K | _=
+     St × It × F**_$ × F**_^ × D | T
+     (D × F | T) | _$
+*)
