@@ -51,7 +51,7 @@ Formulas read on `M2_GenericConcepts.jsonld` at HEAD `ccd23b2`.
 |---|---|---|
 | Language | `Ss × F \| K` | Piet itself: a structured system of symbols producing meaning by flow |
 | Code | `It × Ss` | The transition table (colour difference → instruction) |
-| Coding | `It × St × D \| _^` / `_$` | Writing a program as an image / reading an image as a program (the IDE's compiler and interpreter) |
+| Coding | `It × St × D \| _<` / `_>` | Writing a program as an image / reading an image as a program (the IDE's compiler and interpreter) |
 | Representation | `It × St \| R \| Ss` | The image *is* the program — Map and executable at once |
 | Relation | `St × Ss` | Adjacency of two blocks: the carrier of each instruction |
 | Processor | `St × It × F × D` | The interpreter that transforms the image into an output |
@@ -140,7 +140,7 @@ through `tscg-ontology-diagnosis-pipeline`, not inside this poclet.
    uses follows from the generated Hello World image.
 4. **Decided (Michel, 2026-12-09): "Hello World"**, the reference program of the genre.
    Consequences for Step 4:
-   - the image is produced by our own Piet generator (text → image, the `Coding _^` side),
+   - the image is produced by our own Piet generator (text → image, the `Coding _<` side),
      not copied from a third-party Hello World image — no licence question, and it
      demonstrates Coding;
    - the run is long (hundreds of steps): the simulation needs a speed control and a

@@ -70,7 +70,7 @@ grammar. **Completeness**: see the ASFID lens — F is the dimension to watch.
 ## 3. Anticipated M2 GenericConcepts (formulas read at HEAD)
 
 Core:
-- **Composition** (`St × It × A | _^`, synthesis pole) — atoms compose a molecule; small
+- **Composition** (`St × It × A | _<`, synthesis pole) — atoms compose a molecule; small
   molecules compose larger ones (glucose + glucose → maltose).
 - **Constraint** (`St × A × D | O + V`) — the valence rule: what cannot be built.
 - **Emergence** (`It × St × D`) — properties and shape belong to no atom alone; isomers
@@ -82,7 +82,7 @@ Core:
 Supporting:
 - **Capacity** (`St × It | L`) — valence read as the link capacity of a node (M1 combo
   candidate below, not a new M2).
-- **Pattern** (`St × It × A | K | _^`) — functional groups (–OH, –COOH, –NH₂, C=O…) as
+- **Pattern** (`St × It × A | K | _<`) — functional groups (–OH, –COOH, –NH₂, C=O…) as
   recurring sub-graphs that carry a family's behaviour.
 - **Modularity** (`St × It`) and **Imbrication** (`St × St`) — a base inside a nucleotide,
   a glucose inside a disaccharide: built bricks reused as wholes.
@@ -217,21 +217,21 @@ Every M2 formula and definition below was read in `M2_GenericConcepts.jsonld` at
 
 | M2 | Formula | Role in OrganicAlchemy |
 |---|---|---|
-| Composition | `St × It × A \| _^` | atoms → molecule; small molecules → larger ones |
+| Composition | `St × It × A \| _<` | atoms → molecule; small molecules → larger ones |
 | Constraint | `St × A × D \| O + V` | the saturation rule: what cannot be built |
 | Capacity | `St × It \| L` | upper structural limit → the valence of an atom |
 | Node / Link / Network | `St × It \| L` / `St × It × F` / `St × It × F` | atom / bond / molecule as a graph |
 | Topology | `St \| L` | chain, branch, ring |
 | Invariant | `St × A` | atoms and valences conserved across assembly |
 | Emergence | `It × St × D` | properties and shape of no atom alone; isomers |
-| Pattern | `St × It × A \| K \| _^` | functional group (–OH, –COOH, –NH₂, C=O…) as a reusable motif |
+| Pattern | `St × It × A \| K \| _<` | functional group (–OH, –COOH, –NH₂, C=O…) as a reusable motif |
 | Modularity / Hierarchy | `St × It` / `St × A` | bricks reused as wholes; atoms → groups → molecules → mini-polymers |
 | Symmetry | `St` | invariance under transformation — its mirror breaking gives chirality |
 | Polarity | `St × It × A` | N mutually exclusive poles: L/D, cis/trans, α/β (N = 2) |
 | Signature | `It × Ss \| V` | unique identification → the canonical graph the game matches |
 | Code | `It × Ss` | rules of transformation between domains → nomenclature (graph ↔ name) |
 | Representation | `It × St \| R \| Ss` | IUPAC name, SMILES, 2D / 3D depictions |
-| Fusion | `St × D \| _^` / `St × D \| _$` | union / separation → condensation / hydrolysis |
+| Fusion | `St × D \| _<` / `St × D \| _>` | union / separation → condensation / hydrolysis |
 | Transformation | `D × St × It` | change of structure and identity in a reaction |
 
 Considered and **rejected** after reading the definitions: `Imbrication` (`St × St`) is
@@ -251,7 +251,7 @@ processing role) — not a chemical family.
 | Isomerism | `Fm2(Composition, Emergence, Signature)` | same composition, different graph or configuration → different molecule |
 | Chirality | `Fm2(Symmetry, Polarity)` | broken mirror symmetry, two exclusive poles |
 | ChemicalNomenclature | `Fm2(Code, Representation, Signature)` | IUPAC / SMILES: reversible encoding of the graph |
-| Condensation | `Fm2(Fusion, Transformation)` | pole `_^` = condensation (releases H₂O), pole `_$` = hydrolysis; general (esters, amides), hence Chemistry, not Biochemistry |
+| Condensation | `Fm2(Fusion, Transformation)` | pole `_<` = condensation (releases H₂O), pole `_>` = hydrolysis; general (esters, amides), hence Chemistry, not Biochemistry |
 
 ### M1 candidates — new extension `M1_Biochemistry`
 

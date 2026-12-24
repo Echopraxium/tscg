@@ -133,7 +133,7 @@
       { name: 'Layer',            formula: 'St × It × A | R', note: 'Nested levels: molecular -> cellular -> tissue -> organism.' },
       { name: 'Step',             formula: 'S × I × D', note: 'Each pole is a Step. M2 example: "Butterfly egg stage".' },
       { name: 'Stase',            formula: 'S × A', note: 'Imaginal discs dormant, reversible (replaces candidate Latency).' },
-      { name: 'Activation', formula: 'A × D | _^', note: 'Activation of dormant discs at emergence (replaces candidate Latency).' },
+      { name: 'Activation', formula: 'A × D | _&lt;', note: 'Activation of dormant discs at emergence (replaces candidate Latency).' },
       { name: 'Memory',           formula: '∫(D−F)dτ', note: 'Larval learning retained through CNS continuity.' }
     ]
   };

@@ -453,7 +453,7 @@
       '<li><b>Auto-rotate</b> — toggle a slow turntable (off by default).</li>' +
       '<li><b>Drag / pinch</b> — orbit freely and zoom to inspect.</li>' +
       '<li>Pause on the <b>Caterpillar</b> to see it crawl, or the <b>Imago</b> to see it flap.</li>' +
-      '<li>On the <b>Pupa</b>, the translucent chrysalis reveals the imago forming inside — imaginal discs dormant (<i>Stase</i>, S × A) then activated at emergence (<i>Activation</i>, A × D | _^).</li>' +
+      '<li>On the <b>Pupa</b>, the translucent chrysalis reveals the imago forming inside — imaginal discs dormant (<i>Stase</i>, S × A) then activated at emergence (<i>Activation</i>, A × D | _&lt;).</li>' +
       '</ul>';
   }
   buildSidebar();

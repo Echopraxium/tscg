@@ -16,7 +16,7 @@ the fundamental failure of pure CMY (`CMY(100,100,100) ≠ black`). CMYK is the 
 industry standard for all printed materials.
 
 > **TSCG insight:** the K channel completes the convergence toward true black that impure
-> CMY pigments fail to reach (`m2:Convergence`, pole `| _^`, read on the CMY → CMYK evolution).
+> CMY pigments fail to reach (`m2:Convergence`, pole `| _<`, read on the CMY → CMYK evolution).
 > It also demonstrates Map evolution through falsification.
 
 ### Key Characteristics

@@ -227,7 +227,7 @@ Aligned with **M2 v16.16.0** (Structural Grammar notation ×, |). The formal act
 - **Mode** (6 discrete operational states) → subsumed by **Behavior** + **Step**.
 - **Switch** (discrete state transitions) → **Threshold** (trigger) + inter-Step transitions.
 - **Cycle** (generational loop) → expressed by the ordered **Behavior** network + lifecycle closure (Imago → Egg). *(call to confirm)*
-- **Latency** (candidate; imaginal discs as latent potential) → **not lost but absorbed** by the existing pair **Stase** (`St × A`, dormant/reversible) + **Activation** (`A × D \| _^`). (Potentialization, used first, was removed from M2 on 2026-11-22: redundant with Activation.) No new M2 candidate required.
+- **Latency** (candidate; imaginal discs as latent potential) → **not lost but absorbed** by the existing pair **Stase** (`St × A`, dormant/reversible) + **Activation** (`A × D \| _<`). (Potentialization, used first, was removed from M2 on 2026-11-22: redundant with Activation.) No new M2 candidate required.
 
 ### 4.2 Informal observations (not in the formal activation)
 Vulnerability, Trade-off and Code appear descriptively in the analysis but are not part of the formal M2 activation set for this poclet.
@@ -377,7 +377,7 @@ Following the Domain Hybrid Tensor Product 5D framework:
 
 ### 11.1 Key Insights
 1. **Emergence Matters**: Treating emergence as a distinct pole (not just transition) captures critical vulnerability and deployment dynamics
-2. **Dormancy → Activation**: imaginal discs modelled by **Stase** (`St × A`) + **Activation** (`A × D \| _^`) — the former *Latency* candidate, now absorbed by existing M2 concepts
+2. **Dormancy → Activation**: imaginal discs modelled by **Stase** (`St × A`) + **Activation** (`A × D \| _<`) — the former *Latency* candidate, now absorbed by existing M2 concepts
 3. **6-Pole Architecture**: the granularity chosen for complete holometaboly
 4. **Cultural-Scientific Bridge**: Metamorphosis serves as both rigorous biological model and rich cultural metaphor
 

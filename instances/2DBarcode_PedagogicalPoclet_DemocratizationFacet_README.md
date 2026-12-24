@@ -56,7 +56,7 @@ This poclet is the **strongest candidate in the current corpus for illustrating 
 
 Secondary concepts illustrated:
 
-- `m2:Coding` (Encoding/Decoding pair) — the transformation `It × St × D | _^/_$`
+- `m2:Coding` (Encoding/Decoding pair) — the transformation `It × St × D | _</_>`
 - `m2:Redundancy` — error correction as structural over-specification
 - `m2:Symmetry` — QR finder pattern (rotationally asymmetric by design to allow orientation detection)
 - `m2:Trade-off` — module density vs. error correction capacity vs. physical size

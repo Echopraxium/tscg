@@ -41,24 +41,24 @@ A signature has four coordinates:
 - **Stage** — where the flow is deformed: `Capture` (what enters), `Interpretation`
   (what it means), `Decision` (what to do), `Memory` (what is kept).
 - **Operator** — the M2 GenericConcept carrying the deformation.
-- **Polarity** — `_^` amplify / `_$` attenuate, when the operator is polar.
+- **Polarity** — `_<` amplify / `_>` attenuate, when the operator is polar.
 - **Frame** — the reference distorted: `Self`, `Group`, `World`, `Time`.
 
 | # | Bias | Stage | Operator (M2) | Frame | Deformation |
 |---|------|-------|---------------|-------|-------------|
 | 1 | Anchoring | Decision | `Trajectory` (A × D × F) | World | estimate converges to a misplaced attractor (first value) |
-| 2 | Availability heuristic | Capture | `Amplification` _^ | World | easy-to-recall = frequent |
-| 3 | Confirmation bias | Capture | `Feedback Loop` + `Amplification` _$ | Self | dissonant signals attenuated, belief reinforced |
-| 4 | Negativity bias | Capture | `Amplification` _^ | World | negative signals over-weighted |
+| 2 | Availability heuristic | Capture | `Amplification` _< | World | easy-to-recall = frequent |
+| 3 | Confirmation bias | Capture | `Feedback Loop` + `Amplification` _> | Self | dissonant signals attenuated, belief reinforced |
+| 4 | Negativity bias | Capture | `Amplification` _< | World | negative signals over-weighted |
 | 5 | Base-rate neglect | Interpretation | `Context` (O + R + Im + E) | World | statistical context dropped for the vivid case |
 | 6 | Framing effect | Interpretation | `Context` | World | same content, different frame, different Map |
 | 7 | Decoy effect | Decision | `Context` | World | an irrelevant option re-scales the comparison |
 | 8 | Bias blind spot | Interpretation | `Observer` (It × A \| O + Im \| K) | Self | observer exempts itself from observation |
-| 9 | Clustering illusion | Interpretation | `Pattern` (Recognition) _^ | World | pattern found in noise |
-| 10 | Gambler's fallacy | Interpretation | `Balance` (A × St × F \| _=) | Time | return-to-equilibrium imposed on independent events |
-| 11 | Illusory correlation | Interpretation | `Pattern` _^ / `Link` | World | link imagined between unrelated events |
-| 12 | Halo effect | Interpretation | `Coherence` _^ | World | one trait propagates to the whole judgment |
-| 13 | Stereotyping | Interpretation | `Pattern` (Reuse) _$ | Group | category applied to the individual |
+| 9 | Clustering illusion | Interpretation | `Pattern` (Recognition) _< | World | pattern found in noise |
+| 10 | Gambler's fallacy | Interpretation | `Balance` (A × St × F \| _<>) | Time | return-to-equilibrium imposed on independent events |
+| 11 | Illusory correlation | Interpretation | `Pattern` _< / `Link` | World | link imagined between unrelated events |
+| 12 | Halo effect | Interpretation | `Coherence` _< | World | one trait propagates to the whole judgment |
+| 13 | Stereotyping | Interpretation | `Pattern` (Reuse) _> | Group | category applied to the individual |
 | 14 | In-group bias | Decision | `Polarity` (St × It × A) | Group | value split by membership |
 | 15 | Fundamental attribution error | Interpretation | `Observer` | Self | others' acts read as `Agent`, own as `Environment` |
 | 16 | False consensus effect | Interpretation | `Observer` | Self | own view taken as the group's |
@@ -69,13 +69,13 @@ A signature has four coordinates:
 | 21 | Optimism bias | Decision | `Trajectory` | Self | favorable outcome as attractor |
 | 22 | Sunk cost fallacy | Decision | `Memory` (∫(D−F)dτ) | Time | accumulated past investment weighs on the choice |
 | 23 | Status quo bias | Decision | `Stase` (St × A) | Time | current state as attractor |
-| 24 | Loss aversion | Decision | `Amplification` _^ | Self | losses weighted more than equal gains |
+| 24 | Loss aversion | Decision | `Amplification` _< | Self | losses weighted more than equal gains |
 | 25 | Endowment effect | Decision | `Stase` / `Identity` | Self | owned object absorbed into the self |
 | 26 | Hyperbolic discounting | Decision | `Gradient` (time) | Time | future value attenuated non-linearly |
 | 27 | Bandwagon effect | Decision | `Network` + `Feedback Loop` | Group | adoption amplified by adoption |
 | 28 | Authority bias | Interpretation | `Mediator` (F × It \| K) | Group | source credibility replaces content check |
 | 29 | Hindsight bias | Memory | `Coherence` + `Memory` | Time | past Map rewritten to fit the outcome |
-| 30 | Peak–end rule | Memory | `Amplification` _^/_$ | Time | peak and end amplified, duration attenuated |
+| 30 | Peak–end rule | Memory | `Amplification` _</_> | Time | peak and end amplified, duration attenuated |
 
 ## 4. Clusters read from the signatures
 
@@ -84,7 +84,7 @@ Grouping by operator family (stage and frame as secondary keys):
 | Cluster | Operator family | Biases | Size |
 |---------|-----------------|--------|------|
 | **Self-referential observer** | `Observer` | 8, 15, 16, 17, 18, 20 | 6 |
-| **Signal weighting** | `Amplification` _^/_$ | 2, 4, 24, 30 | 4 |
+| **Signal weighting** | `Amplification` _</_> | 2, 4, 24, 30 | 4 |
 | **Phantom patterns** | `Pattern`, `Balance` | 9, 10, 11, 13 | 4 |
 | **Frame / context** | `Context` | 5, 6, 7 | 3 |
 | **Projected trajectory** | `Trajectory`, `Gradient` | 1, 19, 21, 26 | 4 |

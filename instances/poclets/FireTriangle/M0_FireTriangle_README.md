@@ -185,8 +185,8 @@ Beyond the scalar gap, the model ASFID profile diverges from the observed-fire A
 | GenericConcept | Role | Formula |
 |-------------|------|---------|
 | **Component** | Identifies Fuel, O₂, Heat as elementary parts | St × It \| L |
-| **Synergy** | Explains emergence (1+1+1 = Fire, not 3) | It × D \| _^ |
-| **Composition** | Bottom-up assembly of components into system | St × It × A \| _^ |
+| **Synergy** | Explains emergence (1+1+1 = Fire, not 3) | It × D \| _< |
+| **Composition** | Bottom-up assembly of components into system | St × It × A \| _< |
 | **Trigger** | Heat initiates process when threshold crossed | D × It |
 | **Process** | Combustion as dynamic transformation | D × F |
 

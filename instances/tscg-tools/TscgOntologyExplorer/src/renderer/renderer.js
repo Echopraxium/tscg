@@ -655,14 +655,14 @@ function createDrawer (title, props) {
     if (Array.isArray(v)) {
       const isPolarFormula = k.toLowerCase().includes('structuralgrammarformula')
         && v.length === 2
-        && v.some(f => f.includes('_^') || f.includes('_$') || f.includes('_{+}') || f.includes('_{-}'))
+        && v.some(f => /_<(?!>)|_>(?!<)/.test(f) || f.includes('_{+}') || f.includes('_{-}'))
 
       if (isPolarFormula) {
         // Render as a 2-element array table — full formula on each row
         const table = document.createElement('table')
         table.style.cssText = 'width:100%;border-collapse:collapse;font-size:11px;margin-top:2px'
         for (const [i, formula] of v.entries()) {
-          const isPos  = formula.includes('_^') || formula.includes('_{+}')
+          const isPos  = /_<(?!>)/.test(formula) || formula.includes('_{+}')
           const color  = isPos ? 'var(--success, #4caf82)' : 'var(--danger, #e07070)'
           const tr     = document.createElement('tr')
           const tdIdx  = document.createElement('td')

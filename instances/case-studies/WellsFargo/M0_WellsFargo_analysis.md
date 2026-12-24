@@ -64,9 +64,9 @@ All five dimensions are active.
 - **Regulation** (`A × St × F`) — the management control loop, here corrupted.
 - **FeedbackLoop** (`m2:Process × m2:Align | …`) — goals → pressure → gaming → good
   figures → higher goals (positive polarity).
-- **Amplification** (`F × D × It | R + O | _^`) — escalation of goals and of gaming.
+- **Amplification** (`F × D × It | R + O | _<`) — escalation of goals and of gaming.
 - **Alignment** (`It × A × St`) — its failure: indicator and intended value diverge.
-- **Activation** (`A × D | _^` / `| _$`) — inhibition (`_$`) of the survey channel.
+- **Activation** (`A × D | _<` / `| _>`) — inhibition (`_>`) of the survey channel.
 - **Trajectory** (`A × D × F`) — the six-phase path.
 - **Bifurcation** (`D × F | L`) — public exposure.
 - **Constraint** — regulatory limits restored by the external correction.

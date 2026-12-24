@@ -251,7 +251,7 @@ CMYK: `# M0_CMYK_Subtractive — CMYK Subtractive Color Synthesis Poclet
 
 It extends the theoretical CMY model with a fourth **Key (Black)** channel, solving the fundamental failure of pure CMY (\`CMY(100,100,100) ≠ black\`). CMYK is the global industry standard for all printed materials.
 
-> **TSCG insight:** the K channel completes the convergence toward true black that impure CMY pigments fail to reach (\`m2:Convergence\`, pole \`| _^\`, read on the CMY → CMYK evolution). It also demonstrates Map evolution through falsification.
+> **TSCG insight:** the K channel completes the convergence toward true black that impure CMY pigments fail to reach (\`m2:Convergence\`, pole \`| _<\`, read on the CMY → CMYK evolution). It also demonstrates Map evolution through falsification.
 
 ### Key Characteristics
 
@@ -435,7 +435,7 @@ const CONCEPTS = {
       { name: 'Dynamic', concepts: [
         { name: 'm2:Transformation',role: 'GCR/UCR algorithms; CMYK ↔ RGB conversion' },
         { name: 'm2:Fusion',       role: 'Four-ink halftone fusion → printed color' },
-        { name: 'm2:Convergence', role: 'Convergence aspect (| _^): K completes the convergence toward true black that impure CMY pigments fail to reach' },
+        { name: 'm2:Convergence', role: 'Convergence aspect (| _&lt;): K completes the convergence toward true black that impure CMY pigments fail to reach' },
       ]},
       { name: 'Relational', concepts: [
         { name: 'm2:Synergy',      role: 'K resolves CMY failure → emergent print quality' },

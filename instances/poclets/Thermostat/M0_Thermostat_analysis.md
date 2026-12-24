@@ -46,7 +46,7 @@ exists as a playable, tested scale model (the kit), which is unusual for a pocle
 | Room, Radiator | `m2:Storage` | `St × F` | accumulate heat |
 | Room, Radiator | `m1:Inertia` | `Fm2(Storage, Entropy)` (was `Fm2(Memory, Entropy)` before WS-3 GS-9) | thermal inertia; the radiator's delay causes overshoot |
 | Heater | `m2:Transducer` | `F × St × It` | converts electric power (or gas) into heat |
-| Heater on/off | `m2:Activation` | `A × D \| _^` / `_$` | the command enables or blocks the heat flow |
+| Heater on/off | `m2:Activation` | `A × D \| _<` / `_>` | the command enables or blocks the heat flow |
 | Wall (losses) | `m2:Dissipation` | `F × D` | heat degraded toward the outside |
 | Outside | `m2:Environment` | `F × It` | the cold the room exchanges with |
 | Room − outside | `m2:Gradient` | `F × T` | the temperature gap drives the losses |
@@ -56,7 +56,7 @@ exists as a playable, tested scale model (the kit), which is unusual for a pocle
 | Whole loop | `m2:FeedbackLoop` | `m2:Process × m2:Alignment × m2:Homeostasis` | negative loop |
 | Whole loop | `m2:Regulation` | `A × St × F` | keeps the room within a range |
 | Whole loop | `m2:Homeostasis` | `A × St × F \| L` | stable temperature despite perturbations |
-| Mean regime | `m2:Balance` | `A × St × F \| _=` | on average, heating compensates the losses |
+| Mean regime | `m2:Balance` | `A × St × F \| _<>` | on average, heating compensates the losses |
 | Curve | `m2:Trajectory` | `A × D × F` | the temperature path, the sawtooth |
 | Thermometers, panel | `m2:Observer` | `It × A` | measurement and reading |
 

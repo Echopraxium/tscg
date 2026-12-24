@@ -38,7 +38,7 @@ doing, and removes the part that was false.
 | `Homeostasis = A⊗S⊗F⊗I⊗D` | `A × St × F \| L` — 5 dimensions claimed, 4 real, and the `L` pole missing |
 | `Transducer = F⊗I` | `F × S × I` — `S` was missing |
 | `Threshold = A⊗I⊗F` | `A × I` — `F` was spurious |
-| `Entropy = D⊗F` | `F × It × D \| _^` / `\| _$` — `It` and both poles missing |
+| `Entropy = D⊗F` | `F × It × D \| _<` / `\| _>` — `It` and both poles missing |
 | `Gradient = ⊗₂F` | `F × T` — `⊗₂F` is not a formula in any notation |
 
 A mechanical `⊗ → ×` substitution would have preserved every one of these errors in
@@ -185,7 +185,7 @@ Gap increased from 0.05 (v1.0.0, Coherent) to 0.07 (v2.x, OnCriticalLine) with t
 | `m2:Network` | `S × I × F` | Food web underlying the pyramid |
 | `m2:Emergence` | — | Ecosystem services (pollination, carbon sequestration) |
 | `m2:Transducer` | `F × S × I` | Humanity converts geological energy into trophic control (fossil-fuel bypass) |
-| `m2:Entropy` | `F × It × D \| _^` / `\| _$` | Accelerated irreversibility: mass extinction = absorbing state; AP ≥ 0.70 seals cascade |
+| `m2:Entropy` | `F × It × D \| _<` / `\| _>` | Accelerated irreversibility: mass extinction = absorbing state; AP ≥ 0.70 seals cascade |
 | `m2:Processor` | It_score | Humanity's technological information processing enabling supra-trophic strategy |
 
 **Total M2 GenericConcepts mobilised: 15**
