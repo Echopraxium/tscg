@@ -35,7 +35,7 @@
 | `M0_AdaptiveImmuneResponse.jsonld` | Reference poclet — biology domain |
 | `M0_Yggdrasil.jsonld` | Reference poclet — mythology domain (pending reformulation) |
 | `M0_TrophicPyramid.jsonld` | Reference poclet — ecology domain |
-| `TO_DO.txt` | Active task list — ongoing development priorities |
+| `docs/ROADMAP.md` | Roadmap — current status, next action, backlog (replaces `TO_DO.txt`, archived in `_02_housekeeping/2026_12_26/`) |
 | `encoding_correspondances.json` | 220-entry UTF-8 correction reference (⊗, →, Greek letters) |
 
 ---

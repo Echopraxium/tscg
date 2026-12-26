@@ -85,15 +85,16 @@ Marks `**` (A, D, St, F, T, L): one central table, `ExternalCompositionLaw` in t
 Watch the separator — the **folder** is `check-M1` (hyphen), the **file** is
 `check_M1.py` (underscore); mixing them gives a 404.*
 
-## Debt & worksites routing — `[✓ HEAD 2026-12-09]`
+## Debt & worksites routing — `[✓ HEAD 2026-12-26]`
 
 | Purpose | Path |
 |---|---|
+| Roadmap — where work stands, next action, open points, backlog (replaces `TO_DO.txt`) | `docs/ROADMAP.md` |
 | Technical debt, master level (how measured, by owner, reduction path) | `ontology/docs/_01_Worksite/TSCG_Debt_Overview.md` |
 | LayerCake Health Map snapshots (dated, named after a `main` commit) | `ontology/docs/_01_Worksite/LayerCakeHealthMap/` |
 | Worksite registry | `ontology/docs/_01_Worksite/worksite.yaml` (+ `WS-n/worksite.yaml`) |
 | Worksite map | `ontology/docs/_01_Worksite/WS-0/_00_TSCG_Worksite_Map.md` |
-| Session HandOvers | `ontology/docs/_01_Worksite/WS-n/Next_Conversation_<date>/` — the latest is the most recent date across all `WS-n` (housekeeping sessions: `_02_housekeeping/<date>/`). A pointer to "the latest" goes stale: list the folders at HEAD. |
+| Session HandOvers | Since 2026-12-26 the latest state is compiled in `docs/ROADMAP.md`; HandOvers are archived under `_02_housekeeping/<date>/`. Older ones: `ontology/docs/_01_Worksite/WS-n/Next_Conversation_<date>/`. |
 
 ## M0 instances routing
 

@@ -1,6 +1,6 @@
 # TSCG — Repository File Tree
 
-*Generated from `git ls-files` (1732 tracked files). Directory-level map; backup / `node_modules` / `_sim` / cache folders are collapsed to a count. ★ = live authority file, i.e. the canonical layer ontology under `ontology/` (read it from HEAD). Regenerate with `tscg_generate_filetree.py` after structural changes, then reload it into Project Knowledge.*
+*Generated from `git ls-files` (1751 tracked files). Directory-level map; backup / `node_modules` / `_sim` / cache folders are collapsed to a count. ★ = live authority file, i.e. the canonical layer ontology under `ontology/` (read it from HEAD). Regenerate with `tscg_generate_filetree.py` after structural changes, then reload it into Project Knowledge.*
 
 - **.claude/**
   - **skills/**
@@ -171,6 +171,24 @@
     - TSCG_HandOver_2026-12-12_M1-NetworkTechnology.md
     - TSCG_HandOver_2026-12-12_M2-review_group-StItF.md
     - TSCG_M2-M1_Changes_since_2026-12-01.md
+  - **2026_12_15/**
+    - TSCG_HandOver_2026-12-15_consolidated.md
+  - **2026_12_16/**
+    - TSCG_HandOver_2026-12-16_consolidated.md
+    - TSCG_HandOver_2026-12-16_evening_consolidated.md
+  - **2026_12_18/**
+    - TSCG_HandOver_2026-12-18_consolidated.md
+  - **2026_12_25/**
+    - TSCG_Gs3_Item_EmptyStereopsis_2026-12-20.md
+    - TSCG_Gs3a_Inventory_2026-12-18.md
+    - TSCG_HandOver_2026-12-20_parser_for_Gs-3a.md
+    - TSCG_HandOver_2026-12-24_ClaimLess_for_suite9.md
+    - TSCG_Lot_M3_Gs_Inventory_2026-12-16.md
+    - TSCG_M2_FormulaParser_Inventory_2026-12-17.md
+    - TSCG_Preprint_S2_ClaimLess_Inventory_2026-12-25.md
+    - TSCG_Research_M3_Axiomatics_2026-12-20.md
+  - **2026_12_26/**
+    - TO_DO.txt
 - **_03_SerendipCrates/**
   - **3DTradeHistory/**
     - CRATE.md
@@ -331,7 +349,6 @@
     - M2_FormulasReference_v15.10.0.md
     - macros.txt
     - poclet_terminology.md
-    - TO_DO.txt
     - TSCG_FileTree.md
     - TSCG_ReferenceCorpus.md
     - TSCG_ReferenceCorpus_Bootstrap.md
@@ -341,6 +358,7 @@
     - TSCG_ValueSpace_User_Guide.md
   - **semweb/**
     - SemwebVocabularies_Atlas.html
+  - ROADMAP.md
 - **domain_format_fix_backups/** _(collapsed, 5 entries)_
 - **instances/**
   - **_00_simulation gallery/**
@@ -1676,6 +1694,7 @@
         - **Next_Conversation_2026-12-09/**
           - TSCG_HandOver_2026-12-09_named-constants_WS3-processor-cluster.md
         - M2_Formulas_Review_with_Gs_README.md
+        - TSCG_Gc_DryRun_2026-12-16.md
       - **WS-5/**
         - **Next_Conversation_2026-10-03/**
           - legend.dot
@@ -1828,10 +1847,13 @@
       - M1_Schema_shacl.ttl
       - shacl_after.txt
     - **check-M2/**
+      - check_M2.py
       - M2_MonoidalFormula_Schema_shacl.ttl
     - **grammars/**
       - Fm2_notation.ebnf
       - fm2_notation.py
+      - m2_formula.py
+      - M2_formula_notation.ebnf
       - M3_Structural_Schema_shacl.ttl
     - **ontology-linter/**
       - _00_open_cmd_window.bat
@@ -1867,10 +1889,12 @@
         - ext.py
         - shacl_runner.py
       - **tests/**
+        - test_axis.py
         - test_doc.py
         - test_fm2_notation.py
         - test_m1_combo_punning.py
         - test_m1_domains.py
+        - test_m2_formula.py
         - test_shacl_runner.py
         - test_structural_grammar.py
       - sources.py

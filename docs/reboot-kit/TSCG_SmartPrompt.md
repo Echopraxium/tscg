@@ -1,7 +1,7 @@
-# TSCG Smart Prompt v17.0.0 — Deterministic Session Loader
+# TSCG Smart Prompt v17.1.0 — Deterministic Session Loader
 
 **Author**: Echopraxium with the collaboration of Claude AI
-**Date**: 2026-08-11
+**Date**: 2026-08-11 (17.1.0: 2026-12-26 — `docs/ROADMAP.md`)
 **Supersedes**: v16.3.0 (a 499-line content snapshot — retired as structurally dirty)
 
 > **What changed and why.** v16.x carried framework *content* — versions, corpus
@@ -51,6 +51,9 @@ The full routing table (which file owns which authority) lives in
 Full discipline, including the verify-before-assert reflex and the executable
 checks: the **`head-over-memory`** skill.
 
+**Where work stands** — read **`docs/ROADMAP.md`** on HEAD (current status, next
+action, open points, backlog) before proposing work.
+
 ---
 
 ## 3. Fresh session state — injected below, never from memory
@@ -79,13 +82,18 @@ two rules**:
    the **fresh session state** of §3 (where the worksite stands, what's in the
    working copy, what gate is open).
 
+At the end of a session, the state goes into **`docs/ROADMAP.md`** (*Current
+status*, *Next action & open points*), in the same lot as the work. A HandOver, if
+one is written, is archived under `_02_housekeeping/<YYYY_MM_DD>/`; it does not stay
+in the claude.ai Project.
+
 So both instruments are thin loaders. The Smart Prompt boots a clean session;
 the HandOver resumes a worksite. Neither is ever allowed to become a content
 snapshot again — that is what made v16.x rot.
 
 ---
 
-**Version**: 17.0.0 · **Author**: Echopraxium with the collaboration of Claude AI
+**Version**: 17.1.0 · **Author**: Echopraxium with the collaboration of Claude AI
 
 *This file should itself live in the repo (so it has a HEAD) — suggested:
 `ontology/docs/_01_Worksite/` alongside the worksite map.*
