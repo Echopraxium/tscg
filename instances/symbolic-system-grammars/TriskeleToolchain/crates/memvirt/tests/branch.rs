@@ -56,7 +56,7 @@ fn a_resolver_decides_conflicts() {
     a.store(x, 0, 4).unwrap();
     b.store(x, 0, 6).unwrap();
     s.join(a).unwrap();
-    s.join_with(b, |c| c.ours * 10 + c.theirs);
+    s.join_with(b, |c| c.ours * 10 + c.theirs).unwrap();
     assert_eq!(s.get(x), [46]);
 }
 
@@ -113,7 +113,7 @@ fn private_memory_cannot_leak() {
     assert_eq!(m.free(Handle::Shared(x)), Err(Fault::ReadOnly));
 }
 
-/// Known limit, kept visible: each branch checks a rule on a stale read, both merge, the rule breaks.
+/// Limit of `Exclusive`, kept visible (tests/strict.rs has the cure): each branch checks a rule on a stale read, both merge, the rule breaks.
 #[test]
 fn write_skew_is_not_detected() {
     let mut s = Shared::new();

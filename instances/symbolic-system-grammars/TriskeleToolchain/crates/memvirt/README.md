@@ -12,6 +12,7 @@ Run from this folder (`crates/memvirt`):
     cargo run --release --example demo
     cargo run --release --example bench
     cargo run --release --example branches
+    cargo run --release --example strict
 
 | File | Role |
 |---|---|
@@ -29,6 +30,7 @@ The library has no `unsafe` and no dependency. The benchmark uses `unsafe` for i
 - Memory is made of 8-byte words, with no byte access or interior pointers.
 - Leaks are not detected, only capped by the quota.
 - Supervisor tasks take turns on one thread, and messages are integers. Branches use real threads.
-- Branches compare writes only: a decision based on a stale read is not detected (write skew).
+- Only `Strict` objects track reads. With the other merge rules, a decision based on a stale read
+  is not detected (write skew).
 - No FFI: native code would bypass every check.
 - After a restart, the message being handled is lost and the task starts from scratch.

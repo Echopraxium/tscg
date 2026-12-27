@@ -1,6 +1,6 @@
 // memvirt/src/branch.rs
 // Author: Echopraxium with the collaboration of Claude AI
-// Version: 0.1.0
+// Version: 0.1.1
 
 //! Concurrent access without locks: each task works on its own branch of the shared objects,
 //! and branches are merged at a rendezvous. Same family as Concurrent Revisions.
@@ -10,11 +10,12 @@
 //! - Every object declares how concurrent writes are merged, one word at a time.
 //! - A join is all or nothing: on conflict, the shared state is untouched.
 //!
-//! Limit (write skew): only writes are compared. A branch that *read* a value changed
-//! meanwhile by another one is not detected.
+//! `Strict` objects also track reads: a branch that relied on a value changed meanwhile is
+//! refused. With the other rules only writes are compared, so a decision taken on a stale
+//! read goes unnoticed (write skew).
 use crate::heap::{Fault, Memory};
 use crate::inline::{InlineHeap, InlineRef};
-use std::sync::Arc;
+use std::{cell::Cell, sync::Arc};
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Merge {
@@ -26,6 +27,9 @@ pub enum Merge {
     Union,
     /// Two different concurrent writes to the same word are a conflict.
     Exclusive,
+    /// Refuse a branch if any word it read or wrote has changed since its fork. Tasks that
+    /// use only `Strict` objects behave as if they had run one after the other.
+    Strict,
 }
 
 /// Names a shared object. Only `Shared::add` creates one.
@@ -40,7 +44,7 @@ pub struct Conflict {
     pub base: i64,
     /// Current shared value, written by a branch already joined.
     pub ours: i64,
-    /// Value in the branch being joined.
+    /// Value in the branch being joined. Equal to `base` if a `Strict` word was only read.
     pub theirs: i64,
 }
 
@@ -65,9 +69,40 @@ pub struct Shared {
     id: Arc<()>,
 }
 
+/// An object as seen by a branch.
+struct Copy {
+    data: Arc<Vec<i64>>,
+    /// `Strict` objects only (empty otherwise): one bit per word read or written.
+    touched: Vec<Cell<u64>>,
+}
+
+impl Copy {
+    #[inline(always)]
+    fn touch(&self, i: usize) {
+        if let Some(w) = self.touched.get(i / 64) {
+            w.set(w.get() | 1 << (i % 64));
+        }
+    }
+    fn touch_all(&self) {
+        self.touched.iter().for_each(|w| w.set(u64::MAX));
+    }
+    fn is_touched(&self, i: usize) -> bool {
+        self.touched[i / 64].get() >> (i % 64) & 1 == 1
+    }
+}
+
+/// What became of a task run by `settle`.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub struct Settled {
+    /// Never `Conflicts`.
+    pub outcome: Outcome,
+    /// Round in which the task ended, from 1. Tasks took effect by round, then in list order.
+    pub round: usize,
+}
+
 pub struct Branch {
     base: Vec<Arc<Vec<i64>>>,
-    now: Vec<Arc<Vec<i64>>>,
+    now: Vec<Copy>,
     origin: Arc<()>,
 }
 
@@ -85,20 +120,25 @@ impl Shared {
         &self.objects[r.0 as usize].data
     }
 
-    /// Copies one pointer per object, never the data.
+    /// Copies one pointer per object, never the data. `Strict` objects add one bit per word.
     pub fn fork(&self) -> Branch {
         let base: Vec<_> = self.objects.iter().map(|o| o.data.clone()).collect();
-        Branch { now: base.clone(), base, origin: self.id.clone() }
+        let now = self.objects.iter().map(|o| Copy {
+            data: o.data.clone(),
+            touched: vec![Cell::new(0); if o.rule == Merge::Strict { o.data.len().div_ceil(64) } else { 0 }],
+        });
+        Branch { now: now.collect(), base, origin: self.id.clone() }
     }
 
     /// Merge a branch, or list every conflict and change nothing.
     pub fn join(&mut self, branch: Branch) -> Result<(), Vec<Conflict>> {
         let mut conflicts = Vec::new();
-        let merged = self.merge(&branch, |c| {
+        let (merged, mut stale) = self.merge(&branch, |c| {
             let ours = c.ours;
             conflicts.push(c);
             ours
         });
+        conflicts.append(&mut stale);
         if !conflicts.is_empty() {
             return Err(conflicts);
         }
@@ -106,10 +146,15 @@ impl Shared {
         Ok(())
     }
 
-    /// Merge a branch, asking `resolve` for the value of each conflicting word.
-    pub fn join_with(&mut self, branch: Branch, resolve: impl FnMut(Conflict) -> i64) {
-        let merged = self.merge(&branch, resolve);
+    /// Merge a branch, asking `resolve` for the value of each conflicting `Exclusive` word.
+    /// A stale `Strict` word is still refused: the task decided on it, so no value repairs that.
+    pub fn join_with(&mut self, branch: Branch, resolve: impl FnMut(Conflict) -> i64) -> Result<(), Vec<Conflict>> {
+        let (merged, stale) = self.merge(&branch, resolve);
+        if !stale.is_empty() {
+            return Err(stale);
+        }
         self.commit(merged);
+        Ok(())
     }
 
     fn commit(&mut self, merged: Vec<(usize, Arc<Vec<i64>>)>) {
@@ -118,16 +163,24 @@ impl Shared {
         }
     }
 
-    fn merge(&self, b: &Branch, mut resolve: impl FnMut(Conflict) -> i64) -> Vec<(usize, Arc<Vec<i64>>)> {
+    /// Returns the new contents, and the stale words of `Strict` objects.
+    #[allow(clippy::type_complexity)]
+    fn merge(&self, b: &Branch, mut resolve: impl FnMut(Conflict) -> i64) -> (Vec<(usize, Arc<Vec<i64>>)>, Vec<Conflict>) {
         assert!(Arc::ptr_eq(&self.id, &b.origin), "branch joined to a foreign store");
-        let mut out = Vec::new();
-        for (k, (base, theirs)) in b.base.iter().zip(&b.now).enumerate() {
+        let (mut out, mut stale) = (Vec::new(), Vec::new());
+        for (k, (base, copy)) in b.base.iter().zip(&b.now).enumerate() {
+            let (o, theirs) = (&self.objects[k], &copy.data);
+            if o.rule == Merge::Strict && !Arc::ptr_eq(base, &o.data) {
+                for i in (0..base.len()).filter(|&i| copy.is_touched(i) && base[i] != o.data[i]) {
+                    let object = SharedRef(k as u32);
+                    stale.push(Conflict { object, index: i, base: base[i], ours: o.data[i], theirs: theirs[i] });
+                }
+            }
             if Arc::ptr_eq(base, theirs) {
                 continue; // never written by this branch
             }
-            let o = &self.objects[k];
             // Nobody else wrote here since the fork: take the branch's copy as is.
-            if Arc::ptr_eq(base, &o.data) && matches!(o.rule, Merge::Sum | Merge::Exclusive) {
+            if Arc::ptr_eq(base, &o.data) && matches!(o.rule, Merge::Sum | Merge::Exclusive | Merge::Strict) {
                 out.push((k, theirs.clone()));
                 continue;
             }
@@ -138,6 +191,8 @@ impl Shared {
                         Merge::Sum => ours.wrapping_add(theirs.wrapping_sub(base)),
                         Merge::Max => ours.max(theirs),
                         Merge::Union => ours | theirs,
+                        Merge::Strict if copy.is_touched(i) => theirs,
+                        Merge::Strict => ours,
                         Merge::Exclusive if theirs == base || theirs == ours => ours,
                         Merge::Exclusive if ours == base => theirs,
                         Merge::Exclusive => {
@@ -148,7 +203,7 @@ impl Shared {
                 .collect();
             out.push((k, Arc::new(data)));
         }
-        out
+        (out, stale)
     }
 
     /// Run each task on its own thread and branch, then join them in list order. The result
@@ -178,29 +233,69 @@ impl Shared {
             })
             .collect()
     }
+
+    /// Like `rendezvous`, but refused tasks run again on a fresh branch until none is left.
+    /// Always ends: the first task of a round has nothing to conflict with, so each round
+    /// settles at least one. Tasks may run several times and must only act on their branch.
+    pub fn settle<F>(&mut self, tasks: &[F]) -> Vec<Settled>
+    where
+        F: Fn(&mut Branch) -> Result<(), Fault> + Sync,
+    {
+        let mut settled = vec![None; tasks.len()];
+        let mut left: Vec<usize> = (0..tasks.len()).collect();
+        let mut round = 0;
+        while !left.is_empty() {
+            round += 1;
+            let again: Vec<_> = left.iter().map(|&k| &tasks[k]).collect();
+            let outcomes = self.rendezvous(&again);
+            left = left
+                .into_iter()
+                .zip(outcomes)
+                .filter_map(|(k, outcome)| {
+                    if matches!(outcome, Outcome::Conflicts(_)) {
+                        return Some(k);
+                    }
+                    settled[k] = Some(Settled { outcome, round });
+                    None
+                })
+                .collect();
+        }
+        settled.into_iter().flatten().collect()
+    }
 }
 
 impl Branch {
     #[inline(always)]
     pub fn load(&self, r: SharedRef, i: i64) -> Result<i64, Fault> {
         let o = self.now.get(r.0 as usize).ok_or(Fault::StaleRef)?;
-        o.get(i as usize).copied().ok_or(Fault::OutOfBounds)
+        let v = *o.data.get(i as usize).ok_or(Fault::OutOfBounds)?;
+        o.touch(i as usize);
+        Ok(v)
     }
 
     #[inline(always)]
     pub fn store(&mut self, r: SharedRef, i: i64, v: i64) -> Result<(), Fault> {
         let o = self.now.get_mut(r.0 as usize).ok_or(Fault::StaleRef)?;
-        if i as usize >= o.len() {
+        if i as usize >= o.data.len() {
             return Err(Fault::OutOfBounds); // checked first, so a bad write copies nothing
         }
-        Arc::make_mut(o)[i as usize] = v; // copies on the first write only
+        o.touch(i as usize);
+        Arc::make_mut(&mut o.data)[i as usize] = v; // copies on the first write only
         Ok(())
     }
 
-    /// The whole object, for tight loops: the copy and the lookup are paid once.
+    /// Read the whole object, for tight loops. Counts as reading every word.
+    pub fn view(&self, r: SharedRef) -> Result<&[i64], Fault> {
+        let o = self.now.get(r.0 as usize).ok_or(Fault::StaleRef)?;
+        o.touch_all();
+        Ok(&o.data)
+    }
+
+    /// Edit the whole object, for tight loops. Counts as touching every word.
     pub fn edit(&mut self, r: SharedRef) -> Result<&mut [i64], Fault> {
         let o = self.now.get_mut(r.0 as usize).ok_or(Fault::StaleRef)?;
-        Ok(Arc::make_mut(o).as_mut_slice())
+        o.touch_all();
+        Ok(Arc::make_mut(&mut o.data).as_mut_slice())
     }
 }
 
