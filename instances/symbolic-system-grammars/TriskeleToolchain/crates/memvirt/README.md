@@ -11,6 +11,7 @@ Run from this folder (`crates/memvirt`):
     cargo test --release
     cargo run --release --example demo
     cargo run --release --example bench
+    cargo run --release --example branches
 
 | File | Role |
 |---|---|
@@ -18,6 +19,7 @@ Run from this folder (`crates/memvirt`):
 | `src/inline.rs` | Alternative core: header next to the object, faster on scattered objects, no compaction |
 | `src/vm.rs` | Mini register VM, integers and references in separate banks |
 | `src/supervisor.rs` | Isolated tasks, integer messages, restart after a fault |
+| `src/branch.rs` | Shared objects without locks: one branch per task, merged at a rendezvous |
 | `src/linear.rs` | Baseline: flat memory, only the arena edge is checked |
 
 The library has no `unsafe` and no dependency. The benchmark uses `unsafe` for its unchecked baseline.
@@ -26,6 +28,7 @@ The library has no `unsafe` and no dependency. The benchmark uses `unsafe` for i
 
 - Memory is made of 8-byte words, with no byte access or interior pointers.
 - Leaks are not detected, only capped by the quota.
-- Tasks take turns on one thread, and messages are integers.
+- Supervisor tasks take turns on one thread, and messages are integers. Branches use real threads.
+- Branches compare writes only: a decision based on a stale read is not detected (write skew).
 - No FFI: native code would bypass every check.
 - After a restart, the message being handled is lost and the task starts from scratch.
