@@ -89,6 +89,9 @@ no skills panel: upload each `SKILL.md` into Project Knowledge as a fallback.)*
 with zero user action. This is the single unavoidable dependency; without it,
 exercises and ontology facts can't be read.
 
+**Where work stands:** `docs/ROADMAP.md` on HEAD (current status, next action,
+backlog), read after the Smart Prompt.
+
 **Do not confuse this with two other sets:**
 - The **durable research corpus** (the rationale essays + ontology READMEs indexed
   in `TSCG_ReferenceCorpus.md`) — deep material for architecture work, *not* needed
@@ -108,8 +111,8 @@ M3 has three perspectives, named in three coexisting terminology contexts
 - `Gm` (+) — Map, how a system is *known* — Sphinx Eye:
   `REVOIm` = **R**epresentable, Evolvable, Verifiable, Observable, Interoperable (`Im`).
 - `Gs` (|) — Stereopsis, the synergy of Territory and Map — Odin's Wisdom:
-  `TKSsL` + poles; alphabet defined in `M3_OdinsWisdom.jsonld` (read it from HEAD,
-  do not enumerate here).
+  `TKSsL` + the Choice (`_<` / `_>`) and the constants; alphabet defined in
+  `M3_GrammarFoundation.jsonld` (read it from HEAD, do not enumerate here).
 The epistemological vocabulary (Territory, Map, Stereopsis) is close to second-order
 cybernetics: the observer is part of the description (von Foerster; Maturana & Varela).
 There is one Stereopsis (Gs), the composition of the two views — the instrument.
@@ -159,8 +162,10 @@ The operator `⊗` must **never** appear in any TSCG file or formula.
 Structural formulas use only:
 - `×` — Territory / ASFID product (monoid **Gt**)
 - `+` — Map / REVOI sum (monoid **Gm**)
-- `|` — Stereopsis (monoid **Gs**; its Base16 alphabet is defined in
-  `M3_OdinsWisdom.jsonld` — read it from HEAD, do not enumerate here)
+- `|` — Stereopsis (monoid **Gs**; the alphabet Σ — generators and constants of the
+  three grammars — is defined in `M3_GrammarFoundation.jsonld` (`TypeSystem` /
+  `SpecialElements`); Base16 is the TriskeleToolchain encoding of the 16 generators —
+  read it from HEAD, do not enumerate here)
 
 Atom-level subscripts disambiguate: `St`/`Ss` (Structure vs Symbol),
 `It`/`Im` (Information vs Interoperability).

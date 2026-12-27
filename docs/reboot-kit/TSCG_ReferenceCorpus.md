@@ -89,6 +89,7 @@ Watch the separator — the **folder** is `check-M1` (hyphen), the **file** is
 
 | Purpose | Path |
 |---|---|
+| Project bootstrap smoke-test (paste as first message of a fresh project) | `docs/reboot-kit/TSCG_Test_HandOver.md` |
 | Roadmap — where work stands, next action, open points, backlog (replaces `TO_DO.txt`) | `docs/ROADMAP.md` |
 | Technical debt, master level (how measured, by owner, reduction path) | `ontology/docs/_01_Worksite/TSCG_Debt_Overview.md` |
 | LayerCake Health Map snapshots (dated, named after a `main` commit) | `ontology/docs/_01_Worksite/LayerCakeHealthMap/` |

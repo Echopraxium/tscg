@@ -131,8 +131,8 @@ after structural changes. Never your concern as a user.)
 
 Two things can silently be wrong: the **skills** may not be provisioned, and **web
 fetch** may be off (so Claude can't read exercises or ontologies from HEAD). Check
-both in one go: open a conversation and paste **`TSCG_Test_HandOver.md`** (in the
-repo root). Claude runs five checks and returns a PASS/FAIL table —
+both in one go: open a conversation and paste **`TSCG_Test_HandOver.md`**
+(`docs/reboot-kit/TSCG_Test_HandOver.md`). Claude runs five checks and returns a PASS/FAIL table —
 
 - **check 3** confirms the four skills loaded (and tells you *how* they're provisioned);
 - **check 4** confirms Claude can fetch from HEAD (i.e. web fetch is on).
@@ -279,11 +279,10 @@ game.
 
 ### See it in action
 
-A full run of this workflow on the *Stroboscopic Yin-Yang* exercise — Claude loading
-itself from HEAD, then Proposition → Analysis → Modeling → Simulation — is shared here:
-**{{SHARE_URL}}**. Treat it as an illustrative snapshot (dated, may lag the current
-framework), not as authoritative reference — to *reproduce* it you still follow the
-project setup in section 2.
+Two exercises ship with a full sample run of this workflow: *Stroboscopic Yin-Yang*
+and *PokerHand3D*, each in its `workflow_run_sample/` folder (model, README,
+simulation). Treat them as illustrative snapshots (dated, may lag the current
+framework), one possible resolution, not the answer.
 
 
 ---
