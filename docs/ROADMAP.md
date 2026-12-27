@@ -21,7 +21,7 @@
 | Preprint v7 | ⏳ **in progress** — §2 + « Claim less » texts: delivered (lot 2026-12-27); **next: §3** | `docs/papers/preprints/v7_sections/` · inventory `_02_housekeeping/2026_12_25/TSCG_Preprint_S2_ClaimLess_Inventory_2026-12-25.md` |
 | Gs operators upgrade (`**`, Choice notation) | Gs, Gs-2, Parser done · Gs-3a (M3 / M2 / M1 / toolchain / docs) and Gs-3b (M0) done, tag `preprint-v7-base` · **Gs-3c (Triskele) to do** | `worksite.yaml` item `M3_Gs_Operators_upgrade` |
 | Lot B — M3 axioms made precise | to do (own lot, full pipeline) | HandOver 2026-12-24 §5 B |
-| Formulas step (the M2 formulas reviewed with `**`) | started — Homeostasis done (2026-12-27), one concept per lot | `M3_Gs_Operators_upgrade` |
+| **WS-17** — M2 formulas reviewed with `**` (was the Formulas step) | started — Homeostasis, Mediator done; Signal unchanged; one concept per lot | `ontology/docs/_01_Worksite/WS-17/` |
 | Gc — Causality (Odin's Sacrifice) | draft; dry run done | `ontology/docs/_01_Worksite/WS-3/TSCG_Gc_DryRun_2026-12-16.md` |
 | M0 copies of M2 formulas | debt noted, not started | HandOver 2026-12-20 |
 
@@ -44,8 +44,11 @@ updated to the parser on the way).
 §3 inventory (2026-12-27): 21 lines, 4 questions; to be archived with the §3 lot.
 - **Q1 decided (Michel, 2026-12-27):** Homeostasis is rewritten with `**`:
   `A × St × F | L**_<` (L = the inside, the regulated internal state) — done in M2
-  16.66.0, first lot of the Formulas step. Next: Q2 (examples of « Territory read
-  through a Gs type »).
+  16.66.0, first lot of the Formulas step.
+- Q2 opened the review of Mediator and Signal; Michel opened **WS-17** (2026-12-28) for all
+  the M2 formulas. Mediator `F**_> × F**_< × It | Ss` done (M2 16.67.0); Signal unchanged (Michel:
+  no mark holds for its examples). Next: the examples of « Territory read through a Gs
+  type » (Q2: Homeostasis, Mediator, Signal), then Q3–Q4 of the §3 inventory.
 
 §2 questions, all decided:
 1. **Decided (Michel, 2026-12-26):** TSCG is « grammaire proto-axiomatique pour l'encodage
@@ -114,6 +117,9 @@ updated to the parser on the way).
 - `m1:domain:Anthropology`: referenced in `M1_Domains.jsonld`, still not declared.
 
 **Ontology and tooling**
+- M1 Chemistry `Catalyst`: a monoidal formula written inside its Fm1m2
+  (`Fm1m2(Chemistry, A × St × F × It × D | Im)`), against the rule « M1: only Fm2 / Fm1m2 »
+  (2026-12-20); WS-3 M1-COMBOS.
 - SC-3 — option slot for qualitative guards (`trajectoryShape=Circular`): an option is a
   facet; decide in SC-3.
 - READMEs for the M1 extensions (template `M1_Extension_README_TEMPLATE.md`).

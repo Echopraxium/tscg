@@ -1,0 +1,124 @@
+# WS-17 — M2 formulas reviewed with `**`
+
+**Author**: Echopraxium with the collaboration of Claude AI
+**Opened**: 2026-12-28 (Michel) · **Status**: in progress
+**Layer**: M2 (`ontology/M2_GenericConcepts.jsonld`) · **Replaces**: the « Formulas » step of
+WS-3 item `M3_Gs_Operators_upgrade`.
+
+## 1. Purpose
+
+Since lot Gs-3a (2026-12-21), the law of external composition `**` marks six types (A, D,
+St, F, T, L) with a Gs value, and the Choice has three equilibria (`_<>`, `_><`, `_(.)`). The
+M2 formulas were written before. This worksite reviews each of them, asking whether a mark
+says what the prose of its comment had to explain in place of the formula.
+
+## 2. Rules (Michel)
+
+1. **One concept per lot**, full pipeline: gate (M2_FORMULAS, no new finding, no collision
+   of normal forms), reasoner on the changed files, push.
+2. **A mark only if the comment of HEAD affirms its reading** (readings: the marks table,
+   `m3:grammar_foundation:ExternalCompositionLaw` in `M3_GrammarFoundation.jsonld`). No mark
+   by analogy: an example that needs a mark the concept does not (e.g. a catalyst's rate,
+   `T**_<`) belongs to M1, not to M2.
+3. **Decomposability (2026-12-20)**: a reading that an expression of existing marks and types
+   already writes gets no mark of its own — through-flow is `F**_> × F**_<`.
+4. **Governance**: the first M2 use of a mark needs three M2 texts that affirm its reading
+   (recorded in the changelog). A pair marked *invalid* in the table is reopened only by a M3
+   lot.
+5. **Count what is missing.** Every concept that would need a reading the table does not have
+   is recorded in §4; that count, not an impression, decides whether to reopen the table.
+6. **The comment states the formula**, with the date and Michel's decision, and its
+   distinctions from the nearest concepts.
+
+## 3. Concepts (generated from HEAD at opening)
+
+Status vocabulary: *done* (lot and version) · *unchanged* (with the reason) · *in discussion*
+· *to review*. Updated in each lot; the formula column is HEAD at opening — read HEAD for the
+current formula.
+
+| Family | Concept | Formula at opening | Status |
+|---|---|---|---|
+| Adaptive | Adaptation | `It × F × D` | to review |
+| Adaptive | Resilience | `St × It × A × D × F \| E \| T` | to review |
+| Dynamic | Alignment | `A × It × D \| V + O \| L \| T` | to review |
+| Dynamic | Amplification | `F × D × It \| R + O \| _< · F × D × It \| R + O \| _>` | to review |
+| Dynamic | Behavior | `St × D × F` | to review |
+| Dynamic | Convergence | `F × D \| _< · F × D \| _>` | to review |
+| Dynamic | Event | `D × It \| L \| T` | to review |
+| Dynamic | FeedbackLoop | `m2:Process × m2:Alignment × m2:Homeostasis` | to review |
+| Dynamic | Fusion | `St × D \| _< · St × D \| _>` | to review |
+| Dynamic | Modelisation | `D × F × It \| R + V + E` | to review |
+| Dynamic | Process | `D × F \| T` | to review |
+| Dynamic | Processor | `St × It × F × D \| T` | to review |
+| Dynamic | Synergy | `It × D \| _< · It × D \| _>` | to review |
+| Dynamic | Trajectory | `A × D × F` | to review |
+| Dynamic | Transformation | `D × St × It \| O + V \| T` | to review |
+| Dynamic | Tropism | `A × St × D × F` | to review |
+| Informational | Code | `It × Ss` | to review |
+| Informational | Coding | `It × St × D \| _< · It × St × D \| _>` | to review |
+| Informational | Language | `Ss × F \| K` | to review |
+| Informational | Pattern | `St × It × A \| K \| _< · St × It × A \| K \| _>` | to review |
+| Informational | Representation | `It × St \| R \| Ss` | to review |
+| Informational | Signal | `It × F \| Ss \| T` | unchanged (Michel, 2026-12-28): no mark holds for its four examples — F**_< says only « emitted »; D**_< doubles F; St**_(.) is a capacity to vibrate, not a vibration passing; T**_(.) fails the radio wave; T**_<> (constant rate) fails the chemical messenger, which diffuses |
+| Informational | Signature | `It × Ss \| V` | to review |
+| Informational | ValueSpace | `It \| V + O + R + Im` | to review |
+| Ontological | Cluster | `A × It \| R + V \| K \| Ss` | to review |
+| Ontological | Context | `O + R + Im + E` | to review |
+| Ontological | Environment | `A × St × It × F × D \| O + Im \| T \| L` | to review |
+| Ontological | Gradient | `F × T  or  It × T` | to review |
+| Ontological | Imbrication | `St × St` | to review |
+| Ontological | Observer | `It × A \| O + Im \| K` | to review |
+| Ontological | Resource | `F × It \| R` | to review |
+| Ontological | Space | `St \| R \| L` | to review |
+| Ontological | System | `St × It × D \| O + Im \| T \| L` | to review |
+| Regulatory | Activation | `A × D \| _< · A × D \| _>` | to review |
+| Regulatory | Balance | `A × St × F \| _<>` | to review |
+| Regulatory | Constraint | `St × A × D \| O + V` | to review |
+| Regulatory | Homeostasis | `A × St × F \| L**_<` | done — M2 16.66.0 (2026-12-27) |
+| Regulatory | Regulation | `A × St × F` | to review |
+| Regulatory | Scope | `St × It × A \| R + V` | to review |
+| Regulatory | Threshold | `A × It × D \| L` | to review |
+| Regulatory | Trade-off | `A × It × F` | to review |
+| Regulatory | TriadicBalance | `A × F × D \| _<>` | to review |
+| Relational | Interface | `St × It \| Im \| Ss` | to review |
+| Relational | Link | `It × St \| Ss \| Im \| L` | to review |
+| Relational | Mediator | `F**_> × F**_< × It \| Ss` | done — M2 16.67.0 (2026-12-28) |
+| Relational | Relation | `It × St \| Ss \| L` | to review |
+| Relational | Role | `D \| Im + O \| Ss \| K \| T` | to review |
+| Structural | Channel | `St × F \| Ss` | to review |
+| Structural | Coherence | `A × St × It \| R + O \| _< · A × St × It \| R + O \| _>` | to review |
+| Structural | Component | `St × It \| Im \| L \| K` | to review |
+| Structural | Composition | `St × It × A \| _< · St × It × A \| _>` | to review |
+| Structural | Graph | `St × It \| R \| L` | to review |
+| Structural | Hierarchy | `A × St × D \| O + E \| L` | to review |
+| Structural | Identity | `St × It × A \| V + E` | to review |
+| Structural | Interoperability | `St × It × F \| V + E` | to review |
+| Structural | Invariant | `St × It \| V \| K \| _><` | to review |
+| Structural | Layer | `St × It × A \| R + Im \| L` | to review |
+| Structural | Modularity | `St × It \| Im` | to review |
+| Structural | Network | `St × It × F \| R \| L` | to review |
+| Structural | Node | `St × It \| L` | to review |
+| Structural | Path | `St × It × D \| R \| L` | to review |
+| Structural | Polarity | `St × It × A` | to review |
+| Structural | Segmentation | `St × It \| O \| K` | to review |
+| Structural | Stase | `St × It × A \| T \| _><` | to review |
+| Structural | State | `St × It × D \| T` | to review |
+| Structural | Step | `St × It × D \| O \| T \| L` | to review |
+| Structural | Symmetry | `St` | to review |
+| Structural | Workflow | `St × D × F \| R + V` | to review |
+| Teleonomic | Self-Organization | `A × It × D` | to review |
+| Thermodynamic | Dissipation | `D × F \| T \| _>` | to review |
+| Thermodynamic | Entropy | `F × It × D \| _< · F × It × D \| _>` | to review |
+| Thermodynamic | Memory | `It × St \| R + Im \| Ss \| T` | to review |
+| Thermodynamic | Storage | `St × F \| T \| _(.)` | to review |
+| Thermodynamic | Transducer | `St × It × F × D \| T**_<>` | to review |
+
+## 4. Readings asked for and not in the table
+
+*(none yet)*
+
+## 5. History
+
+- 2026-12-28 — opened (Michel). Homeostasis (`A × St × F | L**_<`, 2026-12-27) and Mediator
+  (`F**_> × F**_< × It | Ss`, 2026-12-28; example « Second messenger (cAMP) ») done; Signal
+  unchanged (Michel, 2026-12-28).

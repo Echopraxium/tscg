@@ -1,6 +1,6 @@
 # TSCG — Repository File Tree
 
-*Generated from `git ls-files` (1752 tracked files). Directory-level map; backup / `node_modules` / `_sim` / cache folders are collapsed to a count. ★ = live authority file, i.e. the canonical layer ontology under `ontology/` (read it from HEAD). Regenerate with `tscg_generate_filetree.py` after structural changes, then reload it into Project Knowledge.*
+*Generated from `git ls-files` (1788 tracked files). Directory-level map; backup / `node_modules` / `_sim` / cache folders are collapsed to a count. ★ = live authority file, i.e. the canonical layer ontology under `ontology/` (read it from HEAD). Regenerate with `tscg_generate_filetree.py` after structural changes, then reload it into Project Knowledge.*
 
 - **.claude/**
   - **skills/**
@@ -795,6 +795,47 @@
       - **.cargo/**
         - config.toml
       - **crates/**
+        - **memvirt/**
+          - **c-trial/**
+            - **programs/**
+              - idioms.c
+              - mistakes.c
+              - zone.c
+            - **src/**
+              - lib.rs
+            - Cargo.lock
+            - Cargo.toml
+            - run.py
+          - **examples/**
+            - bench.rs
+            - branches.rs
+            - demo.rs
+            - strict.rs
+            - tagged.rs
+            - transactions.rs
+          - **src/**
+            - branch.rs
+            - heap.rs
+            - inline.rs
+            - lib.rs
+            - linear.rs
+            - pages.rs
+            - supervisor.rs
+            - tagged.rs
+            - transaction.rs
+            - vm.rs
+          - **tests/**
+            - branch.rs
+            - faults.rs
+            - inline.rs
+            - pages.rs
+            - strict.rs
+            - tagged.rs
+            - transaction.rs
+          - Cargo.lock
+          - Cargo.toml
+          - DESIGN.md
+          - README.md
         - **triskele-common/**
           - **src/**
             - error.rs
@@ -1691,6 +1732,9 @@
         - worksite.yaml
       - **WS-16/**
         - worksite.yaml
+      - **WS-17/**
+        - worksite.yaml
+        - WS-17_M2_Formulas_with_Marks_README.md
       - **WS-3/**
         - **Next_Conversation_2026-12-09/**
           - TSCG_HandOver_2026-12-09_named-constants_WS3-processor-cluster.md
