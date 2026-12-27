@@ -23,8 +23,8 @@
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-02-27",
-      "owl:versionInfo": "1.12.0",
-      "dcterms:modified": "2026-12-10",
+      "owl:versionInfo": "1.13.0",
+      "dcterms:modified": "2026-12-28",
       "m3:ontologyType": {
         "@id": "m3:DomainExtension"
       },
@@ -54,6 +54,11 @@
       ],
       "m3:changelog": [
         {
+          "owl:versionInfo": "1.13.0",
+          "dcterms:date": "2026-12-28",
+          "adms:versionNotes": "Name collision (Michel, 2026-12-28): m1:extension:electronics:Filter renamed m1:extension:electronics:ElectronicFilter (label « Electronic Filter ») — the label « Filter » collided with m1:Filter, its own parent in Fm1m2(Electronics, Filter). The comment now covers the family: the criterion is most often frequency (the filterTypes), also duration, amplitude, rank, likelihood or shape; « a channel » corrected to « an Interface » (m1:Filter = Fm2(Interface, Constraint)). The two subclasses lists updated. No M0 instance cites it."
+        },
+        {
           "owl:versionInfo": "1.12.0",
           "dcterms:date": "2026-12-10",
           "adms:versionNotes": "SC-9 / D5 lot 4 (Michel 2026-12-10): m1:extension:electronics:Filter formula Fm1m2(Electronics, S × A × I × F) → Fm1m2(Electronics, Filter), per the M3 signature (Domain⁺, named concept⁺; the old argument was a monoidal formula with bare S and I). Comment: the electronics specialization of m1:Filter (new in M1_CoreConcepts 2.33.0) instead of Regulation + Transformation."
@@ -62,11 +67,6 @@
           "owl:versionInfo": "1.11.0",
           "dcterms:date": "2026-11-16",
           "adms:versionNotes": "Lot D1 of the Ontology Encoding Review (WS-15 SF-7), decided by Michel 2026-11-16: dcterms:creator is now an IRI, <https://github.com/Echopraxium> (a dcterms:Agent declared in the apex), as DCMI recommends; the collaboration is kept, separately, as dcterms:contributor \"Claude AI (Anthropic)\" (19 node(s))."
-        },
-        {
-          "owl:versionInfo": "1.10.0",
-          "dcterms:date": "2026-10-22",
-          "adms:versionNotes": "SC-5b (Michel, decision table 28/28 + 2026-10-14/15): subdomains become domain classes (rdfs:subClassOf); stored subdomain lists deleted — subdomains are inferred from rdfs:subClassOf. Created Analog Electronics and Circuit Theory ⊑ Electronics. m1:subdomains deleted."
         }
       ]
     },
@@ -157,14 +157,14 @@
       "dcterms:contributor": "Claude AI (Anthropic)"
     },
     {
-      "@id": "m1:extension:electronics:Filter",
+      "@id": "m1:extension:electronics:ElectronicFilter",
       "@type": "owl:Class",
       "rdfs:subClassOf": [
         {"@id": "m2:DomainConceptCombo"},
         {"@id": "m1:extension:electronics:SignalProcessor"}
       ],
-      "rdfs:label": "Filter",
-      "rdfs:comment": "A signal processor that selectively attenuates or passes frequency components of an input signal: the electronics specialization of m1:Filter (a channel plus a constraint on what it lets through, here a frequency criterion). The VCF (Voltage Controlled Filter) is the canonical modular synthesis instantiation.",
+      "rdfs:label": "Electronic Filter",
+      "rdfs:comment": "A signal processor that lets an input signal through or holds it back according to a criterion: the electronics specialization of m1:Filter (an Interface plus a Constraint on what crosses it). The criterion is most often frequency (low-pass, high-pass, band-pass, notch: the filterTypes below); it can also be duration (debounce, glitch filter), amplitude (clipper, limiter), rank (median filter), likelihood (Kalman filter) or shape (matched filter) (Michel, 2026-12-28). The VCF (Voltage Controlled Filter) is the canonical modular synthesis instantiation. Renamed from m1:extension:electronics:Filter on 2026-12-28: the label « Filter » collided with m1:Filter, its own parent in Fm1m2(Electronics, Filter).",
       "m1:structuralGrammarFormula": "Fm1m2(Electronics, Filter)",
       "m1:extension:electronics:filterTypes": {
         "LowPass": "Passes frequencies below f_cutoff, attenuates above (-12/-24 dB/oct)",
@@ -197,7 +197,7 @@
       "rdfs:comment": "An active component or circuit that transforms a signal according to a defined transfer function. Generalises over filters, waveshapers, ring modulators, and effects units. Directly instantiates m2:Processor (S × I × D × F × V × R).",
       "m1:structuralGrammarFormula": "Fm1m2(Electronics, S × It × D × F)",
       "m1:extension:electronics:subclasses": [
-        "m1:extension:electronics:Filter"
+        "m1:extension:electronics:ElectronicFilter"
       ],
       "m1:extension:electronics:examples": [
         "VCF (Voltage Controlled Filter)",
@@ -533,7 +533,7 @@
       },
       "m1:extension:electronics:subclasses": [
         "m1:extension:electronics:VoltageControlledOscillator",
-        "m1:extension:electronics:Filter",
+        "m1:extension:electronics:ElectronicFilter",
         "m1:extension:electronics:Amplifier",
         "m1:extension:electronics:LFO"
       ],

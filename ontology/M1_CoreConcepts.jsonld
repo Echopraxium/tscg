@@ -31,8 +31,8 @@
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-01-22",
-      "dcterms:modified": "2026-12-21",
-      "owl:versionInfo": "2.42.1",
+      "dcterms:modified": "2026-12-28",
+      "owl:versionInfo": "2.42.2",
       "m3:ontologyType": {
         "@id": "m3:DomainExtension"
       },
@@ -159,6 +159,11 @@
       },
       "m3:changelog": [
         {
+          "owl:versionInfo": "2.42.2",
+          "dcterms:date": "2026-12-28",
+          "adms:versionNotes": "m1:Filter: comment and example point to m1:extension:electronics:ElectronicFilter (renamed from …:Filter, name collision, Michel 2026-12-28); new example: filters that protect humans from particles, bacteria and viruses — respirator mask, HEPA air filter, water purifier; water: rainwater filter; physiology: nasal mucus trapping foreign bodies (Michel)."
+        },
+        {
           "owl:versionInfo": "2.42.1",
           "dcterms:date": "2026-12-21",
           "adms:versionNotes": "Lot Gs-3a (Michel, 2026-12-18/20): Choice tokens written in the new notation (_^ → _<, _$ → _>, _= → _<>): ConstraintBalance triadic states and emergentProperty, Permeability, Hub, the Ontological Overfitting description; AbsorbingState vs_Stase follows m2:Stase (| T | _><)."
@@ -167,11 +172,6 @@
           "owl:versionInfo": "2.42.0",
           "dcterms:date": "2026-12-20",
           "adms:versionNotes": "Copied parent formulas removed (Michel 2026-12-20: an M1 combo carries no formula, only its Fm2 / Fm1m2 signature). The bare sub-key formula is deleted from every m1:parentGenericConcepts entry: 25 copies in 10 combos (22 of M2 parents, 3 of M1 parents m1:Cascade / m1:Duplication); at 547bdcd, 18 of the 22 M2 copies no longer matched the parent's formula at HEAD (e.g. m2:Constraint copied as St | L). The parent's formula is read from M2 (or from the parent combo's signature), never copied. The contribution / uniqueContribution texts are unchanged (some still describe old formulas: debt, WS-3 M1-COMBOS)."
-        },
-        {
-          "owl:versionInfo": "2.41.1",
-          "dcterms:date": "2026-12-17",
-          "adms:versionNotes": "Hysteresis scope (Michel 2026-12-17, option a, after Tei Brown's review: continuous and minor-loop hysteresis go beyond a two-threshold switch). m1:Hysteresis rdfs:comment: scope = bistable switching between two thresholds (Schmitt trigger as reference); continuous hysteresis and nested minor loops (return-point memory, Preisach model) out of scope for now, candidates for a distinct concept; shape: Piecewise stated as provisional. skos:example: the ferromagnetic B-H loop qualified (square-loop approximation; the full continuous loop is out of scope). Formula unchanged. Examples (Michel 2026-12-17): 'Economics — unemployment hysteresis' (path dependence, not a two-threshold switch) and 'Materials — shape-memory alloys' (transformation over a temperature range, with minor loops) removed as out of scope; added Economics — market entry/exit under sunk costs (Dixit 1989) and Cognition — bistable apparent motion (Hock, Kelso & Schöner 1993), both two-threshold switches. m1:Inertia rdfs:comment: 'temporal integration of accumulated Entropy' replaced by its GS-9 reading (a Storage that accumulates Entropy; the past weighs but cannot be restored). M2 candidate filter (Michel 2026-12-17): Hysteresis stays in M1 — clean Fm2 decomposition with an emergent property (the dead band and its bistability)."
         }
       ]
     },
@@ -1659,15 +1659,18 @@
         "@id": "m2:GenericConceptCombo"
       },
       "rdfs:label": "Filter",
-      "rdfs:comment": "Selective crossing: an Interface whose crossing is restricted by a criterion, so that each element reaching it is let through or held back (Michel, 2026-12-10). Distinct from m2:Interface alone (a place of contact; it does not sort), from m2:Regulation (keeps a parameter near a setpoint; a Filter sorts elements, it does not hold a value) and from m1:Permeability (how much a boundary lets through and how that varies over time; a Filter decides what passes). The electronics specialization is m1:extension:electronics:Filter (a frequency criterion).",
+      "rdfs:comment": "Selective crossing: an Interface whose crossing is restricted by a criterion, so that each element reaching it is let through or held back (Michel, 2026-12-10). Distinct from m2:Interface alone (a place of contact; it does not sort), from m2:Regulation (keeps a parameter near a setpoint; a Filter sorts elements, it does not hold a value) and from m1:Permeability (how much a boundary lets through and how that varies over time; a Filter decides what passes). The electronics specialization is m1:extension:electronics:ElectronicFilter (frequency is its most common criterion).",
       "m1:structuralGrammarFormula": "Fm2(Interface, Constraint)",
       "m1:emergentProperty": "Selectivity: an Interface alone puts two sides in contact; a Constraint alone restricts possible states; combined, what reaches the contact is sorted element by element against a criterion.",
       "skos:example": [
         "Physiology — kidney glomerular filtration (size criterion), tubular reabsorption and secretion (carrier specificity)",
         "Optics — pigment absorbing wavelengths (CMY)",
-        "Electronics — frequency filter (m1:extension:electronics:Filter)",
+        "Electronics — electronic filter (m1:extension:electronics:ElectronicFilter): frequency, duration, amplitude, rank, likelihood or shape",
         "Computing — spam filter, firewall rule (content criterion)",
-        "Chemistry — semi-permeable membrane, sieve"
+        "Chemistry — semi-permeable membrane, sieve",
+        "Health / safety — respirator mask, HEPA air filter, water purifier: they protect humans from particles, bacteria and viruses (size criterion, also electrostatic capture)",
+        "Water — rainwater filter (leaves, debris, sediment: size criterion)",
+        "Physiology — nasal mucus, which traps dust, pollen and microbes before they reach the lungs (adhesion criterion)"
       ],
       "dcterms:created": "2026-12-10",
       "dcterms:creator": {

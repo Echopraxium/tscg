@@ -117,6 +117,11 @@ updated to the parser on the way).
 - `m1:domain:Anthropology`: referenced in `M1_Domains.jsonld`, still not declared.
 
 **Ontology and tooling**
+- Name collisions between class names (found 2026-12-28; Filter fixed: m1:extension:electronics:ElectronicFilter):
+  `m2:Homeostasis` / `m1:extension:biology:Homeostasis`, `m2:FeedbackLoop` /
+  `m1:extension:biology:FeedbackLoop`, `CompensatoryTriplet` and `LogarithmicScaling` (optics /
+  photography). Each needs Michel's call: merge, rename, or attach the extension node to its
+  namesake. Then a gate check for name collisions, so that no new one goes unseen.
 - M1 Chemistry `Catalyst`: a monoidal formula written inside its Fm1m2
   (`Fm1m2(Chemistry, A × St × F × It × D | Im)`), against the rule « M1: only Fm2 / Fm1m2 »
   (2026-12-20); WS-3 M1-COMBOS.
