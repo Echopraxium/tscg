@@ -2,9 +2,11 @@
 // Author: Echopraxium with the collaboration of Claude AI
 // Version: 0.1.0
 
-//! Object-level virtual memory. The trusted core is `heap.rs`; no `unsafe` in this library.
+//! Object-level virtual memory. Two trusted cores to compare: `heap.rs` (slot table) and
+//! `inline.rs` (header next to the object). No `unsafe` in this library.
 #![forbid(unsafe_code)]
 pub mod heap;
+pub mod inline;
 pub mod linear;
 pub mod supervisor;
 pub mod vm;

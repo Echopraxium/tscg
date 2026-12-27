@@ -1,9 +1,9 @@
 // memvirt/examples/bench.rs
 // Author: Echopraxium with the collaboration of Claude AI
-// Version: 0.1.0
+// Version: 0.1.1
 
 //! Cost of supervision against flat memory (arena edge checked) and raw memory (nothing checked).
-use memvirt::{heap::{Fault, Heap, Memory}, linear::Linear, vm::{Cpu, Event, Op, Op::*}};
+use memvirt::{heap::{Fault, Heap, Memory}, inline::InlineHeap, linear::Linear, vm::{Cpu, Event, Op, Op::*}};
 use std::{hint::black_box, time::Instant};
 
 // SAFETY: `Raw` checks nothing. It is sound only because every program and loop in this
@@ -140,39 +140,44 @@ fn main() {
     compare("VM, array sum (per element)", LEN * REPS, &mut [
         ("raw", Box::new(|| vm_run(&mut Raw::default(), &vm_array()))),
         ("flat", Box::new(|| vm_run(&mut Linear::default(), &vm_array()))),
-        ("supervised", Box::new(move || vm_run(&mut Heap::new(big), &vm_array()))),
+        ("slot table", Box::new(move || vm_run(&mut Heap::new(big), &vm_array()))),
+        ("inline header", Box::new(move || vm_run(&mut InlineHeap::new(big), &vm_array()))),
     ]);
     compare("VM, alloc/store/load/free (per cycle)", CHURN, &mut [
         ("raw", Box::new(|| vm_run(&mut Raw::default(), &vm_churn()))),
         ("flat", Box::new(|| vm_run(&mut Linear::default(), &vm_churn()))),
-        ("supervised", Box::new(move || vm_run(&mut Heap::new(big), &vm_churn()))),
+        ("slot table", Box::new(move || vm_run(&mut Heap::new(big), &vm_churn()))),
+        ("inline header", Box::new(move || vm_run(&mut InlineHeap::new(big), &vm_churn()))),
     ]);
-    let (mut a, mut b, mut c, mut d) = (Raw::default(), Linear::default(), Heap::new(big), Heap::new(big));
-    let (ha, hb, hc, hd) = (array(&mut a), array(&mut b), array(&mut c), array(&mut d));
+    let (mut a, mut b, mut c, mut d, mut e) = (Raw::default(), Linear::default(), Heap::new(big), Heap::new(big), InlineHeap::new(big));
+    let (ha, hb, hc, hd, he) = (array(&mut a), array(&mut b), array(&mut c), array(&mut d), array(&mut e));
     compare("Native, array sum (per element)", LEN * REPS, &mut [
         ("raw", Box::new(move || sum(&a, ha))),
         ("flat", Box::new(move || sum(&b, hb))),
-        ("supervised", Box::new(move || sum(&c, hc))),
-        ("supervised, checked once", Box::new(move || {
+        ("slot table", Box::new(move || sum(&c, hc))),
+        ("inline header", Box::new(move || sum(&e, he))),
+        ("slot table, checked once", Box::new(move || {
             let mut s = 0i64;
             for _ in 0..REPS { for &w in d.view(black_box(hd)).unwrap() { s = s.wrapping_add(w as i64); } }
             s
         })),
     ]);
     for n in [256, NODES] {
-        let (mut a, mut b, mut c) = (Raw::default(), Linear::default(), Heap::new(big));
-        let (ha, hb, hc) = (ring(&mut a, n), ring(&mut b, n), ring(&mut c, n));
+        let (mut a, mut b, mut c, mut d) = (Raw::default(), Linear::default(), Heap::new(big), InlineHeap::new(big));
+        let (ha, hb, hc, hd) = (ring(&mut a, n), ring(&mut b, n), ring(&mut c, n), ring(&mut d, n));
         compare(&format!("VM, shuffled linked list, {n} nodes (per hop)"), HOPS, &mut [
             ("raw", Box::new(move || vm_chase(&mut a, ha))),
             ("flat", Box::new(move || vm_chase(&mut b, hb))),
-            ("supervised", Box::new(move || vm_chase(&mut c, hc))),
+            ("slot table", Box::new(move || vm_chase(&mut c, hc))),
+            ("inline header", Box::new(move || vm_chase(&mut d, hd))),
         ]);
-        let (mut a, mut b, mut c) = (Raw::default(), Linear::default(), Heap::new(big));
-        let (ha, hb, hc) = (ring(&mut a, n), ring(&mut b, n), ring(&mut c, n));
+        let (mut a, mut b, mut c, mut d) = (Raw::default(), Linear::default(), Heap::new(big), InlineHeap::new(big));
+        let (ha, hb, hc, hd) = (ring(&mut a, n), ring(&mut b, n), ring(&mut c, n), ring(&mut d, n));
         compare(&format!("Native, shuffled linked list, {n} nodes (per hop)"), HOPS, &mut [
             ("raw", Box::new(move || chase(&a, ha))),
             ("flat", Box::new(move || chase(&b, hb))),
-            ("supervised", Box::new(move || chase(&c, hc))),
+            ("slot table", Box::new(move || chase(&c, hc))),
+            ("inline header", Box::new(move || chase(&d, hd))),
         ]);
     }
 }

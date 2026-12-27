@@ -14,7 +14,8 @@ Run from this folder (`crates/memvirt`):
 
 | File | Role |
 |---|---|
-| `src/heap.rs` | Trusted core: generations, bounds, read-only objects, reference tags, quota, compaction |
+| `src/heap.rs` | Trusted core, slot table: generations, bounds, read-only objects, reference tags, quota, compaction |
+| `src/inline.rs` | Alternative core: header next to the object, faster on scattered objects, no compaction |
 | `src/vm.rs` | Mini register VM, integers and references in separate banks |
 | `src/supervisor.rs` | Isolated tasks, integer messages, restart after a fault |
 | `src/linear.rs` | Baseline: flat memory, only the arena edge is checked |
