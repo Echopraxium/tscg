@@ -1,7 +1,7 @@
 # memvirt — design note
 
 **Author**: Echopraxium with the collaboration of Claude AI
-**Date**: 2026-12-27 (memvirt 0.1.5; TriskeleVM read at `faa9003`)
+**Date**: 2026-12-27 (memvirt 0.1.6; TriskeleVM read at `faa9003`)
 **Status**: experiment. Nothing here is used by TriskeleVM.
 
 ## 1. The question
@@ -134,16 +134,35 @@ What the code shows today:
 - **C `free` does nothing.** A use after free is therefore harmless there, but freed memory is
   never reused, within 4 MB.
 
-Suggested route, **untested**: memory tagging, in the manner of Arm MTE. VM addresses fit in 32
-bits, so the high half of a pointer is free to carry a generation. A side table holds the current
-generation of each 16-byte granule, and `memory/mod.rs` compares the two at each access.
+Suggested route: **memory tagging**, in the manner of Arm MTE, tried in `tagged.rs`. VM addresses fit
+in 32 bits, so the high half of a pointer is free to carry a 28-bit tag. A side table holds the tag
+of each 16-byte granule, and each access compares the two. TriskeleVM itself has not been changed.
 
-- For: pointer arithmetic, inner pointers and byte access keep working; no new instruction.
-- Against: an overflow inside the last granule goes unseen; a tag can be forged; code that cuts
-  a pointer to 32 bits breaks; the table takes a quarter of the heap size.
+What the trial shows:
 
-This changes the architecture of the VM: to be agreed before any code, then validated with
-`run_all_tests.py --clean`.
+- **C habits keep working**: arithmetic, inner pointers, unaligned bytes, pointers stored or copied
+  as bytes, casts to a 64-bit integer and back, flags in the low bit, XOR.
+- **Real C runs unchanged.** `c-trial/` compiles C with clang and sends every heap access through the
+  core. A program of usual C habits and Doom's own allocator print the same results as without it.
+- **Mistakes are stopped**: use after free or `realloc`, double free, underflow, overflow by one byte,
+  free of an inner pointer. Over 300,000 random operations, no wrong access was missed.
+- **Cost against a limit check only** (2-core Linux machine): 2 to 4 % in an interpreter, 16 to 41 %
+  on a large scattered list. Native code would pay more: x1.3 to 1.7 on lists, x3.7 on a byte loop.
+  Checking to the byte costs no more than checking to the granule.
+
+What it does not solve:
+
+- **Allocators written in C hide their objects.** Doom takes one 6 MB block and cuts it itself: an
+  overflow from one of its objects into the next goes unseen. With one `malloc` per object, it is
+  caught. Doom would need that change to be protected.
+- **Globals and stack** are not separated from each other.
+- **A pointer cut to 32 bits loses its tag.** gcc finds one such place in the Doom sources that
+  compile here (`p_maputl.c`, line 849). It imitates an old bug and never uses the result as a pointer.
+- Tags can be forged: this catches mistakes, not attackers.
+- Memory: the table takes a quarter of the heap, plus 16 bytes per allocation.
+
+Grafting this would change the architecture of the VM: to be agreed before any code, then validated
+with `run_all_tests.py --clean`.
 
 ## 7. Open questions
 

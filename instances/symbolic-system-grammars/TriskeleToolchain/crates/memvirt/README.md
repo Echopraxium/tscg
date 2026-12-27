@@ -14,6 +14,7 @@ Run from this folder (`crates/memvirt`):
     cargo run --release --example branches
     cargo run --release --example strict
     cargo run --release --example transactions
+    cargo run --release --example tagged
 
 Decisions, measurements, limits and the route to TriskeleVM: [DESIGN.md](DESIGN.md).
 
@@ -26,6 +27,8 @@ Decisions, measurements, limits and the route to TriskeleVM: [DESIGN.md](DESIGN.
 | `src/branch.rs` | Shared objects without locks: one branch per task, merged at a rendezvous |
 | `src/pages.rs` | Shared objects cut into pages of 64 words, copied only when written |
 | `src/transaction.rs` | Atomic functions that commit at any time, with undo of private memory |
+| `src/tagged.rs` | Checked memory for C-like pointers: a tag in the high half, one per 16 bytes |
+| `c-trial/` | Runs real C on tagged pointers (needs clang and Python, tested on Linux only) |
 | `src/linear.rs` | Baseline: flat memory, only the arena edge is checked |
 
 The library has no `unsafe` and no dependency. The benchmark uses `unsafe` for its unchecked baseline.
