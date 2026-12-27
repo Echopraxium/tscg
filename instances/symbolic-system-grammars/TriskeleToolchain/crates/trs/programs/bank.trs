@@ -1,0 +1,36 @@
+// Shared accounts: four tasks move money, no lock in sight, and no debt is possible.
+#[shared(strict)]
+#[invariant(balance >= 0)]
+struct Account {
+    balance: i64,
+}
+
+#[atomic]
+fn transfer(from: &Account, to: &Account, amount: i64) {
+    from.balance -= amount;
+    to.balance += amount;
+}
+
+#[atomic]
+fn total(a: &Account, b: &Account, c: &Account) -> i64 {
+    a.balance + b.balance + c.balance
+}
+
+fn trader(from: &Account, to: &Account, amount: i64) {
+    let mut i = 0;
+    while i < 5000 {
+        attempt!(transfer(from, to, amount));
+        i += 1;
+    }
+}
+
+fn main() {
+    let a = &Account { balance: 100 };
+    let b = &Account { balance: 100 };
+    let c = &Account { balance: 100 };
+    let stopped = spawn!(trader(a, b, 7), trader(b, c, 5), trader(c, a, 3), trader(a, c, 11));
+    print("tasks stopped", stopped);
+    print("total", total(a, b, c));
+    print("too much refused", !attempt!(transfer(a, b, 1000)));
+    print("total", total(a, b, c));
+}

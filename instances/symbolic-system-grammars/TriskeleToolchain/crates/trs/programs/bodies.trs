@@ -1,0 +1,32 @@
+// Two bodies pulling on each other: the same few objects, changed in a long loop, by functions
+// that hold several references that can write. Rust forbids `move_both(a, a)`; here it is fine.
+struct Body {
+    x: i64,
+    v: i64,
+    mass: i64,
+}
+
+fn pull(a: &Body, b: &Body) {
+    let force = (b.x - a.x) / 64;
+    a.v += force * b.mass / 16;
+    b.v -= force * a.mass / 16;
+}
+
+fn step(b: &Body) {
+    b.v = b.v % 100000;
+    b.x += b.v / 32;
+    if b.x > 1000000 || b.x < 0 - 1000000 { b.v = 0 - b.v; }
+}
+
+fn main() {
+    let sun = &Body { x: 0, v: 0, mass: 8 };
+    let earth = &Body { x: 100000, v: 500, mass: 1 };
+    let mut i = 0;
+    while i < 30000000 {
+        pull(sun, earth);
+        step(sun);
+        step(earth);
+        i += 1;
+    }
+    print(sun.x, sun.v, earth.x, earth.v);
+}

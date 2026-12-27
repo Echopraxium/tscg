@@ -1,8 +1,9 @@
 # memvirt — design note
 
 **Author**: Echopraxium with the collaboration of Claude AI
-**Date**: 2026-12-27 (memvirt 0.1.6; TriskeleVM read at `faa9003`)
-**Status**: experiment. Nothing here is used by TriskeleVM.
+**Date**: 2026-12-28 (memvirt 0.1.7; TriskeleVM read at `faa9003`)
+**Status**: experiment. Its purpose is to try ideas for an extension, an evolution or a successor of
+Rust. Grafting onto TriskeleVM is not a goal. The language itself is in `../trs`.
 
 ## 1. The question
 
@@ -117,7 +118,9 @@ several values that must stay consistent.
 Known relatives: software transactional memory (Haskell `STM`, Clojure `ref`), database
 multiversion concurrency control, Concurrent Revisions.
 
-## 6. Grafting onto TriskeleVM
+## 6. C code, seen from TriskeleVM
+
+Kept for what it says about C, which a successor of Rust would meet behind `unsafe` and FFI.
 
 What the code shows today:
 
@@ -134,7 +137,7 @@ What the code shows today:
 - **C `free` does nothing.** A use after free is therefore harmless there, but freed memory is
   never reused, within 4 MB.
 
-Suggested route: **memory tagging**, in the manner of Arm MTE, tried in `tagged.rs`. VM addresses fit
+What works for C: **memory tagging**, in the manner of Arm MTE, tried in `tagged.rs`. VM addresses fit
 in 32 bits, so the high half of a pointer is free to carry a 28-bit tag. A side table holds the tag
 of each 16-byte granule, and each access compares the two. TriskeleVM itself has not been changed.
 
@@ -161,12 +164,9 @@ What it does not solve:
 - Tags can be forged: this catches mistakes, not attackers.
 - Memory: the table takes a quarter of the heap, plus 16 bytes per allocation.
 
-Grafting this would change the architecture of the VM: to be agreed before any code, then validated
-with `run_all_tests.py --clean`.
-
 ## 7. Open questions
 
-1. Is one allocator enough for TriskeleVM, and which one stays?
+1. Arrays in `trs`: can the compiler remove bounds checks as it removes the others?
 2. Large shared objects: turn the list of pages into a tree, to stop copying it whole?
 3. Strings with a stored length (Pascal style): the object already knows its size. Byte access is
    missing, and `\0` stays necessary at the border with C.

@@ -16,7 +16,8 @@
 //! read goes unnoticed (write skew).
 use crate::heap::{Fault, Memory};
 use crate::inline::{InlineHeap, InlineRef};
-use crate::pages::{Edit, Pages, View};
+use crate::pages::Pages;
+pub use crate::pages::{Edit, View};
 use std::{cell::Cell, sync::Arc};
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]

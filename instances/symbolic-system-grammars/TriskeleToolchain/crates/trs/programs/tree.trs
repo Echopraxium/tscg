@@ -1,0 +1,75 @@
+// Search tree with links to the parent: a cycle. In Rust, this needs Rc, Weak and RefCell.
+struct Tree {
+    root: Option<&Node>,
+    count: i64,
+}
+
+struct Node {
+    key: i64,
+    parent: Option<&Node>,
+    left: Option<&Node>,
+    right: Option<&Node>,
+}
+
+fn insert(tree: &Tree, key: i64) {
+    let mut parent: Option<&Node> = None;
+    let mut at = tree.root;
+    while let Some(n) = at {
+        if n.key == key {
+            return;
+        }
+        parent = at;
+        if key < n.key { at = n.left; } else { at = n.right; }
+    }
+    let new = Some(&Node { key: key, parent: parent, left: None, right: None });
+    tree.count += 1;
+    if let Some(p) = parent {
+        if key < p.key { p.left = new; } else { p.right = new; }
+    } else {
+        tree.root = new;
+    }
+}
+
+fn leftmost(from: &Node) -> &Node {
+    let mut n = from;
+    while let Some(l) = n.left { n = l; }
+    n
+}
+
+// Next node in order, going up through the parents. No stack, no recursion.
+fn next(from: &Node) -> Option<&Node> {
+    if let Some(r) = from.right { return Some(leftmost(r)); }
+    let mut child = from;
+    while let Some(p) = child.parent {
+        if p.left == Some(child) { return Some(p); }
+        child = p;
+    }
+    None
+}
+
+fn main() {
+    let tree = &Tree { root: None, count: 0 };
+    let mut x = 12345;
+    let mut i = 0;
+    while i < 50000 {
+        x = (x * 1103515245 + 12345) % 2147483648;
+        insert(tree, x / 65536);
+        i += 1;
+    }
+    print("nodes", tree.count);
+    let mut turn = 0;
+    let mut check = 0;
+    while turn < 100 {
+        let mut previous = 0 - 1;
+        let mut at = tree.root;
+        if let Some(r) = at { at = Some(leftmost(r)); }
+        while let Some(n) = at {
+            if n.key <= previous { print("out of order"); }
+            previous = n.key;
+            check = (check * 31 + n.key) % 1000003;
+            at = next(n);
+        }
+        turn += 1;
+    }
+    print("check", check);
+}

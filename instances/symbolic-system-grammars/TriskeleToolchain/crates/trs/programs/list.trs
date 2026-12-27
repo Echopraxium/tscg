@@ -1,0 +1,67 @@
+// Linked list: build, sum, reverse in place, remove. In Rust, this needs Box, take() and care.
+struct Node {
+    value: i64,
+    next: Option<&Node>,
+}
+
+fn build(n: i64) -> Option<&Node> {
+    let mut head: Option<&Node> = None;
+    let mut i = 0;
+    while i < n {
+        head = Some(&Node { value: i, next: head });
+        i += 1;
+    }
+    head
+}
+
+fn sum(list: Option<&Node>) -> i64 {
+    let mut total = 0;
+    let mut at = list;
+    while let Some(n) = at {
+        total += n.value;
+        at = n.next;
+    }
+    total
+}
+
+fn reverse(list: Option<&Node>) -> Option<&Node> {
+    let mut done: Option<&Node> = None;
+    let mut at = list;
+    while let Some(n) = at {
+        at = n.next;
+        n.next = done;
+        done = Some(n);
+    }
+    done
+}
+
+// Drops one node out of `step`, keeps the first.
+fn thin(first: &Node, step: i64) {
+    let mut i = 1;
+    let mut last = first;
+    while let Some(n) = last.next {
+        if i % step == 0 {
+            last.next = n.next;
+            drop(n);
+        } else {
+            last = n;
+        }
+        i += 1;
+    }
+}
+
+fn main() {
+    let mut list = build(100000);
+    let mut turn = 0;
+    let mut total = 0;
+    while turn < 200 {
+        list = reverse(list);
+        total += sum(list);
+        turn += 1;
+    }
+    print("total", total);
+    if let Some(first) = list {
+        thin(first, 3);
+    }
+    print("after removal", sum(list));
+}

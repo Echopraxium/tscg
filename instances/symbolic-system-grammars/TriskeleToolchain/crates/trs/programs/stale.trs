@@ -1,0 +1,14 @@
+// rustc refuses this program. Here it compiles, and stops exactly where the mistake is.
+struct Node {
+    value: i64,
+}
+
+fn main() {
+    let a = &Node { value: 1 };
+    let b = a;
+    print(b.value);
+    drop(a);
+    let c = &Node { value: 99 }; // takes the same place in memory
+    print(c.value);
+    print(b.value);
+}

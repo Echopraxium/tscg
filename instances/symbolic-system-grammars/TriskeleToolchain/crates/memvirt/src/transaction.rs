@@ -1,6 +1,6 @@
 // memvirt/src/transaction.rs
 // Author: Echopraxium with the collaboration of Claude AI
-// Version: 0.1.0
+// Version: 0.1.1
 
 //! Transactions that commit whenever they are ready, without a rendezvous.
 //!
@@ -11,7 +11,7 @@
 //! The price of committing at any time: the order of commits depends on thread timing. With
 //! `Strict` objects the result is always that of *some* one-at-a-time order, but not always the
 //! same one. `Shared::rendezvous` remains the reproducible way.
-use crate::branch::{Branch, Handle, Refusal, Shared};
+use crate::branch::{Branch, Handle, Merge, Refusal, Shared, SharedRef, View};
 use crate::heap::{Commit, Fault, Memory};
 use crate::inline::{InlineHeap, InlineRef};
 use std::sync::{Mutex, MutexGuard};
@@ -21,8 +21,8 @@ use std::sync::{Mutex, MutexGuard};
 pub struct Store(Mutex<Shared>);
 
 #[derive(Clone, PartialEq, Eq, Debug)]
-pub enum Abort {
-    Fault(Fault),
+pub enum Abort<E = Fault> {
+    Fault(E),
     Broken(&'static str),
 }
 
@@ -49,9 +49,24 @@ impl Store {
         self.0.into_inner().unwrap_or_else(|e| e.into_inner())
     }
 
+    /// Add an object while transactions may be running. Those already open don't see it.
+    pub fn add(&self, rule: Merge, data: Vec<i64>) -> SharedRef {
+        self.lock().add(rule, data)
+    }
+
+    /// See `Shared::invariant`.
+    pub fn invariant(&self, name: &'static str, objects: &[SharedRef], check: impl Fn(&[View]) -> bool + Send + Sync + 'static) {
+        self.lock().invariant(name, objects, check)
+    }
+
     /// Run a function as a transaction, again and again until it commits, faults, or breaks an
     /// invariant on current data. Every retry means that another transaction has committed.
     pub fn atomic<T>(&self, f: impl Fn(&mut Branch) -> Result<T, Fault>) -> Result<Done<T>, Abort> {
+        self.atomic_or(f)
+    }
+
+    /// Same, for functions with their own type of error.
+    pub fn atomic_or<T, E>(&self, f: impl Fn(&mut Branch) -> Result<T, E>) -> Result<Done<T>, Abort<E>> {
         let mut runs = 0;
         loop {
             runs += 1;
