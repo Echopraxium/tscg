@@ -1,9 +1,9 @@
 // memvirt/tests/transaction.rs
 // Author: Echopraxium with the collaboration of Claude AI
-// Version: 0.1.0
+// Version: 0.1.1
 
 use memvirt::{branch::{Branch, Handle, Merge::{self, *}, Outcome, Refusal, Shared, SharedRef}, heap::{Commit, Fault, Heap, Memory}, transaction::{Abort, Store, TaskMemory}, vm::{Cpu, Event, Op::{self, *}, BROKEN, CANCELLED, COMMITTED}};
-use std::thread;
+use std::{cell::Cell, sync::Barrier, thread};
 
 fn one(rule: Merge, data: Vec<i64>) -> (Shared, SharedRef) {
     let mut s = Shared::new();
@@ -213,6 +213,8 @@ fn bytecode_transfers_keep_the_total() {
 }
 
 /// Real threads, free-running commits: the result is that of a one-at-a-time run in commit order.
+/// On its first run, each transaction waits until all 4 threads have one open, so that they
+/// overlap on any machine. Later runs don't wait.
 #[test]
 fn free_running_transactions_are_serializable() {
     let mut x = 0x9E3779B97F4A7C15u64;
@@ -226,14 +228,18 @@ fn free_running_transactions_are_serializable() {
             for &(write, i) in script {
                 let at = (i + acc).rem_euclid(4);
                 if write { b.store(o, at, acc % 5)?; wrote = true; } else { acc += b.load(o, at)?; }
-                if k % 7 == 0 { thread::yield_now(); }
             }
             Ok(wrote)
         }};
         let store = Store::new(s);
+        let all_open = Barrier::new(4);
         let mut done: Vec<_> = thread::scope(|scope| {
-            let t: Vec<_> = (0..4).map(|t| { let (store, task) = (&store, &task); scope.spawn(move || {
-                (0..15).map(|n| { let k = t * 15 + n; (store.atomic(task(k)).unwrap(), k) }).collect::<Vec<_>>()
+            let t: Vec<_> = (0..4).map(|t| { let (store, task, all_open) = (&store, &task, &all_open); scope.spawn(move || {
+                (0..15).map(|n| { 
+                    let (k, first) = (t * 15 + n, Cell::new(true));
+                    let done = store.atomic(|b| { if first.replace(false) { all_open.wait(); } task(k)(b) });
+                    (done.unwrap(), k)
+                }).collect::<Vec<_>>()
             })}).collect();
             t.into_iter().flat_map(|t| t.join().unwrap()).collect()
         });
