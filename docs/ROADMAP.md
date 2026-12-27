@@ -21,7 +21,7 @@
 | Preprint v7 | ⏳ **in progress** — §2 + « Claim less » texts: delivered (lot 2026-12-27); **next: §3** | `docs/papers/preprints/v7_sections/` · inventory `_02_housekeeping/2026_12_25/TSCG_Preprint_S2_ClaimLess_Inventory_2026-12-25.md` |
 | Gs operators upgrade (`**`, Choice notation) | Gs, Gs-2, Parser done · Gs-3a (M3 / M2 / M1 / toolchain / docs) and Gs-3b (M0) done, tag `preprint-v7-base` · **Gs-3c (Triskele) to do** | `worksite.yaml` item `M3_Gs_Operators_upgrade` |
 | Lot B — M3 axioms made precise | to do (own lot, full pipeline) | HandOver 2026-12-24 §5 B |
-| Formulas step (the M2 formulas reviewed with `**`) | to do | `M3_Gs_Operators_upgrade` |
+| Formulas step (the M2 formulas reviewed with `**`) | started — Homeostasis done (2026-12-27), one concept per lot | `M3_Gs_Operators_upgrade` |
 | Gc — Causality (Odin's Sacrifice) | draft; dry run done | `ontology/docs/_01_Worksite/WS-3/TSCG_Gc_DryRun_2026-12-16.md` |
 | M0 copies of M2 formulas | debt noted, not started | HandOver 2026-12-20 |
 
@@ -40,6 +40,12 @@ inventory first** (old tokens, EquilibriumPole, the old Transducer formula: item
 inventory). §2 + « Claim less » was delivered on 2026-12-27 (items A1–A18, B1–B8, C1–C16 of
 `_02_housekeeping/2026_12_25/TSCG_Preprint_S2_ClaimLess_Inventory_2026-12-25.md`; §6.3 M2 row
 updated to the parser on the way).
+
+§3 inventory (2026-12-27): 21 lines, 4 questions; to be archived with the §3 lot.
+- **Q1 decided (Michel, 2026-12-27):** Homeostasis is rewritten with `**`:
+  `A × St × F | L**_<` (L = the inside, the regulated internal state) — done in M2
+  16.66.0, first lot of the Formulas step. Next: Q2 (examples of « Territory read
+  through a Gs type »).
 
 §2 questions, all decided:
 1. **Decided (Michel, 2026-12-26):** TSCG is « grammaire proto-axiomatique pour l'encodage

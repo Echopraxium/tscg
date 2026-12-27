@@ -63,7 +63,7 @@ It | V + O + R + Im       =  ValueSpace      (Territory | Map)
 St × It | L                =  Node/Component  (structure+info, located)
 It × Ss                    =  Code            (information encoded as symbol)
 Ss × F | K                 =  Language        (symbol-flow in knowledge context)
-A × St × F | L             =  Homeostasis     (attractor+structure+flow, located)
+A × St × F | L**_<         =  Homeostasis     (attractor+structure+flow, its inside kept stable)
 A × St × F | _<>            =  Balance         (equilibrium — _<> = _< | _>)
 A × F × D | _<>             =  TriadicBalance  (3-state optimum)
 ```
