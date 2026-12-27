@@ -1,6 +1,6 @@
 // memvirt/src/heap.rs
 // Author: Echopraxium with the collaboration of Claude AI
-// Version: 0.1.0
+// Version: 0.1.1
 
 //! Trusted core: every reference is (generation, index) into a slot table.
 //! Real positions never leave this file.
@@ -37,6 +37,21 @@ pub enum Fault {
     NotARef,
     QuotaExceeded,
     BadSize,
+    /// Shared object used outside an atomic function, or `Cancel` with nothing to cancel.
+    NoTransaction,
+    /// `Send`, `Recv` or `Halt` inside an atomic function: it could not be undone.
+    EffectInTransaction,
+    StackOverflow,
+}
+
+/// How an attempt to commit ended. Unless `Done`, every write of the attempt is already undone.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Commit {
+    Done,
+    /// Another transaction got there first: run again on fresh data.
+    Retry,
+    /// The result breaks an invariant, on current data: running again would not help.
+    Broken,
 }
 
 /// What the VM needs from a memory. Implemented by the checked heap and by baselines.
@@ -49,6 +64,15 @@ pub trait Memory {
     fn store(&mut self, h: Self::Handle, i: i64, v: i64) -> Result<(), Fault>;
     fn load_ref(&self, h: Self::Handle, i: i64) -> Result<Self::Handle, Fault>;
     fn store_ref(&mut self, h: Self::Handle, i: i64, v: Self::Handle) -> Result<(), Fault>;
+
+    /// Transactions, for memories that have them (see `transaction.rs`).
+    fn begin(&mut self) -> Result<(), Fault> {
+        Err(Fault::NoTransaction)
+    }
+    fn commit(&mut self) -> Result<Commit, Fault> {
+        Err(Fault::NoTransaction)
+    }
+    fn rollback(&mut self) {}
 }
 
 #[derive(Clone, Copy)]

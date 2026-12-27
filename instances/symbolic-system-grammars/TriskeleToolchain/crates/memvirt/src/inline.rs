@@ -1,6 +1,6 @@
 // memvirt/src/inline.rs
 // Author: Echopraxium with the collaboration of Claude AI
-// Version: 0.1.0
+// Version: 0.1.1
 
 //! Second trusted core: the header sits next to the object instead of in a table.
 //! A reference is (generation, position), so a check and the access it guards are neighbours.
@@ -88,6 +88,39 @@ impl InlineHeap {
         let (len, base) = (self.len(r)?, r.at() + HEADER);
         Ok(&self.words[base..base + len])
     }
+
+    // Undo support for transactions.
+
+    /// Raw word and tag, to be given back to `restore`.
+    pub(crate) fn peek(&self, r: InlineRef, i: i64) -> Result<(u64, bool), Fault> {
+        let at = self.locate(r, i)?;
+        Ok((self.words[at], self.load_ref(r, i).is_ok()))
+    }
+    pub(crate) fn restore(&mut self, r: InlineRef, i: i64, (word, tagged): (u64, bool)) {
+        // Can't fail: the word was written under this same reference.
+        let _ = if tagged { self.store_ref(r, i, InlineRef(word)) } else { self.store(r, i, word as i64) };
+    }
+    /// First half of `free`: references die, but the block is not reused yet.
+    pub(crate) fn retire(&mut self, r: InlineRef) -> Result<(), Fault> {
+        let len = self.len(r)?;
+        let next = ((r.0 >> 32) as u32).wrapping_add(1);
+        self.words[r.at()] = (next as u64) << 32 | len as u64;
+        Ok(())
+    }
+    /// Undo `retire`.
+    pub(crate) fn revive(&mut self, r: InlineRef) {
+        let len = self.words[r.at()] as u32 as u64;
+        self.words[r.at()] = r.0 >> 32 << 32 | len;
+    }
+    /// Second half of `free`.
+    pub(crate) fn recycle(&mut self, r: InlineRef) {
+        let h = self.words[r.at()];
+        // On overflow the block is abandoned: generation 0 is never issued.
+        if h >> 32 != 0 {
+            let class = (h as u32 as usize).next_power_of_two().trailing_zeros() as usize;
+            self.free_blocks[class].push(r.at() as u32);
+        }
+    }
 }
 
 impl Memory for InlineHeap {
@@ -129,14 +162,8 @@ impl Memory for InlineHeap {
     }
 
     fn free(&mut self, r: InlineRef) -> Result<(), Fault> {
-        let len = self.len(r)?;
-        let next = ((r.0 >> 32) as u32).wrapping_add(1);
-        self.words[r.at()] = (next as u64) << 32 | len as u64;
-        // On overflow the block is abandoned: generation 0 is never issued.
-        if next != 0 {
-            let class = len.next_power_of_two().trailing_zeros() as usize;
-            self.free_blocks[class].push(r.at() as u32);
-        }
+        self.retire(r)?;
+        self.recycle(r);
         Ok(())
     }
 

@@ -10,4 +10,5 @@ pub mod heap;
 pub mod inline;
 pub mod linear;
 pub mod supervisor;
+pub mod transaction;
 pub mod vm;

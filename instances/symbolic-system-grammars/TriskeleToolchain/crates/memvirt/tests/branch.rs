@@ -2,7 +2,7 @@
 // Author: Echopraxium with the collaboration of Claude AI
 // Version: 0.1.0
 
-use memvirt::{branch::{Branch, BranchMemory, Handle, Merge::*, Outcome, Shared, SharedRef}, heap::{Fault, Memory}, inline::InlineHeap, vm::{Cpu, Event, Op::{self, *}}};
+use memvirt::{branch::{Branch, BranchMemory, Handle, Merge::*, Outcome, Refusal, Shared, SharedRef}, heap::{Fault, Memory}, inline::InlineHeap, vm::{Cpu, Event, Op::{self, *}}};
 
 fn run(b: &mut Branch, shared: SharedRef, prog: &[Op]) -> Result<(), Fault> {
     let mut mem = BranchMemory { local: InlineHeap::new(1024), branch: b };
@@ -39,7 +39,7 @@ fn conflicts_are_reported_and_change_nothing() {
     c.store(name, 0, 2).unwrap(); // same value as a: no conflict
     c.store(name, 2, 9).unwrap(); // other word: no conflict
     s.join(a).unwrap();
-    let conflicts = s.join(b).unwrap_err();
+    let Err(Refusal::Conflicts(conflicts)) = s.join(b) else { panic!() };
     assert_eq!(conflicts.len(), 1);
     assert_eq!((conflicts[0].object, conflicts[0].index), (name, 0));
     assert_eq!((conflicts[0].base, conflicts[0].ours, conflicts[0].theirs), (1, 2, 3));

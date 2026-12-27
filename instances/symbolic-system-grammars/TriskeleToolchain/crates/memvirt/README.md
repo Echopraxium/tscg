@@ -13,6 +13,7 @@ Run from this folder (`crates/memvirt`):
     cargo run --release --example bench
     cargo run --release --example branches
     cargo run --release --example strict
+    cargo run --release --example transactions
 
 Decisions, measurements, limits and the route to TriskeleVM: [DESIGN.md](DESIGN.md).
 
@@ -23,6 +24,7 @@ Decisions, measurements, limits and the route to TriskeleVM: [DESIGN.md](DESIGN.
 | `src/vm.rs` | Mini register VM, integers and references in separate banks |
 | `src/supervisor.rs` | Isolated tasks, integer messages, restart after a fault |
 | `src/branch.rs` | Shared objects without locks: one branch per task, merged at a rendezvous |
+| `src/transaction.rs` | Atomic functions that commit at any time, with undo of private memory |
 | `src/linear.rs` | Baseline: flat memory, only the arena edge is checked |
 
 The library has no `unsafe` and no dependency. The benchmark uses `unsafe` for its unchecked baseline.

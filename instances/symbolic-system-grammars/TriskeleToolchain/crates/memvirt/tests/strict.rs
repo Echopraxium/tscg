@@ -2,7 +2,7 @@
 // Author: Echopraxium with the collaboration of Claude AI
 // Version: 0.1.0
 
-use memvirt::{branch::{Branch, Merge::*, Outcome, Shared, SharedRef}, heap::Fault};
+use memvirt::{branch::{Branch, Merge::*, Outcome, Refusal, Shared, SharedRef}, heap::Fault};
 
 /// Leave only if everybody is on call. Rule to protect: at least one must stay.
 fn leave(on_call: SharedRef, me: i64) -> impl Fn(&mut Branch) -> Result<(), Fault> {
@@ -10,6 +10,10 @@ fn leave(on_call: SharedRef, me: i64) -> impl Fn(&mut Branch) -> Result<(), Faul
         if b.load(on_call, 0)? + b.load(on_call, 1)? == 2 { b.store(on_call, me, 0)?; }
         Ok(())
     }
+}
+
+fn conflicts(r: Result<(), Refusal>) -> Vec<memvirt::branch::Conflict> {
+    match r { Err(Refusal::Conflicts(c)) => c, r => panic!("{r:?}") }
 }
 
 #[test]
@@ -46,8 +50,8 @@ fn only_touched_words_count() {
     s.join(a).unwrap();
     s.join(b).unwrap();
     assert_eq!((s.get(x)[130], s.get(x)[199]), (5, 7));
-    assert_eq!(s.join(c).unwrap_err().len(), 2);
-    assert_eq!(s.join(d).unwrap_err()[0].index, 130);
+    assert_eq!(conflicts(s.join(c)).len(), 2);
+    assert_eq!(conflicts(s.join(d))[0].index, 130);
 }
 
 #[test]

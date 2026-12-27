@@ -1,6 +1,6 @@
 // memvirt/src/branch.rs
 // Author: Echopraxium with the collaboration of Claude AI
-// Version: 0.1.1
+// Version: 0.1.2
 
 //! Concurrent access without locks: each task works on its own branch of the shared objects,
 //! and branches are merged at a rendezvous. Same family as Concurrent Revisions.
@@ -9,6 +9,7 @@
 //! - An object is copied only when a branch first writes to it.
 //! - Every object declares how concurrent writes are merged, one word at a time.
 //! - A join is all or nothing: on conflict, the shared state is untouched.
+//! - An invariant is checked on the merged state, whatever the merge rules.
 //!
 //! `Strict` objects also track reads: a branch that relied on a value changed meanwhile is
 //! refused. With the other rules only writes are compared, so a decision taken on a stale
@@ -48,6 +49,14 @@ pub struct Conflict {
     pub theirs: i64,
 }
 
+/// Why a branch was refused.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub enum Refusal {
+    Conflicts(Vec<Conflict>),
+    /// Name of the invariant that the merged state would break.
+    Broken(&'static str),
+}
+
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub enum Outcome {
     Merged,
@@ -55,6 +64,7 @@ pub enum Outcome {
     Faulted(Fault),
     Panicked,
     Conflicts(Vec<Conflict>),
+    Broken(&'static str),
 }
 
 struct Object {
@@ -62,9 +72,20 @@ struct Object {
     data: Arc<Vec<i64>>,
 }
 
+type Check = Box<dyn Fn(&[&[i64]]) -> bool + Send + Sync>;
+
+struct Invariant {
+    name: &'static str,
+    objects: Vec<SharedRef>,
+    check: Check,
+}
+
 #[derive(Default)]
 pub struct Shared {
     objects: Vec<Object>,
+    invariants: Vec<Invariant>,
+    /// Number of joins that changed something.
+    version: u64,
     /// Identity of this store, so that a branch can't be joined to another one.
     id: Arc<()>,
 }
@@ -103,6 +124,7 @@ pub struct Settled {
 pub struct Branch {
     base: Vec<Arc<Vec<i64>>>,
     now: Vec<Copy>,
+    version: u64,
     origin: Arc<()>,
 }
 
@@ -120,6 +142,18 @@ impl Shared {
         &self.objects[r.0 as usize].data
     }
 
+    pub fn version(&self) -> u64 {
+        self.version
+    }
+
+    /// Declare a rule on some objects. It is checked by every join that changes one of them.
+    /// Panics if it is false already.
+    pub fn invariant(&mut self, name: &'static str, objects: &[SharedRef], check: impl Fn(&[&[i64]]) -> bool + Send + Sync + 'static) {
+        let now: Vec<_> = objects.iter().map(|&r| self.get(r)).collect();
+        assert!(check(&now), "invariant already broken: {name}");
+        self.invariants.push(Invariant { name, objects: objects.to_vec(), check: Box::new(check) });
+    }
+
     /// Copies one pointer per object, never the data. `Strict` objects add one bit per word.
     pub fn fork(&self) -> Branch {
         let base: Vec<_> = self.objects.iter().map(|o| o.data.clone()).collect();
@@ -127,11 +161,11 @@ impl Shared {
             data: o.data.clone(),
             touched: vec![Cell::new(0); if o.rule == Merge::Strict { o.data.len().div_ceil(64) } else { 0 }],
         });
-        Branch { now: now.collect(), base, origin: self.id.clone() }
+        Branch { now: now.collect(), base, version: self.version, origin: self.id.clone() }
     }
 
     /// Merge a branch, or list every conflict and change nothing.
-    pub fn join(&mut self, branch: Branch) -> Result<(), Vec<Conflict>> {
+    pub fn join(&mut self, branch: Branch) -> Result<(), Refusal> {
         let mut conflicts = Vec::new();
         let (merged, mut stale) = self.merge(&branch, |c| {
             let ours = c.ours;
@@ -140,27 +174,39 @@ impl Shared {
         });
         conflicts.append(&mut stale);
         if !conflicts.is_empty() {
-            return Err(conflicts);
+            return Err(Refusal::Conflicts(conflicts));
         }
-        self.commit(merged);
-        Ok(())
+        self.commit(merged)
     }
 
     /// Merge a branch, asking `resolve` for the value of each conflicting `Exclusive` word.
     /// A stale `Strict` word is still refused: the task decided on it, so no value repairs that.
-    pub fn join_with(&mut self, branch: Branch, resolve: impl FnMut(Conflict) -> i64) -> Result<(), Vec<Conflict>> {
+    pub fn join_with(&mut self, branch: Branch, resolve: impl FnMut(Conflict) -> i64) -> Result<(), Refusal> {
         let (merged, stale) = self.merge(&branch, resolve);
         if !stale.is_empty() {
-            return Err(stale);
+            return Err(Refusal::Conflicts(stale));
         }
-        self.commit(merged);
-        Ok(())
+        self.commit(merged)
     }
 
-    fn commit(&mut self, merged: Vec<(usize, Arc<Vec<i64>>)>) {
+    fn commit(&mut self, merged: Vec<(usize, Arc<Vec<i64>>)>) -> Result<(), Refusal> {
+        if merged.is_empty() {
+            return Ok(());
+        }
+        let change = |r: &SharedRef| merged.iter().find(|(k, _)| *k == r.0 as usize).map(|(_, d)| d.as_slice());
+        for inv in &self.invariants {
+            if inv.objects.iter().any(|r| change(r).is_some()) {
+                let next: Vec<_> = inv.objects.iter().map(|r| change(r).unwrap_or(self.get(*r))).collect();
+                if !(inv.check)(&next) {
+                    return Err(Refusal::Broken(inv.name));
+                }
+            }
+        }
+        self.version += 1;
         for (k, data) in merged {
             self.objects[k].data = data;
         }
+        Ok(())
     }
 
     /// Returns the new contents, and the stale words of `Strict` objects.
@@ -228,15 +274,16 @@ impl Shared {
                 Ok(Err(f)) => Outcome::Faulted(f),
                 Ok(Ok(b)) => match self.join(b) {
                     Ok(()) => Outcome::Merged,
-                    Err(c) => Outcome::Conflicts(c),
+                    Err(Refusal::Conflicts(c)) => Outcome::Conflicts(c),
+                    Err(Refusal::Broken(name)) => Outcome::Broken(name),
                 },
             })
             .collect()
     }
 
     /// Like `rendezvous`, but refused tasks run again on a fresh branch until none is left.
-    /// Always ends: the first task of a round has nothing to conflict with, so each round
-    /// settles at least one. Tasks may run several times and must only act on their branch.
+    /// Always ends: the first task of a round works on current data, so it can't conflict, and
+    /// if it breaks an invariant, that is final. Each round settles at least one. Tasks may run several times and must only act on their branch.
     pub fn settle<F>(&mut self, tasks: &[F]) -> Vec<Settled>
     where
         F: Fn(&mut Branch) -> Result<(), Fault> + Sync,
@@ -251,8 +298,9 @@ impl Shared {
             left = left
                 .into_iter()
                 .zip(outcomes)
-                .filter_map(|(k, outcome)| {
-                    if matches!(outcome, Outcome::Conflicts(_)) {
+                .enumerate()
+                .filter_map(|(n, (k, outcome))| {
+                    if matches!(outcome, Outcome::Conflicts(_)) || n > 0 && matches!(outcome, Outcome::Broken(_)) {
                         return Some(k);
                     }
                     settled[k] = Some(Settled { outcome, round });
@@ -265,6 +313,11 @@ impl Shared {
 }
 
 impl Branch {
+    /// Version of the store at the fork.
+    pub fn version(&self) -> u64 {
+        self.version
+    }
+
     #[inline(always)]
     pub fn load(&self, r: SharedRef, i: i64) -> Result<i64, Fault> {
         let o = self.now.get(r.0 as usize).ok_or(Fault::StaleRef)?;

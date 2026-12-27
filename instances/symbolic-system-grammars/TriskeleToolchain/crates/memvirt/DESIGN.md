@@ -1,7 +1,7 @@
 # memvirt — design note
 
 **Author**: Echopraxium with the collaboration of Claude AI
-**Date**: 2026-12-27 (memvirt 0.1.3; TriskeleVM read at `faa9003`)
+**Date**: 2026-12-27 (memvirt 0.1.4; TriskeleVM read at `faa9003`)
 **Status**: experiment. Nothing here is used by TriskeleVM.
 
 ## 1. The question
@@ -19,7 +19,8 @@ objects of one process, where it sees nothing.
 | Two cores: **slot table** (`heap.rs`) and **inline header** (`inline.rs`) | The table can compact memory; the header is faster on scattered objects |
 | A task **shares nothing**, or shares through **branches** | No lock and no data race in either case |
 | Each shared object declares its **merge rule** | Only the meaning of the data says how to merge it |
-| Joins follow a **fixed order** | The result never depends on thread timing |
+| Joins at a rendezvous follow a **fixed order** | The result never depends on thread timing |
+| Only **shared** objects are transactional, and only inside an **atomic function** | Private data pays nothing outside; the call gives the transaction a clear start and end |
 
 ## 3. What the tests establish
 
@@ -31,7 +32,11 @@ Tests, not proofs. All run with `cargo test --release`.
 - `Sum`, `Max` and `Union` give the same result whatever the join order (500 random cases).
 - Tasks using only `Strict` objects give the result of running them one after the other
   (1,000 random cases).
-- `Exclusive` lets write skew through. A test keeps that defect visible.
+- `Exclusive` lets write skew through. A test keeps that defect visible; another shows an
+  invariant stopping it.
+- Free-running transactions on `Strict` objects, on real threads, give the result of a
+  one-at-a-time run in commit order (200 random cases of 60 transactions).
+- An undone transaction restores private memory and registers (2,000 random cases).
 
 ## 4. What was measured
 
@@ -51,28 +56,45 @@ x2.1 (large list) in the VM. The inline header has not been measured there.
 - **`Strict`** adds 1 to 4 % per read in the VM. Its real cost is contention: 8 tasks moving money
   between 4 accounts run 2.5 times each on average, against 1.02 with 1,024 accounts.
 
-## 5. Are changes to variables transactional?
+- **Transactions** are far from free: 0.7 to 0.9 us per transfer between two of 16 or 256 accounts,
+  against 20 to 135 ns with a lock. With 4,096 accounts in one object: 7 to 8 us, because the
+  first write copies the whole object. Private accesses in bytecode go from 7.4 to 12.3 ns inside
+  a transaction (journal), and cost nothing more outside.
 
-Mostly yes: a branch is a transaction, and a join is its commit.
+## 5. Transactions
+
+`CallAtomic` calls a function as a transaction: it opens at the call and commits at `Ret`. If
+another transaction interfered, the function runs again, transparently. `Cancel` gives up. From
+Rust, `Store::atomic` does the same with a closure.
 
 | Property | Status |
 |---|---|
-| **Atomicity** | Yes. A conflict, a fault or a panic leaves no trace |
-| **Consistency** | Not checked. Nothing lets an object declare an invariant |
-| **Isolation** | Full with `Strict`. With `Exclusive`, write skew is possible |
-| **Durability** | None. Memory only, no journal |
+| **Atomicity** | Yes. A conflict, a fault, a panic or `Cancel` leaves no trace, private memory included |
+| **Consistency** | Yes, for declared invariants, checked on the merged state at each commit |
+| **Isolation** | Full with `Strict`. With `Exclusive`, write skew is possible unless an invariant forbids it |
+| **Durability** | None. Memory only, no journal on disk |
 
-What separates this from a transactional language:
+Rules:
 
-1. **The commit is collective.** Tasks commit at a rendezvous, not whenever they want.
-2. **The transaction is the whole task.** Bytecode can't open, commit or cancel one. Three
-   instructions would do: `Begin`, `Commit`, `Abort`.
-3. **Private memory is outside.** After a refusal the task restarts from scratch, so its private
-   heap is not rolled back but thrown away.
-4. **External effects can't be undone.** A file write or a display must wait for the commit.
+- A shared object used outside an atomic function is a fault, not a silent race.
+- Ordinary functions called inside belong to the transaction. So do inner atomic functions:
+  `Cancel` in one of them cancels the outermost.
+- `Send`, `Recv` and `Halt` are refused inside, since they can't be undone.
+- An invariant broken on stale data causes a retry; on current data, the refusal is final and the
+  caller receives `BROKEN`.
 
-Declared **invariants** look like the most useful step: "at least one doctor on call", checked at
-each commit whatever the merge rule. That would supply the missing C.
+Limits:
+
+- **Commit order depends on timing.** The result is always that of some one-at-a-time order, not
+  always the same one. `rendezvous` stays the reproducible way.
+- **No fairness.** One transaction always succeeds, but a long one can be beaten repeatedly by
+  short ones.
+- **Granularity is the object.** Keep shared objects small. Opening a transaction also costs one
+  pointer per shared object.
+- The supervisor does not run atomic functions yet.
+
+Use a lock or `Sum` for a hot, simple value. Transactions earn their cost when an operation spans
+several values that must stay consistent.
 
 Known relatives: software transactional memory (Haskell `STM`, Clojure `ref`), database
 multiversion concurrency control, Concurrent Revisions.
@@ -108,7 +130,7 @@ This changes the architecture of the VM: to be agreed before any code, then vali
 ## 7. Open questions
 
 1. Is one allocator enough for TriskeleVM, and which one stays?
-2. Transactions: `Begin`/`Commit`/`Abort` in bytecode first, or declared invariants first?
+2. Large shared objects: split them into pages, to copy only what a transaction writes?
 3. Strings with a stored length (Pascal style): the object already knows its size. Byte access is
    missing, and `\0` stays necessary at the border with C.
 4. FFI: native code bypasses every check. Copy, pin, or isolate it with hardware virtualization?
