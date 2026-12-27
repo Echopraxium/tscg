@@ -9,6 +9,7 @@ pub mod branch;
 pub mod heap;
 pub mod inline;
 pub mod linear;
+pub mod pages;
 pub mod supervisor;
 pub mod transaction;
 pub mod vm;

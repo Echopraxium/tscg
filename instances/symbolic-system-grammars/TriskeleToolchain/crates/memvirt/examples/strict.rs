@@ -1,6 +1,6 @@
 // memvirt/examples/strict.rs
 // Author: Echopraxium with the collaboration of Claude AI
-// Version: 0.1.0
+// Version: 0.1.1
 
 //! Tracking reads: what it prevents, then what it costs compared with `Exclusive`.
 use memvirt::{branch::{Branch, BranchMemory, Handle, Merge, Shared, SharedRef}, heap::Fault, inline::InlineHeap, vm::{Cpu, Event, Op::*}};
@@ -51,7 +51,7 @@ fn main() {
     });
     compare("native, whole object (view)", |b, x| {
         let mut s = 0i64;
-        for _ in 0..REPS { for v in black_box(b.view(x).unwrap()) { s = s.wrapping_add(*v); } }
+        for _ in 0..REPS { for page in black_box(b.view(x).unwrap()).chunks() { for v in page { s = s.wrapping_add(*v); } } }
         s
     });
     let prog = [Const(0, LEN), Const(3, 0), Const(4, REPS), Const(1, 0), Load(2, 0, 1), Add(5, 5, 2), AddI(1, 1, 1), Jlt(1, 0, 4), AddI(3, 3, 1), Jlt(3, 4, 3), Halt(5)];

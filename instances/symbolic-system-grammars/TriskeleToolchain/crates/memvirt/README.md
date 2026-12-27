@@ -24,6 +24,7 @@ Decisions, measurements, limits and the route to TriskeleVM: [DESIGN.md](DESIGN.
 | `src/vm.rs` | Mini register VM, integers and references in separate banks |
 | `src/supervisor.rs` | Isolated tasks, integer messages, restart after a fault |
 | `src/branch.rs` | Shared objects without locks: one branch per task, merged at a rendezvous |
+| `src/pages.rs` | Shared objects cut into pages of 64 words, copied only when written |
 | `src/transaction.rs` | Atomic functions that commit at any time, with undo of private memory |
 | `src/linear.rs` | Baseline: flat memory, only the arena edge is checked |
 

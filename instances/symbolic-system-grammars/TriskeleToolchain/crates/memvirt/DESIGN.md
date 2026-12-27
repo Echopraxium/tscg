@@ -1,7 +1,7 @@
 # memvirt — design note
 
 **Author**: Echopraxium with the collaboration of Claude AI
-**Date**: 2026-12-27 (memvirt 0.1.4; TriskeleVM read at `faa9003`)
+**Date**: 2026-12-27 (memvirt 0.1.5; TriskeleVM read at `faa9003`)
 **Status**: experiment. Nothing here is used by TriskeleVM.
 
 ## 1. The question
@@ -32,6 +32,7 @@ Tests, not proofs. All run with `cargo test --release`.
 - `Sum`, `Max` and `Union` give the same result whatever the join order (500 random cases).
 - Tasks using only `Strict` objects give the result of running them one after the other
   (1,000 random cases).
+- Merging by pages gives the same result as merging word by word (5,000 random cases).
 - `Exclusive` lets write skew through. A test keeps that defect visible; another shows an
   invariant stopping it.
 - Free-running transactions on `Strict` objects, on real threads, give the result of a
@@ -48,18 +49,35 @@ Medians on a shared 2-core Linux machine. Orders of magnitude only: rerun the ex
 | Large scattered list, native | unchecked memory | x3.0 to 3.6 | x1.4 to 1.7 |
 | Allocation cycle, in the VM | unchecked memory | x1.3 to 1.6 | x1.1 to 1.4 |
 
-On a Windows PC, the slot table cost x1.15 (array), x1.25 (small list), x1.65 (allocation) and
-x2.1 (large list) in the VM. The inline header has not been measured there.
+On a Windows PC (8 threads used), in the VM, against unchecked memory:
+
+| Cost | Slot table | Inline header |
+|---|---|---|
+| Array | x1.21 | x1.05 |
+| Allocation cycle | x1.52 | x1.27 |
+| Small list | x1.36 | x1.17 |
+| Large scattered list | x2.15 | x1.26 |
+
+The inline header wins everywhere there. On the same PC: branches break even with atomics when
+joined about every 10,000 operations; `Strict` adds 8 % per read in the VM; the journal makes a
+private write and read x2.7 inside a transaction.
 
 - **Branches** on shared counters: 1.4 ns per increment when joined every 100,000 operations,
   against 6 to 8 ns for atomics and 23 to 49 ns for a lock. Joined every 1,000: 36 ns, a loss.
 - **`Strict`** adds 1 to 4 % per read in the VM. Its real cost is contention: 8 tasks moving money
   between 4 accounts run 2.5 times each on average, against 1.02 with 1,024 accounts.
 
-- **Transactions** are far from free: 0.7 to 0.9 us per transfer between two of 16 or 256 accounts,
-  against 20 to 135 ns with a lock. With 4,096 accounts in one object: 7 to 8 us, because the
-  first write copies the whole object. Private accesses in bytecode go from 7.4 to 12.3 ns inside
-  a transaction (journal), and cost nothing more outside.
+- **Transactions** are far from free. A transfer between two accounts of one object, 2 threads:
+
+  | Accounts | Lock | Whole-object copies (0.1.4) | Pages of 64 words (0.1.5) |
+  |---|---|---|---|
+  | 16 | 20 to 140 ns | 0.9 us | 1.0 us |
+  | 1,024 | 0.1 us | 1.7 us | 2.2 us |
+  | 4,096 | 0.1 us | 11 us | 3.8 us |
+  | 65,536 | 0.1 us | 100 us | 37 us |
+
+  Pages make large objects about 3 times faster, and objects of one page or a few slightly slower.
+  The rest still grows with size: the first write copies the *list* of pages.
 
 ## 5. Transactions
 
@@ -89,7 +107,7 @@ Limits:
   always the same one. `rendezvous` stays the reproducible way.
 - **No fairness.** One transaction always succeeds, but a long one can be beaten repeatedly by
   short ones.
-- **Granularity is the object.** Keep shared objects small. Opening a transaction also costs one
+- **Size still matters.** A write copies one page and the list of pages. Opening a transaction also costs one
   pointer per shared object.
 - The supervisor does not run atomic functions yet.
 
@@ -130,7 +148,7 @@ This changes the architecture of the VM: to be agreed before any code, then vali
 ## 7. Open questions
 
 1. Is one allocator enough for TriskeleVM, and which one stays?
-2. Large shared objects: split them into pages, to copy only what a transaction writes?
+2. Large shared objects: turn the list of pages into a tree, to stop copying it whole?
 3. Strings with a stored length (Pascal style): the object already knows its size. Byte access is
    missing, and `\0` stays necessary at the border with C.
 4. FFI: native code bypasses every check. Copy, pin, or isolate it with hardware virtualization?

@@ -1,12 +1,12 @@
 // memvirt/src/branch.rs
 // Author: Echopraxium with the collaboration of Claude AI
-// Version: 0.1.2
+// Version: 0.1.3
 
 //! Concurrent access without locks: each task works on its own branch of the shared objects,
 //! and branches are merged at a rendezvous. Same family as Concurrent Revisions.
 //!
 //! - A branch sees the shared state as it was at the fork, plus its own writes.
-//! - An object is copied only when a branch first writes to it.
+//! - Objects are cut into pages of 64 words. A branch copies only the pages it writes to.
 //! - Every object declares how concurrent writes are merged, one word at a time.
 //! - A join is all or nothing: on conflict, the shared state is untouched.
 //! - An invariant is checked on the merged state, whatever the merge rules.
@@ -16,6 +16,7 @@
 //! read goes unnoticed (write skew).
 use crate::heap::{Fault, Memory};
 use crate::inline::{InlineHeap, InlineRef};
+use crate::pages::{Edit, Pages, View};
 use std::{cell::Cell, sync::Arc};
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -69,10 +70,10 @@ pub enum Outcome {
 
 struct Object {
     rule: Merge,
-    data: Arc<Vec<i64>>,
+    data: Pages,
 }
 
-type Check = Box<dyn Fn(&[&[i64]]) -> bool + Send + Sync>;
+type Check = Box<dyn Fn(&[View]) -> bool + Send + Sync>;
 
 struct Invariant {
     name: &'static str,
@@ -92,8 +93,8 @@ pub struct Shared {
 
 /// An object as seen by a branch.
 struct Copy {
-    data: Arc<Vec<i64>>,
-    /// `Strict` objects only (empty otherwise): one bit per word read or written.
+    data: Pages,
+    /// `Strict` objects only (empty otherwise): one bit per word read or written, one u64 per page.
     touched: Vec<Cell<u64>>,
 }
 
@@ -107,9 +108,6 @@ impl Copy {
     fn touch_all(&self) {
         self.touched.iter().for_each(|w| w.set(u64::MAX));
     }
-    fn is_touched(&self, i: usize) -> bool {
-        self.touched[i / 64].get() >> (i % 64) & 1 == 1
-    }
 }
 
 /// What became of a task run by `settle`.
@@ -122,7 +120,7 @@ pub struct Settled {
 }
 
 pub struct Branch {
-    base: Vec<Arc<Vec<i64>>>,
+    base: Vec<Pages>,
     now: Vec<Copy>,
     version: u64,
     origin: Arc<()>,
@@ -134,12 +132,12 @@ impl Shared {
     }
 
     pub fn add(&mut self, rule: Merge, data: Vec<i64>) -> SharedRef {
-        self.objects.push(Object { rule, data: Arc::new(data) });
+        self.objects.push(Object { rule, data: Pages::new(&data) });
         SharedRef(self.objects.len() as u32 - 1)
     }
 
-    pub fn get(&self, r: SharedRef) -> &[i64] {
-        &self.objects[r.0 as usize].data
+    pub fn get(&self, r: SharedRef) -> View<'_> {
+        self.objects[r.0 as usize].data.view()
     }
 
     pub fn version(&self) -> u64 {
@@ -148,7 +146,7 @@ impl Shared {
 
     /// Declare a rule on some objects. It is checked by every join that changes one of them.
     /// Panics if it is false already.
-    pub fn invariant(&mut self, name: &'static str, objects: &[SharedRef], check: impl Fn(&[&[i64]]) -> bool + Send + Sync + 'static) {
+    pub fn invariant(&mut self, name: &'static str, objects: &[SharedRef], check: impl Fn(&[View]) -> bool + Send + Sync + 'static) {
         let now: Vec<_> = objects.iter().map(|&r| self.get(r)).collect();
         assert!(check(&now), "invariant already broken: {name}");
         self.invariants.push(Invariant { name, objects: objects.to_vec(), check: Box::new(check) });
@@ -159,7 +157,7 @@ impl Shared {
         let base: Vec<_> = self.objects.iter().map(|o| o.data.clone()).collect();
         let now = self.objects.iter().map(|o| Copy {
             data: o.data.clone(),
-            touched: vec![Cell::new(0); if o.rule == Merge::Strict { o.data.len().div_ceil(64) } else { 0 }],
+            touched: vec![Cell::new(0); if o.rule == Merge::Strict { o.data.count() } else { 0 }],
         });
         Branch { now: now.collect(), base, version: self.version, origin: self.id.clone() }
     }
@@ -189,11 +187,11 @@ impl Shared {
         self.commit(merged)
     }
 
-    fn commit(&mut self, merged: Vec<(usize, Arc<Vec<i64>>)>) -> Result<(), Refusal> {
+    fn commit(&mut self, merged: Vec<(usize, Pages)>) -> Result<(), Refusal> {
         if merged.is_empty() {
             return Ok(());
         }
-        let change = |r: &SharedRef| merged.iter().find(|(k, _)| *k == r.0 as usize).map(|(_, d)| d.as_slice());
+        let change = |r: &SharedRef| merged.iter().find(|(k, _)| *k == r.0 as usize).map(|(_, d)| d.view());
         for inv in &self.invariants {
             if inv.objects.iter().any(|r| change(r).is_some()) {
                 let next: Vec<_> = inv.objects.iter().map(|r| change(r).unwrap_or(self.get(*r))).collect();
@@ -209,45 +207,60 @@ impl Shared {
         Ok(())
     }
 
-    /// Returns the new contents, and the stale words of `Strict` objects.
-    #[allow(clippy::type_complexity)]
-    fn merge(&self, b: &Branch, mut resolve: impl FnMut(Conflict) -> i64) -> (Vec<(usize, Arc<Vec<i64>>)>, Vec<Conflict>) {
+    /// Returns the new contents, and the stale words of `Strict` objects. Pages that nobody
+    /// else changed are never compared word by word.
+    fn merge(&self, b: &Branch, mut resolve: impl FnMut(Conflict) -> i64) -> (Vec<(usize, Pages)>, Vec<Conflict>) {
         assert!(Arc::ptr_eq(&self.id, &b.origin), "branch joined to a foreign store");
         let (mut out, mut stale) = (Vec::new(), Vec::new());
         for (k, (base, copy)) in b.base.iter().zip(&b.now).enumerate() {
-            let (o, theirs) = (&self.objects[k], &copy.data);
-            if o.rule == Merge::Strict && !Arc::ptr_eq(base, &o.data) {
-                for i in (0..base.len()).filter(|&i| copy.is_touched(i) && base[i] != o.data[i]) {
-                    let object = SharedRef(k as u32);
-                    stale.push(Conflict { object, index: i, base: base[i], ours: o.data[i], theirs: theirs[i] });
+            let (object, rule) = (SharedRef(k as u32), self.objects[k].rule);
+            let (ours, theirs) = (&self.objects[k].data, &copy.data);
+            let written = !base.same(theirs);
+            let grow_only = matches!(rule, Merge::Max | Merge::Union);
+            if base.same(ours) && !grow_only {
+                // Nobody else wrote to this object since the fork: take the branch's as is.
+                if written {
+                    out.push((k, theirs.clone()));
                 }
-            }
-            if Arc::ptr_eq(base, theirs) {
-                continue; // never written by this branch
-            }
-            // Nobody else wrote here since the fork: take the branch's copy as is.
-            if Arc::ptr_eq(base, &o.data) && matches!(o.rule, Merge::Sum | Merge::Exclusive | Merge::Strict) {
-                out.push((k, theirs.clone()));
                 continue;
             }
-            let data = (0..base.len())
-                .map(|i| {
-                    let (base, ours, theirs) = (base[i], o.data[i], theirs[i]);
-                    match o.rule {
+            if rule == Merge::Strict {
+                for (p, bits) in copy.touched.iter().enumerate() {
+                    if bits.get() == 0 || base.same_page(ours, p) {
+                        continue;
+                    }
+                    let (base, ours, theirs) = (base.page(p), ours.page(p), theirs.page(p));
+                    for i in (0..64).filter(|i| bits.get() >> i & 1 == 1 && base[*i] != ours[*i]) {
+                        stale.push(Conflict { object, index: p * 64 + i, base: base[i], ours: ours[i], theirs: theirs[i] });
+                    }
+                }
+            }
+            if !written {
+                continue;
+            }
+            let mut merged = ours.clone();
+            for p in (0..base.count()).filter(|&p| !base.same_page(theirs, p)) {
+                if base.same_page(ours, p) && !grow_only {
+                    merged.take_page(theirs, p);
+                    continue;
+                }
+                let (base, ours, theirs) = (base.page(p), ours.page(p), theirs.page(p));
+                let touched = copy.touched.get(p).map_or(0, Cell::get);
+                merged.set_page(p, std::array::from_fn(|i| {
+                    let (base, ours, theirs) = (base[i], ours[i], theirs[i]);
+                    match rule {
                         Merge::Sum => ours.wrapping_add(theirs.wrapping_sub(base)),
                         Merge::Max => ours.max(theirs),
                         Merge::Union => ours | theirs,
-                        Merge::Strict if copy.is_touched(i) => theirs,
+                        Merge::Strict if touched >> i & 1 == 1 => theirs,
                         Merge::Strict => ours,
                         Merge::Exclusive if theirs == base || theirs == ours => ours,
                         Merge::Exclusive if ours == base => theirs,
-                        Merge::Exclusive => {
-                            resolve(Conflict { object: SharedRef(k as u32), index: i, base, ours, theirs })
-                        }
+                        Merge::Exclusive => resolve(Conflict { object, index: p * 64 + i, base, ours, theirs }),
                     }
-                })
-                .collect();
-            out.push((k, Arc::new(data)));
+                }));
+            }
+            out.push((k, merged));
         }
         (out, stale)
     }
@@ -321,7 +334,7 @@ impl Branch {
     #[inline(always)]
     pub fn load(&self, r: SharedRef, i: i64) -> Result<i64, Fault> {
         let o = self.now.get(r.0 as usize).ok_or(Fault::StaleRef)?;
-        let v = *o.data.get(i as usize).ok_or(Fault::OutOfBounds)?;
+        let v = o.data.get(i as usize).ok_or(Fault::OutOfBounds)?;
         o.touch(i as usize);
         Ok(v)
     }
@@ -333,22 +346,23 @@ impl Branch {
             return Err(Fault::OutOfBounds); // checked first, so a bad write copies nothing
         }
         o.touch(i as usize);
-        Arc::make_mut(&mut o.data)[i as usize] = v; // copies on the first write only
+        o.data.set(i as usize, v); // copies a page on its first write only
         Ok(())
     }
 
     /// Read the whole object, for tight loops. Counts as reading every word.
-    pub fn view(&self, r: SharedRef) -> Result<&[i64], Fault> {
+    pub fn view(&self, r: SharedRef) -> Result<View<'_>, Fault> {
         let o = self.now.get(r.0 as usize).ok_or(Fault::StaleRef)?;
         o.touch_all();
-        Ok(&o.data)
+        Ok(o.data.view())
     }
 
-    /// Edit the whole object, for tight loops. Counts as touching every word.
-    pub fn edit(&mut self, r: SharedRef) -> Result<&mut [i64], Fault> {
+    /// Edit the whole object, for tight loops. Copies every page, and counts as
+    /// touching every word.
+    pub fn edit(&mut self, r: SharedRef) -> Result<Edit<'_>, Fault> {
         let o = self.now.get_mut(r.0 as usize).ok_or(Fault::StaleRef)?;
         o.touch_all();
-        Ok(Arc::make_mut(&mut o.data).as_mut_slice())
+        Ok(o.data.edit())
     }
 }
 

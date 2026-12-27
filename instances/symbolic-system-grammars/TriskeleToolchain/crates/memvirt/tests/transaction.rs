@@ -235,7 +235,7 @@ fn free_running_transactions_are_serializable() {
         let all_open = Barrier::new(4);
         let mut done: Vec<_> = thread::scope(|scope| {
             let t: Vec<_> = (0..4).map(|t| { let (store, task, all_open) = (&store, &task, &all_open); scope.spawn(move || {
-                (0..15).map(|n| { 
+                (0..15).map(|n| {
                     let (k, first) = (t * 15 + n, Cell::new(true));
                     let done = store.atomic(|b| { if first.replace(false) { all_open.wait(); } task(k)(b) });
                     (done.unwrap(), k)

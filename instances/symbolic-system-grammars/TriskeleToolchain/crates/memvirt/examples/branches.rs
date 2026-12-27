@@ -1,6 +1,6 @@
 // memvirt/examples/branches.rs
 // Author: Echopraxium with the collaboration of Claude AI
-// Version: 0.1.0
+// Version: 0.1.1
 
 //! Branches and rendezvous: a short demo, then the cost against a lock and atomics.
 use memvirt::{branch::{Branch, Merge, Shared}, heap::Fault};
@@ -68,7 +68,7 @@ fn main() {
             // Fresh threads at each rendezvous: their start-up is part of the cost.
             for round in 0..OPS / every {
                 let tasks: Vec<_> = (0..threads).map(|t| move |b: &mut Branch| {
-                    let v = b.edit(h)?;
+                    let mut v = b.edit(h)?;
                     bins(t + round * threads, every, |i| v[i] += 1);
                     Ok(())
                 }).collect();
