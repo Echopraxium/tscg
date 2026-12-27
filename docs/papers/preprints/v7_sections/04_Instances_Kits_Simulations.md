@@ -9,8 +9,8 @@ of ASFID and REVOI (§2.3), names the GenericConcepts and combos it uses, and de
 defeasibility status — `provisional` unless stated otherwise. It carries no score
 (§5).
 
-Under the Curry–Howard reading (Howard, 1980; Appendix D.3), an instance is a **proof term**: it shows that
-the kit's pieces *can* build a maquette of this system. It does not show that the
+An instance **illustrates** the kit: it shows that its pieces *can* build a maquette of
+this system (Appendix D.3). It does not show that the
 maquette is good; that is for its users and observers to judge.
 
 Four instance types are populated, each an M0 ontology type declared in M3:

@@ -59,7 +59,7 @@ TSCG proposes a **shared transdisciplinary vocabulary** for describing systems a
 
 Just as Esperanto aims to bridge human languages, TSCG provides:
 - **Shared vocabulary**: ~80 atomic GenericConcepts (Feedback, Hierarchy, Flow, etc.)
-- **Common grammar**: Structural rules for combining concepts (Lambek calculus / monoidal categories)
+- **Common grammar**: Structural rules for combining concepts (inspired by the commutative Lambek calculus)
 - **Cross-domain translation**: The same pattern "Homeostasis" applies to thermostats, ecosystems, and economies
 
 **Working hypothesis:** many systems share recurring structural patterns. TSCG's ≥6-domain validation rule exists precisely to *test* this claim concept by concept, rather than assume it — once a pattern is admitted, you can look for it in new domains and check whether it actually holds.
@@ -68,7 +68,7 @@ Just as Esperanto aims to bridge human languages, TSCG provides:
 
 ### 2️⃣ **Map-Territory Duality: Two Eyes (Sphinx Eye, Eagle Eye)**
 
-At the heart of TSCG is a rigorous distinction inspired by Alfred Korzybski's principle: **"The map is not the territory."**
+At the heart of TSCG is a distinction inspired by Alfred Korzybski's principle: **"The map is not the territory."**
 
 TSCG formalizes this through **three grammars — three monoids** (M3):
 
@@ -100,7 +100,7 @@ Think of TSCG as **LEGO Technic® for the mind**:
 | **Basic bricks** | GenericConcepts (M2) | Feedback, Hierarchy, Transformation |
 | **Specialized kits** | Domain extensions (M1) | Biology, Chemistry, Electronics, Music, Mythology |
 | **Finished models** | Grammatically-consistent instances (M0) | Fire Triangle, Four-Stroke Engine, Cell Signaling |
-| **Building instructions** | Structural Grammar (Lambek calculus) | How concepts combine via monoidal products |
+| **Building instructions** | Structural Grammar (inspired by the Lambek calculus) | How concepts combine via monoidal products |
 
 **Just like LEGO Technic® offers themed sets**, TSCG offers:
 - **M1_Biology**: Cell structures, homeostasis, immune response
@@ -119,7 +119,7 @@ Think of TSCG as **LEGO Technic® for the mind**:
 
 ```
 M3 (Genesis Grammar)    → Universal foundation: ASFID (Territory) and REVOI (Map) dimensions
-                           Formalized via Lambek calculus / monoidal categories
+                           A proto-axiomatic grammar, inspired by the commutative Lambek calculus
                            Three monoids: Territory Gt (×, ASFID), Map Gm (+, REVOI), Stereopsis Gs (|, TKSL)
     ↓
 M2 (GenericConcepts)    → ~80 transdisciplinary atomic patterns
@@ -131,6 +131,14 @@ M1 (Extensions)         → 13+ domain-specific vocabularies
 M0 (Instances)          → 33+ grammatically-consistent system models
                            Poclets | SystemicFrameworks | SymbolicSystemGrammars | TscgTools
 ```
+
+The layers are linked by three verbs: **M3 → M2 compose, M2 → M1 specialise, M1 → M0
+illustrate**. M2 formulas are expressions built from M3 primitives. They prove nothing about
+reality: they make the analysis of a concept explicit, in a form whose syntax can be checked
+and whose meaning can be debated; an instance illustrates the kit, it proves nothing. The
+numbering M3 → M0 follows the OMG/UML four-layer metamodel architecture, with its limits: OMG's
+layers are instantiation levels of one modelling language, while TSCG's semantics and field of
+application are very different.
 
 ---
 
@@ -329,7 +337,7 @@ AI-powered corpus analysis — multi-backend LLM (Gemini Free Tier default | Oll
 
 - **[User Guide](_00_UserGuide/UserGuide.md)** — *Start here.* The complete hands-on journey for newcomers: install the repo, set up Claude, and build your first Poclet or TscgTool, with worked exercises under [`_00_UserGuide/exercises/`](_00_UserGuide/exercises/)
 - **[M3 Odin's Wisdom (Stereopsis)](ontology/docs/M3_OdinsWisdom_README.md)** — Philosophical foundation
-- **[Structural Grammar Foundation](ontology/docs/Structural_Grammar_Foundation.md)** — Lambek calculus formalism
+- **[Structural Grammar Foundation](ontology/docs/Structural_Grammar_Foundation.md)** — notation inspired by the Lambek calculus
 - **[UX Controls Catalog](ontology/InstanceSimulations/M0_InstanceSimulation_UXControls_README.md)** — Reusable simulation UI patterns
 
 **Research article (v4.0 submission pending):**

@@ -16,13 +16,13 @@
     {
       "@id": "m3:grammar_foundation:GrammarFoundation",
       "@type": "owl:Ontology",
-      "owl:versionInfo": "2.28.0",
+      "owl:versionInfo": "2.28.1",
       "dcterms:created": "2026-05-12",
-      "dcterms:modified": "2026-12-21",
+      "dcterms:modified": "2026-12-27",
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:title": "TSCG M3 Grammar Foundation",
-      "dcterms:description": "Apex ontology of the TSCG hierarchy — it imports nothing, and every other TSCG ontology depends on it. It defines the mathematical foundation — the commutative Lambek calculus (Lambek 1958, commutative variant) and free commutative monoidal categories (MacLane 1963) — with the three operators × (Gt), + (Gm) and | (Gs), precedence × > + > |, and the law of external composition ** (marks on A, D, St, F, T, L; binds tightest); the abstract classes M3Grammar and MonoidalType; the TSCG type system hierarchy (𝕋₀ → 𝕄₀); the defeasibility status property; and the vocabulary shared by every layer (m3:changelog, m3:ontologyType and its scheme, m3:metaphoricLabel). The operators are monoidal products, not algebraic tensor products: no metric, no Hilbert space, no scalar multiplication. Imported by M3_EagleEye, M3_SphinxEye, M3_OdinsWisdom and M3_GenesisGrammar.",
+      "dcterms:description": "Apex ontology of the TSCG hierarchy — it imports nothing, and every other TSCG ontology depends on it. Its notation is inspired by the commutative Lambek calculus (Lambek 1958, commutative variant) and free commutative monoidal categories (MacLane 1963): a proto-axiomatic grammar for encoding generic concepts. It defines the three operators × (Gt), + (Gm) and | (Gs), precedence × > + > |, and the law of external composition ** (marks on A, D, St, F, T, L; binds tightest); the abstract classes M3Grammar and MonoidalType; the TSCG type system hierarchy (𝕋₀ → 𝕄₀); the defeasibility status property; and the vocabulary shared by every layer (m3:changelog, m3:ontologyType and its scheme, m3:metaphoricLabel). The operators are monoidal products, not algebraic tensor products: no metric, no Hilbert space, no scalar multiplication. Imported by M3_EagleEye, M3_SphinxEye, M3_OdinsWisdom and M3_GenesisGrammar.",
       "rdfs:label": "M3 Grammar Foundation — TSCG Apex Ontology",
       "m3:ontologyType": {
         "@id": "m3:Genesis"
@@ -44,16 +44,21 @@
         ]
       },
       "mathematical_foundation": {
-        "formalism": "Commutative Lambek Calculus / Free Commutative Monoidal Categories",
+        "formalism": "Inspired by: Commutative Lambek Calculus / Free Commutative Monoidal Categories",
         "references": [
           "Lambek, J. (1958). The mathematics of sentence structure. American Mathematical Monthly 65(3): 154-170.",
           "MacLane, S. (1963). Natural associativity and commutativity. Rice University Studies.",
           "MacLane, S. (1971). Categories for the Working Mathematician. Springer."
         ],
-        "operator_disclaimer": "⊗ shares notation with the algebraic tensor product but operates in a distinct context: a typed combinatorial grammar without metric structure. Analogous to how × denotes both scalar multiplication and vector cross product — same symbol, different mathematical contexts.",
+        "operator_disclaimer": "In the context of Gt, × is not a conventional scalar product: it is the product of a typed combinatorial grammar without metric structure. Likewise + in Gm and | in Gs are the products of their own grammars, not their arithmetic or logical namesakes — same symbols, different contexts.",
         "see_also": "ontology/StructuralGrammar/TSCG_StructuralGrammar_as_Mathematical_Foundation_README.md"
       },
       "m3:changelog": [
+        {
+          "owl:versionInfo": "2.28.1",
+          "dcterms:date": "2026-12-27",
+          "adms:versionNotes": "Lot « Claim less » (Michel, 2026-12-24/27; inventory _02_housekeeping/2026_12_25/TSCG_Preprint_S2_ClaimLess_Inventory_2026-12-25.md): text only, no axiom changed. TSCG is described as a proto-axiomatic grammar for encoding generic concepts, inspired by the commutative Lambek calculus (description; mathematical_foundation.formalism « Inspired by: »; the asymmetry note). operator_disclaimer no longer mentions the retired ⊗: × in Gt is not a conventional scalar product (Michel). dualityOperator: the Curry-Howard sentence deleted (the Choice is an arbitrary pair, not a negation). TypeSystem M0 level: « Terms (instances) », instances illustrate a conceptual type; the bare key curry_howard deleted (a deletion, not a move). StructuralGrammar: inspired by, and the three verbs M3 → M2 compose, M2 → M1 specialise, M1 → M0 illustrate; semanticSignature token commutative_Lambek_calculus_foundation → inspired_by_commutative_Lambek_calculus. The key mathematical_foundation is kept (vocabulary debt, WS-1)."
+        },
         {
           "owl:versionInfo": "2.28.0",
           "dcterms:date": "2026-12-21",
@@ -83,11 +88,6 @@
           "owl:versionInfo": "2.24.0",
           "dcterms:date": "2026-11-22",
           "adms:versionNotes": "Preprint v7 ontology lot F: Φ = projection (observation) and Ψ = grounding (interpretation), no longer called morphisms (the category-theory apparatus of M3_GenesisGrammar is removed, 4.23.0). The argument that Fm2/Fm1m2 are not morphisms (emergence does not compose) is unchanged."
-        },
-        {
-          "owl:versionInfo": "2.23.0",
-          "dcterms:date": "2026-11-22",
-          "adms:versionNotes": "Preprint v7 lot A (text only, Appendix G #6): TypeSystem definition says 16 primitive types (was 10, against its own cardinality 16); T0 notation_convention replaced by the SC-2 rule (S and I subscripted in every monoidal formula) and the 'scoring terminology' clause dropped; T1 examples read from M2 at HEAD (Process = D × F, Coherence and Entropy with St/It and poles); T2 notation and description state that combos are Fm2/Fm1m2 signatures of named concepts, defined in M1 (the text said Fm2 was 'removed'); Fm2 comment loses the scoring vestige 'functor reserved for F_x : System → Score'; operators example uses existing concepts (Context replaces the non-existent ModelQuality)."
         }
       ],
       "three_alphabets": {
@@ -126,7 +126,7 @@
         }
       },
       "operator_grammar_types": {
-        "dcterms:description": "× and + are intra-grammar (closed). | is inter-grammar (open). Explained within the commutative Lambek framework only.",
+        "dcterms:description": "× and + are intra-grammar (closed). | is inter-grammar (open). Explained within a notation inspired by the commutative Lambek calculus.",
         "intra_grammar": {
           "territory_product": {
             "operator": "×",
@@ -248,7 +248,7 @@
       "rdfs:range": {
         "@id": "xsd:string"
       },
-      "skos:definition": "Dual type operator: maps a concept type to its structural opposite. Corresponds to negation in propositional logic via the Curry-Howard correspondence.",
+      "skos:definition": "Dual type operator: maps a concept type to its structural opposite.",
       "m3:grammar_foundation:pole_forms": {
         "positive": "_<  — Instinctive — applied as: formula | _<",
         "negative": "_>  — Considered — applied as: formula | _>",
@@ -412,11 +412,10 @@
           "dcterms:description": "Higher-order types — GenericConceptCombos, produced by the Fm2 and Fm1m2 FUNCTIONS (not morphisms — emergence is non-compositional) from at least two NAMED concepts. A combo has no monoidal expansion: its formula is the function signature (see m3:grammar_foundation:Fm2). Combos are defined in M1 (M1_CoreConcepts.jsonld)."
         },
         "M0": {
-          "rdfs:label": "Terms (Proof Terms)",
+          "rdfs:label": "Terms (instances)",
           "notation": "𝕄₀ = { poclets inhabiting a type τ ∈ 𝕋₁ ∪ 𝕋₂ }",
           "layer": "M0",
-          "role": "Instances that prove a system inhabits a conceptual type",
-          "curry_howard": "Poclet = proof term (Curry-Howard correspondence)."
+          "role": "Instances that illustrate a conceptual type (maquettes)"
         }
       }
     },
@@ -1029,8 +1028,8 @@
         "M3 Layer",
         "Structural Grammar Basis"
       ],
-      "skos:definition": "The foundation of TSCG: the structural grammar — the type system of the three grammars Gt, Gm and Gs, rooted in the commutative Lambek calculus and free commutative monoidal categories — upon which all other TSCG layers are built. Its ontologies hold the apex (operators, type system, shared vocabulary) and the assembly of the three grammars and their couplings; the three perspectives themselves are m3:GenesisExtension.",
-      "m3:semanticSignature": "structural_grammar_apex + three_perspectives(Gt,Gm,Gs) + commutative_Lambek_calculus_foundation",
+      "skos:definition": "The foundation of TSCG: the structural grammar — the type system of the three grammars Gt, Gm and Gs, inspired by the commutative Lambek calculus and free commutative monoidal categories — from which the layers follow: M3 → M2 compose, M2 → M1 specialise, M1 → M0 illustrate. Its ontologies hold the apex (operators, type system, shared vocabulary) and the assembly of the three grammars and their couplings; the three perspectives themselves are m3:GenesisExtension.",
+      "m3:semanticSignature": "structural_grammar_apex + three_perspectives(Gt,Gm,Gs) + inspired_by_commutative_Lambek_calculus",
       "skos:notation": "M3",
       "skos:example": [
         "M3_GrammarFoundation.jsonld",

@@ -44,10 +44,6 @@ Philosophie. Erstes Buch*. Max Niemeyer.
 Korzybski, A. (1933). *Science and Sanity: An Introduction to Non-Aristotelian Systems
 and General Semantics*. International Non-Aristotelian Library.
 
-Howard, W. A. (1980). The formulae-as-types notion of construction. In J. P. Seldin &
-J. R. Hindley (Eds.), *To H. B. Curry: Essays on Combinatory Logic, Lambda Calculus and
-Formalism* (pp. 479–490). Academic Press. (Circulated 1969.)
-
 Kuhn, T. S. (1962). *The Structure of Scientific Revolutions*. University of Chicago
 Press.
 

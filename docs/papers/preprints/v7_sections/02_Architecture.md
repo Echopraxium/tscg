@@ -1,17 +1,19 @@
 ## 2. The TSCG Architecture
 
 TSCG is organised as a **Layer Cake** of four ontology layers, written in JSON-LD (Sporny et al., 2020) on
-the W3C Semantic Web stack. The layers are numbered as in the OMG/UML four-layer (Object Management Group, 2016)
-metamodel architecture: **M3** is the level every other layer instantiates, **M0**
-holds the concrete instances.
+the W3C Semantic Web stack. The layers are numbered as in the OMG/UML four-layer metamodel
+architecture (Object Management Group, 2016), and the parallel has limits: OMG's layers are
+instantiation levels of one modelling language, while TSCG's semantics and field of application
+are very different, and its layers are linked by three verbs — **M3 → M2 compose, M2 → M1
+specialise, M1 → M0 illustrate**. **M3** holds the primitives, **M0** the concrete instances.
 
 ```
-M3  Genesis Grammar     — three monoidal grammars over 16 primitive types (Base16)
-  │   structural composition (×, +, |)
+M3  Genesis Grammar     — three monoidal grammars over 22 primitive symbols (16 generators + 6 constants)
+  │   compose (×, +, |, **)
 M2  GenericConcepts     — transdisciplinary concepts, each a named formula over M3 types
-  │   instantiation in a knowledge field
+  │   specialise (in a domain)
 M1  Domains             — domain vocabularies, GenericConceptCombos, DomainConceptCombos
-  │   modelling of one system or paradigm
+  │   illustrate (one system or paradigm)
 M0  Instances           — scale models (poclets, frameworks, grammars, tools)
 ```
 
@@ -35,11 +37,11 @@ when they serve the kit, provided they are flagged as such.
 
 | File | Role |
 |---|---|
-| `M3_GrammarFoundation.jsonld` | **Apex**: imports nothing; every other TSCG ontology depends on it. Operators and precedence, type system (§2.6), defeasibility status (§2.8), and the declaration of every external vocabulary term used in the Layer Cake. |
+| `M3_GrammarFoundation.jsonld` | **Apex**: imports nothing; every other TSCG ontology depends on it. Operators and precedence, the law of external composition `**` and its marks table (§2.4b), type system (§2.6), defeasibility status (§2.8), and the declaration of every external vocabulary term used in the Layer Cake. |
 | `M3_GenesisGrammar.jsonld` | Assembles the three grammars, the couplings Φ and Ψ (§2.5), the M0 ontology types and the Facet principle (§2.7). |
 | `M3_EagleEye.jsonld` | Territory grammar **Gt** (ASFID). |
 | `M3_SphinxEye.jsonld` | Map grammar **Gm** (REVOI). |
-| `M3_OdinsWisdom.jsonld` | Stereopsis grammar **Gs** (TKSL and two poles). |
+| `M3_OdinsWisdom.jsonld` | Stereopsis grammar **Gs** (TKSL and the Choice). |
 
 The three grammars are named at **three levels of vocabulary**, used side by side:
 
@@ -92,22 +94,25 @@ modest: to give a structured articulation from the most abstract layer of
 representation (M3) to the most concrete one (M0) — concrete in the sense of an
 *experimentable maquette*, not of a model of reality. Each grammar has one operator,
 one neutral element and its own typed primitives; the operator alone identifies the
-grammar. `×` binds tighter than `+`, which binds tighter than `|`:
+grammar. `**` binds tightest (§2.4b), then `×`, then `+`, then `|`:
 `A × St + R | K` reads `((A × St) + R) | K`.
 
 | Grammar | Operator | Neutral element | Acronym | Primitive types |
 |---|---|---|---|---|
 | **Gt** — Territory (Eagle Eye) | `×` | EmptyTerritory | **ASFID** | A, St, F, It, D |
 | **Gm** — Map (Sphinx Eye) | `+` | EmptyMap | **REVOI** | R, E, V, O, Im |
-| **Gs** — Stereopsis (Odin's Wisdom) | `\|` | StereopsisEmptySet | **TKSL** + poles | T, K, Ss, L, `_^`, `_$` |
+| **Gs** — Stereopsis (Odin's Wisdom) | `\|` | StereopsisEmptySet | **TKSL** + Choice | T, K, Ss, L, `_<`, `_>` |
 
-Together they form **Base16**, the 16 primitive types 𝕋₀ that generate every TSCG
-type expression (the operators are not counted).
+Together they give the **16 generators** 𝕋₀ of every TSCG type expression. With the
+**6 constants** 𝕂 = {`_1`, `_0`, `_{}`, `_*`, `_><`, `_(.)`} — the three neutral elements,
+the pseudo-absorbent of `|`, Neutral and Oscillation — they form the alphabet Σ = 𝕋₀ ∪ 𝕂,
+**22 symbols** (the operators and the derived elements are not counted; the name *Base16*
+is kept for the TriskeleToolchain encoding of the 16 generators).
 
-**Axioms and theorems, not facts.** The primitive types play the role of **axioms**,
-and the monoidal formulas the role of **theorems**: expressions built from the axioms
-by the rules of the grammar, and consistent with them. Neither the axioms nor the
-theorems prove anything about reality. As Poincaré put it: « Les mathématiciens
+**A proto-axiomatic grammar for encoding generic concepts.** M2 formulas are
+expressions built from M3 primitives. They prove nothing about reality: they make the
+analysis of a concept explicit, in a form whose syntax can be checked and whose meaning
+can be debated. What matters is their form, as Poincaré put it: « Les mathématiciens
 n'étudient pas des objets, mais des relations entre les objets ; il leur est donc
 indifférent de remplacer ces objets par d'autres, pourvu que les relations ne changent
 pas. La matière ne leur importe pas, la forme seule les intéresse. » (*La Science et
@@ -115,18 +120,18 @@ l'Hypothèse*, 1902, ch. II) — *mathematicians do not study objects but the re
 between objects; it matters little to them if the objects are replaced by others,
 provided the relations do not change; the matter does not concern them, only the
 form.* TSCG's formulas are forms of this kind. What the notation does in practice is
-checkable, within stated limits: the acceptance gate runs two targeted constraints on
-every M2 formula (no bare `S` or `I`, no TeX serialisation) together with the
-structural grammar shared with M3 (§6.3). A full check of the alphabet and operators
-does not exist yet; it is recorded debt. The operators are **monoidal
+checkable, within stated limits: the M2 formula parser reads every M2 formula against
+an EBNF grammar and an alphabet taken from M3 — tokens, typing per grammar (`×` joins
+Gt types only, `+` Gm types only), the marks of `**` — and the acceptance gate freezes
+its findings (§6.3). The operators are **monoidal
 products, not tensor products**: no metric, no Hilbert space, no inner product, no
 scalar multiplication. Coherence, written `A × St × It | R + O`, means the co-presence
 of its types, not a quantity. This is the outcome of the **Structural Grammar
 migration**, which replaced the earlier tensor reading of the framework (§7.2).
 
-<div style="text-align:center"><img src="Screenshots/Screenshot-TscgFoundationGrammar-M2ConceptOnMonodialGrid.png" width="88%" alt="Figure 1 — TSCG Base16 hexagonal monoidal grid"/></div>
+<div style="text-align:center"><img src="Screenshots/Screenshot-TscgFoundationGrammar-M2ConceptOnMonodialGrid.png" width="88%" alt="Figure 1 — TSCG hexagonal monoidal grid of the 16 generators"/></div>
 
-*Figure 1 — The Base16 hexagonal monoidal grid (TscgFoundationGrammar): an M2 concept
+*Figure 1 — The hexagonal monoidal grid of the 16 generators (TscgFoundationGrammar): an M2 concept
 shown as a configuration of M3 primitive types.*
 
 ---
@@ -162,19 +167,39 @@ ASFID nor from REVOI:
 | Type | Question | Grounding |
 |---|---|---|
 | **T** Temporality | *When?* | not derivable from F, D or Im |
-| **K** Knowledge | *What does it mean?* | Maturana & Varela; Husserl (1913); Peirce |
-| **Ss** Symbol | *What is the sign for?* | Peirce; Saussure; Eco |
-| **L** Localizability | *Is the system converging toward its attractor?* | Wiener; Ashby (ordinal, no metric) |
-| `_^` / `_$` | positive / negative pole | polarity modifiers |
+| **K** Knowledge | *What?* | Maturana & Varela; Husserl (1913); Peirce |
+| **Ss** Symbol | *Represents?* | Peirce; Saussure; Eco |
+| **L** Localizability | *Where?* | position relative to a reference — topological or ordinal, no metric |
+| `_<` / `_>` | Instinctive / Considered | the two options of a **Choice**: first / last option (an arbitrary pair) |
 
-The poles turn one formula into a pair of opposite concepts: `A × St × It | R + O | _^`
-is Coherence, `… | _$` is Incoherence. Their fusion is a **derived** element, the
-**EquilibriumPole** `_= = _^ | _$` — neither excess nor deficit; Base16 is preserved.
+The Choice turns one formula into a pair of opposite concepts: `A × St × It | R + O | _<`
+is Coherence, `… | _>` is Incoherence. The Choice has **three equilibria**: Ambivalence
+`_<>` = `_< | _>`, a **derived** element (one and the other at once), and two primitive
+constants, Neutral `_><` (neither one nor the other) and Oscillation `_(.)` (one and the
+other in turn).
 **Gs is an algebra, not a feedback loop**: it
 names where the two perspectives fuse; it runs, measures and regulates nothing. (Its
 limit configurations and the hybrid notation are detailed in Appendix D.)
 
+### 2.4b The Law of External Composition `**`
 
+Six types — A, D, St, F, T and L — accept a **mark**: `a**ω`, where ω is one of the seven
+Gs values Ω = {`_<`, `_>`, `_<>`, `_><`, `_(.)`, `_{}`, `_*`}. `**` is a *law of external
+composition*: it takes a type and a value from two different sets, like a scalar
+multiplication, and is **partial** — defined only on the pairs given a reading in a
+single **marks table** (M3, `ExternalCompositionLaw`). Of the 6 × 7 = 42 pairs, 24 have a
+reading and 18 are invalid (Appendix D.5). A marked token is one factor, distinct from the
+bare type, and binds tighter than every operator; marks do not stack, and no equation
+links `**` to `×`, `+` or `|` — a mark is a name, not a fusion, so the monoids stay free.
+
+The marks read the three equilibria of the Choice column by column: Ambivalence `_<>`
+« one and the other at once » (forces compensated, no motion), Neutral `_><` « neither
+one nor the other » (no force, no motion), Oscillation `_(.)` « one and the other in
+turn » (a bounded motion around a centre). For instance `D**_<` is forward motion,
+`D**_(.)` an oscillation, `A**_>` a repulsive (unstable) attractor, and the Transducer
+of M2 is written `St × It × F × D | T**_<>` — a conversion at constant rate. A reading
+that existing marks already write gets no mark of its own: a limit cycle is
+`A × D**_(.)`, a through-flow `F**_> × F**_<`.
 
 ---
 
@@ -199,10 +224,10 @@ the validation done at the end of modelling by the maquette's users and observer
 
 ### 2.6 Types and Producing Functions, in Brief
 
-The 16 primitives form the base level of a small type hierarchy whose upper levels are
-the M2 formulas, the M1 combos and the M0 instances. A poclet is then a proof term
-*inside the system* — it shows that a maquette inhabiting a conceptual type can be built,
-and proves nothing about the real system. Combos are named by two **producing
+The 22 primitive symbols form the base level of a small type hierarchy whose upper levels
+are the M2 formulas, the M1 combos and the M0 instances. A poclet **illustrates**: it shows
+that a maquette can be built with the kit's pieces, and proves nothing about the real
+system. Combos are named by two **producing
 functions**, Fm2 (from GenericConcepts) and Fm1m2 (with at least one Domain), which name
 an emergence and therefore do not compose. Details in Appendix D.
 
@@ -233,7 +258,7 @@ The first facet in use is **Audience** — *for whom* an artefact is produced:
 
 ### 2.8 The Lower Layers, and Keeping Each in Its Place
 
-M2 holds the atomic GenericConcepts (§3); M1 adapts them to knowledge fields
+M2 holds the atomic GenericConcepts (§3); M1 specialises them in domains
 (`M1_Domains`, one extension module per field under `ontology/M1_extensions/`) and holds
 the combos; M0 holds the instances (§4), each with an M0 ontology type declared in M3.
 Every TSCG model carries a **defeasibility status** — `provisional` by default — and is

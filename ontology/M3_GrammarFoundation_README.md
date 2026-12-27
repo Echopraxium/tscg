@@ -61,7 +61,7 @@ Full rationale: `StructuralGrammar/Functional_Grammar_Model.md`.
 **M3_GrammarFoundation** is the **mathematical foundation** for all TSCG M3-level
 grammars. It defines:
 
-- Lambek Calculus formalism (free commutative monoidal categories)
+- Notation inspired by the Lambek calculus (free commutative monoidal categories)
 - Three monoidal operators (×, +, |) with their neutral elements
 - **Three primitive alphabets** — one per operator
 - Abstract classes for M3 grammars and MonoidalTypes
@@ -270,7 +270,7 @@ The only external law is `**` (marks), which carries no axiom.
 3. **Three alphabets** — 𝕋₀(×), 𝕋₀(+), 𝕋₀(|) — **16 generators (𝕋₀)**; with the 6 constants 𝕂, the TSCG alphabet Σ (22)
 4. **Three acronyms** — ASFID (Gt/5), REVOI (Gm/5), TKSL (Gs nominal/4) + Choice _</_>
 5. **Three monoids** with explicit neutral elements
-6. **Lambek Calculus** — free commutative monoidal categories
+6. **Lambek Calculus** (inspiration) — free commutative monoidal categories
 7. **Notation convention** — St/It/O in hybrid formulas (containing |)
 8. **Minimal structure** — just enough, nothing artificial
 
@@ -293,8 +293,8 @@ The only external law is `**` (marks), which carries no axiom.
 
 ### This is NOT tensor algebra or multi-sorted algebra
 
-This asymmetry is explained **entirely within the Lambek calculus /
-free monoidal grammar framework** — no tensor product, no algebraic
+This asymmetry is explained **entirely within a notation inspired by the Lambek
+calculus / free monoidal grammars** — no tensor product, no algebraic
 structure beyond free monoids is needed or assumed.
 
 | is simply a monoidal product whose domain spans multiple grammars —

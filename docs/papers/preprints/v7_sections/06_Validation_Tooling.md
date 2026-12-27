@@ -35,7 +35,7 @@ Each layer is checked against a **SHACL grammar** extracted from its own rules:
 | Layer | Grammar |
 |---|---|
 | M3, M2 | structural grammar shared by the two upper layers (`grammars/M3_Structural_Schema_shacl.ttl`) |
-| M2 | two targeted constraints on monoidal formulas — no bare `S`/`I`, no TeX (`check-M2/…`); no alphabet or operator check yet |
+| M2 | the M2 formula parser (`check-M2/check_M2.py`, grammar `grammars/M2_formula_notation.ebnf`, alphabet and marks read from M3): tokens, typing per grammar, marks of `**`; gate section M2_FORMULAS |
 | M1 | M1 schema: domains, CoreConcepts, combos (`check-M1/…`) |
 | M0 | instance schema (`check-M0/…`) |
 

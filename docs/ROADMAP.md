@@ -18,7 +18,7 @@
 
 | Work front | State | Detail |
 |---|---|---|
-| Preprint v7 | ⏳ **in progress** — §2 + « Claim less » texts: inventory done, Q1–Q2 decided, Q3–Q4 open | `docs/papers/preprints/v7_sections/` · inventory `_02_housekeeping/2026_12_25/TSCG_Preprint_S2_ClaimLess_Inventory_2026-12-25.md` |
+| Preprint v7 | ⏳ **in progress** — §2 + « Claim less » texts: delivered (lot 2026-12-27); **next: §3** | `docs/papers/preprints/v7_sections/` · inventory `_02_housekeeping/2026_12_25/TSCG_Preprint_S2_ClaimLess_Inventory_2026-12-25.md` |
 | Gs operators upgrade (`**`, Choice notation) | Gs, Gs-2, Parser done · Gs-3a (M3 / M2 / M1 / toolchain / docs) and Gs-3b (M0) done, tag `preprint-v7-base` · **Gs-3c (Triskele) to do** | `worksite.yaml` item `M3_Gs_Operators_upgrade` |
 | Lot B — M3 axioms made precise | to do (own lot, full pipeline) | HandOver 2026-12-24 §5 B |
 | Formulas step (the M2 formulas reviewed with `**`) | to do | `M3_Gs_Operators_upgrade` |
@@ -35,21 +35,24 @@ step, Gs-3c and Gc later, listed as « work in progress » in preprint §7.
 status table. Compiled from HandOvers 2026-12-20 and 2026-12-24
 (`_02_housekeeping/2026_12_25/`).*
 
-**Next action (2026-12-27): preprint v7 §2 + « Claim less » — settle Q3–Q4, then the
-patch.** The line-by-line inventory (items A1–A18 for §2 `02_Architecture.md`, B1–B9 other
-preprint passages, C1–C18 repo « Claim less » texts) is
-`_02_housekeeping/2026_12_25/TSCG_Preprint_S2_ClaimLess_Inventory_2026-12-25.md`. No patch
-before Michel validates.
+**Next action (2026-12-27): preprint v7 §3 `03_GenericConcepts.md` — line-by-line
+inventory first** (old tokens, EquilibriumPole, the old Transducer formula: item B9 of the §2
+inventory). §2 + « Claim less » was delivered on 2026-12-27 (items A1–A18, B1–B8, C1–C16 of
+`_02_housekeeping/2026_12_25/TSCG_Preprint_S2_ClaimLess_Inventory_2026-12-25.md`; §6.3 M2 row
+updated to the parser on the way).
 
-Questions, one at a time:
+§2 questions, all decided:
 1. **Decided (Michel, 2026-12-26):** TSCG is « grammaire proto-axiomatique pour l'encodage
    des concepts génériques » — in English: « a proto-axiomatic grammar for encoding generic
    concepts ».
 2. **Decided (Michel, 2026-12-26):** keep the Poincaré quotation, attached to the base text
    (its lead-in sentence, « Neither the axioms nor the theorems… », to be rewritten).
-3. Keep the key `mathematical_foundation` and the token
-   `commutative_Lambek_calculus_foundation`, or rename them?
-4. Drop the reference Howard (1980)?
+3. **Decided (Michel, 2026-12-27):** keep the key `mathematical_foundation` (vocabulary debt,
+   WS-1 — see backlog), change only its values (« Inspired by: … »); token renamed
+   `inspired_by_commutative_Lambek_calculus`. `operator_disclaimer` no longer mentions `⊗`:
+   « × in the context of Gt is not a conventional scalar product » (Michel).
+4. **Decided (Michel, 2026-12-27):** « le Choice est une paire arbitraire, pas une négation »:
+   the Curry–Howard sentence and the Howard (1980) reference are dropped.
 
 **Decided by Michel (HandOver 2026-12-24 §3), to apply in the « Claim less » texts:**
 - Motto: « prétendre moins et fournir plus », without throwing the baby out with the
@@ -95,6 +98,8 @@ Questions, one at a time:
 2026-12-26. An item leaves the backlog when Michel promotes it to a worksite item.*
 
 **To re-measure before resuming** (the July counts are stale; the gate is the authority)
+- WS-1: the key `mathematical_foundation` (and its sub-keys) in the five M3 files is declared
+  nowhere (bare key, or `@vocab`): delete, map or declare it (debt-honesty rule).
 - SC-6 (M1 conformance) and SC-5 (SHACL backlog) — `worksite.yaml`.
 - SC-9 tensor purge `⊗` — no `sed`: in `Structural_Grammar_Foundation.md` `⊗` is both the
   refuted formalism (keep) and the old operator (stale); sort one by one.
