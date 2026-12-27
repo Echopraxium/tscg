@@ -14,6 +14,8 @@ Run from this folder (`crates/memvirt`):
     cargo run --release --example branches
     cargo run --release --example strict
 
+Decisions, measurements, limits and the route to TriskeleVM: [DESIGN.md](DESIGN.md).
+
 | File | Role |
 |---|---|
 | `src/heap.rs` | Trusted core, slot table: generations, bounds, read-only objects, reference tags, quota, compaction |
