@@ -55,9 +55,9 @@ for n in m2:
 out = ["## Appendix C — GenericConcepts Catalogue\n",
        f"*Generated from HEAD `{sha}` by `gen_appendix_C.py`; regenerate before publication.*\n",
        "A GenericConcept is a concept described by a structural-grammar formula (§3.1). "
-       "Formulas are given as they stand at HEAD, **before** the Gs review of worksite "
-       "WS-3 (§3.6): many predate the Stereopsis monoid, and some distinct concepts share "
-       "a formula.\n"]
+       "Formulas are given as they stand at HEAD, while the reviews WS-3 (Gs) and WS-17 "
+       "(the marks of `**`) are under way (§3.6): many were written before the Stereopsis "
+       "monoid and the law of external composition.\n"]
 total = 0
 for f, nodes in sorted(fam.items(), key=lambda kv: (-len(kv[1]), kv[0])):
     total += len(nodes)

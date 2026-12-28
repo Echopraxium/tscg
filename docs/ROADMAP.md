@@ -18,7 +18,7 @@
 
 | Work front | State | Detail |
 |---|---|---|
-| Preprint v7 | ⏳ **in progress** — §2 + « Claim less » texts: delivered (lot 2026-12-27); **next: §3** | `docs/papers/preprints/v7_sections/` · inventory `_02_housekeeping/2026_12_25/TSCG_Preprint_S2_ClaimLess_Inventory_2026-12-25.md` |
+| Preprint v7 | ⏳ **in progress** — §2 + « Claim less » (2026-12-27) and §3 (2026-12-28) delivered; **next: Michel's call** (§4–§8 inventory, or WS-17 first) | `docs/papers/preprints/v7_sections/` · inventory `_02_housekeeping/2026_12_25/TSCG_Preprint_S2_ClaimLess_Inventory_2026-12-25.md` |
 | Gs operators upgrade (`**`, Choice notation) | Gs, Gs-2, Parser done · Gs-3a (M3 / M2 / M1 / toolchain / docs) and Gs-3b (M0) done, tag `preprint-v7-base` · **Gs-3c (Triskele) to do** | `worksite.yaml` item `M3_Gs_Operators_upgrade` |
 | Lot B — M3 axioms made precise | to do (own lot, full pipeline) | HandOver 2026-12-24 §5 B |
 | **WS-17** — M2 formulas reviewed with `**` (was the Formulas step) | started — Homeostasis, Mediator, Entropy done; Signal unchanged; one concept per lot | `ontology/docs/_01_Worksite/WS-17/` |
@@ -35,13 +35,14 @@ step, Gs-3c and Gc later, listed as « work in progress » in preprint §7.
 status table. Compiled from HandOvers 2026-12-20 and 2026-12-24
 (`_02_housekeeping/2026_12_25/`).*
 
-**Next action (2026-12-27): preprint v7 §3 `03_GenericConcepts.md` — line-by-line
-inventory first** (old tokens, EquilibriumPole, the old Transducer formula: item B9 of the §2
-inventory). §2 + « Claim less » was delivered on 2026-12-27 (items A1–A18, B1–B8, C1–C16 of
+**Next action (2026-12-28): Michel's call** — the line-by-line inventory of the next preprint
+sections (§4–§8, appendices), or WS-17 first (one M2 concept per lot). §3 was delivered on
+2026-12-28 (inventory `_02_housekeeping/2026_12_27/TSCG_Preprint_S3_Inventory_2026-12-27.md`,
+Q1–Q4 below). §2 + « Claim less » was delivered on 2026-12-27 (items A1–A18, B1–B8, C1–C16 of
 `_02_housekeeping/2026_12_25/TSCG_Preprint_S2_ClaimLess_Inventory_2026-12-25.md`; §6.3 M2 row
 updated to the parser on the way).
 
-§3 inventory (2026-12-27): 21 lines, 4 questions; to be archived with the §3 lot.
+§3 inventory (2026-12-27): 21 lines, 4 questions, all decided:
 - **Q1 decided (Michel, 2026-12-27):** Homeostasis is rewritten with `**`:
   `A × St × F | L**_<` (L = the inside, the regulated internal state) — done in M2
   16.66.0, first lot of the Formulas step.
@@ -55,8 +56,9 @@ updated to the parser on the way).
 - **Q4 decided (Michel, 2026-12-28):** Entropy = `F × It × D | T | _<`, Negentropy =
   `F × It × D | T | _>` (M2 16.69.0, WS-17), by the **reading rule of the Choice** (Michel,
   2026-12-28): `_<` = + / amplification / origin / source, `_>` = − / attenuation / end /
-  target, for the pairs that bear on a magnitude or a direction. All §3 questions decided: **next, the §3
-  patch.**
+  target, for the pairs that bear on a magnitude or a direction. §3 patch delivered
+  (2026-12-28), Appendix C regenerated; the inventory is archived in
+  `_02_housekeeping/2026_12_27/`.
 
 §2 questions, all decided:
 1. **Decided (Michel, 2026-12-26):** TSCG is « grammaire proto-axiomatique pour l'encodage

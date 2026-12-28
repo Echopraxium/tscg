@@ -1,100 +1,93 @@
 ## Appendix C — GenericConcepts Catalogue
 
-*Generated from HEAD `e06273d9` by `gen_appendix_C.py`; regenerate before publication.*
+*Generated from HEAD `264fbe9a` by `gen_appendix_C.py`; regenerate before publication.*
 
-A GenericConcept is a concept described by a structural-grammar formula (§3.1). Formulas are given as they stand at HEAD, **before** the Gs review of worksite WS-3 (§3.6): many predate the Stereopsis monoid, and some distinct concepts share a formula.
+A GenericConcept is a concept described by a structural-grammar formula (§3.1). Formulas are given as they stand at HEAD, while the reviews WS-3 (Gs) and WS-17 (the marks of `**`) are under way (§3.6): many were written before the Stereopsis monoid and the law of external composition.
 
 
-### Structural (24)
+### Structural (21)
 
 | Concept | Formula |
 |---|---|
-| Capacity | `St × It \| L` |
 | Channel | `St × F \| Ss` |
-| Cluster | `St × It × A` |
-| Coherence | `A × St × It \| R + O \| _^ ; A × St × It \| R + O \| _$` |
-| Component | `St × It \| L` |
-| Composition | `St × It × A \| _^ ; St × It × A \| _$` |
-| Hierarchy | `St × A` |
-| Hub | `St × F` |
+| Coherence | `A × St × It \| R + O \| _< ; A × St × It \| R + O \| _>` |
+| Component | `St × It \| Im \| L \| K` |
+| Composition | `St × It × A \| _< ; St × It × A \| _>` |
+| Graph | `St × It \| R \| L` |
+| Hierarchy | `A × St × D \| O + E \| L` |
 | Identity | `St × It × A \| V + E` |
 | Interoperability | `St × It × F \| V + E` |
-| Invariant | `St × A` |
-| Layer | `St × It × A \| R` |
-| Modularity | `St × It` |
-| Network | `St × It × F` |
+| Invariant | `St × It \| V \| K \| _><` |
+| Layer | `St × It × A \| R + Im \| L` |
+| Modularity | `St × It \| Im` |
+| Network | `St × It × F \| R \| L` |
 | Node | `St × It \| L` |
-| Path | `St × It × D` |
+| Path | `St × It × D \| R \| L` |
 | Polarity | `St × It × A` |
-| Segmentation | `St × It × D` |
-| Stase | `St × A` |
-| State | `St × It \| L` |
-| Step | `St × It × D` |
+| Segmentation | `St × It \| O \| K` |
+| Stase | `St × It × A \| T \| _><` |
+| State | `St × It × D \| T` |
+| Step | `St × It × D \| O \| T \| L` |
 | Symmetry | `St` |
-| Topology | `St \| L` |
 | Workflow | `St × D × F \| R + V` |
 
-### Dynamic (17)
+### Dynamic (14)
 
 | Concept | Formula |
 |---|---|
-| Action | `D × It` |
-| Alignment | `It × A × St` |
-| Amplification | `F × D × It \| R + O \| _^ ; F × D × It \| R + O \| _$` |
+| Alignment | `A × It × D \| V + O \| L \| T` |
+| Amplification | `F × D × It \| R + O \| _< ; F × D × It \| R + O \| _>` |
 | Behavior | `St × D × F` |
-| Bifurcation | `D × F \| L` |
-| Convergence | `F × D \| _^ ; F × D \| _$` |
-| Duplication | `St × It × F × D \| V` |
-| Event | `D × It` |
+| Convergence | `F × D \| _< ; F × D \| _>` |
+| Event | `D × It \| L \| T` |
 | FeedbackLoop | `m2:Process × m2:Alignment × m2:Homeostasis` |
-| Fusion | `St × D \| _^ ; St × D \| _$` |
+| Fusion | `St × D \| _< ; St × D \| _>` |
 | Modelisation | `D × F × It \| R + V + E` |
-| Process | `D × F` |
-| Processor | `St × It × F × D` |
-| Synergy | `It × D \| _^ ; It × D \| _$` |
+| Process | `D × F \| T` |
+| Processor | `St × It × F × D \| T` |
+| Synergy | `It × D \| _< ; It × D \| _>` |
 | Trajectory | `A × D × F` |
-| Transformation | `D × St × It` |
+| Transformation | `D × St × It \| O + V \| T` |
 | Tropism | `A × St × D × F` |
-
-### Regulatory (10)
-
-| Concept | Formula |
-|---|---|
-| Activation | `A × D \| _^ ; A × D \| _$` |
-| Balance | `A × St × F \| _=` |
-| Constraint | `St × A × D \| O + V` |
-| Homeostasis | `A × St × F \| L` |
-| Regulation | `A × St × F` |
-| Scope | `St × It × A \| R + V` |
-| Threshold | `A × It × D \| L` |
-| Trade-off | `A × It × F` |
-| TriadicBalance | `A × F × D \| _=` |
-| Trigger | `D × It` |
 
 ### Ontological (9)
 
 | Concept | Formula |
 |---|---|
+| Cluster | `A × It \| R + V \| K \| Ss` |
 | Context | `O + R + Im + E` |
-| Environment | `F × It` |
+| Environment | `A × St × It × F × D \| O + Im \| T \| L` |
 | Gradient | `F × T  or  It × T` |
 | Imbrication | `St × St` |
 | Observer | `It × A \| O + Im \| K` |
 | Resource | `F × It \| R` |
-| Space | `St \| L` |
-| Substrate | `St × F` |
-| System | `St × F` |
+| Space | `St \| R \| L` |
+| System | `St × It × D \| O + Im \| T \| L` |
+
+### Regulatory (9)
+
+| Concept | Formula |
+|---|---|
+| Activation | `A × D \| _< ; A × D \| _>` |
+| Balance | `A × St × F \| _<>` |
+| Constraint | `St × A × D \| O + V` |
+| Homeostasis | `A × St × F \| L**_<` |
+| Regulation | `A × St × F` |
+| Scope | `St × It × A \| R + V` |
+| Threshold | `A × It × D \| L` |
+| Trade-off | `A × It × F` |
+| TriadicBalance | `A × F × D \| _<>` |
 
 ### Informational (8)
 
 | Concept | Formula |
 |---|---|
 | Code | `It × Ss` |
-| Coding | `It × St × D \| _^ ; It × St × D \| _$` |
+| Coding | `It × St × D \| _< ; It × St × D \| _>` |
 | Language | `Ss × F \| K` |
-| Pattern | `St × It × A \| K \| _^ ; St × It × A \| K \| _$` |
+| Pattern | `St × It × A \| K \| _< ; St × It × A \| K \| _>` |
 | Representation | `It × St \| R \| Ss` |
-| Signal | `It × F` |
+| Signal | `It × F \| Ss \| T` |
 | Signature | `It × Ss \| V` |
 | ValueSpace | `It \| V + O + R + Im` |
 
@@ -102,29 +95,28 @@ A GenericConcept is a concept described by a structural-grammar formula (§3.1).
 
 | Concept | Formula |
 |---|---|
-| Agent | `St × It × D \| K` |
-| Link | `St × It × F` |
-| Mediator | `F × It \| K` |
-| Relation | `St × Ss` |
-| Role | `Ss \| K` |
+| Interface | `St × It \| Im \| Ss` |
+| Link | `It × St \| Ss \| Im \| L` |
+| Mediator | `F**_> × F**_< × It \| Ss` |
+| Relation | `It × St \| Ss \| L` |
+| Role | `D \| Im + O \| Ss \| K \| T` |
 
 ### Thermodynamic (5)
 
 | Concept | Formula |
 |---|---|
-| Dissipation | `F × D` |
-| Entropy | `F × It × D \| _^ ; F × It × D \| _$` |
+| Dissipation | `D × F \| T \| _>` |
+| Entropy | `F × It × D \| T \| _< ; F × It × D \| T \| _>` |
 | Memory | `It × St \| R + Im \| Ss \| T` |
-| Storage | `St × F` |
-| Transducer | `F × St × It` |
+| Storage | `St × F \| T \| _(.)` |
+| Transducer | `St × It × F × D \| T**_<>` |
 
-### Adaptive (3)
+### Adaptive (2)
 
 | Concept | Formula |
 |---|---|
 | Adaptation | `It × F × D` |
-| Emergence | `It × St × D` |
-| Resilience | `A × St` |
+| Resilience | `St × It × A × D × F \| E \| T` |
 
 ### Teleonomic (1)
 
@@ -132,20 +124,28 @@ A GenericConcept is a concept described by a structural-grammar formula (§3.1).
 |---|---|
 | Self-Organization | `A × It × D` |
 
-*Total: 82 atomic GenericConcepts in 9 families.*
+*Total: 74 atomic GenericConcepts in 9 families.*
 
 
-### M1 GenericConceptCombos (14)
+### M1 GenericConceptCombos (25)
 
 Named by the producing function Fm2 in `M1_CoreConcepts` (§2.6).
 
 | Combo | Fm2 signature |
 |---|---|
 | AbsorbingState | `Fm2(Stase, Entropy)` |
+| Action | `Fm2(Agent, State)` |
+| Agent | `Fm2(System, Role)` |
+| Bifurcation | `Fm2(Trajectory, Threshold, Polarity)` |
+| Boundary | `Fm2(Identity, Space)` |
 | ButterflyEffect | `Fm2(Amplification, Trajectory { properties: [shape: Chaotic, final: true] })` |
 | Cascade | `Fm2(Process, Step, Trajectory)` |
 | CascadeAmplification | `Fm2(Cascade, Amplification)` |
 | ConstraintBalance | `Fm2(TriadicBalance, Constraint)` |
+| Duplication | `Fm2(Process, Identity)` |
+| Emergence | `Fm2(System, Environment, Synergy)` |
+| Filter | `Fm2(Interface, Constraint)` |
+| Hub | `Fm2(Node, Convergence)` |
 | Hysteresis | `Fm2(Threshold, State, Trajectory { properties: [shape: Piecewise] })` |
 | Inertia | `Fm2(Storage, Entropy)` |
 | LocalActivationLateralInhibition | `Fm2(Amplification, Regulation { constraints: [range(Amplification.F) << range(F)] })` |
@@ -154,4 +154,7 @@ Named by the producing function Fm2 in `M1_CoreConcepts` (§2.6).
 | Permeability | `Fm2(Channel, Interface, Gradient)` |
 | Propagation | `Fm2(Cascade, Duplication, Network)` |
 | StratifiedDissipation | `Fm2(Layer, Dissipation)` |
+| Substrate | `Fm2(Resource, Role)` |
 | TopologicalDefect | `Fm2(Incoherence, Invariant)` |
+| Topology | `Fm2(Graph, Segmentation)` |
+| Trigger | `Fm2(Signal, Threshold, Constraint)` |
