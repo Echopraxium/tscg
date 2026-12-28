@@ -108,17 +108,21 @@ current formula.
 | Structural | Workflow | `St × D × F \| R + V` | to review |
 | Teleonomic | Self-Organization | `A × It × D` | to review |
 | Thermodynamic | Dissipation | `D × F \| T \| _>` | to review |
-| Thermodynamic | Entropy | `F × It × D \| _< · F × It × D \| _>` | to review |
+| Thermodynamic | Entropy | `F × It × D \| _< · F × It × D \| _>` | done — M2 16.68.0 (2026-12-28): `F × It × D \| T \| _<` Negentropy, `F × It × D \| T \| _>` Entropy (options inverted); T bare |
 | Thermodynamic | Memory | `It × St \| R + Im \| Ss \| T` | to review |
 | Thermodynamic | Storage | `St × F \| T \| _(.)` | to review |
 | Thermodynamic | Transducer | `St × It × F × D \| T**_<>` | to review |
 
 ## 4. Readings asked for and not in the table
 
-*(none yet)*
+- `T**_<>` for Negentropy (2026-12-28): the order a living being or a dissipative structure
+  keeps at a steady rate, as opposed to the frozen order of a crystal. Not applied: the two
+  examples disagree; candidate for an M1 concept (maintained order) rather than a mark.
 
 ## 5. History
 
 - 2026-12-28 — opened (Michel). Homeostasis (`A × St × F | L**_<`, 2026-12-27) and Mediator
   (`F**_> × F**_< × It | Ss`, 2026-12-28; example « Second messenger (cAMP) ») done; Signal
-  unchanged (Michel, 2026-12-28).
+  unchanged (Michel, 2026-12-28). Entropy: options inverted and T added — Entropy =
+  `F × It × D | T | _>`, Negentropy = `F × It × D | T | _<` (M2 16.68.0); the M0 copy in
+  NakamotoConsensus (`F × It × D | _</_>`) is left to the M0 formula-copy debt.

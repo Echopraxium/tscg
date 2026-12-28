@@ -1,6 +1,6 @@
 # TSCG — Repository File Tree
 
-*Generated from `git ls-files` (1788 tracked files). Directory-level map; backup / `node_modules` / `_sim` / cache folders are collapsed to a count. ★ = live authority file, i.e. the canonical layer ontology under `ontology/` (read it from HEAD). Regenerate with `tscg_generate_filetree.py` after structural changes, then reload it into Project Knowledge.*
+*Generated from `git ls-files` (1804 tracked files). Directory-level map; backup / `node_modules` / `_sim` / cache folders are collapsed to a count. ★ = live authority file, i.e. the canonical layer ontology under `ontology/` (read it from HEAD). Regenerate with `tscg_generate_filetree.py` after structural changes, then reload it into Project Knowledge.*
 
 - **.claude/**
   - **skills/**
@@ -896,6 +896,29 @@
           - hello.c
           - hello.ll
           - README_WASM.md
+        - **trs/**
+          - **examples/**
+            - list_box.rs
+            - tree_rc.rs
+          - **programs/**
+            - bank.trs
+            - bodies.trs
+            - list.trs
+            - stale.trs
+            - tree.trs
+          - **rt/**
+            - **src/**
+              - lib.rs
+            - Cargo.toml
+          - **src/**
+            - lib.rs
+            - main.rs
+          - **tests/**
+            - errors.rs
+            - fuzz.rs
+          - Cargo.lock
+          - Cargo.toml
+          - README.md
         - **tsk-asm/**
           - **src/**
             - assembler.rs
