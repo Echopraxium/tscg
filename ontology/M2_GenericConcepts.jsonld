@@ -23,7 +23,7 @@
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-01-14",
       "dcterms:modified": "2026-12-28",
-      "owl:versionInfo": "16.68.0",
+      "owl:versionInfo": "16.69.0",
       "owl:imports": [
         { "@id": "M3_GenesisGrammar.jsonld" }
       ],
@@ -87,6 +87,11 @@
       },
       "m3:changelog": [
         {
+          "owl:versionInfo": "16.69.0",
+          "dcterms:date": "2026-12-28",
+          "adms:versionNotes": "Reading rule of the Choice (Michel, 2026-12-28): _< = + / amplification / origin / source, _> = − / attenuation / end / target. m2:Entropy options back to Entropy = F × It × D | T | _< (ΔS > 0), Negentropy = F × It × D | T | _> (T kept from 16.68.0); m2:dualAspects swapped back (positiveAspect = Entropy). Amplification (_< gain > 1) and Synergy (_< 1+1 > 2) already follow the rule."
+        },
+        {
           "owl:versionInfo": "16.68.0",
           "dcterms:date": "2026-12-28",
           "adms:versionNotes": "WS-17 (M2 formulas reviewed with **), third concept (Michel, 2026-12-28): m2:Entropy F × It × D | _< / _> -> F × It × D | T | _< / _> with the options inverted: Entropy = F × It × D | T | _>, Negentropy = F × It × D | T | _< — the formula of Dissipation (D × F | T | _>) plus It; _> carries the degradation as for Dissipation; T bare (When?), no T** (an arrow, not a rate). m2:dualAspects swapped (positiveAspect = Negentropy, the first option _<). The comment states the formula and the reading of the options; three m2:distinctFrom with old formulas updated."
@@ -95,11 +100,6 @@
           "owl:versionInfo": "16.67.0",
           "dcterms:date": "2026-12-28",
           "adms:versionNotes": "WS-17 (M2 formulas reviewed with **), second concept (Michel, 2026-12-28): m2:Mediator F × It | K -> F**_> × F**_< × It | Ss — a through-flow (the expression F**_> × F**_<, no dedicated mark: decomposability rule of 2026-12-20) of information relayed as a sign (Ss: the mediator transmits a message without necessarily understanding it, Michel); no D: the concept is the relaying, not a change undergone by the mediator. Example « Second messenger (cAMP) » added (Michel). The comment states the formula and its distinctions from Signal and Channel. « Catalyst » removed from its examples: a catalyst is not a Mediator (Michel)."
-        },
-        {
-          "owl:versionInfo": "16.66.0",
-          "dcterms:date": "2026-12-27",
-          "adms:versionNotes": "Formulas step, one concept (Michel, 2026-12-27): m2:Homeostasis A × St × F | L -> A × St × F | L**_< — L read as the inside (the regulated internal state), with the law of external composition **; the comment states the formula (A bare = attractive set point, F = the flows carrying the external perturbations) and its distinctions from Balance and Regulation. First M2 use of L**_<: the reading « inside » is affirmed by three M2 texts (Homeostasis « internal state », System « an inside and an outside », Component « located in the whole »). Mentions updated in the comment of Resilience and in two m2:distinctFrom that still wrote the old A × S × F."
         }
       ],
       "metadata": {
@@ -5665,7 +5665,7 @@
         "@id": "m2:GenericConcept"
       },
       "rdfs:label": "Entropy (Entropy/Negentropy)",
-      "rdfs:comment": "Measure of disorder, uncertainty, or irreversibility produced by a degrading flow. Formula (Michel, 2026-12-28): Entropy = F × It × D | T | _>, Negentropy = F × It × D | T | _< — the formula of m2:Dissipation (D × F | T | _>) plus It: Entropy is the measure (It, information, cf. Shannon) of the degradation that Dissipation produces; T bare (When?: it accumulates over time); the option _> carries the degradation, as for Dissipation (irreversibility is carried by the option, not by T: decision of 2026-12-16). No T** mark: entropy gives time an arrow, not a rate; the rate depends on the system (M1). The options of the Choice are read concept by concept, here _< = Negentropy (order maintained by an external exergy), _> = Entropy. Entropy is the OUTPUT of Dissipation — it is the quantity that confers irreversibility on physical phenomena (Feynman: the equations of Dissipation are time-reversible; it is Entropy that makes processes effectively irreversible). Encompasses both thermodynamic entropy (Boltzmann: S=kB·lnΩ) and information entropy (Shannon: H=-Σp·logp). Pivot concept of the irreversibility chain: Dissipation→Entropy→Inertia→AbsorbingState.",
+      "rdfs:comment": "Measure of disorder, uncertainty, or irreversibility produced by a degrading flow. Formula (Michel, 2026-12-28): Entropy = F × It × D | T | _<, Negentropy = F × It × D | T | _> — the formula of m2:Dissipation (D × F | T | _>) plus It: Entropy is the measure (It, information, cf. Shannon) of the degradation that Dissipation produces; T bare (When?: it accumulates over time). Options read by the rule of the Choice (_< = +, _> = −, Michel 2026-12-28): entropy grows (ΔS > 0, _<) while Dissipation attenuates the useful flux (_>); Negentropy (_>) is order maintained by an external exergy. No T** mark: entropy gives time an arrow, not a rate; the rate depends on the system (M1). Entropy is the OUTPUT of Dissipation — it is the quantity that confers irreversibility on physical phenomena (Feynman: the equations of Dissipation are time-reversible; it is Entropy that makes processes effectively irreversible). Encompasses both thermodynamic entropy (Boltzmann: S=kB·lnΩ) and information entropy (Shannon: H=-Σp·logp). Pivot concept of the irreversibility chain: Dissipation→Entropy→Inertia→AbsorbingState.",
       "m2:hasFamily": "m2:Thermodynamic",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Flow",
@@ -5677,21 +5677,21 @@
       "m2:fullName": "Entropy (Negentropy)",
       "m2:dualAspects": {
         "positiveAspect": {
-          "rdfs:label": "Negentropy",
-          "dcterms:description": "Order, structure, low uncertainty — ΔS < 0 locally (maintained by external exergy)",
-          "skos:example": [
-            "Living organisms",
-            "Crystals",
-            "Blockchain ordered phase"
-          ]
-        },
-        "negativeAspect": {
           "rdfs:label": "Entropy",
           "dcterms:description": "Disorder, uncertainty, irreversibility — ΔS > 0",
           "skos:example": [
             "Heat death",
             "Information erasure",
             "Ecosystem degradation"
+          ]
+        },
+        "negativeAspect": {
+          "rdfs:label": "Negentropy",
+          "dcterms:description": "Order, structure, low uncertainty — ΔS < 0 locally (maintained by external exergy)",
+          "skos:example": [
+            "Living organisms",
+            "Crystals",
+            "Blockchain ordered phase"
           ]
         }
       },
@@ -5712,7 +5712,7 @@
         "Cellular negentropy: living organisms maintain local order via exergy input"
       ],
       "m2:distinctFrom": {
-        "m2:Dissipation": "Dissipation (D × F | T | _>) is the time-reversible MECHANISM; Entropy (F × It × D | T | _>) is the irreversibility MEASURE it produces",
+        "m2:Dissipation": "Dissipation (D × F | T | _>) is the time-reversible MECHANISM; Entropy (F × It × D | T | _<) is the irreversibility MEASURE it produces",
         "m2:Coherence": "Coherence (A × St × It | R + O | _<) is structural/perceptual alignment; Entropy is thermodynamic disorder. Related causally: Incoherence→Entropy via Dissipation",
         "m2:Information": "Information (It) is content; Entropy is the measure of missing information / disorder in a flow"
       },

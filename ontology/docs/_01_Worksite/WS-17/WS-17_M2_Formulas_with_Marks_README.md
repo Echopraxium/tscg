@@ -29,6 +29,11 @@ says what the prose of its comment had to explain in place of the formula.
    is recorded in §4; that count, not an impression, decides whether to reopen the table.
 6. **The comment states the formula**, with the date and Michel's decision, and its
    distinctions from the nearest concepts.
+7. **Reading rule of the Choice** (Michel, 2026-12-28), for the pairs that bear on a
+   magnitude or a direction: `_<` = + / amplification / origin / source, `_>` = − /
+   attenuation / end / target (« +/− is more standard than −/+ »). It agrees with
+   `T**_<` / `T**_>` (intensifies / slows) and `F**_<` / `F**_>` (outgoing / incoming).
+   Pairs without a magnitude keep the order of their declared labels.
 
 ## 3. Concepts (generated from HEAD at opening)
 
@@ -108,7 +113,7 @@ current formula.
 | Structural | Workflow | `St × D × F \| R + V` | to review |
 | Teleonomic | Self-Organization | `A × It × D` | to review |
 | Thermodynamic | Dissipation | `D × F \| T \| _>` | to review |
-| Thermodynamic | Entropy | `F × It × D \| _< · F × It × D \| _>` | done — M2 16.68.0 (2026-12-28): `F × It × D \| T \| _<` Negentropy, `F × It × D \| T \| _>` Entropy (options inverted); T bare |
+| Thermodynamic | Entropy | `F × It × D \| _< · F × It × D \| _>` | done — M2 16.68.0 then 16.69.0 (2026-12-28): `F × It × D \| T \| _<` Entropy (ΔS > 0), `F × It × D \| T \| _>` Negentropy (rule 7); T bare |
 | Thermodynamic | Memory | `It × St \| R + Im \| Ss \| T` | to review |
 | Thermodynamic | Storage | `St × F \| T \| _(.)` | to review |
 | Thermodynamic | Transducer | `St × It × F × D \| T**_<>` | to review |
@@ -123,6 +128,7 @@ current formula.
 
 - 2026-12-28 — opened (Michel). Homeostasis (`A × St × F | L**_<`, 2026-12-27) and Mediator
   (`F**_> × F**_< × It | Ss`, 2026-12-28; example « Second messenger (cAMP) ») done; Signal
-  unchanged (Michel, 2026-12-28). Entropy: options inverted and T added — Entropy =
-  `F × It × D | T | _>`, Negentropy = `F × It × D | T | _<` (M2 16.68.0); the M0 copy in
+  unchanged (Michel, 2026-12-28). Entropy: T added (M2 16.68.0); after the
+  reading rule of the Choice (rule 7), Entropy = `F × It × D | T | _<`, Negentropy =
+  `F × It × D | T | _>` (M2 16.69.0); the M0 copy in
   NakamotoConsensus (`F × It × D | _</_>`) is left to the M0 formula-copy debt.

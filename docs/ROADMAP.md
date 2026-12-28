@@ -52,8 +52,10 @@ updated to the parser on the way).
 - **Q3 decided (Michel, 2026-12-28):** `EducationalSynergy` (`Fm1m2(Education, Synergy)`)
   replaces `LaserCoherence`; the name collision it revealed fixed
   (m1:extension:electronics:ElectronicFilter).
-- **Q4 decided (Michel, 2026-12-28):** Entropy = `F × It × D | T | _>`, Negentropy =
-  `F × It × D | T | _<` (M2 16.68.0, WS-17). All §3 questions decided: **next, the §3
+- **Q4 decided (Michel, 2026-12-28):** Entropy = `F × It × D | T | _<`, Negentropy =
+  `F × It × D | T | _>` (M2 16.69.0, WS-17), by the **reading rule of the Choice** (Michel,
+  2026-12-28): `_<` = + / amplification / origin / source, `_>` = − / attenuation / end /
+  target, for the pairs that bear on a magnitude or a direction. All §3 questions decided: **next, the §3
   patch.**
 
 §2 questions, all decided:
