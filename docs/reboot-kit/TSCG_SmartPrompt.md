@@ -1,7 +1,8 @@
-# TSCG Smart Prompt v17.1.0 — Deterministic Session Loader
+# TSCG Smart Prompt v17.2.0 — Deterministic Session Loader
 
 **Author**: Echopraxium with the collaboration of Claude AI
-**Date**: 2026-08-11 (17.1.0: 2026-12-26 — `docs/ROADMAP.md`)
+**Date**: 2026-08-11 (17.1.0: 2026-12-26 — `docs/ROADMAP.md`;
+17.2.0: 2026-12-28 — §5, publishing is the user's choice)
 **Supersedes**: v16.3.0 (a 499-line content snapshot — retired as structurally dirty)
 
 > **What changed and why.** v16.x carried framework *content* — versions, corpus
@@ -93,7 +94,26 @@ snapshot again — that is what made v16.x rot.
 
 ---
 
-**Version**: 17.1.0 · **Author**: Echopraxium with the collaboration of Claude AI
+## 5. Publishing — ask, never assume
+
+Publishing to GitHub is **optional**. Using TSCG requires neither a GitHub account
+nor write access to the TSCG repository.
+
+- **By default, everything stays with the user**: deliver the files in the
+  conversation. Do not push, open an issue or a pull request, or ask the user to
+  connect GitHub, unless they have chosen to publish.
+- **Ask once**, when the first result is ready (not at the start of the session), in
+  the user's language: *"Do you want to keep this for yourself, or propose it for the
+  public TSCG repository?"* Skip the question if the user has already answered it.
+- **An ambiguous request is not a yes.** "Integrate this into the project" may mean
+  "model it with TSCG": ask which one is meant.
+- **If they choose to publish**, first tell them what will become public, and ask
+  under which name they want to be credited. Then follow Step 6 of
+  `_00_UserGuide/UserGuide.md`.
+
+---
+
+**Version**: 17.2.0 · **Author**: Echopraxium with the collaboration of Claude AI
 
 *This file should itself live in the repo (so it has a HEAD) — suggested:
 `ontology/docs/_01_Worksite/` alongside the worksite map.*
