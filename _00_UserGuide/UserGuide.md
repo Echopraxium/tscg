@@ -34,7 +34,15 @@ propose, draft, and explain — but it can be wrong, and it never decides the
 
 You do this once. After that, every new exercise starts at Section 3.
 
-### 2.1 Install the TSCG repository locally
+> **You do not need a GitHub account.** Claude gives you the results directly in the
+> conversation: the explanation in its reply, and the files to download if you want to
+> keep them. Nothing is published unless you decide to (Step 6).
+
+### 2.1 Install the TSCG repository locally (optional)
+
+**Skip this step if you only want to work in the conversation**: go to 2.2. A local
+copy is useful if you want to browse the repository or run the validation tools
+yourself. Downloading it does not require a GitHub account.
 
 You need [Git](https://git-scm.com/downloads) installed. Then:
 
@@ -259,7 +267,10 @@ If you want to *see* the system move, ask Claude to build one:
 Simulations are built iteratively — one round for interactivity, one for
 teaching clarity, one for polish. You decide how many rounds and what matters.
 
-### Step 6 — If it's good, offer it to the public repository
+### Step 6 — Optionally, offer it to the public repository
+
+This step is **optional**, and the only one that needs a GitHub account. You can stop
+here and keep your model for yourself.
 
 When you're happy with the dish, you can propose it for the public TSCG
 repository. The friendly way in is to **open an issue** on
@@ -289,12 +300,12 @@ framework), one possible resolution, not the answer.
 
 ## 4. Quick reference — your checklist
 
-1. **Setup (once):** clone the repo · get Claude Pro · create & load `TSCG Workshop v1`.
+1. **Setup (once):** get Claude Pro · create & load `TSCG Workshop v1` · clone the repo (optional).
 2. **Propose** a system with documentation → get a feasibility verdict.
 3. **Analyse** → M2 sufficient or a candidate? existing M1 domain or a new one?
 4. **Model** M0 + README → *pilot every choice* → **must pass SHACL**.
 5. **Simulate** (optional) → HTML (p5.js 2D / BabylonJS 3D) or a Python/Electron tool.
-6. **Publish** (optional) → open an issue on the public repo.
+6. **Publish** (optional, needs a GitHub account) → open an issue on the public repo.
 
 ## 5. Where to look next
 

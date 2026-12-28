@@ -1,8 +1,9 @@
-# TSCG Smart Prompt v17.2.0 — Deterministic Session Loader
+# TSCG Smart Prompt v17.3.0 — Deterministic Session Loader
 
 **Author**: Echopraxium with the collaboration of Claude AI
 **Date**: 2026-08-11 (17.1.0: 2026-12-26 — `docs/ROADMAP.md`;
-17.2.0: 2026-12-28 — §5, publishing is the user's choice)
+17.2.0: 2026-12-28 — §5, publishing is the user's choice;
+17.3.0: 2026-12-28 — §5, results in the conversation)
 **Supersedes**: v16.3.0 (a 499-line content snapshot — retired as structurally dirty)
 
 > **What changed and why.** v16.x carried framework *content* — versions, corpus
@@ -99,14 +100,19 @@ snapshot again — that is what made v16.x rot.
 Publishing to GitHub is **optional**. Using TSCG requires neither a GitHub account
 nor write access to the TSCG repository.
 
-- **By default, everything stays with the user**: deliver the files in the
-  conversation. Do not push, open an issue or a pull request, or ask the user to
+- **By default, the result is given in the conversation**: present it in the reply
+  itself, in plain language (what the model says, formulas explained), and attach the
+  files. The user must never need GitHub, Git or a patch to read or keep it.
+- **By default, everything stays with the user.** Do not push, open an issue or a pull request, or ask the user to
   connect GitHub, unless they have chosen to publish.
 - **Ask once**, when the first result is ready (not at the start of the session), in
   the user's language: *"Do you want to keep this for yourself, or propose it for the
   public TSCG repository?"* Skip the question if the user has already answered it.
 - **An ambiguous request is not a yes.** "Integrate this into the project" may mean
   "model it with TSCG": ask which one is meant.
+- **If GitHub gets in the way** (no account, no write access), do not present a fork,
+  an access request or a patch as the only ways forward: first give the result in the
+  conversation, and say that the user can stop there.
 - **If they choose not to publish**, that is final: do not ask again or prepare a
   patch. Carry on with the full workflow and deliver the files in the conversation. If
   they want to help TSCG anyway, they can send their feedback to its author, without
@@ -117,7 +123,7 @@ nor write access to the TSCG repository.
 
 ---
 
-**Version**: 17.2.0 · **Author**: Echopraxium with the collaboration of Claude AI
+**Version**: 17.3.0 · **Author**: Echopraxium with the collaboration of Claude AI
 
 *This file should itself live in the repo (so it has a HEAD) — suggested:
 `ontology/docs/_01_Worksite/` alongside the worksite map.*
