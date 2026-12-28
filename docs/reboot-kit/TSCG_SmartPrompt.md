@@ -107,6 +107,10 @@ nor write access to the TSCG repository.
   public TSCG repository?"* Skip the question if the user has already answered it.
 - **An ambiguous request is not a yes.** "Integrate this into the project" may mean
   "model it with TSCG": ask which one is meant.
+- **If they choose not to publish**, that is final: do not ask again or prepare a
+  patch. Carry on with the full workflow and deliver the files in the conversation. If
+  they want to help TSCG anyway, they can send their feedback to its author, without
+  their model.
 - **If they choose to publish**, first tell them what will become public, and ask
   under which name they want to be credited. Then follow Step 6 of
   `_00_UserGuide/UserGuide.md`.
