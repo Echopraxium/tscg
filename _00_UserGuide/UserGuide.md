@@ -34,14 +34,23 @@ propose, draft, and explain — but it can be wrong, and it never decides the
 
 You do this once. After that, every new exercise starts at Section 3.
 
-> **You do not need a GitHub account.** Claude gives you the results directly in the
-> conversation: the explanation in its reply, and the files to download if you want to
-> keep them. Nothing is published unless you decide to (Step 6).
+**Choose how you want to work.** Mode 1 is enough to discover TSCG, and you can change
+mode later.
 
-### 2.1 Install the TSCG repository locally (optional)
+| Mode | What you need | Where your results go |
+|---|---|---|
+| **1. Conversation only** (simplest) | nothing on your machine, no GitHub account | in the conversation, as files to download if you want to keep them |
+| **2. Local copy of TSCG** | Git and Python (step 2.1), no GitHub account | in the conversation, and in your local copy |
+| **3. Your own test repository** | a GitHub account and a repository of yours, private or public | in the conversation, and in your repository |
 
-**Skip this step if you only want to work in the conversation**: go to 2.2. A local
-copy is useful if you want to browse the repository or run the validation tools
+> **No mode obliges you to publish.** Your project uses the TSCG documents, but what you
+> analyse there stays yours. Offering a result to the public TSCG repository is a
+> separate choice (Step 6). In mode 3, remember that everything in a *public* test
+> repository is visible to everyone; choose a private one if in doubt.
+
+### 2.1 Install the TSCG repository locally (mode 2)
+
+**In mode 1, skip this step** and go to 2.2. In mode 3, it is optional. A local copy is useful if you want to browse the repository or run the validation tools
 yourself. Downloading it does not require a GitHub account.
 
 You need [Git](https://git-scm.com/downloads) installed. Then:
@@ -269,7 +278,7 @@ teaching clarity, one for polish. You decide how many rounds and what matters.
 
 ### Step 6 — Optionally, offer it to the public repository
 
-This step is **optional**, and the only one that needs a GitHub account. You can stop
+This step is **optional** in every mode, and it needs a GitHub account. You can stop
 here and keep your model for yourself.
 
 When you're happy with the dish, you can propose it for the public TSCG
@@ -300,7 +309,7 @@ framework), one possible resolution, not the answer.
 
 ## 4. Quick reference — your checklist
 
-1. **Setup (once):** get Claude Pro · create & load `TSCG Workshop v1` · clone the repo (optional).
+1. **Setup (once):** choose a mode · get Claude Pro · create & load `TSCG Workshop v1` · clone the repo (mode 2).
 2. **Propose** a system with documentation → get a feasibility verdict.
 3. **Analyse** → M2 sufficient or a candidate? existing M1 domain or a new one?
 4. **Model** M0 + README → *pilot every choice* → **must pass SHACL**.

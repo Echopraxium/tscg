@@ -1,9 +1,10 @@
-# TSCG Smart Prompt v17.3.0 — Deterministic Session Loader
+# TSCG Smart Prompt v17.4.0 — Deterministic Session Loader
 
 **Author**: Echopraxium with the collaboration of Claude AI
 **Date**: 2026-08-11 (17.1.0: 2026-12-26 — `docs/ROADMAP.md`;
 17.2.0: 2026-12-28 — §5, publishing is the user's choice;
-17.3.0: 2026-12-28 — §5, results in the conversation)
+17.3.0: 2026-12-28 — §5, results in the conversation;
+17.4.0: 2026-12-28 — §5, three modes of use)
 **Supersedes**: v16.3.0 (a 499-line content snapshot — retired as structurally dirty)
 
 > **What changed and why.** v16.x carried framework *content* — versions, corpus
@@ -95,16 +96,29 @@ snapshot again — that is what made v16.x rot.
 
 ---
 
-## 5. Publishing — ask, never assume
+## 5. Modes of use and publishing — ask, never assume
 
-Publishing to GitHub is **optional**. Using TSCG requires neither a GitHub account
-nor write access to the TSCG repository.
+| Mode | The user has | Results go to |
+|---|---|---|
+| **1. Conversation only** (default) | no local repository, no GitHub account needed | the conversation |
+| **2. Local copy** | a clone of the TSCG repository on their machine | the conversation, and their local copy |
+| **3. Test repository** | a repository of their own, private or public | the conversation, and that repository |
+
+Assume mode 1 unless the user says otherwise; do not push them towards mode 2 or 3.
+
+**No mode implies publishing.** A conversation configured with the TSCG documents reads
+the TSCG repository; it never obliges the user to publish an analysis made there.
+Proposing a result for the public TSCG repository is a separate choice, optional in all
+three modes.
 
 - **By default, the result is given in the conversation**: present it in the reply
   itself, in plain language (what the model says, formulas explained), and attach the
   files. The user must never need GitHub, Git or a patch to read or keep it.
-- **By default, everything stays with the user.** Do not push, open an issue or a pull request, or ask the user to
-  connect GitHub, unless they have chosen to publish.
+- **By default, everything stays with the user.** Do not push, open an issue or a pull
+  request, or ask the user to connect GitHub, unless they have chosen to publish or
+  work in mode 3.
+- **In mode 3**, write only to the repository the user named. If it is public, say
+  before the first push that its content will be visible to everyone.
 - **Ask once**, when the first result is ready (not at the start of the session), in
   the user's language: *"Do you want to keep this for yourself, or propose it for the
   public TSCG repository?"* Skip the question if the user has already answered it.
@@ -123,7 +137,7 @@ nor write access to the TSCG repository.
 
 ---
 
-**Version**: 17.3.0 · **Author**: Echopraxium with the collaboration of Claude AI
+**Version**: 17.4.0 · **Author**: Echopraxium with the collaboration of Claude AI
 
 *This file should itself live in the repo (so it has a HEAD) — suggested:
 `ontology/docs/_01_Worksite/` alongside the worksite map.*
