@@ -1,6 +1,6 @@
 ## Appendix C — GenericConcepts Catalogue
 
-*Generated from HEAD `264fbe9a` by `gen_appendix_C.py`; regenerate before publication.*
+*Generated from HEAD `4bf190d5` by `gen_appendix_C.py`; regenerate before publication.*
 
 A GenericConcept is a concept described by a structural-grammar formula (§3.1). Formulas are given as they stand at HEAD, while the reviews WS-3 (Gs) and WS-17 (the marks of `**`) are under way (§3.6): many were written before the Stereopsis monoid and the law of external composition.
 
@@ -50,20 +50,6 @@ A GenericConcept is a concept described by a structural-grammar formula (§3.1).
 | Transformation | `D × St × It \| O + V \| T` |
 | Tropism | `A × St × D × F` |
 
-### Ontological (9)
-
-| Concept | Formula |
-|---|---|
-| Cluster | `A × It \| R + V \| K \| Ss` |
-| Context | `O + R + Im + E` |
-| Environment | `A × St × It × F × D \| O + Im \| T \| L` |
-| Gradient | `F × T  or  It × T` |
-| Imbrication | `St × St` |
-| Observer | `It × A \| O + Im \| K` |
-| Resource | `F × It \| R` |
-| Space | `St \| R \| L` |
-| System | `St × It × D \| O + Im \| T \| L` |
-
 ### Regulatory (9)
 
 | Concept | Formula |
@@ -90,6 +76,19 @@ A GenericConcept is a concept described by a structural-grammar formula (§3.1).
 | Signal | `It × F \| Ss \| T` |
 | Signature | `It × Ss \| V` |
 | ValueSpace | `It \| V + O + R + Im` |
+
+### Ontological (8)
+
+| Concept | Formula |
+|---|---|
+| Cluster | `A × It \| R + V \| K \| Ss` |
+| Environment | `A × St × It × F × D \| O + Im \| T \| L` |
+| Gradient | `F × T  or  It × T` |
+| Imbrication | `St × St` |
+| Observer | `It × A \| O + Im \| K` |
+| Resource | `F × It \| R` |
+| Space | `St \| R \| L` |
+| System | `St × It × D \| O + Im \| T \| L` |
 
 ### Relational (5)
 
@@ -124,7 +123,7 @@ A GenericConcept is a concept described by a structural-grammar formula (§3.1).
 |---|---|
 | Self-Organization | `A × It × D` |
 
-*Total: 74 atomic GenericConcepts in 9 families.*
+*Total: 73 atomic GenericConcepts in 9 families.*
 
 
 ### M1 GenericConceptCombos (25)
