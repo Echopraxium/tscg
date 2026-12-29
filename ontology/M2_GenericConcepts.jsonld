@@ -22,8 +22,8 @@
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-01-14",
-      "dcterms:modified": "2026-12-28",
-      "owl:versionInfo": "16.69.0",
+      "dcterms:modified": "2026-12-29",
+      "owl:versionInfo": "16.70.0",
       "owl:imports": [
         { "@id": "M3_GenesisGrammar.jsonld" }
       ],
@@ -76,16 +76,21 @@
         "m2:genericConceptsDefined": 92,
         "m2:genericConceptsTotal": 92,
         "m2:completionPercentage": 100,
-        "m2:neutralPolarity": 54,
+        "m2:neutralPolarity": 53,
         "m2:dualPolarity": 16,
         "m2:ternaryPolarity": 1,
         "m2:naryPolarity": 1,
         "m2:hybridPolarity": 2,
-        "totalConcepts": 74,
+        "totalConcepts": 73,
         "comboConcepts": 0,
-        "atomicConcepts": 74
+        "atomicConcepts": 73
       },
       "m3:changelog": [
+        {
+          "owl:versionInfo": "16.70.0",
+          "dcterms:date": "2026-12-29",
+          "adms:versionNotes": "M2 relations made explicit, from the M2 diagram (Michel, 2026-12-29). SUBCLASSES: m2:Environment and m2:Observer -> m2:System; m2:Adaptation, m2:Convergence, m2:Regulation, m2:Self-Organization -> m2:Process; m2:Layer -> m2:GenericConcept. CONTRACT: m2:Context is no longer a GenericConcept (O + R + Im + E, subclass of Environment) but a ConceptContract, implemented by m2:Environment, m2:Layer and m2:Scope; its formula, family, perspective, polarity, sphinxView, distinctionFromRelated and transdisciplinaryValidation leave with the concept. COMPOSITION (m2:decompositionProperty / m2:containerProperty, the pattern of Behavior and Step): System = n Component + one Graph, in one Environment; Environment = n System; Graph = n Node + n Relation; Network = n Link, Nodes inherited from Graph. No formula changed. 73 atomic GenericConcepts (was 74)."
+        },
         {
           "owl:versionInfo": "16.69.0",
           "dcterms:date": "2026-12-28",
@@ -95,11 +100,6 @@
           "owl:versionInfo": "16.68.0",
           "dcterms:date": "2026-12-28",
           "adms:versionNotes": "WS-17 (M2 formulas reviewed with **), third concept (Michel, 2026-12-28): m2:Entropy F × It × D | _< / _> -> F × It × D | T | _< / _> with the options inverted: Entropy = F × It × D | T | _>, Negentropy = F × It × D | T | _< — the formula of Dissipation (D × F | T | _>) plus It; _> carries the degradation as for Dissipation; T bare (When?), no T** (an arrow, not a rate). m2:dualAspects swapped (positiveAspect = Negentropy, the first option _<). The comment states the formula and the reading of the options; three m2:distinctFrom with old formulas updated."
-        },
-        {
-          "owl:versionInfo": "16.67.0",
-          "dcterms:date": "2026-12-28",
-          "adms:versionNotes": "WS-17 (M2 formulas reviewed with **), second concept (Michel, 2026-12-28): m2:Mediator F × It | K -> F**_> × F**_< × It | Ss — a through-flow (the expression F**_> × F**_<, no dedicated mark: decomposability rule of 2026-12-20) of information relayed as a sign (Ss: the mediator transmits a message without necessarily understanding it, Michel); no D: the concept is the relaying, not a change undergone by the mediator. Example « Second messenger (cAMP) » added (Michel). The comment states the formula and its distinctions from Signal and Channel. « Catalyst » removed from its examples: a catalyst is not a Mediator (Michel)."
         }
       ],
       "metadata": {
@@ -142,10 +142,13 @@
       "@id": "m2:Layer",
       "@type": "owl:Class",
       "rdfs:subClassOf": {
+        "@id": "m2:GenericConcept"
+      },
+      "m2:implements": {
         "@id": "m2:Context"
       },
       "rdfs:label": "Layer",
-      "rdfs:comment": "A Context among stacked Contexts (Michel, 2026-12-10): each layer frames the same system at one rank (L), held in order by a positional attractor (A), with its own content (St × It), an encodable stacking order (R), and an interface with adjacent layers (Im). Holds for map-side stacks (OSI model, software architecture, GIS or drawing layers) and for territory strata read as views (stratigraphy, atmospheric layers, laminates, trophic levels). No subordination, unlike Hierarchy: layers are co-equal strata.",
+      "rdfs:comment": "One frame among stacked frames (Michel, 2026-12-10), which implements the contract m2:Context (2026-12-29): each layer frames the same system at one rank (L), held in order by a positional attractor (A), with its own content (St × It), an encodable stacking order (R), and an interface with adjacent layers (Im). Holds for map-side stacks (OSI model, software architecture, GIS or drawing layers) and for territory strata read as views (stratigraphy, atmospheric layers, laminates, trophic levels). No subordination, unlike Hierarchy: layers are co-equal strata.",
       "m2:hasFamily": "m2:Structural",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Structure",
@@ -200,67 +203,6 @@
       "dcterms:contributor": "Claude AI (Anthropic)",
       "m2:hasStructuralGrammarFormula": "St × It × A | R + Im | L",
       "m2:isStereopsic": true
-    },
-    {
-      "@id": "m2:Context",
-      "@type": "owl:Class",
-      "rdfs:subClassOf": {
-        "@id": "m2:Environment"
-      },
-      "rdfs:label": "Context",
-      "rdfs:comment": "Epistemic frame — subclass of Environment — that delimits what is observable (O), how it is encodable/nameable (R), within which shared interpretive space between observers (Im), and how that frame can reconfigure (E). Pure Map concept (all four dimensions are REVOI): unlike its parent Environment (F × I — Territory), Context describes HOW a system is known rather than WHAT it is. A context can be linguistic, computational, legal, biological or mathematical — in every case it is the epistemic scaffolding that conditions observation. Subclass: m2:Layer (a Context among stacked Contexts).",
-      "m2:hasFamily": "m2:Ontological",
-      "m2:hasDominantM3": [
-        "m3:sphinx_eye:Observability",
-        "m3:sphinx_eye:Representability",
-        "m3:sphinx_eye:Interoperability",
-        "m3:sphinx_eye:Evolvability"
-      ],
-      "m2:hasPolarity": "neutral",
-      "m2:perspective": "map",
-      "m2:sphinxView": {
-        "basis": "REVOI",
-        "formula": "O + R + Im + E",
-        "role": "Evaluate the observable field bounded by this context (O), its semantic encodability (R), the shared interpretive frame enabling inter-observer agreement (Im), and the frame's capacity to reconfigure (E)",
-        "status": "IMMUTABLE",
-        "dimensionSemantics": {
-          "O": "Observability — what is visible/measurable from within this context (bounded field of observation)",
-          "R": "Representability — how this context can be named, encoded, described (semantic decodability)",
-          "Im": "Interoperability — shared interpretive frame: different observers can exchange meaning within this context",
-          "E": "Evolvability — the context can shift, expand or contract over time (paradigm shifts, scope changes)"
-        }
-      },
-      "m2:distinctionFromRelated": {
-        "vs_Environment": "Environment (F × I — Territory) is the external system that exchanges with an entity; Context (O | R + Im | E — Map) is the epistemic framing of that environment. rdfs:subClassOf m2:Environment.",
-        "vs_System": "System (S × F) is the Territory entity; Context is the Map scaffolding that shapes how any system is observed and interpreted",
-        "vs_Observer": "Observer (I × A) is the agent performing observation; Context is the epistemic frame within which that observation is meaningful",
-        "vs_Space": "Space (St | R | L) is a frame in which things are located; Context is an interpretive frame — purely epistemic, not spatial"
-      },
-      "m2:hasExample": [
-        "Linguistics — context of utterance (pragmatics: who speaks to whom, when, where)",
-        "Computing — execution context / scope (variables, bindings, environment at runtime)",
-        "Philosophy — Kuhnian paradigm (epistemic frame shared by a scientific community)",
-        "Law — legal jurisdiction (which norms apply, which court has authority)",
-        "Biology — cellular microenvironment (signalling molecules, pH, oxygen tension)",
-        "Mathematics — Grothendieck topos (categorical context determining which logic applies)"
-      ],
-      "m2:transdisciplinaryValidation": {
-        "validated": true,
-        "minDomainsRequired": 6,
-        "actualDomains": 6,
-        "domains": [
-          "Linguistics",
-          "Computing",
-          "Philosophy",
-          "Law",
-          "Biology",
-          "Mathematics"
-        ]
-      },
-      "dcterms:created": "2026-03-13",
-      "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
-      "dcterms:contributor": "Claude AI (Anthropic)",
-      "m2:hasStructuralGrammarFormula": "O + R + Im + E"
     },
     {
       "@id": "m2:GenericConcept",
@@ -536,7 +478,7 @@
       },
       "rdfs:label": "Ontological Family",
       "rdfs:comment": "Fundamental system entities and boundaries. S → F patterns.",
-      "m2:genericConceptCount": 9
+      "m2:genericConceptCount": 8
     },
     {
       "@id": "m2:Teleonomic",
@@ -915,7 +857,7 @@
       },
       "rdfs:label": "Concept Contract",
       "rdfs:comment": "Abstract class defining a behavioral contract that a GenericConcept can implement. Analogous to interfaces in object-oriented programming: a ConceptContract specifies a capability or behavioral obligation without prescribing implementation. GenericConcepts implement contracts via multiple rdfs:subClassOf (mixin pattern), e.g. m2:Event rdfs:subClassOf [m2:GenericConcept, m2:Triggerable]. The m2:implements AnnotationProperty documents the intent explicitly. ConceptContracts are orthogonal to GenericConceptFamilies: a contract cuts across multiple families (Dynamic, Structural, Regulatory...) to group concepts by shared behavioral capability rather than structural similarity.",
-      "m2:designNote": "ConceptContracts are NOT GenericConcepts — they have no structural formula. They are purely behavioral specifications. A GenericConcept may implement 0..N ConceptContracts. Current contracts: Triggerable, Observable, Composable, Stateful.",
+      "m2:designNote": "ConceptContracts are NOT GenericConcepts — they have no structural formula. They are purely behavioral specifications. A GenericConcept may implement 0..N ConceptContracts. The current contracts are the subclasses of m2:ConceptContract.",
       "dcterms:created": "2026-02-24",
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)"
@@ -1121,6 +1063,34 @@
         "Biology — an organism keeping its vital variables (role conferred by its own homeostasis)"
       ],
       "dcterms:created": "2026-12-11",
+      "dcterms:creator": {
+        "@id": "https://github.com/Echopraxium"
+      },
+      "dcterms:contributor": "Claude AI (Anthropic)"
+    },
+    {
+      "@id": "m2:Context",
+      "@type": "owl:Class",
+      "rdfs:subClassOf": {
+        "@id": "m2:ConceptContract"
+      },
+      "rdfs:label": "Context",
+      "rdfs:comment": "ConceptContract: the implementing concept serves as a frame for observing or interpreting something else (Michel, 2026-12-29). A role, not a thing in itself: what a word, an act or a species means depends on the frame it is read in. Implies: (1) something else is read within the frame; (2) read in another frame, the same thing may mean something else; (3) the frame is shared by those who read in it. Implementors: m2:Environment (what surrounds and conditions a system), m2:Layer (one frame among stacked frames), m2:Scope (a domain of validity). Was a GenericConcept (O + R + Im + E), subclass of m2:Environment, until M2 16.69.0.",
+      "m2:contractCapabilities": [
+        "Frame — delimits what is observed or interpreted within it",
+        "Dependence — the same thing may mean something else in another Context",
+        "Sharing — observers within the same Context can exchange meaning"
+      ],
+      "m2:hasExample": [
+        "Linguistics — context of utterance (pragmatics: who speaks to whom, when, where)",
+        "Computing — execution context / scope (variables, bindings, environment at runtime)",
+        "Philosophy — Kuhnian paradigm (epistemic frame shared by a scientific community)",
+        "Law — legal jurisdiction (which norms apply, which court has authority)",
+        "Biology — cellular microenvironment (signalling molecules, pH, oxygen tension)",
+        "Mathematics — Grothendieck topos (categorical context determining which logic applies)"
+      ],
+      "dcterms:created": "2026-03-13",
+      "dcterms:modified": "2026-12-29",
       "dcterms:creator": {
         "@id": "https://github.com/Echopraxium"
       },
@@ -1348,7 +1318,7 @@
       "@id": "m2:Adaptation",
       "@type": "owl:Class",
       "rdfs:subClassOf": {
-        "@id": "m2:GenericConcept"
+        "@id": "m2:Process"
       },
       "rdfs:label": "Adaptation",
       "rdfs:comment": "Progressive modification of structure or behavior in response to environmental changes.",
@@ -1427,7 +1397,7 @@
       "@id": "m2:Regulation",
       "@type": "owl:Class",
       "rdfs:subClassOf": {
-        "@id": "m2:GenericConcept"
+        "@id": "m2:Process"
       },
       "rdfs:label": "Regulation",
       "rdfs:comment": "Control mechanisms maintaining system parameters within acceptable ranges. Feedback polarity (Negative/Positive/Mixed) specified via feedback_polarity attribute.",
@@ -1716,8 +1686,11 @@
       "rdfs:subClassOf": {
         "@id": "m2:GenericConcept"
       },
+      "m2:implements": {
+        "@id": "m2:Context"
+      },
       "rdfs:label": "Scope",
-      "rdfs:comment": "Domain of validity or applicability where an entity, rule, or authority has effect. Defines a positive boundary of what is permitted or possible, in contrast to Constraint (which defines what is prohibited). Fundamental to autonomy, jurisdiction, and authorization concepts across multiple domains.",
+      "rdfs:comment": "Domain of validity or applicability where an entity, rule, or authority has effect. Defines a positive boundary of what is permitted or possible, in contrast to Constraint (which defines what is prohibited). Fundamental to autonomy, jurisdiction, and authorization concepts across multiple domains. Implements m2:Context (Michel, 2026-12-29): a scope is a frame in which something else is interpreted — the same variable name, the same act, do not mean the same thing in another scope.",
       "m2:hasFamily": "m2:Regulatory",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Structure",
@@ -1818,7 +1791,14 @@
         "@id": "m2:Pluggable"
       },
       "rdfs:label": "Network",
-      "rdfs:comment": "A Graph on which something circulates (Michel, 2026-12-11): distinguishable elements (It) located relative to one another (L), linked (St) and representable (R), with a flow (F) running along the links — passengers in a metro, energy and matter in a food web, blood in a vascular network, hormones between glands and target organs in the endocrine system, current in a power grid, transactions between participants in a financial market, money between banks, packets on the Internet. Distinct from m2:Graph (connectivity only, nothing circulates), m2:Path (one route travelled on a graph) and m2:Channel (a single conduit for signals, St × F | Ss). Network implements m2:Pluggable: it is extensible — nodes and links can be plugged in or out through matching Interfaces without transforming the rest (a host joining the Internet, a station added to a metro line, a plant connected to the grid).",
+      "rdfs:comment": "A Graph on which something circulates (Michel, 2026-12-11): distinguishable elements (It) located relative to one another (L), linked (St) and representable (R), with a flow (F) running along the links — passengers in a metro, energy and matter in a food web, blood in a vascular network, hormones between glands and target organs in the endocrine system, current in a power grid, transactions between participants in a financial market, money between banks, packets on the Internet. Composed of n m2:Link — the Relations made real that carry the flow — its Nodes being inherited from m2:Graph (Michel, 2026-12-29). Distinct from m2:Graph (connectivity only, nothing circulates), m2:Path (one route travelled on a graph) and m2:Channel (a single conduit for signals, St × F | Ss). Network implements m2:Pluggable: it is extensible — nodes and links can be plugged in or out through matching Interfaces without transforming the rest (a host joining the Internet, a station added to a metro line, a plant connected to the grid).",
+      "m2:decompositionProperty": {
+        "rdfs:comment": "A Network is composed of n Links; its Nodes are inherited from Graph",
+        "m2:componentType": "m2:Link",
+        "@type": "m2:NaryAttribute",
+        "m2:cardinality": "1..*",
+        "m2:relationProperty": "m2:decomposedInto"
+      },
       "m2:hasFamily": "m2:Structural",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Structure",
@@ -2478,7 +2458,7 @@
         "@id": "m2:GenericConcept"
       },
       "rdfs:label": "Process",
-      "rdfs:comment": "Sequence of state changes over time. Time discretization (Continuous/Discrete/Hybrid) specified via time_discretization attribute. Formula D × F | T (Michel, 2026-12-10): unfolds in time. Subclasses: m2:Dissipation; combos deriving from it: m1:Bifurcation, m1:Duplication.",
+      "rdfs:comment": "Sequence of state changes over time. Time discretization (Continuous/Discrete/Hybrid) specified via time_discretization attribute. Formula D × F | T (Michel, 2026-12-10): unfolds in time. Subclasses: m2:Adaptation, m2:Alignment, m2:Convergence, m2:Dissipation, m2:Regulation, m2:Self-Organization (four of them since 2026-12-29, Michel); combos deriving from it: m1:Bifurcation, m1:Duplication.",
       "m2:hasFamily": "m2:Dynamic",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Dynamics",
@@ -2966,7 +2946,32 @@
         "@id": "m2:GenericConcept"
       },
       "rdfs:label": "System",
-      "rdfs:comment": "Organized set of interacting components with defined boundary. Formula St × It × D | O + Im | T | L (Michel, 2026-12-11): components (St) exchanging information (It) and evolving (D); observable from outside (O); organised by shared conventions — interfaces, protocols, laws of interaction (Im): an organised whole, not a heap; it lasts in time (T); it is located, with an inside and an outside (L). No F: a system does not necessarily carry flows — flows couple it to its m2:Environment and belong to m2:Processor, its subclass. Does not implement m2:Boundable: its boundary is carried by L. Parent of m2:Processor.",
+      "rdfs:comment": "Organized set of interacting components with defined boundary. A System has components (what it is made of) and a graph (how they are connected); it has one m2:Environment (Michel, 2026-12-29). Formula St × It × D | O + Im | T | L (Michel, 2026-12-11): components (St) exchanging information (It) and evolving (D); observable from outside (O); organised by shared conventions — interfaces, protocols, laws of interaction (Im): an organised whole, not a heap; it lasts in time (T); it is located, with an inside and an outside (L). No F: a system does not necessarily carry flows — flows couple it to its m2:Environment and belong to m2:Processor, its subclass. Does not implement m2:Boundable: its boundary is carried by L. Parent of m2:Environment, m2:Observer and m2:Processor.",
+      "m2:decompositionProperty": [
+        {
+          "rdfs:comment": "A System is composed of n Components",
+          "m2:componentType": "m2:Component",
+          "@type": "m2:NaryAttribute",
+          "m2:cardinality": "1..*",
+          "m2:relationProperty": "m2:decomposedInto"
+        },
+        {
+          "rdfs:comment": "A System has one Graph: how its Components are connected",
+          "m2:componentType": "m2:Graph",
+          "@type": "m2:NaryAttribute",
+          "m2:cardinality": "1",
+          "m2:relationProperty": "m2:decomposedInto"
+        }
+      ],
+      "m2:containerProperty": {
+        "rdfs:comment": "A System has one Environment, which contains it",
+        "m2:containerTypes": [
+          "m2:Environment"
+        ],
+        "@type": "m2:NaryAttribute",
+        "m2:cardinality": "1",
+        "m2:relationProperty": "m2:componentOf"
+      },
       "m2:hasFamily": "m2:Ontological",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Structure",
@@ -2993,10 +2998,20 @@
       "@id": "m2:Environment",
       "@type": "owl:Class",
       "rdfs:subClassOf": {
-        "@id": "m2:GenericConcept"
+        "@id": "m2:System"
+      },
+      "m2:implements": {
+        "@id": "m2:Context"
       },
       "rdfs:label": "Environment",
-      "rdfs:comment": "The suprasystem that contains a system, exchanges with it and exerts a pressure on it (Michel, 2026-12-11). Formula A × St × It × F × D | O + Im | T | L: the formula of m2:System plus F — the flows of matter, energy and information that couple the system to it — and A — the pressure it exerts on the system (selection by a niche, constraints of a market, calls imposed by an operating system). It encloses the system (written m0:partOf in an instance), hence System's formula is a strict subset of its own. The only GenericConcept carrying the five Gt primitives. Parent of m2:Context.",
+      "rdfs:comment": "The suprasystem that contains a system, exchanges with it and exerts a pressure on it (Michel, 2026-12-11). Formula A × St × It × F × D | O + Im | T | L: the formula of m2:System plus F — the flows of matter, energy and information that couple the system to it — and A — the pressure it exerts on the system (selection by a niche, constraints of a market, calls imposed by an operating system). It encloses the system (written m0:partOf in an instance), hence System's formula is a strict subset of its own. The only GenericConcept carrying the five Gt primitives. Subclass of m2:System (Michel, 2026-12-29): a suprasystem is itself a system, which contains n systems and may be contained in a wider environment. Implements m2:Context: it serves as a frame for what it contains.",
+      "m2:decompositionProperty": {
+        "rdfs:comment": "An Environment contains n Systems",
+        "m2:componentType": "m2:System",
+        "@type": "m2:NaryAttribute",
+        "m2:cardinality": "1..*",
+        "m2:relationProperty": "m2:decomposedInto"
+      },
       "m2:hasFamily": "m2:Ontological",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Attractor",
@@ -3025,10 +3040,10 @@
       "@id": "m2:Observer",
       "@type": "owl:Class",
       "rdfs:subClassOf": {
-        "@id": "m2:GenericConcept"
+        "@id": "m2:System"
       },
       "rdfs:label": "Observer",
-      "rdfs:comment": "Entity performing measurement or interpretation of system state. The Observer shares (Im) the observability (O) of a system in the form of Patterns (Michel, 2026-11-28): it generates m2:Pattern through a Workflow (m2:implementsProcess), and K contextualises the observed information into meaning.",
+      "rdfs:comment": "A System that performs the measurement or interpretation of the state of a system (subclass of m2:System: Michel, 2026-12-29). The Observer shares (Im) the observability (O) of a system in the form of Patterns (Michel, 2026-11-28): it generates m2:Pattern through a Workflow (m2:implementsProcess), and K contextualises the observed information into meaning.",
       "m2:hasFamily": "m2:Ontological",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Information",
@@ -3448,7 +3463,7 @@
       "@id": "m2:Self-Organization",
       "@type": "owl:Class",
       "rdfs:subClassOf": {
-        "@id": "m2:GenericConcept"
+        "@id": "m2:Process"
       },
       "rdfs:label": "Self-Organization",
       "rdfs:comment": "Spontaneous emergence of ordered patterns without external direction.",
@@ -3675,7 +3690,7 @@
       "@id": "m2:Convergence",
       "@type": "owl:Class",
       "rdfs:subClassOf": {
-        "@id": "m2:GenericConcept"
+        "@id": "m2:Process"
       },
       "rdfs:label": "Convergence (Convergence/Divergence)",
       "rdfs:comment": "Focusing or dispersing of flows, trajectories, or information.",
@@ -4255,7 +4270,23 @@
         "@id": "m2:Space"
       },
       "rdfs:label": "Graph",
-      "rdfs:comment": "A set of distinguishable elements (It) located relative to one another (L) — who is next to whom, without distances — linked by connections (St), and representable (R) (Michel, 2026-12-11). A Space whose points are told apart: a 1-dimensional space of nodes and edges. Only connectivity matters: what circulates on it makes a m2:Network (St × It × F | R | L), a route travelled on it a m2:Path (St × It × D | R | L), one of its elements a m2:Node (St × It | L). Graphs with dynamics added: m2:Workflow, finite state machines. Divided into connected domains, a graph gives m1:Topology = Fm2(Graph, Segmentation).",
+      "rdfs:comment": "A set of distinguishable elements (It) located relative to one another (L) — who is next to whom, without distances — linked by connections (St), and representable (R) (Michel, 2026-12-11). A Space whose points are told apart: a 1-dimensional space of nodes and edges, composed of n m2:Node and n m2:Relation (Michel, 2026-12-29). Only connectivity matters: what circulates on it makes a m2:Network (St × It × F | R | L), a route travelled on it a m2:Path (St × It × D | R | L), one of its elements a m2:Node (St × It | L). Graphs with dynamics added: m2:Workflow, finite state machines. Divided into connected domains, a graph gives m1:Topology = Fm2(Graph, Segmentation).",
+      "m2:decompositionProperty": [
+        {
+          "rdfs:comment": "A Graph is composed of n Nodes",
+          "m2:componentType": "m2:Node",
+          "@type": "m2:NaryAttribute",
+          "m2:cardinality": "1..*",
+          "m2:relationProperty": "m2:decomposedInto"
+        },
+        {
+          "rdfs:comment": "A Graph is composed of n Relations",
+          "m2:componentType": "m2:Relation",
+          "@type": "m2:NaryAttribute",
+          "m2:cardinality": "1..*",
+          "m2:relationProperty": "m2:decomposedInto"
+        }
+      ],
       "m2:hasFamily": "m2:Structural",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Structure",

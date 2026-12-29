@@ -64,7 +64,7 @@ This poclet extends the classical model with two additions:
 The pyramid is simultaneously:
 - A **structural pattern** (ordered positional strata — `m2:Layer`)
 - A **thermodynamic funnel** (irreversible energy loss — `m2:Dissipation`)
-- An **epistemic object** (universally representable, verifiable and inter-operable across biomes — `m2:Context`)
+- An **epistemic object** (universally representable, verifiable and inter-operable across biomes — `m2:Environment`, which serves as a context)
 - An **anthropogenic target** (all levels under top-down pressure from humanity — `AnthropogenicDomination`)
 
 ### TSCG Synergy Formulas
@@ -169,7 +169,7 @@ Gap increased from 0.05 (v1.0.0, Coherent) to 0.07 (v2.x, OnCriticalLine) with t
 |----------------|---------|------------------------|
 | `m2:Layer` | `St × It × A \| R` | **Structural backbone** — each trophic level IS a Layer. 5 ordered positional partitions. |
 | `m2:Dissipation` | `F × D` | **Core mechanism** — ~90% energy lost as heat at each trophic boundary. Lindeman's 10% rule. |
-| `m2:Context` | `O + R + Im + E` | **Epistemic frame** — the biome context (tropical, arctic, marine) determines which species fill each Layer. Same trophic structure, different species across contexts. |
+| `m2:Environment` | `A × St × It × F × D \| O + Im \| T \| L` | **Biome** — implements the contract `m2:Context`: the biome (tropical, arctic, marine) determines which species fill each Layer. Same trophic structure, different species across contexts. |
 
 ### Secondary
 
@@ -279,9 +279,9 @@ GenericConcepts mobilised by cascade: `m2:Cascade`, `m2:Threshold`, `m2:Regulati
 
 ---
 
-## 8. m2:Context — Biome-Dependent Layer Filling
+## 8. m2:Environment — Biome-Dependent Layer Filling
 
-The `m2:Context` GenericConcept (`O + R + Im + E`) finds its clearest ecological instantiation in the biome-specific filling of trophic Layers:
+The biome is an `m2:Environment`, which implements the contract `m2:Context`; its clearest instantiation is the biome-specific filling of trophic Layers:
 
 | Context (Biome) | Level 1 | Level 2 | Level 3 | Level 4 | Humanity (Level 6) |
 |-----------------|---------|---------|---------|---------|-------------------|
@@ -289,7 +289,7 @@ The `m2:Context` GenericConcept (`O + R + Im + E`) finds its clearest ecological
 | Arctic Tundra | Mosses, lichens, sedges | Lemmings, caribou | Arctic fox | Polar bear, wolf | Oil extraction, climate forcing, trophy hunting |
 | Open Ocean | Phytoplankton | Zooplankton, krill | Herring, anchovy | Tuna, sharks, orca | Industrial fishing, ocean acidification, plastic pollution |
 
-Same `m2:Layer` hierarchy; radically different species filling each stratum. The **Context** (`O + R + Im + E`) is the epistemic frame that conditions which species are observable, representable, interoperable across scientific communities, and evolvable over geological time.
+Same `m2:Layer` hierarchy; radically different species filling each stratum. The biome conditions which species fill each Layer, and serves as the frame (`m2:Context`) in which each level is observed and compared.
 
 ---
 
@@ -298,7 +298,7 @@ Same `m2:Layer` hierarchy; radically different species filling each stratum. The
 | Layer | Contribution | Type |
 |-------|-------------|------|
 | **M2** | `m2:Layer` (`St × It × A | R`) — validated by Trophic Pyramid + 6 other domains | GenericConcept |
-| **M2** | `m2:Context` (`O + R + Im + E`) — validated across biomes and disciplines | GenericConcept |
+| **M2** | `m2:Environment` (the biome), implementing the contract `m2:Context` | GenericConcept |
 | **M2** | `m2:Transducer`, `m2:Entropy`, `m2:Processor` — mobilised by humanity / AP model | GenericConcepts |
 | **M1_Biology** | `StratifiedDissipation` — DomainConceptCombo `Fm1m2(Biology, Layer, Dissipation)` | New M1 concept |
 | **M1_Biology** | `AnthropogenicDomination` — DomainConceptCombo `Fm1m2(Biology, Transducer, Regulation, Entropy)` | New M1 concept |

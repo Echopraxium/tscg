@@ -137,7 +137,6 @@ S × I × A  =  Composition
 ### + — Map structural sum
 
 ```
-O + R + Im + E  =  Context
 V + E           =  Invariant (Map perspective)
 ```
 

@@ -1,5 +1,5 @@
 {
-  "_measured": "2026-12-27, real repository (--update-golden)",
+  "_measured": "2026-12-29, real repository (--update-golden)",
   "_note": "Reference values, TriskeleVM-style. EXACT match required. A count that DROPS is as suspicious as one that rises: either a deliberate fix (then --update-golden, and the drop is recorded under '_previous'/'_delta') or a validator that stopped biting. A silently shrinking count is the most dangerous signal in this repo — it looks like progress.",
   "M3": {
     "status": "INSTRUMENTED",
@@ -37,10 +37,10 @@
     "note": "Measured by the WS-5 validator engine (validator/tscg_validator.py --doc --ext --shacl, working copy). errors = document-plane D2–D7 + cross-file G1b/G5/G6/G8 (G8 = phantom TSCG predicates, lot K0, one per distinct predicate); warnings = D1 bare-key OCCURRENCES (the WS-1 VOC backlog, invisible to any graph check); shacl_violations = structural grammar ontology/toolchain/grammars/M3_Structural_Schema_shacl.ttl (G1–G4) + the 2 SC-2 monoidal-formula shapes (G7), one per sh:ValidationResult. by_code gives every non-zero code: a NEW code (an engine fault, a blind shape, a missing pyshacl/pyld) fails the gate. COVERAGE: structural only (decision Q4) — no semantic grammar of GenericConcepts (SC-11b, after WS-1) yet. The frozen values are the counts above; history under _previous / _delta. Lower them ONLY by repairing data, never by loosening a check. Definitions: ontology/docs/_01_Worksite/WS-5/WS-5_M3M2_Instrumentation_Scoping.md.",
     "files": 1,
     "errors": 135,
-    "warnings": 983,
+    "warnings": 966,
     "shacl_violations": 6,
     "by_code": {
-      "D1": 983,
+      "D1": 966,
       "D5": 1,
       "G2": 6,
       "G8": 134
@@ -48,14 +48,15 @@
     "_previous": {
       "files": 1,
       "errors": 135,
-      "warnings": 993,
+      "warnings": 983,
       "shacl_violations": 6
     },
     "_delta": {
-      "warnings": "993 -> 983"
+      "warnings": "983 -> 966"
     },
-    "_updated": "2026-12-13",
-    "_delta_reason": "M2 review, groups St × F and St × It | L (2026-12-10, Michel, branch m2-review): errors 147 -> 141 (G8 146 -> 140), warnings 1327 -> 1238 (D1 1327 -> 1238) = DATA REMOVED WITH ITS NODES, checked: the 89 D1 are exactly the nested bare sub-keys of the 5 GenericConcepts that left M2 (Capacity -> contract m2:Saturable; Duplication, Bifurcation, Substrate, Hub -> M1 combos), and the G8 drop is the undeclared predicates those nodes used (m2:fidelitySpectrum and m2:specializationOf no longer appear anywhere). The new nodes (m2:Saturable, the 4 M1 combos, m1:requiresSubstrate, m0:partOf) carry no bare sub-key and no undeclared predicate; M1 and M0 counts unchanged. Content of the removed nodes not carried over (e.g. Bifurcation's hasAttribute, Duplication's fidelitySpectrum) stays in git history (2a18b5b7). Reasoner: 10 changed files PASSED; M0_Yggdrasil ERROR pre-existing (checked at origin/main, same Java error, frozen in M0_REASONER)."
+    "_updated": "2026-12-29",
+    "_delta_reason": "M2 relations lot (2026-12-29, Michel): warnings 983 -> 966 (D1 983 -> 966) = DATA REMOVED WITH ITS NODE, checked: the 17 bare keys are exactly those of the GenericConcept m2:Context (sphinxView 9, distinctionFromRelated 4, transdisciplinaryValidation 4), which became a ConceptContract. Not a move: errors, G2 and G8 unchanged.",
+    "_delta_reason_previous_2026-12-29": "M2 review, groups St × F and St × It | L (2026-12-10, Michel, branch m2-review): errors 147 -> 141 (G8 146 -> 140), warnings 1327 -> 1238 (D1 1327 -> 1238) = DATA REMOVED WITH ITS NODES, checked: the 89 D1 are exactly the nested bare sub-keys of the 5 GenericConcepts that left M2 (Capacity -> contract m2:Saturable; Duplication, Bifurcation, Substrate, Hub -> M1 combos), and the G8 drop is the undeclared predicates those nodes used (m2:fidelitySpectrum and m2:specializationOf no longer appear anywhere). The new nodes (m2:Saturable, the 4 M1 combos, m1:requiresSubstrate, m0:partOf) carry no bare sub-key and no undeclared predicate; M1 and M0 counts unchanged. Content of the removed nodes not carried over (e.g. Bifurcation's hasAttribute, Duplication's fidelitySpectrum) stays in git history (2a18b5b7). Reasoner: 10 changed files PASSED; M0_Yggdrasil ERROR pre-existing (checked at origin/main, same Java error, frozen in M0_REASONER)."
   },
   "M2_FORMULAS": {
     "status": "INSTRUMENTED",
@@ -215,21 +216,22 @@
   "TENSOR_CHECK": {
     "status": "INSTRUMENTED",
     "note": "TENSOR_CHECK (tensor_check.py, 2026-12-09, WS-0 / SC-9a): live occurrences of the retired tensor operator ⊗ (U+2297). errors = total OCCURRENCES (not files), so every repair shows; by_code: TR1 instance JSON-LD (m3:changelog excepted), TR2 instance pages and scripts, TR3 instance documents (.md/.txt), TR4 M1/M2 ontology JSON-LD (m3:changelog excepted). Out of scope, with the reason in tensor_check.py: history (path_check.HISTORY_RE, /_01_Worksite/, *.bak, /previous/), the files that define, detect or explain the notation (M3, toolchain, skills, docs/), and the named exemptions (tensor_check.EXEMPT, one file and one reason each). Detail: python ontology/toolchain/tensor_check.py. Lower ONLY by migrating formulas (SC-9b simulations injected from M2 at HEAD, SC-9c M0 JSON-LD, SC-9d markdown), never by adding an exclusion without a written reason.",
-    "errors": 2325,
+    "errors": 2319,
     "by_code": {
-      "TR1": 468,
+      "TR1": 462,
       "TR2": 527,
       "TR3": 1328,
       "TR4": 2
     },
-    "_updated": "2026-12-10",
+    "_updated": "2026-12-29",
     "_delta_reason_first_capture": "First capture (2026-12-09, Michel: SC-9 \"en priorité\", found on the gallery — ColorSynthesis RGB Concepts tab): the debt made visible before it is repaired (debt-honesty rule). 2464 live ⊗: TR1 471 in 21 M0 instances (the same 21 that fail check_m0 C12), TR2 663 in pages and scripts (ColorSynthesis 148, PocletMiner corpus 256 — standby tool), TR3 1328 in instance documents, TR4 2 in M1_SystemicModeling (two rdfs:comment formulas). Two named exemptions (M0_Template.html 'never ⊗', TfIdfRetriever tokenizer).",
     "_previous": {
-      "errors": 2328
+      "errors": 2325
     },
     "_delta": {
-      "errors": "2328 -> 2325"
+      "errors": "2325 -> 2319"
     },
-    "_delta_reason": "SC-9 / D5 lot 4 (2026-12-10, Michel): 2328 -> 2325 (TR1 471 -> 468) = two copied formulas deleted from instance JSON-LD, 'A⊗I' (CMYK, the m2:Optimization entry now m2:Convergence) and 'S⊗I⊗F' (CMY, m2:Filter now m1:Filter); the pages read the formulas from M2 / M1_CoreConcepts at HEAD."
+    "_delta_reason": "M2 relations lot (2026-12-29, Michel): 2325 -> 2319 (TR1 468 -> 462) = two copies of the former formula of m2:Context ('O⊗R⊗Im⊗E') removed from M0_TrophicPyramid.jsonld, where the biome is now an m2:Environment.",
+    "_delta_reason_previous_2026-12-29": "SC-9 / D5 lot 4 (2026-12-10, Michel): 2328 -> 2325 (TR1 471 -> 468) = two copied formulas deleted from instance JSON-LD, 'A⊗I' (CMYK, the m2:Optimization entry now m2:Convergence) and 'S⊗I⊗F' (CMY, m2:Filter now m1:Filter); the pages read the formulas from M2 / M1_CoreConcepts at HEAD."
   }
 }

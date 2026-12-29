@@ -31,6 +31,19 @@ step, Gs-3c and Gc later, listed as « work in progress » in preprint §7.
 
 ## Next action & open points
 
+**M2 relations (Michel, 2026-12-29), M2 16.70.0:** Environment and Observer are Systems;
+Adaptation, Convergence, Regulation and Self-Organization are Processes; Context becomes a
+contract (implemented by Environment, Layer, Scope); composition declared for System,
+Environment, Graph and Network. Diagram: `ontology/docs/M2_Diagram/`. Left open:
+- WS-17: Regulation has no `D` and Self-Organization no `F`, though both are Processes
+  (Regulation + `D` alone would collide with Tropism);
+- `Modelisation`: `m2:parentConcept` says Process, `rdfs:subClassOf` says GenericConcept;
+- `Dissipation`: the `m2:subClassHierarchy` notes of Processor and Transducer place it under
+  Transducer, `rdfs:subClassOf` under Process;
+- `FeedbackLoop`: old copies of the formulas of Process and Homeostasis;
+- pages still showing `m2:Context` with its old formula: TrophicPyramid (`sim/`, `static/`),
+  FireTriangle (`static/`); also `CognitiveBiases` (analysis).
+
 *Updated at the end of each session — the first thing a new conversation reads after the
 status table. Compiled from HandOvers 2026-12-20 and 2026-12-24
 (`_02_housekeeping/2026_12_25/`).*

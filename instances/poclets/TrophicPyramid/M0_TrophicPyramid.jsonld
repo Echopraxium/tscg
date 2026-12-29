@@ -34,7 +34,7 @@
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-03-13",
-      "owl:versionInfo": "2.6.0",
+      "owl:versionInfo": "2.7.0",
       "m1:domain": [
         "Ecology",
         "Biology",
@@ -42,8 +42,13 @@
         "Population Dynamics",
         "Thermodynamics of Ecosystems"
       ],
-      "dcterms:modified": "2026-11-16",
+      "dcterms:modified": "2026-12-29",
       "m3:changelog": [
+        {
+          "owl:versionInfo": "2.7.0",
+          "dcterms:date": "2026-12-29",
+          "adms:versionNotes": "m2:Context is a ConceptContract since M2 16.70.0, no longer a GenericConcept (Michel, 2026-12-29): the biome is modelled by m2:Environment, which implements it (3 occurrences)."
+        },
         {
           "owl:versionInfo": "2.6.0",
           "dcterms:date": "2026-11-25",
@@ -53,11 +58,6 @@
           "owl:versionInfo": "2.5.0",
           "dcterms:date": "2026-11-16",
           "adms:versionNotes": "Lot D1 of the Ontology Encoding Review (WS-15 SF-7), decided by Michel 2026-11-16: dcterms:creator is now an IRI, <https://github.com/Echopraxium> (a dcterms:Agent declared in the apex), as DCMI recommends; the collaboration is kept, separately, as dcterms:contributor \"Claude AI (Anthropic)\" (1 node(s))."
-        },
-        {
-          "owl:versionInfo": "2.4.0",
-          "dcterms:date": "2026-10-03",
-          "adms:versionNotes": "Retired alias m1core replaced by m1 (Michel, 2026-10-03: a vestige, m1 everywhere): 16 occurrence(s) of the m1core: prefix rewritten as m1:, and the relative @context entry \"m1core\": \"M1_CoreConcepts.jsonld#\" removed (m1 is already declared with its absolute IRI). Effect on the graph: properties that were relative IRIs (a term mapping is never resolved against @base) now expand to the absolute M1_CoreConcepts IRI; no triple added or lost. Tooling already flagged m1core (check_m0 C07, M0 SHACL namespace constraint)."
         }
       ],
       "m1:simulationTitle": "Trophic Pyramid"
@@ -131,8 +131,8 @@
           "instantiation": "Lindeman's 10% efficiency rule — universal across all ecosystems"
         },
         {
-          "@id": "m2:Context",
-          "role": "EPISTEMIC FRAME — the ecological context (biome, season, latitude) determines which species occupy each level (O⊗R⊗Im⊗E)",
+          "@id": "m2:Environment",
+          "role": "BIOME — the environment (biome, season, latitude) determines which species occupy each level; it serves as a context (implements the contract m2:Context)",
           "instantiation": "Tropical rainforest vs Arctic tundra: same trophic structure, different species filling each layer"
         }
       ],
@@ -324,7 +324,7 @@
       "m2:characterizedBy": [
         "m2:Layer",
         "m2:Dissipation",
-        "m2:Context"
+        "m2:Environment"
       ]
     },
     {
@@ -538,7 +538,7 @@
       "@id": "m0:BiocenologicalContext",
       "@type": "owl:NamedIndividual",
       "rdfs:label": "Biocenological Context",
-      "rdfs:comment": "The ecological context (m2:Context = O⊗R⊗Im⊗E) that determines WHICH species fill each trophic Layer. Same trophic structure (Layer hierarchy), radically different species composition across biomes. Level 6 (Humanity) is the only species present across ALL biomes simultaneously.",
+      "rdfs:comment": "The biome (an m2:Environment, which implements the contract m2:Context) that determines WHICH species fill each trophic Layer. Same trophic structure (Layer hierarchy), radically different species composition across biomes. Level 6 (Humanity) is the only species present across ALL biomes simultaneously.",
       "m0:contextInstances": [
         {
           "biome": "Tropical Rainforest",
