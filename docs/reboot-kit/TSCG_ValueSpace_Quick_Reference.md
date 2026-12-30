@@ -38,7 +38,7 @@
 
 ---
 
-### 3. Regulation.feedback_polarity (3 values)
+### 3. FeedbackLoop.feedback_polarity (3 values)
 
 | Value | Behavior | Example |
 |-------|----------|---------|

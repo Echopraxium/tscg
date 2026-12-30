@@ -521,7 +521,7 @@ The new formula emerged from the NakamotoConsensus instance analysis
 **Distinct from:**
 - `m2:Homeostasis` (A×St×F|L) — actively *maintained* equilibrium via regulator;
   Constraint defines the *rule*, not the maintaining process
-- `m2:Regulation` (A×S×F|R+V+E) — Regulation *enacts* the response to constraint;
+- `m2:Regulation` (`A × D × F | T | L**_< | K`) — Regulation *enacts* the response to constraint;
   Constraint defines the *boundary*
 - `m2:Threshold` (A×I) — a Threshold is a *point*; a Constraint is a *rule with trajectory*
 

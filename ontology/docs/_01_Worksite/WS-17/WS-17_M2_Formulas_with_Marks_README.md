@@ -82,7 +82,7 @@ current formula.
 | Regulatory | Balance | `A × St × F \| _<>` | to review |
 | Regulatory | Constraint | `St × A × D \| O + V` | to review |
 | Regulatory | Homeostasis | `A × St × F \| L**_<` | done — M2 16.66.0 (2026-12-27) |
-| Regulatory | Regulation | `A × St × F` | to review |
+| Regulatory | Regulation | `A × St × F` | done — M2 16.71.0 (2026-12-30): `A × D × F \| T \| L**_< \| K`; `L**_(.)` and marks on A, D, T examined and rejected |
 | Regulatory | Scope | `St × It × A \| R + V` | to review |
 | Regulatory | Threshold | `A × It × D \| L` | to review |
 | Regulatory | Trade-off | `A × It × F` | to review |
@@ -134,3 +134,9 @@ current formula.
   reading rule of the Choice (rule 7), Entropy = `F × It × D | T | _<`, Negentropy =
   `F × It × D | T | _>` (M2 16.69.0); the M0 copy in
   NakamotoConsensus (`F × It × D | _</_>`) is left to the M0 formula-copy debt.
+- 2026-12-30 — Regulation = `A × D × F | T | L**_< | K` (M2 16.71.0). Rejected: `L**_<>` (on
+  the boundary: Michel chose « inside the range »), `L**_(.)` and `A**_(.)` (invalid; an
+  oscillating regulation is `A × D**_(.) × F | …`), `T**_>` (an on-off control does not slow).
+  Rule 7 rewritten: signs, not coefficients. Left: coefficient-like `m2:poleMapping` /
+  `m2:expression` (p = 0 / 1, `A^{p}`, ±, ∇) on Synergy, Activation, Convergence, Composition,
+  and the definition of `m2:expression` itself (« scalar parameter p »).

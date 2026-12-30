@@ -1,6 +1,6 @@
 ## Appendix C — GenericConcepts Catalogue
 
-*Generated from HEAD `4bf190d5` by `gen_appendix_C.py`; regenerate before publication.*
+*Generated from HEAD `3bb068dd` by `gen_appendix_C.py`; regenerate before publication.*
 
 A GenericConcept is a concept described by a structural-grammar formula (§3.1). Formulas are given as they stand at HEAD, while the reviews WS-3 (Gs) and WS-17 (the marks of `**`) are under way (§3.6): many were written before the Stereopsis monoid and the law of external composition.
 
@@ -58,7 +58,7 @@ A GenericConcept is a concept described by a structural-grammar formula (§3.1).
 | Balance | `A × St × F \| _<>` |
 | Constraint | `St × A × D \| O + V` |
 | Homeostasis | `A × St × F \| L**_<` |
-| Regulation | `A × St × F` |
+| Regulation | `A × D × F \| T \| L**_< \| K` |
 | Scope | `St × It × A \| R + V` |
 | Threshold | `A × It × D \| L` |
 | Trade-off | `A × It × F` |

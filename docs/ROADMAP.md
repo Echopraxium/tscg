@@ -21,7 +21,7 @@
 | Preprint v7 | ⏳ **in progress** — §2 + « Claim less » (2026-12-27) and §3 (2026-12-28) delivered; **next: Michel's call** (§4–§8 inventory, or WS-17 first) | `docs/papers/preprints/v7_sections/` · inventory `_02_housekeeping/2026_12_25/TSCG_Preprint_S2_ClaimLess_Inventory_2026-12-25.md` |
 | Gs operators upgrade (`**`, Choice notation) | Gs, Gs-2, Parser done · Gs-3a (M3 / M2 / M1 / toolchain / docs) and Gs-3b (M0) done, tag `preprint-v7-base` · **Gs-3c (Triskele) to do** | `worksite.yaml` item `M3_Gs_Operators_upgrade` |
 | Lot B — M3 axioms made precise | to do (own lot, full pipeline) | HandOver 2026-12-24 §5 B |
-| **WS-17** — M2 formulas reviewed with `**` (was the Formulas step) | started — Homeostasis, Mediator, Entropy done; Signal unchanged; one concept per lot | `ontology/docs/_01_Worksite/WS-17/` |
+| **WS-17** — M2 formulas reviewed with `**` (was the Formulas step) | started — Homeostasis, Mediator, Entropy, Regulation done; Signal unchanged; one concept per lot | `ontology/docs/_01_Worksite/WS-17/` |
 | Gc — Causality (Odin's Sacrifice) | draft; dry run done | `ontology/docs/_01_Worksite/WS-3/TSCG_Gc_DryRun_2026-12-16.md` |
 | M0 copies of M2 formulas | debt noted, not started | HandOver 2026-12-20 |
 
@@ -35,8 +35,10 @@ step, Gs-3c and Gc later, listed as « work in progress » in preprint §7.
 Adaptation, Convergence, Regulation and Self-Organization are Processes; Context becomes a
 contract (implemented by Environment, Layer, Scope); composition declared for System,
 Environment, Graph and Network. Diagram: `ontology/docs/M2_Diagram/`. Left open:
-- WS-17: Regulation has no `D` and Self-Organization no `F`, though both are Processes
-  (Regulation + `D` alone would collide with Tropism);
+- WS-17: Self-Organization has no `F`, though it is a Process (Regulation done on
+  2026-12-30, M2 16.71.0: `A × D × F | T | L**_< | K`);
+- signs, not coefficients (M3, 2026-12-30): `m2:poleMapping` / `m2:expression` still written
+  with p = 0 / 1, `A^{p}`, ± or ∇ on Synergy, Activation, Convergence, Composition;
 - `Modelisation`: `m2:parentConcept` says Process, `rdfs:subClassOf` says GenericConcept;
 - `Dissipation`: the `m2:subClassHierarchy` notes of Processor and Transducer place it under
   Transducer, `rdfs:subClassOf` under Process;

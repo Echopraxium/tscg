@@ -22,8 +22,8 @@
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-01-14",
-      "dcterms:modified": "2026-12-29",
-      "owl:versionInfo": "16.70.0",
+      "dcterms:modified": "2026-12-30",
+      "owl:versionInfo": "16.71.0",
       "owl:imports": [
         { "@id": "M3_GenesisGrammar.jsonld" }
       ],
@@ -87,6 +87,11 @@
       },
       "m3:changelog": [
         {
+          "owl:versionInfo": "16.71.0",
+          "dcterms:date": "2026-12-30",
+          "adms:versionNotes": "WS-17, m2:Regulation (Michel, 2026-12-30): A × St × F -> A × D × F | T | L**_< | K — a Process that evaluates (K) its position (L) relative to an attractor, converges toward it and settles inside a range (L**_<). Comment rewritten; example Traffic light systems -> adaptive traffic lights; hasDominantM3 Structure -> Dynamics. The attribute feedback_polarity, a duplicate, leaves Regulation (always stabilizing) and replaces, with its descriptions and examples, the short one of m2:FeedbackLoop. m2:FeedbackLoop: m2:expression (« k · (…) ») and m2:poleMapping (p = 0 / 1, ±k) deleted — signs, not coefficients (M3 OdinsWisdom 1.22.0). Comment of m2:Homeostasis: cites the new formula."
+        },
+        {
           "owl:versionInfo": "16.70.0",
           "dcterms:date": "2026-12-29",
           "adms:versionNotes": "M2 relations made explicit, from the M2 diagram (Michel, 2026-12-29). SUBCLASSES: m2:Environment and m2:Observer -> m2:System; m2:Adaptation, m2:Convergence, m2:Regulation, m2:Self-Organization -> m2:Process; m2:Layer -> m2:GenericConcept. CONTRACT: m2:Context is no longer a GenericConcept (O + R + Im + E, subclass of Environment) but a ConceptContract, implemented by m2:Environment, m2:Layer and m2:Scope; its formula, family, perspective, polarity, sphinxView, distinctionFromRelated and transdisciplinaryValidation leave with the concept. COMPOSITION (m2:decompositionProperty / m2:containerProperty, the pattern of Behavior and Step): System = n Component + one Graph, in one Environment; Environment = n System; Graph = n Node + n Relation; Network = n Link, Nodes inherited from Graph. No formula changed. 73 atomic GenericConcepts (was 74)."
@@ -95,11 +100,6 @@
           "owl:versionInfo": "16.69.0",
           "dcterms:date": "2026-12-28",
           "adms:versionNotes": "Reading rule of the Choice (Michel, 2026-12-28): _< = + / amplification / origin / source, _> = − / attenuation / end / target. m2:Entropy options back to Entropy = F × It × D | T | _< (ΔS > 0), Negentropy = F × It × D | T | _> (T kept from 16.68.0); m2:dualAspects swapped back (positiveAspect = Entropy). Amplification (_< gain > 1) and Synergy (_< 1+1 > 2) already follow the rule."
-        },
-        {
-          "owl:versionInfo": "16.68.0",
-          "dcterms:date": "2026-12-28",
-          "adms:versionNotes": "WS-17 (M2 formulas reviewed with **), third concept (Michel, 2026-12-28): m2:Entropy F × It × D | _< / _> -> F × It × D | T | _< / _> with the options inverted: Entropy = F × It × D | T | _>, Negentropy = F × It × D | T | _< — the formula of Dissipation (D × F | T | _>) plus It; _> carries the degradation as for Dissipation; T bare (When?), no T** (an arrow, not a rate). m2:dualAspects swapped (positiveAspect = Negentropy, the first option _<). The comment states the formula and the reading of the options; three m2:distinctFrom with old formulas updated."
         }
       ],
       "metadata": {
@@ -1249,7 +1249,7 @@
         "@id": "m2:GenericConcept"
       },
       "rdfs:label": "Homeostasis",
-      "rdfs:comment": "Self-regulation maintaining stable internal state despite external perturbations. Formula A × St × F | L**_< (Michel, 2026-12-27): a structure (St) held near a stable attractor, its set point (A, bare: attractive), open to the flows (F) through which the external perturbations come, and keeping its inside stable (L**_<, inside: the regulated internal state). Distinct from m2:Balance (A × St × F | _<>: a static equilibrium by compensation) and m2:Regulation (A × St × F: the control mechanism itself).",
+      "rdfs:comment": "Self-regulation maintaining stable internal state despite external perturbations. Formula A × St × F | L**_< (Michel, 2026-12-27): a structure (St) held near a stable attractor, its set point (A, bare: attractive), open to the flows (F) through which the external perturbations come, and keeping its inside stable (L**_<, inside: the regulated internal state). Distinct from m2:Balance (A × St × F | _<>: a static equilibrium by compensation) and m2:Regulation (A × D × F | T | L**_< | K: the process that evaluates a position and holds it inside a range).",
       "m2:hasFamily": "m2:Regulatory",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Attractor",
@@ -1399,17 +1399,17 @@
         "@id": "m2:Process"
       },
       "rdfs:label": "Regulation",
-      "rdfs:comment": "Control mechanisms maintaining system parameters within acceptable ranges. Feedback polarity (Negative/Positive/Mixed) specified via feedback_polarity attribute.",
+      "rdfs:comment": "A Process that evaluates its position relative to an attractor, and uses a dynamics to converge toward it and settle inside a determined range around it (Michel, 2026-12-30). Formula A × D × F | T | L**_< | K: the dynamics of m2:Process (D × F | T); the attractor converged upon, the set point (A, bare: attractive); the position held, inside the range (L**_<, inside — the reference is the range, given in M0, never a distance: L is not metric); the evaluation of that position — too much, too little, right (K; the formula states that K and L are present, this comment that K bears on L). The device that regulates (thermostat, gland) carries the regulation, it is not the regulation: no St. A regulation may oscillate within its range (on-off thermostat, blood sugar): a variant, written A × D**_(.) × F | T | L**_< | K. Always stabilizing: the polarity of a feedback belongs to m2:FeedbackLoop. Distinct from m2:Homeostasis (A × St × F | L**_<: a system keeps its own inside stable), m2:Alignment (the measured gap to an attractor is reduced and the result validated) and m2:Constraint (the rule, not the process that applies it). Control law specified via control_type attribute.",
       "m2:hasFamily": "m2:Regulatory",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Attractor",
-        "m3:eagle_eye:Structure",
+        "m3:eagle_eye:Dynamics",
         "m3:eagle_eye:Flow"
       ],
       "m2:hasPolarity": "neutral",
       "m2:hasExample": [
         "Hormonal feedback loops",
-        "Traffic light systems"
+        "Adaptive traffic lights (sensors evaluate the queue; a fixed timer evaluates nothing)"
       ],
       "m2:perspective": "dual",
       "m2:eagleView": {
@@ -1426,54 +1426,6 @@
         }
       },
       "m2:hasAttribute": [
-        {
-          "rdfs:label": "feedback_polarity",
-          "@type": "m2:ValueSpace",
-          "m2:valueType": "Discrete symbolic",
-          "m2:description": "Polarity of feedback loop: negative (stabilizing), positive (amplifying), or mixed",
-          "m2:possibleValues": [
-            {
-              "schema:value": "Negative",
-              "dcterms:description": "Stabilizing feedback, reduces deviation from setpoint",
-              "m2:formula": "Error reduction: e(t+1) < e(t)",
-              "skos:example": [
-                "Thermostat (temperature control)",
-                "RAAS homeostasis (blood pressure regulation)",
-                "Predator-prey regulation",
-                "PID controller",
-                "Enzyme feedback inhibition"
-              ],
-              "m2:characteristics": "Error-correcting, stabilizing, convergence to setpoint, damping"
-            },
-            {
-              "schema:value": "Positive",
-              "dcterms:description": "Reinforcing feedback, amplifies deviation",
-              "m2:formula": "Error amplification: e(t+1) > e(t)",
-              "skos:example": [
-                "Nuclear chain reaction",
-                "Viral/epidemic spread",
-                "Financial bubble",
-                "Resonance (mechanical/acoustic)",
-                "Ice-albedo feedback (climate)"
-              ],
-              "m2:characteristics": "Self-amplifying, destabilizing, divergence from initial state, runaway"
-            },
-            {
-              "schema:value": "Mixed",
-              "dcterms:description": "Combination of positive and negative feedback (context-dependent)",
-              "m2:formula": "Polarity switches based on state/threshold",
-              "skos:example": [
-                "Hysteresis loop (bistability)",
-                "Schmitt trigger",
-                "Gene regulatory network (toggle switch)",
-                "Action potential (Na⁺/K⁺ dynamics)"
-              ],
-              "m2:characteristics": "Context-dependent switching, bistability, memory effect"
-            }
-          ],
-          "m2:default": "Negative",
-          "m2:usageGuidelines": "Most homeostatic and control systems use Negative feedback. Use Positive for growth/cascade phenomena. Use Mixed for bistable or switching systems."
-        },
         {
           "rdfs:label": "control_type",
           "@type": "m2:ValueSpace",
@@ -1605,8 +1557,8 @@
           "m2:usageGuidelines": "PID is the industrial standard for most applications. Use Bang-bang for simple on/off systems (HVAC). Use Adaptive/MPC for complex or time-varying systems. RAAS uses biological equivalent of negative feedback (closest to Proportional)."
         }
       ],
-      "m3:semanticSignature": "attractor_control + structural_constraints + flow_modulation",
-      "m2:hasStructuralGrammarFormula": "A × St × F"
+      "m3:semanticSignature": "attractor_convergence + position_evaluation + flow_modulation",
+      "m2:hasStructuralGrammarFormula": "A × D × F | T | L**_< | K"
     },
     {
       "@id": "m2:Memory",
@@ -5578,30 +5530,58 @@
         "Supply-demand price regulation (economics)",
         "RAAS blood pressure control (physiology)"
       ],
-      "m2:feedback_polarity": {
-        "values": [
-          "Negative",
-          "Positive",
-          "Mixed"
-        ],
-        "default": "Negative",
-        "dcterms:description": "Polarity of the feedback: Negative (stabilizing/corrective), Positive (amplifying/reinforcing), Mixed (context-dependent)"
-      },
+      "m2:hasAttribute": [
+        {
+          "rdfs:label": "feedback_polarity",
+          "@type": "m2:ValueSpace",
+          "m2:valueType": "Discrete symbolic",
+          "m2:description": "Polarity of feedback loop: negative (stabilizing), positive (amplifying), or mixed",
+          "m2:possibleValues": [
+            {
+              "schema:value": "Negative",
+              "dcterms:description": "Stabilizing feedback, reduces deviation from setpoint",
+              "m2:formula": "Error reduction: e(t+1) < e(t)",
+              "skos:example": [
+                "Thermostat (temperature control)",
+                "RAAS homeostasis (blood pressure regulation)",
+                "Predator-prey regulation",
+                "PID controller",
+                "Enzyme feedback inhibition"
+              ],
+              "m2:characteristics": "Error-correcting, stabilizing, convergence to setpoint, damping"
+            },
+            {
+              "schema:value": "Positive",
+              "dcterms:description": "Reinforcing feedback, amplifies deviation",
+              "m2:formula": "Error amplification: e(t+1) > e(t)",
+              "skos:example": [
+                "Nuclear chain reaction",
+                "Viral/epidemic spread",
+                "Financial bubble",
+                "Resonance (mechanical/acoustic)",
+                "Ice-albedo feedback (climate)"
+              ],
+              "m2:characteristics": "Self-amplifying, destabilizing, divergence from initial state, runaway"
+            },
+            {
+              "schema:value": "Mixed",
+              "dcterms:description": "Combination of positive and negative feedback (context-dependent)",
+              "m2:formula": "Polarity switches based on state/threshold",
+              "skos:example": [
+                "Hysteresis loop (bistability)",
+                "Schmitt trigger",
+                "Gene regulatory network (toggle switch)",
+                "Action potential (Na⁺/K⁺ dynamics)"
+              ],
+              "m2:characteristics": "Context-dependent switching, bistability, memory effect"
+            }
+          ],
+          "m2:default": "Negative",
+          "m2:usageGuidelines": "Most homeostatic and control systems use Negative feedback. Use Positive for growth/cascade phenomena. Use Mixed for bistable or switching systems."
+        }
+      ],
       "m2:architecturalNote": "m2:FeedbackLoop models systemic regulatory circuits across all domains. Distinct from the epistemological Territory↔Map alignment, which is not part of the model: it is the validation run by the user and the observers (the deprecated m3:AlignmentLoop, see M3_GenesisGrammar; WS-15 SF-6).",
       "m2:fullName": "Feedback Loop (Negative / Positive)",
-      "m2:expression": "k · (Process × Alignment × Homeostasis)",
-      "m2:poleMapping": {
-        "p=1": {
-          "rdfs:label": "Negative Feedback",
-          "formula": "-k · (Process × Alignment × Homeostasis)",
-          "semantics": "k < 0: output opposes deviation from setpoint — error-correcting, stabilizing"
-        },
-        "p=0": {
-          "rdfs:label": "Positive Feedback",
-          "formula": "+k · (Process × Alignment × Homeostasis)",
-          "semantics": "k > 0: output reinforces deviation — self-amplifying, destabilizing"
-        }
-      },
       "m3:semanticSignature": "output_fed_back_to_input + polarity(positive|negative) + dynamic_regulation",
       "m2:hasStructuralGrammarFormula": "m2:Process × m2:Alignment × m2:Homeostasis"
     },
