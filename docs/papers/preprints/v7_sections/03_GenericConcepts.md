@@ -36,12 +36,13 @@ Two relations organise the concepts among themselves:
   Representation); the nine others are under review with the formulas (§3.6).
 - **The Choice**: one formula, two options. Entropy is `F × It × D | T | _<` and
   Negentropy `F × It × D | T | _>`; Coherence and Incoherence are the two options of
-  `A × St × It | R + O`. A pair of opposites is one concept, not two. The options are an
-  arbitrary pair; when a pair bears on a magnitude or a direction, it is read by one rule:
-  `_<` = + / amplification / origin / source, `_>` = − / attenuation / end / target —
-  Amplification `_<` (gain > 1), Positive Synergy `_<` (1 + 1 > 2), Entropy `_<` (ΔS > 0),
-  as the marks `T**_<` (intensifies) and `F**_<` (outgoing). Other pairs keep the order of
-  their declared labels.
+  `A × St × It | R + O`. A pair of opposites is one concept, not two. The two
+  options are **signs, not coefficients**: an artefact to model a pair without any scalar. A
+  sign tells which of the two, never how much. It is read by what the pair bears on: a
+  *position* — first / last, near / far, inside / outside, minimum / maximum, default /
+  alternative, origin / end — or a *variation* — plus / minus, amplification / attenuation.
+  Amplification `_<` (gain > 1) and Entropy `_<` (ΔS > 0) are variations; the marks `L**_<`
+  (inside) and `F**_<` (outgoing) are positions. Each concept names its two options.
 
 Combining *named* concepts is not done in M2: it is the job of the producing function
 Fm2, whose results — the GenericConceptCombos — live in M1 (§2.6, §3.4).

@@ -29,11 +29,13 @@ says what the prose of its comment had to explain in place of the formula.
    is recorded in §4; that count, not an impression, decides whether to reopen the table.
 6. **The comment states the formula**, with the date and Michel's decision, and its
    distinctions from the nearest concepts.
-7. **Reading rule of the Choice** (Michel, 2026-12-28), for the pairs that bear on a
-   magnitude or a direction: `_<` = + / amplification / origin / source, `_>` = − /
-   attenuation / end / target (« +/− is more standard than −/+ »). It agrees with
-   `T**_<` / `T**_>` (intensifies / slows) and `F**_<` / `F**_>` (outgoing / incoming).
-   Pairs without a magnitude keep the order of their declared labels.
+7. **Reading rule of the Choice** (Michel, 2026-12-30; replaces the rule of 2026-12-28):
+   `_<` / `_>` are **signs, not coefficients** — an artefact to model a pair without any
+   scalar. Two families, by what the pair bears on:
+   - *position*: first / last, near / far, inside / outside, minimum / maximum, default /
+     alternative, origin / end;
+   - *variation*: plus / minus, amplification / attenuation.
+   Each concept names its two options. Text of reference: `m3:odins_wisdom.Choice`.
 
 ## 3. Concepts (generated from HEAD at opening)
 

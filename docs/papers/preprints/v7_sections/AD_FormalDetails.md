@@ -66,8 +66,8 @@ type, and a mark whose reading equals the bare reading is written bare (`A**_<` 
 | `D**_>` | backward / down |
 | `D**_<>` | stalemate — forward and backward at once, the drives cancel and nothing moves (tug of war, deadlock) |
 | `D**_(.)` | oscillation, rotation — cyclic motion without progression, bounded around a centre (pendulum, spinning top) |
-| `St**_<` | global / external view (black box) |
-| `St**_>` | internal view (components, white box) |
+| `St**_<` | internal view (components, white box) |
+| `St**_>` | external / global view (black box) |
 | `St**_(.)` | intrinsic vibration — the natural modes of the structure, set by its arrangement, present even when not excited (a bell, a crystal lattice, the vibration modes of a molecule, the natural frequency of a bridge); distinct from D**_(.), a motion that actually oscillates |
 | `F**_<` | outgoing |
 | `F**_>` | incoming |

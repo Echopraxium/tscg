@@ -69,7 +69,8 @@ updated to the parser on the way).
 - **Q4 decided (Michel, 2026-12-28):** Entropy = `F × It × D | T | _<`, Negentropy =
   `F × It × D | T | _>` (M2 16.69.0, WS-17), by the **reading rule of the Choice** (Michel,
   2026-12-28): `_<` = + / amplification / origin / source, `_>` = − / attenuation / end /
-  target, for the pairs that bear on a magnitude or a direction. §3 patch delivered
+  target, for the pairs that bear on a magnitude or a direction (rule replaced on 2026-12-30: signs,
+  not coefficients; position or variation). §3 patch delivered
   (2026-12-28), Appendix C regenerated; the inventory is archived in
   `_02_housekeeping/2026_12_27/`.
 
