@@ -197,6 +197,9 @@ between flux and dynamics — a distinct and useful M0 metric.
 
 ### Connection to existing SignPairs
 
+> **Superseded (2026-12-31):** `m2:GenericConceptSignPair` was deleted in M2 16.72.0. The two
+> options of a pair are signs, not coefficients (`m3:odins_wisdom.Choice`). Kept as history.
+
 M2 already uses `(-1)^p` to encode polarity in `m2:GenericConceptSignPair`.
 abs() is its functional inverse — stripping polarity to retain magnitude only:
 

@@ -23,7 +23,7 @@
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-01-14",
       "dcterms:modified": "2026-12-30",
-      "owl:versionInfo": "16.71.0",
+      "owl:versionInfo": "16.72.0",
       "owl:imports": [
         { "@id": "M3_GenesisGrammar.jsonld" }
       ],
@@ -87,6 +87,11 @@
       },
       "m3:changelog": [
         {
+          "owl:versionInfo": "16.72.0",
+          "dcterms:date": "2026-12-30",
+          "adms:versionNotes": "Signs, not coefficients (Michel, 2026-12-30/31; M3 OdinsWisdom 1.22.0). Deleted: m2:poleMapping of Synergy, Activation, Convergence and Composition (keys p=0 / p=1, ±, ∇) and m2:expression of Composition (A^{p}) — m2:dualAspects already names the two options; the property m2:expression (« scalar parameter p »); the classes m2:GenericConceptPair, DimensionPair (A^p), SignPair ((-1)^p) and StructuralPair, which no concept used and whose role the Choice of M3 holds. m2:poleMapping stays for Coding and Fusion (names only), domain m2:GenericConcept. No formula changed."
+        },
+        {
           "owl:versionInfo": "16.71.0",
           "dcterms:date": "2026-12-30",
           "adms:versionNotes": "WS-17, m2:Regulation (Michel, 2026-12-30): A × St × F -> A × D × F | T | L**_< | K — a Process that evaluates (K) its position (L) relative to an attractor, converges toward it and settles inside a range (L**_<). Comment rewritten; example Traffic light systems -> adaptive traffic lights; hasDominantM3 Structure -> Dynamics. The attribute feedback_polarity, a duplicate, leaves Regulation (always stabilizing) and replaces, with its descriptions and examples, the short one of m2:FeedbackLoop. m2:FeedbackLoop: m2:expression (« k · (…) ») and m2:poleMapping (p = 0 / 1, ±k) deleted — signs, not coefficients (M3 OdinsWisdom 1.22.0). Comment of m2:Homeostasis: cites the new formula."
@@ -95,11 +100,6 @@
           "owl:versionInfo": "16.70.0",
           "dcterms:date": "2026-12-29",
           "adms:versionNotes": "M2 relations made explicit, from the M2 diagram (Michel, 2026-12-29). SUBCLASSES: m2:Environment and m2:Observer -> m2:System; m2:Adaptation, m2:Convergence, m2:Regulation, m2:Self-Organization -> m2:Process; m2:Layer -> m2:GenericConcept. CONTRACT: m2:Context is no longer a GenericConcept (O + R + Im + E, subclass of Environment) but a ConceptContract, implemented by m2:Environment, m2:Layer and m2:Scope; its formula, family, perspective, polarity, sphinxView, distinctionFromRelated and transdisciplinaryValidation leave with the concept. COMPOSITION (m2:decompositionProperty / m2:containerProperty, the pattern of Behavior and Step): System = n Component + one Graph, in one Environment; Environment = n System; Graph = n Node + n Relation; Network = n Link, Nodes inherited from Graph. No formula changed. 73 atomic GenericConcepts (was 74)."
-        },
-        {
-          "owl:versionInfo": "16.69.0",
-          "dcterms:date": "2026-12-28",
-          "adms:versionNotes": "Reading rule of the Choice (Michel, 2026-12-28): _< = + / amplification / origin / source, _> = − / attenuation / end / target. m2:Entropy options back to Entropy = F × It × D | T | _< (ΔS > 0), Negentropy = F × It × D | T | _> (T kept from 16.68.0); m2:dualAspects swapped back (positiveAspect = Entropy). Amplification (_< gain > 1) and Synergy (_< 1+1 > 2) already follow the rule."
         }
       ],
       "metadata": {
@@ -215,60 +215,6 @@
       "@type": "owl:Class",
       "rdfs:label": "GenericConcept Family",
       "rdfs:comment": "A family grouping of genericConcepts based on dominant M3 types and functional role in system behavior. Renamed from Category to GenericConceptFamily to avoid confusion with Category Theory (mathematical category theory)."
-    },
-    {
-      "@id": "m2:GenericConceptPair",
-      "@type": "owl:Class",
-      "rdfs:subClassOf": {
-        "@id": "m2:GenericConcept"
-      },
-      "rdfs:label": "GenericConcept Pair",
-      "rdfs:comment": "A genericConcept whose semantics are constituted by two named, structurally opposed poles sharing the same base structural formula. The two poles are related by a parametric operator (p ∈ {0,1}) or by a structural reversal (direction, cardinality). Subclasses: DimensionPair (dimension present/absent via A^p), SignPair (sign reversal via (-1)^p), StructuralPair (direction or cardinality reversal). Distinct from m2:dualCounterpart which links two DIFFERENT genericConcepts (e.g. LALI ↔ ButterflyEffect sharing a parent but with different structures).",
-      "rdfs:seeAlso": "m2:GenericConceptDimensionPair, m2:GenericConceptSignPair, m2:GenericConceptStructuralPair",
-      "dcterms:created": "2026-02-18",
-      "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
-      "dcterms:contributor": "Claude AI (Anthropic)"
-    },
-    {
-      "@id": "m2:GenericConceptDimensionPair",
-      "@type": "owl:Class",
-      "rdfs:subClassOf": {
-        "@id": "m2:GenericConceptPair"
-      },
-      "rdfs:label": "Type Pair",
-      "rdfs:comment": "A GenericConceptPair where the two poles differ by the PRESENCE or ABSENCE of one ASFID type, formalized as A^p (p=1: type present; p=0: A⁰=1, neutral monoidal unit, type absent). The pole with p=1 has strictly more expressive power than the pole with p=0. Example: Composition (S × I × A^p): p=1 → Composition (emergent property A present), p=0 → Decomposition (A dissolved, only S × I remains).",
-      "m2:parametricOperator": "A^{p}, p ∈ {0,1}",
-      "m2:convention": "p=1: type present (richer pole); p=0: type absent (A⁰=1 neutral)",
-      "dcterms:created": "2026-02-18",
-      "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
-      "dcterms:contributor": "Claude AI (Anthropic)"
-    },
-    {
-      "@id": "m2:GenericConceptSignPair",
-      "@type": "owl:Class",
-      "rdfs:subClassOf": {
-        "@id": "m2:GenericConceptPair"
-      },
-      "rdfs:label": "Sign Pair",
-      "rdfs:comment": "A GenericConceptPair where the two poles differ by a SIGN REVERSAL on the base formula, formalized as (-1)^p · F(ASFID) where F is the shared base formula. p=0 → positive pole (enabling, amplifying, constructive); p=1 → negative pole (inhibiting, attenuating, destructive). Examples: Activation/Inhibition = (-1)^p (A × D); Convergence/Divergence = (-1)^p ∇·D; Synergy+/Synergy− = (-1)^p (I × D).",
-      "m2:parametricOperator": "(-1)^{p}, p ∈ {0,1}",
-      "m2:convention": "p=0: positive pole (enabling/amplifying); p=1: negative pole (inhibiting/attenuating)",
-      "dcterms:created": "2026-02-18",
-      "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
-      "dcterms:contributor": "Claude AI (Anthropic)"
-    },
-    {
-      "@id": "m2:GenericConceptStructuralPair",
-      "@type": "owl:Class",
-      "rdfs:subClassOf": {
-        "@id": "m2:GenericConceptPair"
-      },
-      "rdfs:label": "Structural Pair",
-      "rdfs:comment": "A GenericConceptPair where the two poles differ by a STRUCTURAL REVERSAL that cannot be reduced to a scalar parametric operator (type presence or sign). Two subtypes: (1) Direction reversal: same types, opposite flow direction (e.g. Encoding I_src→I_coded vs Decoding I_coded→I_src). (2) Cardinality reversal: N:1 vs 1:N structural aggregation (e.g. Fusion {S₁ × ... × Sₙ}→S vs Fission S→{S₁ × ... × Sₙ}). In both cases m2:expression is replaced by explicit m2:poleMapping with pole1/pole2 formulas.",
-      "m2:parametricOperator": "None (structural reversal: direction or cardinality)",
-      "dcterms:created": "2026-02-18",
-      "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
-      "dcterms:contributor": "Claude AI (Anthropic)"
     },
     {
       "@id": "m2:hasFamily",
@@ -628,7 +574,7 @@
         "owl:SymmetricProperty"
       ],
       "rdfs:label": "dual counterpart",
-      "rdfs:comment": "Links two GenericConcepts that are structural duals of each other: they share a common parent genericConcept but differ in their operational polarity. Distinguished from m2:GenericConceptPair: dualCounterpart links two DIFFERENT top-level GenericConcepts (e.g. LALI ↔ ButterflyEffect), whereas a GenericConceptPair encapsulates both poles within a single GenericConcept.",
+      "rdfs:comment": "Links two GenericConcepts that are structural duals of each other: they share a common parent genericConcept but differ in their operational polarity. Distinct from the Choice (m3:odins_wisdom.Choice): dualCounterpart links two DIFFERENT concepts (e.g. LALI ↔ ButterflyEffect), whereas a Choice holds the two options of a single concept.",
       "rdfs:domain": {
         "@id": "m2:GenericConcept"
       },
@@ -643,9 +589,9 @@
       "@id": "m2:poleMapping",
       "@type": "owl:ObjectProperty",
       "rdfs:label": "pole mapping",
-      "rdfs:comment": "Defines the explicit semantic mapping of each pole in a GenericConceptPair (StructuralPair subtype). Value is an object with 'pole1' and 'pole2' entries, each specifying name, formula, cardinality and semantics. Used when m2:expression is insufficient (StructuralPairs: direction/cardinality reversals).",
+      "rdfs:comment": "Names the two options of a pair whose difference is a reversal of direction (Coding: Encoding / Decoding) or of cardinality (Fusion / Fission). Value: an object with entries pole1 and pole2, each with a label, a formula and its semantics. Names only — never a parameter, a sign written as a number or a coefficient (Michel, 2026-12-30; the Choice, m3:odins_wisdom.Choice, says which of the two).",
       "rdfs:domain": {
-        "@id": "m2:GenericConceptPair"
+        "@id": "m2:GenericConcept"
       },
       "dcterms:created": "2026-02-24",
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
@@ -655,7 +601,7 @@
       "@id": "m2:polaritySemantics",
       "@type": "owl:ObjectProperty",
       "rdfs:label": "polarity semantics",
-      "rdfs:comment": "Describes the semantic content of each pole in a dual or N-ary GenericConcept. Value is an object with named poles (pole1/pole2 or p=0/p=1), each containing name, description, formula and examples. Used for GenericConceptPairs and dual genericConcepts like LALI/ButterflyEffect.",
+      "rdfs:comment": "Describes the semantic content of each pole in a dual or N-ary GenericConcept. Value is an object with two named entries (pole1 / pole2), each containing name, description, formula and examples. Used for dual genericConcepts such as Composition / Decomposition.",
       "rdfs:domain": {
         "@id": "m2:GenericConcept"
       },
@@ -775,21 +721,6 @@
       },
       "rdfs:range": {
         "@id": "m2:Gradient"
-      },
-      "dcterms:created": "2026-02-24",
-      "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
-      "dcterms:contributor": "Claude AI (Anthropic)"
-    },
-    {
-      "@id": "m2:expression",
-      "@type": "owl:DatatypeProperty",
-      "rdfs:label": "expression",
-      "rdfs:comment": "Parametric formula string expressing the mathematical structure of a GenericConceptPair in terms of a scalar parameter p ∈ {0,1}. Examples: '(-1)^{p} (I × D)' for SignPairs, 'S × I × A^{p}' for DimensionPairs. Null or absent for StructuralPairs (use m2:poleMapping instead).",
-      "rdfs:domain": {
-        "@id": "m2:GenericConceptPair"
-      },
-      "rdfs:range": {
-        "@id": "xsd:string"
       },
       "dcterms:created": "2026-02-24",
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
@@ -3484,18 +3415,6 @@
           "status": "PROPOSITION (validation in progress)"
         }
       },
-      "m2:poleMapping": {
-        "p=0": {
-          "rdfs:label": "Positive Synergy",
-          "formula": "+(It × D)",
-          "semantics": "Combined effect > sum of parts: 1+1 > 2 (enhancement, amplification)"
-        },
-        "p=1": {
-          "rdfs:label": "Negative Synergy",
-          "formula": "-(It × D)",
-          "semantics": "Combined effect < sum of parts: 1+1 < 2 (antagonism, inhibition)"
-        }
-      },
       "m3:semanticSignature": "interaction_producing_emergent_value + polarity(positive|negative)",
       "m2:hasStructuralGrammarFormula": [
         "It × D | _<",
@@ -3616,18 +3535,6 @@
           "formula": "O + V + E",
           "role": "Evaluate map perspective",
           "status": "PROPOSITION (validation in progress)"
-        }
-      },
-      "m2:poleMapping": {
-        "p=0": {
-          "rdfs:label": "Activation",
-          "formula": "+(A × D)",
-          "semantics": "Positive gain: enables process, opens pathway"
-        },
-        "p=1": {
-          "rdfs:label": "Deactivation",
-          "formula": "-(A × D)",
-          "semantics": "Negative gain: blocks process, closes pathway"
         }
       },
       "m3:semanticSignature": "dynamic_state_change + polarity(activation|inhibition)",
@@ -3771,18 +3678,6 @@
           "m2:usageGuidelines": "Most homeostatic biological systems (like RAAS) exhibit Monotonic convergence. Use Oscillatory for systems with inertia/capacitance. Use Critical for optimized control systems. Undamped/Divergent indicate lack of stability."
         }
       ],
-      "m2:poleMapping": {
-        "p=1": {
-          "rdfs:label": "Convergence",
-          "formula": "-∇·D",
-          "semantics": "Negative divergence: flows/trajectories focus toward attractor"
-        },
-        "p=0": {
-          "rdfs:label": "Divergence",
-          "formula": "∇·D",
-          "semantics": "Positive divergence: flows/trajectories disperse away from repeller"
-        }
-      },
       "m3:semanticSignature": "trajectory_directed + polarity(convergence|divergence)",
       "m2:hasStructuralGrammarFormula": [
         "F × D | _<",
@@ -4365,19 +4260,6 @@
       "m2:discoveryContext": "Fundamental structural operation identified during TSCG framework design. The asymmetric dual nature (Composition gains A, Decomposition loses A) distinguishes it from simple bidirectional Transformation. Corrected in v15.3.2: formula split from single concatenated string 'S × I × A (composition) / S × I (decomposition)' into proper m2:polaritySemantics structure with separate pole1/pole2 formulas.",
       "m2:versionHistory": {
         "v15_3_2_2026-02-18": "FORMAT CORRECTION: m2:hasStructuralFormula was incorrectly encoding two pole formulas as a single concatenated string. Restructured using m2:polaritySemantics (pole1: S × I × A / pole2: S × I). Primary m2:hasStructuralFormula now holds the Composition pole (S × I × A) as canonical reference. m2:eagleView and m2:sphinxView updated consistently."
-      },
-      "m2:expression": "St × It × A^{p}",
-      "m2:poleMapping": {
-        "p=1": {
-          "rdfs:label": "Composition",
-          "formula": "St × It × A",
-          "semantics": "A present: assembly produces emergent property absent from parts alone"
-        },
-        "p=0": {
-          "rdfs:label": "Decomposition",
-          "formula": "St × It",
-          "semantics": "A⁰ = 1 (neutral monoidal unit): emergent property dissolves, parts recovered"
-        }
       },
       "m3:semanticSignature": "structural_assembly + polarity(composition|decomposition)",
       "m2:hasStructuralGrammarFormula": [

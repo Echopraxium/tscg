@@ -88,8 +88,9 @@ m2:MonoidalFormulaShape
 #
 # Re-entry guard. m2:expressionTeX was deleted in M2_GenericConcepts 16.19.0:
 # both occurrences were LaTeX serialisations carrying \otimes, the operator
-# permanently retired by the structural-grammar reform. The living twin
-# m2:expression survives on both nodes, already in × notation.
+# permanently retired by the structural-grammar reform. Its twin m2:expression,
+# a formula with a scalar parameter p (A^{p}, (-1)^{p}, k), was deleted in 16.72.0
+# (signs, not coefficients: Michel, 2026-12-30) and is guarded by the same shape.
 #
 # WHY A GUARD RATHER THAN A PLAIN DELETION. The retired operator has come back
 # into this corpus more than once, and SHAPE 10 plays exactly this role on the
@@ -104,13 +105,22 @@ m2:MonoidalFormulaShape
 
 m2:NoTeXSerialisationShape
     a sh:NodeShape ;
-    sh:targetSubjectsOf m2:expression ;
+    # every concept with a formula, not the subjects of the retired properties: with none
+    # left, that target would be empty and the shape blind (SHACL-BLIND)
+    sh:targetSubjectsOf m2:hasStructuralGrammarFormula ;
+    sh:property [
+        sh:path m2:expression ;
+        sh:maxCount 0 ;
+        sh:severity sh:Violation ;
+        sh:name "no parametric expression" ;
+        sh:message "RETIRED (16.72.0): m2:expression wrote a pair with a scalar parameter p or a coefficient k. The two options of a pair are signs, not coefficients: _< / _> in m2:hasStructuralGrammarFormula, named in m2:dualAspects." ;
+    ] ;
     sh:property [
         sh:path m2:expressionTeX ;
         sh:maxCount 0 ;
         sh:severity sh:Violation ;
         sh:name "no TeX serialisation" ;
-        sh:message "RETIRED (16.19.0): m2:expressionTeX was a LaTeX serialisation of the retired tensor operator. Use m2:expression, in × / + / | notation. Note the FRB gauge counts only the literal ⊗ (U+2297) and is blind to the \\otimes macro — that blindness is why this guard exists." ;
+        sh:message "RETIRED (16.19.0): m2:expressionTeX was a LaTeX serialisation of the retired tensor operator. Use m2:hasStructuralGrammarFormula, in × / + / | notation. Note the FRB gauge counts only the literal ⊗ (U+2297) and is blind to the \\otimes macro — that blindness is why this guard exists." ;
     ] ;
 .
 

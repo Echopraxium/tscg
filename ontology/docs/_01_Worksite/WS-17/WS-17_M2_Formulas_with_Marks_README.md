@@ -140,3 +140,5 @@ current formula.
   Rule 7 rewritten: signs, not coefficients. Left: coefficient-like `m2:poleMapping` /
   `m2:expression` (p = 0 / 1, `A^{p}`, ±, ∇) on Synergy, Activation, Convergence, Composition,
   and the definition of `m2:expression` itself (« scalar parameter p »).
+- 2026-12-31 — coefficients removed (M2 16.72.0): `m2:poleMapping` of the four concepts above,
+  `m2:expression` (property and use, now guarded by SHACL) and the four classes of pairs.

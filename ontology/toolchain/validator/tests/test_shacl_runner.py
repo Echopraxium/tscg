@@ -47,8 +47,8 @@ def test_baseline_m2_clean_and_not_blind():
 
 def test_bare_S_in_formula_is_one_result():
     text = SRC.read(M2)
-    assert '"St × It × A | R"' in text, "fixture formula moved: update the test"
-    bad = text.replace('"St × It × A | R"', '"S × It × A | R"', 1)
+    assert text.count('"St × It × A | R + V"') == 1, "fixture formula moved: update the test"
+    bad = text.replace('"St × It × A | R + V"', '"S × It × A | R + V"', 1)
     f, s = _run(SRC.read(M2_GRAMMAR), [(M2, bad)], M2_GRAMMAR)
     v = _ids(f, "SHACL-V")
     # exactly ONE finding per violation (the text report has 2 lines for it)
@@ -57,23 +57,15 @@ def test_bare_S_in_formula_is_one_result():
     assert v[0]["severity"] == "ERROR"
 
 
-def test_tex_guard_bites():
-    doc = json.loads(SRC.read(M2))
-
-    def inject(o):
-        if isinstance(o, dict):
-            if "m2:expression" in o:
-                o["m2:expressionTeX"] = "A \\otimes B"
-                return True
-            return any(inject(v) for v in o.values())
-        if isinstance(o, list):
-            return any(inject(v) for v in o)
-        return False
-
-    assert inject(doc), "no node carries m2:expression any more: update the test"
-    f, s = _run(SRC.read(M2_GRAMMAR), [(M2, json.dumps(doc))], M2_GRAMMAR)
-    v = _ids(f, "SHACL-V")
-    assert len(v) == 1 and v[0]["shape"] == "NoTeXSerialisationShape", v
+def test_retired_expression_guard_bites():
+    # m2:expressionTeX (16.19.0) and m2:expression (16.72.0) must not come back
+    for key, value in (("m2:expressionTeX", "A \\otimes B"), ("m2:expression", "St × It × A^{p}")):
+        doc = json.loads(SRC.read(M2))
+        node = next(n for n in doc["@graph"] if n["@id"] == "m2:Composition")
+        node[key] = value
+        f, s = _run(SRC.read(M2_GRAMMAR), [(M2, json.dumps(doc))], M2_GRAMMAR)
+        v = _ids(f, "SHACL-V")
+        assert len(v) == 1 and v[0]["shape"] == "NoTeXSerialisationShape", (key, v)
 
 
 def _with_formula(formula):
