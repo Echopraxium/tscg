@@ -369,6 +369,8 @@ TSCG is currently a **single-developer project** (Michel/Echopraxium) with Claud
 - **Documentation**: Clarifications, translations, educational materials
 - **Simulation improvements**: UI/UX enhancements, new visualization techniques
 
+People who have contributed feedback, reviews, tests or proposals are credited in [CONTRIBUTORS.md](CONTRIBUTORS.md).
+
 **Key conventions:**
 - Files in **English**, conversations in **French**
 - Author: `"Echopraxium with the collaboration of Claude AI"`
