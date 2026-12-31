@@ -2,7 +2,7 @@
 
 **Date**: 2026-11-28 · **Author**: Echopraxium with the collaboration of Claude AI
 **Type**: `m3:CaseStudy` (first instance of this type) · **Step**: 2 of the instance pipeline
-**Origin**: case proposed by Tei Brown (AEGIS) in a LinkedIn exchange with Michel. TSCG and AEGIS are separate projects: this attribution implies no integration, endorsement or transfer of rights between them.
+**Origin**: case proposed by Têi Brown, architect of AEGIS, in a LinkedIn exchange with Michel. TSCG and AEGIS are separate projects: this attribution implies no integration, endorsement or transfer of rights between them.
 Every formula below was read in `M2_GenericConcepts.jsonld` / `M1_CoreConcepts.jsonld`
 at HEAD `4ace790`, except Observer, revised the same day (WS-3 GS-5, M2 16.46.0);
 re-read them at Step 3.
@@ -21,7 +21,7 @@ producing the measure — Goodhart's law (1975), Campbell's law (1976). Credited
 such: TSCG claims no novelty here. The Case Study is a *maquette* of that pattern on
 one documented event; it is not a historical account and names no individual.
 
-**Scope**: metric capture only. The "epistemic recursion" raised by Tei Brown (a system
+**Scope**: metric capture only. The "epistemic recursion" raised by Têi Brown (a system
 re-ingesting its own conclusions as independent evidence) is only partly visible in
 this event and stays a separate candidate.
 

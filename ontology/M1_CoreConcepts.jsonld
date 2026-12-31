@@ -31,8 +31,8 @@
       "dcterms:creator": { "@id": "https://github.com/Echopraxium" },
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-01-22",
-      "dcterms:modified": "2026-12-28",
-      "owl:versionInfo": "2.42.2",
+      "dcterms:modified": "2026-12-31",
+      "owl:versionInfo": "2.42.3",
       "m3:ontologyType": {
         "@id": "m3:DomainExtension"
       },
@@ -159,6 +159,11 @@
       },
       "m3:changelog": [
         {
+          "owl:versionInfo": "2.42.3",
+          "dcterms:date": "2026-12-31",
+          "adms:versionNotes": "m1:Hysteresis comment: the name written « Têi Brown » (his spelling, 2026-12-31). Text only."
+        },
+        {
           "owl:versionInfo": "2.42.2",
           "dcterms:date": "2026-12-28",
           "adms:versionNotes": "m1:Filter: comment and example point to m1:extension:electronics:ElectronicFilter (renamed from …:Filter, name collision, Michel 2026-12-28); new example: filters that protect humans from particles, bacteria and viruses — respirator mask, HEPA air filter, water purifier; water: rainwater filter; physiology: nasal mucus trapping foreign bodies (Michel)."
@@ -167,11 +172,6 @@
           "owl:versionInfo": "2.42.1",
           "dcterms:date": "2026-12-21",
           "adms:versionNotes": "Lot Gs-3a (Michel, 2026-12-18/20): Choice tokens written in the new notation (_^ → _<, _$ → _>, _= → _<>): ConstraintBalance triadic states and emergentProperty, Permeability, Hub, the Ontological Overfitting description; AbsorbingState vs_Stase follows m2:Stase (| T | _><)."
-        },
-        {
-          "owl:versionInfo": "2.42.0",
-          "dcterms:date": "2026-12-20",
-          "adms:versionNotes": "Copied parent formulas removed (Michel 2026-12-20: an M1 combo carries no formula, only its Fm2 / Fm1m2 signature). The bare sub-key formula is deleted from every m1:parentGenericConcepts entry: 25 copies in 10 combos (22 of M2 parents, 3 of M1 parents m1:Cascade / m1:Duplication); at 547bdcd, 18 of the 22 M2 copies no longer matched the parent's formula at HEAD (e.g. m2:Constraint copied as St | L). The parent's formula is read from M2 (or from the parent combo's signature), never copied. The contribution / uniqueContribution texts are unchanged (some still describe old formulas: debt, WS-3 M1-COMBOS)."
         }
       ]
     },
@@ -1510,7 +1510,7 @@
         "@id": "m2:GenericConceptCombo"
       },
       "rdfs:label": "Hysteresis",
-      "rdfs:comment": "A switching threshold whose crossing value depends on the direction of travel: it switches up at one value and back down at another, and between the two edges (the dead band) both states are stable. Combination of m2:Threshold (a critical value triggering a qualitative change), m2:State (the present configuration the system is in — history matters only through it: Markovian, WS-13 D3) and m2:Trajectory with shape Piecewise (the loop: two branches and two jumps, closed). Emergent property, absent from the parents: the dead band and the bistability inside it, with path dependence. A threshold alone switches at the same value both ways; a state alone does not switch. Distinct from m1:Oscillator: an oscillator loops on its own (its cycle is its final regime, around one attractor); a hysteresis loops only when its driving input goes back and forth (two attractors, the two stable states) — hence no final: true. Not a m2:Memory (GS-9, 2026-12-09): nothing is encoded and nothing can be read back; but hysteresis is the physical substrate that makes many memories possible (magnetic tape through the B-H loop, a latch retaining one bit). Dual polarity: the up branch and the down branch. Distinct from the value 'Hysteretic' of the m2:Threshold attribute threshold_behavior, which describes the observed behaviour of a threshold. Scope (Michel, 2026-12-17, after Tei Brown's review): bistable switching between two thresholds — the Schmitt trigger is the reference case. Continuous hysteresis (a smooth loop with no sharp switching value) and nested minor loops, whose return-point memory (Preisach model) recalls past extrema of the input, are out of scope for now: candidates for a distinct concept, to be examined against concrete cases. shape: Piecewise (by pieces: two branches and two jumps) is provisional, kept until further notice (Michel, 2026-12-09): Trajectory.shape has no closed-loop value, and one is not added for a single phenomenon.",
+      "rdfs:comment": "A switching threshold whose crossing value depends on the direction of travel: it switches up at one value and back down at another, and between the two edges (the dead band) both states are stable. Combination of m2:Threshold (a critical value triggering a qualitative change), m2:State (the present configuration the system is in — history matters only through it: Markovian, WS-13 D3) and m2:Trajectory with shape Piecewise (the loop: two branches and two jumps, closed). Emergent property, absent from the parents: the dead band and the bistability inside it, with path dependence. A threshold alone switches at the same value both ways; a state alone does not switch. Distinct from m1:Oscillator: an oscillator loops on its own (its cycle is its final regime, around one attractor); a hysteresis loops only when its driving input goes back and forth (two attractors, the two stable states) — hence no final: true. Not a m2:Memory (GS-9, 2026-12-09): nothing is encoded and nothing can be read back; but hysteresis is the physical substrate that makes many memories possible (magnetic tape through the B-H loop, a latch retaining one bit). Dual polarity: the up branch and the down branch. Distinct from the value 'Hysteretic' of the m2:Threshold attribute threshold_behavior, which describes the observed behaviour of a threshold. Scope (Michel, 2026-12-17, after Têi Brown's review): bistable switching between two thresholds — the Schmitt trigger is the reference case. Continuous hysteresis (a smooth loop with no sharp switching value) and nested minor loops, whose return-point memory (Preisach model) recalls past extrema of the input, are out of scope for now: candidates for a distinct concept, to be examined against concrete cases. shape: Piecewise (by pieces: two branches and two jumps) is provisional, kept until further notice (Michel, 2026-12-09): Trajectory.shape has no closed-loop value, and one is not added for a single phenomenon.",
       "m1:structuralGrammarFormula": "Fm2(Threshold, State, Trajectory { properties: [shape: Piecewise] })",
       "skos:example": [
         "Physics — ferromagnetic B-H loop, in its square-loop approximation (two switching fields); the full continuous loop with minor loops is out of scope",

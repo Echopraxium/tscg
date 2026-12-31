@@ -2,7 +2,7 @@
 
 **Author**: Echopraxium with the collaboration of Claude AI — 2026-11-29 (revised 2026-12-05)
 **Folder**: `instances/case-studies/WellsFargo/query_app_sample/`
-**For**: Tei Brown, who proposed this use case, and anyone who wants to query a TSCG
+**For**: Têi Brown, architect of AEGIS, who proposed this use case, and anyone who wants to query a TSCG
 maquette without reading JSON-LD by hand.
 
 This folder holds a small Python program that asks SPARQL questions to the TSCG
@@ -10,7 +10,7 @@ This folder holds a small Python program that asks SPARQL questions to the TSCG
 **TscgOntologyAPIServer**, the REST/SPARQL server of the TSCG repository — or, with
 `--local`, without any server (RDFLib in-process), to reproduce the results independently.
 
-TSCG and AEGIS are separate projects: crediting Tei Brown (AEGIS) for proposing this case
+TSCG and AEGIS are separate projects: crediting Têi Brown for proposing this case
 implies no integration, endorsement or transfer of rights between them.
 
 | File | Role |
@@ -213,7 +213,7 @@ edit one, rerun, and see. Three things to know:
 4. **Scope of `?g`.** `GRAPH ?g { ... }` binds `?g`, but in SPARQL 1.1 `?g` is not yet in
    scope *inside* that group. A `BIND` that reads `?g` goes **after** the closing brace —
    see query 4. Placed inside, Oxigraph (the server) still fills it, but RDFLib, which
-   follows the specification, leaves it unbound. (Found by Tei Brown, 2026-12-05.)
+   follows the specification, leaves it unbound. (Found by Têi Brown, 2026-12-05.)
 
 ### Try it in the browser
 

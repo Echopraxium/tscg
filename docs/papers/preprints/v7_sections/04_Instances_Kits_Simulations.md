@@ -13,18 +13,22 @@ An instance **illustrates** the kit: it shows that its pieces *can* build a maqu
 this system (Appendix D.3). It does not show that the
 maquette is good; that is for its users and observers to judge.
 
-Four instance types are populated, each an M0 ontology type declared in M3:
+Five instance types are populated, each an M0 ontology type declared in M3:
 
-| Type | What it models | Instances with an M0 file (HEAD `a57e17c`) |
+| Type | What it models | Instances (HEAD, 2026-12-31) |
 |---|---|---|
 | **Poclet** | one concrete system, minimal yet complete (all five ASFID aspects) | 29 |
 | **SystemicFramework** | an existing systems framework re-read with the kit (VSM — Beer, 1972; TRIZ — Altshuller, 1996; BMC — Osterwalder & Pigneur, 2010) | 3 |
 | **SymbolicSystemGrammar** | a symbolic or generative system (I-Ching, TriskeleToolchain) | 2 |
-| **TscgTool** | a tool that works on the kit itself (in active use) | 2 |
+| **TscgTool** | a tool that works on the kit itself | 2 in active use (4 with an M0 file) |
+| **CaseStudy** | a documented, anecdotal event with stereotype value for a transformation — the Wells Fargo sales-quota scandal, a case proposed by Têi Brown, architect of AEGIS | 1 |
 
 The poclet count includes TscgCanopyGraphVizProto, an egocentric 3D graph viewer
-that is a functional prototype whose ergonomics are still buggy. Three further types
-are declared but not yet populated (CaseStudy, TransDisclet, RealWorldSystem). The
+that is a functional prototype whose ergonomics are still buggy. The first CaseStudy,
+Wells Fargo, was proposed by Têi Brown, architect of AEGIS, in an exchange with the
+author; TSCG and AEGIS are separate projects, and this attribution implies no
+integration, endorsement or transfer of rights between them. Two further types are
+declared but not yet populated (TransDisclet, RealWorldSystem). The
 **TransDisclet** is the one that matters most for TSCG's transdisciplinary promise: a
 single M0 instance modelling one system concept that arises *independently* in several
 disciplines, with a validated case in each (§7.5). The full list is in Appendix A, generated from HEAD.

@@ -27,6 +27,7 @@ TYPES = [
     ("systemic-frameworks", "Systemic Frameworks"),
     ("symbolic-system-grammars", "Symbolic System Grammars"),
     ("tscg-tools", "TSCG Tools"),
+    ("case-studies", "Case Studies"),
 ]
 ACTIVE_TOOLS = {"TscgOntologyExplorer", "TscgOntologyAPIServer"}  # Michel, 2026-11-22
 PROTOTYPES = {"CanopyGraphVizProto": "functional prototype; ergonomics still buggy"}
@@ -68,7 +69,7 @@ out.append("Key concepts are the M2 GenericConcepts and M1 combos referenced in 
            "instance's M0 files, most referenced first (at most "
            f"{MAX_SHOWN} shown); \"—\" means the M0 file declares no concept in a form "
            "the generator recognises (the M0 files do not yet share one key for this). "
-           "M2 formulas are under review (WS-3, §3.6).\n")
+           "M2 formulas are under review (WS-3, WS-17, §3.6).\n")
 total = 0
 for folder, title in TYPES:
     rows = []

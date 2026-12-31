@@ -379,8 +379,10 @@ Remaining debt seen on the way (not done):
   their M0 descriptions updated with them. Open sub-question for lot 3: PocletMiner round 3 —
   deleted or turned into a qualitative reading.
 - Lots: 1 deletions + FourLegs (done 2026-12-04), 2 HTML simulations, 3 tools, 4 the rest + §5.1.
-- Case Study WellsFargo: NOT cited in the paper until Tei Brown, who submitted the use case, agrees
-  (Michel, 2026-12-03). Appendix A's generator does not scan instances/case-studies/.
+- Case Study WellsFargo: NOT cited in the paper until Têi Brown, who submitted the use case, agrees
+  (Michel, 2026-12-03). **Agreed by Têi Brown, architect of AEGIS, on 2026-12-31** (« comfortable
+  with both references », the distinction kept: no integration, endorsement or transfer of
+  rights). Cited in §4.1 and Appendix A (case-studies section added to the generator).
 
 ### D5 — decisions of 2026-12-05 (Michel)
 - Lot 2 answers: 1-4 "OK" (ColorSynthesis model comparison and ΔΘ out; live score code out

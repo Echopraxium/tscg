@@ -354,7 +354,7 @@ Consequence noted: `m2:Memory` is not made a subclass of Representation; it shar
 ### GS-8 — `m2:Workflow` : `St × D × F` → `St × D × F | R + V`
 
 **Status**: DECIDED by Michel (2026-12-05) — executed in M2 16.50.0.
-**Trigger**: Case Study WellsFargo, query 5 of the SPARQL sample (Tei Brown's review)
+**Trigger**: Case Study WellsFargo, query 5 of the SPARQL sample (Têi Brown's review)
 printed the two concepts with the same formula.
 
 **Attested residue.** Behavior and Workflow both had `St × D × F` (R4 collision group).
@@ -473,7 +473,7 @@ shape-memory alloys (NiTi) — transformation temperatures differ on heating and
 Noted, not acted on: a shape-memory alloy retains a shape and restores it (identifiable,
 degraded by fatigue) without being a Storage or a Memory — a test case for `m2:Restorable`.
 
-**Scope, 2026-12-17 (Michel, option a; trigger: Tei Brown's review of 2026-12-17).**
+**Scope, 2026-12-17 (Michel, option a; trigger: Têi Brown's review of 2026-12-17).**
 `m1:Hysteresis` covers bistable switching between two thresholds — the Schmitt trigger is the
 reference case. Continuous hysteresis (a smooth loop, no sharp switching value) and nested
 minor loops are out of scope for now. Their return-point memory (Preisach model: the system

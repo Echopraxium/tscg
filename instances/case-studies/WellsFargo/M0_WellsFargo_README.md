@@ -6,7 +6,7 @@
 **File**: `instances/case-studies/WellsFargo/M0_WellsFargo.jsonld`
 **Analysis**: `M0_WellsFargo_analysis.md` (Step 2)
 **Simulation**: `static/M0_WellsFargo.html` (p5.js, 2D — first draft, Step 4)
-**Origin**: case proposed by Tei Brown (AEGIS) in an exchange with Michel. TSCG and AEGIS are separate projects: this attribution implies no integration, endorsement or transfer of rights between them.
+**Origin**: case proposed by Têi Brown, architect of AEGIS, in an exchange with Michel. TSCG and AEGIS are separate projects: this attribution implies no integration, endorsement or transfer of rights between them.
 
 ---
 
@@ -20,6 +20,12 @@ such; TSCG claims no novelty. The maquette works at the level of **roles**
 
 It is not a history of the scandal. What the maquette does not reproduce is listed in
 § Validation (Reality Check).
+
+**Modeling simplification.** The historical record establishes that leadership received
+warnings through multiple channels but failed to act adequately. The maquette keeps a
+single independent channel — the customer surveys — to make the stereotype readable; the
+historical claim and the model's choice are kept apart on purpose (§ Validation).
+(Carried into the overview at Têi Brown's suggestion, 2026-12-31.)
 
 ## System Description
 
@@ -131,7 +137,7 @@ below branch level; individual responsibilities (contested, kept out); the custo
 harm in detail. Guidance (a draft for reflection, not a procedure):
 `ontology/docs/_02_EpistemicReview/MockupValidation_Heuristics_Draft.md`.
 
-**Modeling simplification (added 1.1.0, after Tei Brown's review).** Modeling simplification: the record documents interference with customer surveys, not that surveys were the organisation's only independent verification mechanism; the maquette keeps one channel to make the stereotype readable. The
+**Modeling simplification (added 1.1.0, after Têi Brown's review).** Modeling simplification: the record documents interference with customer surveys, not that surveys were the organisation's only independent verification mechanism; the maquette keeps one channel to make the stereotype readable. The
 historical claim and the model's choice are kept apart on purpose.
 
 ## References

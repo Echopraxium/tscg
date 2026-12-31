@@ -1,49 +1,49 @@
 ## Appendix A — Instance Catalogue
 
-*Generated from HEAD `e06273d9` by `gen_appendix_A.py`; regenerate before publication.*
+*Generated from HEAD `493d454f` by `gen_appendix_A.py`; regenerate before publication.*
 
-Key concepts are the M2 GenericConcepts and M1 combos referenced in each instance's M0 files, most referenced first (at most 6 shown); "—" means the M0 file declares no concept in a form the generator recognises (the M0 files do not yet share one key for this). M2 formulas are under review (WS-3, §3.6).
+Key concepts are the M2 GenericConcepts and M1 combos referenced in each instance's M0 files, most referenced first (at most 6 shown); "—" means the M0 file declares no concept in a form the generator recognises (the M0 files do not yet share one key for this). M2 formulas are under review (WS-3, WS-17, §3.6).
 
 
 ### Poclets (29)
 
 | Instance | Domain | Key concepts |
 |---|---|---|
-| AdaptativeImmuneResponse | Biology | Mediator, Trigger, System, Network, Environment |
-| BloodPressureControl | Physiology | Homeostasis, Emergence, Network, Signal, Hierarchy, Convergence (+1) |
-| ButterflyMetamorphosis | DevelopmentalBiology | Memory, State, Activation, Threshold, Transformation, Layer (+9) |
+| AdaptativeImmuneResponse | Biology | Mediator, Trigger (M1), System, Network, Environment |
+| BloodPressureControl | Physiology | Homeostasis, Emergence (M1), Network, Signal, Hierarchy, Convergence (+1) |
+| ButterflyMetamorphosis | DevelopmentalBiology | Memory, State, Threshold, Transformation, Layer, Emergence (M1) (+9) |
 | CanopyGraphVizProto *(functional prototype; ergonomics still buggy)* | TSCG | — |
 | CellSignalingModes | Endocrinology | Component, Balance, Trade-off, State, Gradient, Signal (+15) |
-| ColorSynthesis | Printing / Commercial Graphics | Signal, Channel, Fusion, Transformation, Code, Constraint (+12) |
+| ColorSynthesis | Printing / Commercial Graphics | Signal, Channel, Fusion, Transformation, Code, Constraint (+14) |
 | ComplexChemicalSynapse | Neurobiology | Process, Synergy, Homeostasis, Balance, Storage, Threshold (+2) |
-| CounterPoint | Music | Constraint, Emergence, Layer, Pattern, Threshold |
+| CounterPoint | Music | Constraint, Emergence (M1), Layer, Pattern, Threshold |
 | ExposureTriangle | Photography | Component, Balance, Trade-off, Process, Memory, Amplification (+19) |
-| FireTriangle | Chemistry | Component, Trigger, Synergy, Composition, Process |
-| FourStrokeEngine | Thermodynamics | Workflow, Trade-off, Channel, Alignment, FeedbackLoop, Trigger (+16) |
-| Kidneys | Biology | Homeostasis, Processor, Transformation, Resource, Interoperability, Regulation (+5) |
-| KindlebergerMinsky | Economics | Bifurcation, Threshold, Amplification, Network, Regulation, Emergence (+7) |
+| FireTriangle | Chemistry | Component, Trigger (M1), Synergy, Composition, Process |
+| FourStrokeEngine | Thermodynamics | Workflow, Trade-off, Channel, Alignment, FeedbackLoop, Trigger (M1) (+16) |
+| Kidneys | Biology | Filter (M1), Regulation, Homeostasis, Resource, Interoperability, Processor (+6) |
+| KindlebergerMinsky | Economics | Bifurcation (M1), Threshold, Amplification, Network, Regulation, Emergence (M1) (+7) |
 | MtgColorWheel | Game Theory | Synergy |
-| NakamotoConsensus | Blockchain | Dissipation, Entropy, Emergence, Constraint, Inertia (M1), Self-Organization (+4) |
+| NakamotoConsensus | Blockchain | Dissipation, Entropy, Emergence (M1), Constraint, Inertia (M1), Self-Organization (+4) |
 | NuclearReactorsTypology | Energy Systems | Processor, Trade-off, Polarity, Homeostasis, Regulation, Threshold (+1) |
-| PhaseTransition | Chemistry | Threshold, Bifurcation, Transformation, Emergence, Symmetry, Constraint (+4) |
-| PlateTectonics | Geology | Entropy, Transformation, Layer, Threshold, Bifurcation, Trajectory |
+| PhaseTransition | Chemistry | Threshold, Bifurcation (M1), Transformation, Emergence (M1), Symmetry, Constraint (+4) |
+| PlateTectonics | Geology | Entropy, Transformation, Layer, Threshold, Bifurcation (M1), Trajectory |
 | Ptoe | Chemistry | Component, Hierarchy, Signature, Gradient, Threshold, Constraint (+13) |
 | QRCodeToPocketCity | Procedural Generation | Symmetry, Code, Segmentation, Invariant, Role, Constraint (+10) |
 | Raas | Biology | Regulation, Amplification, Homeostasis, Process, Convergence, Trajectory (+6) |
-| Thermostat | Cybernetics | Inertia (M1), Hysteresis (M1), Storage, Dissipation, Signal, Trajectory (+14) |
+| Thermostat | Cybernetics | Inertia (M1), Hysteresis (M1), Storage, Dissipation, Signal, Trajectory (+15) |
 | Tpack | Education | Component, Synergy, Transformation, Balance, Trade-off, Constraint (+1) |
-| Transistor | Electronics | Threshold, Amplification, Signal, Processor, Transformation, Interoperability (+6) |
-| TrophicPyramid | Ecology | Layer, Entropy, Dissipation, Transducer, Regulation, Context (+8) |
+| Transistor | Electronics | Threshold, Interoperability, Amplification, Signal, Processor, Transformation (+6) |
+| TrophicPyramid | Ecology | Layer, Entropy, Dissipation, Environment, Transducer, Regulation (+8) |
 | TvTestPattern | Signal Engineering | Signal, Threshold, FeedbackLoop, Pattern, Channel, Trajectory (+3) |
 | Vco | Music | Component, Process, Trajectory, Amplification, Transformation, Signal (+1) |
 | World2DProjection | Cartography | Representation, Constraint, Invariant |
-| Yggdrasil | Mythology | Identity, Agent, Role, Mediator, Bifurcation |
+| Yggdrasil | Mythology | Identity, Agent (M1), Role, Mediator, Bifurcation (M1), Interface |
 
 ### Systemic Frameworks (3)
 
 | Instance | Domain | Key concepts |
 |---|---|---|
-| Bmc | Business Strategy | Synergy, Emergence, Amplification, Process, Transformation, Modularity (+2) |
+| Bmc | Business Strategy | Synergy, Emergence (M1), Amplification, Process, Transformation, Modularity (+2) |
 | Triz | Systems Theory | Pattern, Transformation, Modularity, Process, Composition, Workflow (+16) |
 | Vsm | Cybernetics | — |
 
@@ -58,10 +58,16 @@ Key concepts are the M2 GenericConcepts and M1 combos referenced in each instanc
 
 | Instance | Domain | Key concepts |
 |---|---|---|
-| TscgOntologyAPIServer | TSCG | Processor, Mediator, FeedbackLoop, Memory, Context |
+| TscgOntologyAPIServer | TSCG | Processor, Interface, Mediator, FeedbackLoop, Memory |
 | TscgOntologyExplorer | TSCG | — |
 
-*Total: 36 instances.*
+### Case Studies (1)
+
+| Instance | Domain | Key concepts |
+|---|---|---|
+| WellsFargo | Management | Observer, Agent (M1), Alignment, Threshold, Signal, Pattern (+13) |
+
+*Total: 37 instances.*
 
 ### Planned TransDisclets (not yet modelled)
 
