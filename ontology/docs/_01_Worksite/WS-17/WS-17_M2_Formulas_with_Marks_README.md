@@ -95,7 +95,7 @@ current formula.
 | Structural | Channel | `St × F \| Ss` | to review |
 | Structural | Coherence | `A × St × It \| R + O \| _< · A × St × It \| R + O \| _>` | to review |
 | Structural | Component | `St × It \| Im \| L \| K` | to review |
-| Structural | Composition | `St × It × A \| _< · St × It × A \| _>` | to review |
+| Structural | Composition | `St × It × A \| _< · St × It × A \| _>` | done — M2 16.73.0 (2026-12-31): `St × It × A \| L**_< · St × It × A \| L**_>` |
 | Structural | Graph | `St × It \| R \| L` | to review |
 | Structural | Hierarchy | `A × St × D \| O + E \| L` | to review |
 | Structural | Identity | `St × It × A \| V + E` | to review |
@@ -142,3 +142,7 @@ current formula.
   and the definition of `m2:expression` itself (« scalar parameter p »).
 - 2026-12-31 — coefficients removed (M2 16.72.0): `m2:poleMapping` of the four concepts above,
   `m2:expression` (property and use, now guarded by SHACL) and the four classes of pairs.
+- 2026-12-31 — Composition = `St × It × A | L**_<`, Decomposition = `St × It × A | L**_>`
+  (M2 16.73.0): the parts are inside the attractor, or have left it. First M2 use of `L**_>`;
+  the three texts are System, Threshold and Composition itself (accepted by Michel). Rejected:
+  `A**_>` (repulsive), `A**_><` (Composition would collide with Polarity).

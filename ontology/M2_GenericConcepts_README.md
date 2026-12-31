@@ -175,7 +175,7 @@ is stored as a **2-element array** `[formula | _<, formula | _>]`:
 | Convergence / Divergence | `F × D \| _<` | `F × D \| _>` |
 | Coding (Encoding/Decoding) | `It × St × D \| _<` | `It × St × D \| _>` |
 | Fusion / Fission | `St × D \| _<` | `St × D \| _>` |
-| Composition / Decomposition | `St × It × A \| _<` | `St × It × A \| _>` |
+| Composition / Decomposition | `St × It × A \| L**_<` | `St × It × A \| L**_>` |
 | Entropy / Negentropy | `F × It × D \| _<` | `F × It × D \| _>` |
 | Synergy (Positive/Negative) | `It × D \| _<` | `It × D \| _>` |
 

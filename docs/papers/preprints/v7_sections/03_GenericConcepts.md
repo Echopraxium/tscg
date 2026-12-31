@@ -82,7 +82,8 @@ in the Territory grammar alone, none in the Map grammar alone). Three patterns
 recur:
 
 - **Territory read through a Gs type.** Homeostasis `A × St × F | L**_<` keeps its inside
-  stable (L); Mediator `F**_> × F**_< × It | Ss` relays a message as a sign (Ss), without
+  stable (L); Composition `St × It × A | L**_<` holds its parts inside the whole,
+  Decomposition `St × It × A | L**_>` lets them out; Mediator `F**_> × F**_< × It | Ss` relays a message as a sign (Ss), without
   necessarily understanding it; Signal `It × F | Ss | T` carries a coded meaning in time.
   Not every concept gains from a mark: none of the marks of `**` holds for all the
   examples of Signal (an action potential, a radio wave, a chemical messenger that
@@ -91,7 +92,7 @@ recur:
   structure that shares information (Territory) with the fact of being represented
   and observed (Map). Modelisation `D × F × It | R + V + E` is both a structural
   operation and an act of knowing; it is the concept TSCG applies to itself.
-- **The Choice and its equilibria.** Ten concepts take their two forms through `_<` and
+- **The Choice and its equilibria.** Nine concepts take their two forms through `_<` and
   `_>`; Balance and TriadicBalance use Ambivalence `_<>`, Stase and Invariant Neutral
   `_><`, Storage Oscillation `_(.)`; Transducer marks its time, `T**_<>` (a constant
   rate).
@@ -108,7 +109,7 @@ new concept makes the kit harder to learn and pushes it toward **Ontological
 Overfitting** — one concept per phenomenon, which turns the map back into a copy of
 the territory. Three instruments keep M2 compact:
 
-1. **The Choice instead of new concepts.** Ten concepts carry two forms of the Choice (§3.1);
+1. **The Choice instead of new concepts.** Nine concepts carry two forms of the Choice (§3.1);
    their opposites are not added as separate entries.
 2. **Combos go down to M1.** An emergent pattern built from named concepts is a
    GenericConceptCombo, named by Fm2 in `M1_CoreConcepts` — e.g.

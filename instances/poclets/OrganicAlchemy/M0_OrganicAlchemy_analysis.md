@@ -70,7 +70,7 @@ grammar. **Completeness**: see the ASFID lens — F is the dimension to watch.
 ## 3. Anticipated M2 GenericConcepts (formulas read at HEAD)
 
 Core:
-- **Composition** (`St × It × A | _<`, synthesis pole) — atoms compose a molecule; small
+- **Composition** (`St × It × A | L**_<`, synthesis) — atoms compose a molecule; small
   molecules compose larger ones (glucose + glucose → maltose).
 - **Constraint** (`St × A × D | O + V`) — the valence rule: what cannot be built.
 - **Emergence** (`It × St × D`) — properties and shape belong to no atom alone; isomers
@@ -217,7 +217,7 @@ Every M2 formula and definition below was read in `M2_GenericConcepts.jsonld` at
 
 | M2 | Formula | Role in OrganicAlchemy |
 |---|---|---|
-| Composition | `St × It × A \| _<` | atoms → molecule; small molecules → larger ones |
+| Composition | `St × It × A \| L**_<` | atoms → molecule; small molecules → larger ones |
 | Constraint | `St × A × D \| O + V` | the saturation rule: what cannot be built |
 | Capacity | `St × It \| L` | upper structural limit → the valence of an atom |
 | Node / Link / Network | `St × It \| L` / `St × It × F` / `St × It × F` | atom / bond / molecule as a graph |

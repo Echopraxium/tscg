@@ -1,6 +1,6 @@
 ## Appendix C — GenericConcepts Catalogue
 
-*Generated from HEAD `3bb068dd` by `gen_appendix_C.py`; regenerate before publication.*
+*Generated from HEAD `493d454f` by `gen_appendix_C.py`; regenerate before publication.*
 
 A GenericConcept is a concept described by a structural-grammar formula (§3.1). Formulas are given as they stand at HEAD, while the reviews WS-3 (Gs) and WS-17 (the marks of `**`) are under way (§3.6): many were written before the Stereopsis monoid and the law of external composition.
 
@@ -12,7 +12,7 @@ A GenericConcept is a concept described by a structural-grammar formula (§3.1).
 | Channel | `St × F \| Ss` |
 | Coherence | `A × St × It \| R + O \| _< ; A × St × It \| R + O \| _>` |
 | Component | `St × It \| Im \| L \| K` |
-| Composition | `St × It × A \| _< ; St × It × A \| _>` |
+| Composition | `St × It × A \| L**_< ; St × It × A \| L**_>` |
 | Graph | `St × It \| R \| L` |
 | Hierarchy | `A × St × D \| O + E \| L` |
 | Identity | `St × It × A \| V + E` |
