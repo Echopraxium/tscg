@@ -168,9 +168,10 @@ queries.*
 A first attempt to make TSCG more pedagogical was the **UserGuide**
 (`_00_UserGuide/UserGuide.md`): a non-technical journey for newcomers, from an everyday
 system to a small poclet built together with an AI assistant, with a set of exercises
-(logic gates, a capacitor, the Game of Life, a maze generator…). It explains the method
-well, but it still asks the newcomer to model in the abstract, through text, before
-anything can be seen or touched.
+(logic gates, a capacitor, the Game of Life, a maze generator…). It now offers three
+modes of use, the first with nothing to install and results that stay in the
+conversation. It explains the method well, but it still asks the newcomer to model in the
+abstract, through text, before anything can be seen or touched.
 
 What actually opens the way toward a *useful* TSCG is the combination of three later
 pieces:
