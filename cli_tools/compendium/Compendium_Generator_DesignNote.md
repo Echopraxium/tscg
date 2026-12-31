@@ -171,3 +171,15 @@ measurement (namespaces searched in the live `.jsonld`/`.ttl` files), stated as 
 page footer. A missing file never breaks the build: the tab says **"Semweb atlas
 unavailable"** with the expected path. The HTML file is not classified by the folder
 rules, so it is not listed a second time in a document tab.
+
+## 12. M2 Concepts tab (added 2026-12-31)
+
+A rubric **"M2 Concepts"**, visible to **KitArchitect** only (right after *The M3–M0
+layers*), shows the diagram of the GenericConcepts by family: subclasses, compositions,
+contracts. `run_m2_diagram()` runs `ontology/toolchain/m2_concepts_diagram.py` at every build,
+hence after each push (`pages.yml`), and writes `dist/TSCG_M2_GenericConcepts.svg`. The layout
+is by hand: a new concept without a free slot stops the generator, and the tab says
+**"unavailable"** with what to add; the rest of the site is not affected.
+
+Header (same date): a link **"Zenodo preprint"** under "TSCG on GitHub", on the DOI of all
+versions (10.5281/zenodo.18471859).

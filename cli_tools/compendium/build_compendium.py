@@ -379,6 +379,34 @@ def copy_kit(root, outdir):
             if r.returncode: print(f"  warning: kit bundle failed for {ws}: {r.stderr.strip()}")
     return sum(1 for d in os.listdir(dst) if os.path.isfile(os.path.join(dst,d,"index.html")))
 
+M2_DIAGRAM_SCRIPT = "ontology/toolchain/m2_concepts_diagram.py"
+M2_DIAGRAM_FILE = "TSCG_M2_GenericConcepts.svg"
+
+def run_m2_diagram(root, outdir):
+    """Diagram of the M2 GenericConcepts (added 2026-12-31): regenerated at EVERY build from
+    the checked-out HEAD and published as dist/TSCG_M2_GenericConcepts.svg, for the
+    KitArchitect tab "M2 Concepts". Same rule as the health map: a failure never breaks the
+    site, the tab says 'unavailable' with the reason (e.g. a new concept without a slot)."""
+    import subprocess, sys, tempfile
+    script = os.path.abspath(os.path.join(root, M2_DIAGRAM_SCRIPT))
+    if not os.path.exists(script):
+        return {"status": "unavailable", "reason": f"generator not found: {M2_DIAGRAM_SCRIPT}"}
+    with tempfile.TemporaryDirectory() as tmp:
+        try:
+            proc = subprocess.run([sys.executable, script, "--out", tmp], cwd=os.path.dirname(script),
+                                  capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
+        except Exception as e:
+            return {"status": "unavailable", "reason": f"generator did not run: {e}"}
+        svg = os.path.join(tmp, M2_DIAGRAM_FILE)
+        if proc.returncode != 0 or not os.path.isfile(svg):
+            tail = (proc.stdout + proc.stderr).strip().splitlines()[-6:]
+            return {"status": "unavailable", "reason": f"generator exit {proc.returncode}: " + " | ".join(tail)}
+        m = re.search(r'viewBox="0 0 (\d+) (\d+)"', read(svg)[:400])
+        shutil.copyfile(svg, os.path.join(outdir, M2_DIAGRAM_FILE))
+        print(f"  M2 diagram: {os.path.join(outdir, M2_DIAGRAM_FILE)}")
+        return {"status": "ok", "svg": M2_DIAGRAM_FILE,
+                "width": int(m.group(1)) if m else 1830, "height": int(m.group(2)) if m else 1555}
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("root")
@@ -393,10 +421,11 @@ def main():
     assign_folders(docs,load_folder_rules(os.path.join(os.path.dirname(os.path.abspath(a.template)),FOLDERS_FILE)))
     health=run_health_map(a.root,a.out)
     wsgraph=run_worksite_graph(a.root,a.out)
+    m2diagram=run_m2_diagram(a.root,a.out)
     wsreg=worksite_registries(a.root)
     semweb=copy_semweb_atlas(a.root,a.out)
     data=json.dumps({"subjects":subjects,"docs":docs,"build":build_stamp(a.root),"health":health,"wsgraph":wsgraph,"wsreg":wsreg,
-                     "semweb":semweb},ensure_ascii=False)
+                     "semweb":semweb,"m2diagram":m2diagram},ensure_ascii=False)
     html=read(a.template)
     if '"@@DATA@@"' not in html:
         raise SystemExit("template missing the \"@@DATA@@\" placeholder")
@@ -412,6 +441,7 @@ def main():
     print(f"  docs: {len(docs)}")
     print(f"  kit workshops copied: {kits}")
     print(f"  worksites graph: {wsgraph.get('status')}" + (f" ({wsgraph.get('reason')})" if wsgraph.get("reason") else ""))
+    print(f"  M2 diagram: {m2diagram.get('status')}" + (f" ({m2diagram.get('reason')})" if m2diagram.get("reason") else ""))
     print(f"  semweb atlas: {semweb.get('status')}" + (f" ({semweb.get('reason')})" if semweb.get("reason") else ""))
     print(f"  health map: {health.get('status')}" + (f" ({health.get('reason')})" if health.get("reason") else ""))
 

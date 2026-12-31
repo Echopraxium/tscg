@@ -1,22 +1,28 @@
 #!/usr/bin/env python3
-"""Generate the diagram of the M2 GenericConcepts (SVG) from HEAD.
+"""Diagram of the M2 GenericConcepts by family (SVG), generated from HEAD.
 
-Run from the repository root:
-    python ontology/docs/M2_Diagram/gen_m2_diagram.py
+    python m2_concepts_diagram.py              # writes ontology/docs/M2_Diagram/TSCG_M2_GenericConcepts.svg
+    python m2_concepts_diagram.py --out DIR    # writes DIR/TSCG_M2_GenericConcepts.svg
 
-Author: Echopraxium with the collaboration of Claude AI.
+Run at every build of the Compendium (cli_tools/compendium/build_compendium.py, called by
+.github/workflows/pages.yml) for the KitArchitect tab "M2 Concepts".
 
 Read from ontology/M2_GenericConcepts.jsonld: families, subclasses, contracts, compositions
 and their multiplicities. By hand: the layout only (P, free, B) and the bent routes (R).
-A new concept without a free slot, or a relation between unaligned concepts without a route,
-stops the script instead of drawing something wrong.
+A new family, a new concept without a free slot, or a relation between unaligned concepts
+without a route stops the script (exit 1, with what to add) instead of drawing something wrong.
+
+Author: Echopraxium with the collaboration of Claude AI.
 """
-import json, math, os, sys
+import argparse, json, math, os, sys
 from html import escape as X
-HERE = os.path.dirname(os.path.abspath(__file__))
-src = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', '..', 'M2_GenericConcepts.jsonld')
-out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'TSCG_M2_GenericConcepts.svg')
-note = sys.argv[3] if len(sys.argv) > 3 else ''     # optional, appended to the version in the subtitle
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+ap.add_argument('--out', default=os.path.join(ROOT, 'ontology', 'docs', 'M2_Diagram'), help='output directory')
+out = os.path.join(ap.parse_args().out, 'TSCG_M2_GenericConcepts.svg')
+src = os.path.join(ROOT, 'ontology', 'M2_GenericConcepts.jsonld')
+def need(ok, msg):
+    if not ok: sys.exit(f'm2_concepts_diagram: {msg}')
 G = json.load(open(src, encoding='utf-8'))['@graph']
 N = {n['@id'][3:]: n for n in G if n['@id'].startswith('m2:')}
 ver = next(n['owl:versionInfo'] for n in G if n['@type'] == 'owl:Ontology')
@@ -58,12 +64,13 @@ free = dict(Structural=[(e,200),(f,200),(e,250),(f,250),(g,250),(e,300),(f,300),
  Informational=[(a,1060),(b,1060),(a,1120),(b,1120),(c_,1120),(a,1180),(b,1180)])
 for F, ks in fam.items():
     slots = iter(free.get(F, []))
-    for k in sorted(k for k in ks if k not in P): P[k] = next(slots)     # StopIteration = new concept, add a slot
+    for k in sorted(k for k in ks if k not in P):
+        P[k] = next(slots, None); need(P[k], f'no free slot for the new concept {k} (family {F}): add one to `free`')
 # family: box, stroke, tint
 B = dict(Ontological=(35,130,540,450,'#5b4bb5','#efedfa'),Structural=(645,130,730,450,'#1f6fb2','#e8f2fb'),Adaptive=(1445,130,350,100,'#4d7c0f','#f0f7e3'),
  Relational=(1445,260,350,260,'#0f766e','#e4f5f3'),Thermodynamic=(35,650,540,265,'#b45309','#fdf2e2'),Dynamic=(645,650,730,385,'#b83280','#fcebf5'),
  Regulatory=(1445,650,350,385,'#15803d','#e7f6ec'),Informational=(35,990,540,225,'#0e7490','#e4f5fa'),Combo=(885,1065,474,105,'#57534e','#f3f1ef'),Teleonomic=(645,1065,210,105,'#a16207','#fbf5dc'))
-assert set(B) == set(fam), set(B) ^ set(fam)
+need(set(B) == set(fam), f'families without a box, or boxes without a family, in `B`: {set(B) ^ set(fam)}')
 W = lambda k: 200 if k.endswith('Combo') else 150 if k == 'Self-Organization' else 136
 H = 40
 S = []; A = S.append
@@ -88,7 +95,7 @@ R = {('Environment','System','isa'): [(275,220),(275,280)], ('Environment','Syst
      ('FeedbackLoop','Process'): [(1105,860),(1105,840),(950,840),(950,820)]}
 def route(k, p, kind):
     pts = R.get((k, p, kind)) or R.get((k, p)) or list(edge(P[k], P[p], W(k), W(p))[:2])
-    assert all(abs(u[0]-v[0]) < .1 or abs(u[1]-v[1]) < .1 for u, v in zip(pts, pts[1:])), f'not orthogonal, add a route: {k}, {p}'
+    need(all(abs(u[0]-v[0]) < .1 or abs(u[1]-v[1]) < .1 for u, v in zip(pts, pts[1:])), f'{k} and {p} are not aligned: add a route to `R`')
     return pts
 def angle(p, q): return math.degrees(math.atan2(q[1]-p[1], q[0]-p[0]))
 def line(pts, col, dash=''):
@@ -110,7 +117,7 @@ A('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1830 1555" font-family="
 A(f'<title id="t">TSCG M2 GenericConcepts by family</title><desc id="s">{len(C)} concepts in {len(fam)} families, with {len(sub)} subclass arcs and {len(comp)+len(text)} composition arcs.</desc>')
 A('<rect width="1830" height="1555" fill="#fff"/>')
 A('<text x="35" y="52" font-size="30" font-weight="700" fill="#111827">TSCG: the M2 GenericConcepts by family</text>')
-A(f'<text x="35" y="84" font-size="16" fill="#4b5563">{len(C)} concepts, {len(fam)} families, {len(contracts)} contracts. Generated from M2_GenericConcepts.jsonld v{X(ver)}{X(note)}. Hover a concept to read its formula.</text>')
+A(f'<text x="35" y="84" font-size="16" fill="#4b5563">{len(C)} concepts, {len(fam)} families, {len(contracts)} contracts. Generated from M2_GenericConcepts.jsonld v{X(ver)}. Hover a concept to read its formula.</text>')
 for F, (x, y, w, hh, col, tint) in B.items():
     A(f'<rect x="{x}" y="{y}" width="{w}" height="{hh}" rx="14" fill="{tint}" stroke="{col}" stroke-width="1.5"/><text x="{x+14}" y="{y+27}" font-size="18" font-weight="700" fill="{col}">{F} <tspan font-weight="400" font-size="15">({len(fam[F])})</tspan></text>')
 for k, p in sorted(sub): isa(route(k, p, 'isa'))
@@ -147,4 +154,4 @@ for n, k in enumerate(contracts):
     for m, c in enumerate(who): A(f'<text x="{x:.1f}" y="{1429+18*m}" text-anchor="middle" font-size="13" fill="{"#6b7280" if c == "none in M2" else "#111827"}">{c}</text>')
 A('</svg>')
 open(out, 'w', encoding='utf-8', newline='\n').write('\n'.join(S))
-print(ver, len(C), {k: len(v) for k, v in fam.items()}, '\nSUB', sorted(sub), '\nCOMP', sorted(comp))
+print(f'm2_concepts_diagram: M2 {ver}, {len(C)} concepts, {len(sub)} subclass arcs, {len(comp)} compositions, {len(contracts)} contracts\nwritten: {out}')

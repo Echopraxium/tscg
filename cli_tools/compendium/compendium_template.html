@@ -37,11 +37,11 @@ h1{text-align:left;font-family:var(--disp);font-weight:700;font-size:clamp(30px,
 /* Title block + logo: the logo takes exactly the height of title + subtitle */
 .brand{display:flex;align-items:stretch;justify-content:space-between;gap:16px}
 .brand-text{min-width:0}
-.ghwrap{flex:1;display:flex;justify-content:center;align-self:flex-start;min-width:0;padding-top:4px;padding-left:22%}
+.ghwrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;align-self:flex-start;min-width:0;padding-top:4px;padding-left:22%}
 .ghlink{display:inline-flex;align-items:center;gap:5px;font-size:12.3px;color:var(--scroll);white-space:nowrap;border-bottom:1px solid transparent}
 .ghlink svg{width:13px;height:13px;flex:0 0 auto}
 .ghlink:hover{border-bottom-color:var(--scroll)}
-@media (max-width:560px){.brand{flex-wrap:wrap}.ghwrap{order:3;flex-basis:100%;justify-content:flex-start;padding-top:0;padding-left:0}}
+@media (max-width:560px){.brand{flex-wrap:wrap}.ghwrap{order:3;flex-basis:100%;align-items:flex-start;padding-top:0;padding-left:0}}
 .logo{position:relative;flex:0 0 auto;aspect-ratio:732/705;max-width:30%;align-self:flex-start;
   height:calc(clamp(30px,7vw,44px)*1.02 + 8px + clamp(11.22px,1.795vw,13.46px)*1.55)}
 .logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
@@ -272,7 +272,9 @@ footer{margin-top:40px;color:var(--muted);font-size:12.5px;border-top:1px solid 
       <h1>TSCG Compendium</h1>
       <p class="def"><b>T</b>ransdisciplinary <b>S</b>ystem <b>C</b>onstruction <b>G</b>ame</p>
       </div>
-      <div class="ghwrap"><a class="ghlink" href="https://github.com/Echopraxium/tscg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>TSCG on GitHub</a></div>
+      <div class="ghwrap"><a class="ghlink" href="https://github.com/Echopraxium/tscg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>TSCG on GitHub</a>
+        <!-- DOI of all versions: resolves to the latest one -->
+        <a class="ghlink" href="https://doi.org/10.5281/zenodo.18471859" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg>Zenodo preprint</a></div>
       <div class="logo"><img src="TSCG_Logo.png" alt="TSCG logo: a wireframe cube crossed by magenta paths linking small cyan cubes"></div>
     </div>
     <details class="about" id="about" open>
@@ -354,6 +356,7 @@ const DOC_ORDER=["Epistemology","Guides & templates","Gate tools & tooling","The
 const EYE=["KitUser","KitCrafter","KitArchitect"];
 const HEALTH="LayerCake Health";   // KitArchitect only (Michel, 2026-10-06)
 const SEMWEB="Semweb vocabularies: overview";   // KitArchitect only (WS-15 SF-7, Michel, 2026-11-16)
+const M2MAP="M2 Concepts";   // KitArchitect only, right after "The M3–M0 layers" (Michel, 2026-12-31)
 const ICON={
   [UNDERSTAND]:'<path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="m2 13 10 5 10-5"/>',
   "Instances & simulations":'<polygon points="6 4 20 12 6 20 6 4"/>',
@@ -362,6 +365,7 @@ const ICON={
   "Gate tools & tooling":'<path d="M14 7a4 4 0 1 0-5 5l-6 6 3 3 6-6a4 4 0 0 0 5-5l-2 2-3-1-1-3z"/>',
   "The M3–M0 layers":'<rect x="4" y="4" width="16" height="4" rx="1"/><rect x="4" y="10" width="16" height="4" rx="1"/><rect x="4" y="16" width="16" height="4" rx="1"/>',
   "Project management":'<path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-7h6v7"/>',
+  [M2MAP]:'<rect x="8" y="3" width="8" height="5" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/><rect x="14" y="16" width="7" height="5" rx="1"/><path d="M12 8v4M6.5 16v-4h11v4"/>',
   [HEALTH]:'<polygon points="12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5"/>',
   [SEMWEB]:'<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><circle cx="12" cy="6" r="2.5"/><path d="M8 16.5l3-8M16 16.5l-3-8M8.5 18h7"/>'
 };
@@ -437,11 +441,11 @@ function sectionsForAudience(){
   if(has(PM)) out.push(PM);
   if(DATA.subjects.some(inAud)) out.push("Instances & simulations");
   DOC_ORDER.forEach(s=>{ if(s!==PM&&has(s)) out.push(s); });
-  if(audience==="KitArchitect") out.push(SEMWEB,HEALTH);
+  if(audience==="KitArchitect") out.push(M2MAP,SEMWEB,HEALTH);
   return out;
 }
 function sectionCount(s){
-  if(s===UNDERSTAND||s===HEALTH||s===SEMWEB) return "";
+  if(s===UNDERSTAND||s===HEALTH||s===SEMWEB||s===M2MAP) return "";
   if(s==="Instances & simulations") return DATA.subjects.filter(inAud).length;
   return DATA.docs.filter(d=>inAud(d)&&d.section===s).length;
 }
@@ -679,6 +683,25 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("toggle",e=>{ if(e.target&&e.target.id==="wsgFold") WSG_OPEN=e.target.open; },true);
 
+// The M2 GenericConcepts by family, UML-inspired (Michel, 2026-12-31): regenerated at every
+// build by ontology/toolchain/m2_concepts_diagram.py.
+function renderM2Map(){
+  const D=DATA.m2diagram||{status:"unavailable",reason:"no M2 diagram in this build"};
+  const src=BLOB+"ontology/M2_GenericConcepts.jsonld", gen=BLOB+"ontology/toolchain/m2_concepts_diagram.py";
+  if(D.status!=="ok"){
+    return `<div class="intro"><p><b>Diagram of the M2 concepts unavailable in this build.</b></p>
+      <p class="health-intro">${esc(D.reason||"unknown reason")}</p></div>`;
+  }
+  return `<section class="group"><h2><span>M2 Concepts</span><span>regenerated at this build</span></h2>
+    <p class="health-intro">The GenericConcepts of layer M2, one frame per family. Inspired by UML: a hollow triangle points to the parent class,
+    a diamond sits on the whole of a composition (1, n: how many), a small circle names a contract the concept implements.
+    <b>Hover a concept</b> to read its formula.</p>
+    <div class="health-frame"><object type="image/svg+xml" data="${esc(D.svg)}" style="aspect-ratio:${D.width}/${D.height}"
+      aria-label="M2 concepts by family">M2 concepts by family (SVG)</object></div>
+    <p class="health-intro">Source: <a href="${src}">M2_GenericConcepts.jsonld</a> · generator: <a href="${gen}">m2_concepts_diagram.py</a> ·
+      open the diagram alone, to zoom: <a href="${esc(D.svg)}" target="_blank" rel="noopener">${esc(D.svg)}</a></p></section>`;
+}
+
 function renderHealth(){
   const H=DATA.health||{status:"unavailable",reason:"no health data in this build"};
   const doc=BLOB+"ontology/docs/_01_Worksite/TSCG_Debt_Overview.md";
@@ -742,6 +765,7 @@ function viewHtml(k){
   if(k===UNDERSTAND) return renderUnderstand();
   if(k==="Instances & simulations") return renderInstances();
   if(k==="Project management") return renderProject();
+  if(k===M2MAP) return renderM2Map();
   if(k===HEALTH) return renderHealth();
   if(k===SEMWEB) return renderSemweb();
   return renderDocs(k);
@@ -767,7 +791,7 @@ function highlight(root){
 function computeHits(){
   hits={keys:[],n:{},total:0}; if(!query) return;
   const box=document.createElement("div");
-  hits.keys=[...sectionsForAudience().filter(s=>s!==HEALTH&&s!==SEMWEB),TERMS];
+  hits.keys=[...sectionsForAudience().filter(s=>s!==HEALTH&&s!==SEMWEB&&s!==M2MAP),TERMS];
   hits.keys.forEach(k=>{box.innerHTML=viewHtml(k); const n=highlight(box).length; hits.n[k]=n; hits.total+=n;});
 }
 const offsetOf=k=>{let o=0; for(const x of hits.keys){if(x===k) return o; o+=hits.n[x];} return -1;};
@@ -838,6 +862,7 @@ function render(focus,scrollHit){
   if(section===UNDERSTAND) html=renderUnderstand();
   else if(section==="Instances & simulations") html=renderInstances();
   else if(section==="Project management") html=renderProject();
+  else if(section===M2MAP) html=renderM2Map();
   else if(section===HEALTH) html=renderHealth();
   else if(section===SEMWEB) html=renderSemweb();
   else html=renderDocs(section);
