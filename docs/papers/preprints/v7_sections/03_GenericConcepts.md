@@ -30,10 +30,10 @@ Two relations organise the concepts among themselves:
 - **Specialisation** (`rdfs:subClassOf`): a Tropism (`A × St × D × F`) is a Behavior
   (`St × D × F`) that has an attractor. Read as monomials, a specialisation should show as
   divisibility — the parent's signature divides the child's. That is a test, not a rule
-  of the ontology: specialisations are *declared*, and 10 of the 18 declared inside M2 pass
-  it at HEAD (2026-12-30), counting every type of the formula with its multiplicity (among them
+  of the ontology: specialisations are *declared*, and 11 of the 18 declared inside M2 pass
+  it at HEAD (2027-01-02), counting every type of the formula with its multiplicity (among them
   Tropism ⊂ Behavior, Dissipation ⊂ Process, Transducer ⊂ Processor, Memory ⊂
-  Representation); the eight others are under review with the formulas (§3.6).
+  Representation); the seven others are under review with the formulas (§3.6).
 - **The Choice**: one formula, two options. Entropy is `F × It × D | T | _<` and
   Negentropy `F × It × D | T | _>`; Coherence and Incoherence are the two options of
   `A × St × It | R + O`. A pair of opposites is one concept, not two. The two
@@ -66,7 +66,7 @@ HEAD at the time of publication.
 | **Relational** | 5 | Mediator `F**_> × F**_< × It \| Ss` · Interface `St × It \| Im \| Ss` |
 | **Thermodynamic** | 5 | Dissipation `D × F \| T \| _>` · Transducer `St × It × F × D \| T**_<>` · Entropy `F × It × D \| T \| _<` |
 | **Adaptive** | 2 | Adaptation `It × F × D` · Resilience `St × It × A × D × F \| E \| T` |
-| **Teleonomic** | 1 | Self-Organization `A × It × D` |
+| **Teleonomic** | 1 | Self-Organization `A × St × It × F × D \| T \| _>` |
 | **Total** | **73** | |
 
 The families are a reading aid, not a partition of the world: a family names the role
@@ -76,8 +76,8 @@ a concept mostly plays in the kit, and a concept could be argued into another on
 
 ### 3.3 Stereopsic Concepts
 
-Most concepts — 61 of the 73 at HEAD (2026-12-30) — use the Stereopsis operator `|`: they are
-**stereopsic concepts**, whose meaning needs the two perspectives at once (12 are written
+Most concepts — 62 of the 73 at HEAD (2027-01-02) — use the Stereopsis operator `|`: they are
+**stereopsic concepts**, whose meaning needs the two perspectives at once (11 are written
 in the Territory grammar alone, none in the Map grammar alone). Three patterns
 recur:
 
@@ -168,9 +168,9 @@ concept by concept. **WS-3** (the Gs review) re-examined them in the light of Gs
 resolved the groups of concepts that shared a formula: there were 13 at the end of
 November 2026, there are none at HEAD (2026-12-28). **WS-17**, opened in December 2026, asks of each
 formula whether a mark of `**` says what its comment had to explain in prose — a mark only
-if the comment affirms its reading, one concept per lot; at HEAD (2026-12-30) it has rewritten
-Homeostasis, Mediator, Entropy and Regulation, and kept Signal unmarked. The formulas quoted in this
-paper are those at HEAD (2026-12-30), while that review is under way.
+if the comment affirms its reading, one concept per lot; at HEAD (2027-01-02) it has rewritten
+Homeostasis, Mediator, Entropy, Regulation, Composition and Self-Organization, and kept Signal unmarked. The formulas quoted in this
+paper are those at HEAD (2027-01-02), while that review is under way.
 
 Two kinds of check apply. The M2 formula parser, run by the acceptance gate (§6.3), reads
 every formula against the alphabet and the marks table of M3; its findings are frozen in

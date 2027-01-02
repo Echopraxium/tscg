@@ -36,6 +36,12 @@ says what the prose of its comment had to explain in place of the formula.
      alternative, origin / end;
    - *variation*: plus / minus, amplification / attenuation.
    Each concept names its two options. Text of reference: `m3:odins_wisdom.Choice`.
+8. **A formula is read without its comment** (Michel, 2027-01-02): the marks table and the
+   other formulas of M2 are enough; the comment explains and distinguishes. What a formula
+   cannot write (an absence) is left to the comment.
+9. **`**` is a precision tool, not a reflex** (Michel, 2027-01-02): a pair that bears on one
+   type (A, D, St, F, T, L) is better written by marking that type, when the mark says it
+   exactly; otherwise the Choice alone, or nothing.
 
 ## 3. Concepts (generated from HEAD at opening)
 
@@ -113,7 +119,7 @@ current formula.
 | Structural | Step | `St × It × D \| O \| T \| L` | to review |
 | Structural | Symmetry | `St` | to review |
 | Structural | Workflow | `St × D × F \| R + V` | to review |
-| Teleonomic | Self-Organization | `A × It × D` | to review |
+| Teleonomic | Self-Organization | `A × It × D` | done — M2 16.74.0 (2027-01-02): `A × St × It × F × D \| T \| _>` |
 | Thermodynamic | Dissipation | `D × F \| T \| _>` | to review |
 | Thermodynamic | Entropy | `F × It × D \| _< · F × It × D \| _>` | done — M2 16.68.0 then 16.69.0 (2026-12-28): `F × It × D \| T \| _<` Entropy (ΔS > 0), `F × It × D \| T \| _>` Negentropy (rule 7); T bare |
 | Thermodynamic | Memory | `It × St \| R + Im \| Ss \| T` | to review |
@@ -146,3 +152,6 @@ current formula.
   (M2 16.73.0): the parts are inside the attractor, or have left it. First M2 use of `L**_>`;
   the three texts are System, Threshold and Composition itself (accepted by Michel). Rejected:
   `A**_>` (repulsive), `A**_><` (Composition would collide with Polarity).
+- 2027-01-02 — Self-Organization = `A × St × It × F × D | T | _>` (M2 16.74.0): Negentropy,
+  toward an attractor, by structuring. `F**_<` considered and not kept (rule 8). Rules 8 and 9
+  added. Open, by rule 8: in Regulation, only the comment says that K evaluates L.
