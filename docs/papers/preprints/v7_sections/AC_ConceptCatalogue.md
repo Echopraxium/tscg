@@ -1,6 +1,6 @@
 ## Appendix C — GenericConcepts Catalogue
 
-*Generated from HEAD `00276b4b` by `gen_appendix_C.py`; regenerate before publication.*
+*Generated from HEAD `af5b88af` by `gen_appendix_C.py`; regenerate before publication.*
 
 A GenericConcept is a concept described by a structural-grammar formula (§3.1). Formulas are given as they stand at HEAD, while the reviews WS-3 (Gs) and WS-17 (the marks of `**`) are under way (§3.6): many were written before the Stereopsis monoid and the law of external composition.
 

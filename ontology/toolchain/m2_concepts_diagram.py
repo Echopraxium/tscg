@@ -54,10 +54,10 @@ a,b,c_ = 115,305,495; d,e,f,g = 725,915,1105,1295; h,i = 1525,1715
 P = dict(Environment=(b,200),Observer=(a,300),System=(b,300),Resource=(a,200),Space=(c_,380),Gradient=(a,380),Cluster=(a,460),Imbrication=(a,540),
  Layer=(d,200),Component=(d,300),Graph=(d,380),Network=(e,380),Node=(f,440),Step=(f,540),Workflow=(e,540),Identity=(g,200),
  Resilience=(h,200),Adaptation=(i,200),Link=(h,330),Relation=(i,330),Interface=(h,405),Mediator=(i,405),Role=(h,480),
- Behavior=(f,720),Tropism=(g,720),Process=(e,800),Convergence=(e,720),Regulation=(h,800),Processor=(d,720),Alignment=(e,880),FeedbackLoop=(f,880),
+ Behavior=(f,720),Tropism=(g,720),Process=(e,800),Convergence=(f,800),Regulation=(h,800),Processor=(d,720),Alignment=(e,880),FeedbackLoop=(f,880),
  Transducer=(c_,720),Dissipation=(c_,800),Memory=(c_,880),Entropy=(a,800),Storage=(a,720),Homeostasis=(h,880),
- Representation=(c_,1060),GenericConceptCombo=(997,1135),DomainConceptCombo=(1247,1135))
-P['Self-Organization']=(750,1135)
+ Representation=(c_,1060),GenericConceptCombo=(757,1135),DomainConceptCombo=(1007,1135))
+P['Self-Organization']=(1620,1135)
 free = dict(Structural=[(e,200),(f,200),(e,250),(f,250),(g,250),(e,300),(f,300),(g,300),(d,460),(e,460),(g,440),(g,490),(g,540),(d,540)],
  Dynamic=[(d,880),(d,940),(e,940),(f,940),(g,940),(d,1000),(e,1000)],
  Regulatory=[(h,720),(i,720),(i,800),(i,880),(h,940),(i,940),(h,1000)],
@@ -69,7 +69,7 @@ for F, ks in fam.items():
 # family: box, stroke, tint
 B = dict(Ontological=(35,130,540,450,'#5b4bb5','#efedfa'),Structural=(645,130,730,450,'#1f6fb2','#e8f2fb'),Adaptive=(1445,130,350,100,'#4d7c0f','#f0f7e3'),
  Relational=(1445,260,350,260,'#0f766e','#e4f5f3'),Thermodynamic=(35,650,540,265,'#b45309','#fdf2e2'),Dynamic=(645,650,730,385,'#b83280','#fcebf5'),
- Regulatory=(1445,650,350,385,'#15803d','#e7f6ec'),Informational=(35,990,540,225,'#0e7490','#e4f5fa'),Combo=(885,1065,474,105,'#57534e','#f3f1ef'),Teleonomic=(645,1065,210,105,'#a16207','#fbf5dc'))
+ Regulatory=(1445,650,350,385,'#15803d','#e7f6ec'),Informational=(35,990,540,225,'#0e7490','#e4f5fa'),Combo=(645,1065,474,105,'#57534e','#f3f1ef'),Teleonomic=(1445,1065,350,105,'#a16207','#fbf5dc'))
 need(set(B) == set(fam), f'families without a box, or boxes without a family, in `B`: {set(B) ^ set(fam)}')
 W = lambda k: 200 if k.endswith('Combo') else 150 if k == 'Self-Organization' else 136
 H = 40
@@ -84,10 +84,10 @@ def edge(p, q, wp, wq):
 R = {('Environment','System','isa'): [(275,220),(275,280)], ('Environment','System','has'): [(335,220),(335,280)],
      ('System','Component'): [(373,290),(657,290)], ('System','Graph'): [(373,310),(400,310),(400,340),(700,340),(700,360)],
      ('Processor','System'): [(657,710),(630,710),(630,615),(305,615),(305,320)],
-     ('Dissipation','Process'): [(563,790),(847,790)],
-     ('Self-Organization','Process'): [(675,1135),(610,1135),(610,812),(847,812)],
-     ('Adaptation','Process'): [(1783,200),(1812,200),(1812,632),(1410,632),(1410,790),(983,790)],
-     ('Regulation','Process'): [(1457,810),(983,810)],
+     ('Dissipation','Process'): [(563,800),(847,800)],
+     ('Self-Organization','Convergence'): [(1695,1135),(1819,1135),(1819,643),(1428,643),(1428,790),(1173,790)],
+     ('Adaptation','Process'): [(1783,200),(1812,200),(1812,630),(1410,630),(1410,760),(950,760),(950,780)],
+     ('Regulation','Convergence'): [(1457,810),(1173,810)],
      ('Role','Behavior'): [(1525,500),(1525,615),(1140,615),(1140,700)],
      ('Network','Link'): [(983,380),(1410,380),(1410,330),(1457,330)],
      ('Graph','Node'): [(725,400),(725,430),(1037,430)],

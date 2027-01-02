@@ -159,3 +159,5 @@ current formula.
   the minimal core, contained in Regulation and Self-Organization. First M2 use of `A**_>`;
   the three texts are Convergence, Trajectory and Tropism. `St`, `K`, `L` examined and not
   kept (a cooling cup of coffee has none of them).
+- 2027-01-02 — Regulation and Self-Organization become subclasses of Convergence (M2 16.76.0),
+  by its convergent option only.

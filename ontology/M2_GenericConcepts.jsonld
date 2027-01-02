@@ -23,7 +23,7 @@
       "dcterms:contributor": "Claude AI (Anthropic)",
       "dcterms:created": "2026-01-14",
       "dcterms:modified": "2027-01-02",
-      "owl:versionInfo": "16.75.0",
+      "owl:versionInfo": "16.76.0",
       "owl:imports": [
         { "@id": "M3_GenesisGrammar.jsonld" }
       ],
@@ -87,6 +87,11 @@
       },
       "m3:changelog": [
         {
+          "owl:versionInfo": "16.76.0",
+          "dcterms:date": "2027-01-02",
+          "adms:versionNotes": "m2:Regulation and m2:Self-Organization: rdfs:subClassOf m2:Process -> m2:Convergence (Michel, 2027-01-02). Both sentences say « converge toward an attractor », and both formulas contain A × F × D | T. By the convergent option only: neither diverges. Still Processes, through m2:Convergence. No formula changed."
+        },
+        {
           "owl:versionInfo": "16.75.0",
           "dcterms:date": "2027-01-02",
           "adms:versionNotes": "WS-17, m2:Convergence (Michel, 2027-01-02): F × D | _< / _> -> A × F × D | T (Convergence: toward an attractor) / A**_> × F × D | T (Divergence: away from a repeller). Now contains the formula of its parent m2:Process, and is contained in those of m2:Regulation and m2:Self-Organization. First M2 use of A**_>, three M2 texts (WS-17 rule 4): m2:Convergence itself (« dispersing away from repeller »), m2:Trajectory (« diverging (unstable) »), m2:Tropism (« away from (negative) an Attractor source »). Considered, not kept: St, K, L (each fails on a cooling cup of coffee)."
@@ -95,11 +100,6 @@
           "owl:versionInfo": "16.74.0",
           "dcterms:date": "2027-01-02",
           "adms:versionNotes": "WS-17, m2:Self-Organization (Michel, 2027-01-02): A × It × D -> A × St × It × F × D | T | _> — Negentropy (F × It × D | T | _>) toward an attractor (A), by structuring (St). Now contains the formula of its parent m2:Process. Comment rewritten. Considered: F**_< (the entropy is given off), not kept: the formula would have needed the comment to be read."
-        },
-        {
-          "owl:versionInfo": "16.73.0",
-          "dcterms:date": "2026-12-31",
-          "adms:versionNotes": "WS-17, m2:Composition (Michel, 2026-12-31): St × It × A | _< / _> -> St × It × A | L**_< (Composition: the parts are inside the attractor) / L**_> (Decomposition: they have left it). The texts that wrote Decomposition St × It (« loses A ») are aligned: the attractor is left, not destroyed. First M2 use of L**_>, three M2 texts (WS-17 rule 4): m2:System (« with an inside and an outside (L) »), m2:Threshold (the crossing), m2:Composition itself (accepted by Michel). Rejected: A**_> (repulsive), A**_>< (would leave Composition = St × It × A, the formula of m2:Polarity)."
         }
       ],
       "metadata": {
@@ -1327,10 +1327,10 @@
       "@id": "m2:Regulation",
       "@type": "owl:Class",
       "rdfs:subClassOf": {
-        "@id": "m2:Process"
+        "@id": "m2:Convergence"
       },
       "rdfs:label": "Regulation",
-      "rdfs:comment": "A Process that evaluates its position relative to an attractor, and uses a dynamics to converge toward it and settle inside a determined range around it (Michel, 2026-12-30). Formula A × D × F | T | L**_< | K: the dynamics of m2:Process (D × F | T); the attractor converged upon, the set point (A, bare: attractive); the position held, inside the range (L**_<, inside — the reference is the range, given in M0, never a distance: L is not metric); the evaluation of that position — too much, too little, right (K; the formula states that K and L are present, this comment that K bears on L). The device that regulates (thermostat, gland) carries the regulation, it is not the regulation: no St. A regulation may oscillate within its range (on-off thermostat, blood sugar): a variant, written A × D**_(.) × F | T | L**_< | K. Always stabilizing: the polarity of a feedback belongs to m2:FeedbackLoop. Distinct from m2:Homeostasis (A × St × F | L**_<: a system keeps its own inside stable), m2:Alignment (the measured gap to an attractor is reduced and the result validated) and m2:Constraint (the rule, not the process that applies it). Control law specified via control_type attribute.",
+      "rdfs:comment": "A Convergence (toward an attractor, never the Divergence option: subclass since 2027-01-02, Michel) that evaluates its position relative to an attractor, and uses a dynamics to converge toward it and settle inside a determined range around it (Michel, 2026-12-30). Formula A × D × F | T | L**_< | K: the formula of m2:Convergence (A × F × D | T), A being the set point, attractive; the position held, inside the range (L**_<, inside — the reference is the range, given in M0, never a distance: L is not metric); the evaluation of that position — too much, too little, right (K; the formula states that K and L are present, this comment that K bears on L). The device that regulates (thermostat, gland) carries the regulation, it is not the regulation: no St. A regulation may oscillate within its range (on-off thermostat, blood sugar): a variant, written A × D**_(.) × F | T | L**_< | K. Always stabilizing: the polarity of a feedback belongs to m2:FeedbackLoop. Distinct from m2:Homeostasis (A × St × F | L**_<: a system keeps its own inside stable), m2:Alignment (the measured gap to an attractor is reduced and the result validated) and m2:Constraint (the rule, not the process that applies it). Control law specified via control_type attribute.",
       "m2:hasFamily": "m2:Regulatory",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Attractor",
@@ -2340,7 +2340,7 @@
         "@id": "m2:GenericConcept"
       },
       "rdfs:label": "Process",
-      "rdfs:comment": "Sequence of state changes over time. Time discretization (Continuous/Discrete/Hybrid) specified via time_discretization attribute. Formula D × F | T (Michel, 2026-12-10): unfolds in time. Subclasses: m2:Adaptation, m2:Alignment, m2:Convergence, m2:Dissipation, m2:Regulation, m2:Self-Organization (four of them since 2026-12-29, Michel); combos deriving from it: m1:Bifurcation, m1:Duplication.",
+      "rdfs:comment": "Sequence of state changes over time. Time discretization (Continuous/Discrete/Hybrid) specified via time_discretization attribute. Formula D × F | T (Michel, 2026-12-10): unfolds in time. Subclasses: m2:Adaptation, m2:Alignment, m2:Convergence (with m2:Regulation and m2:Self-Organization under it, Michel, 2027-01-02), m2:Dissipation; combos deriving from it: m1:Bifurcation, m1:Duplication.",
       "m2:hasFamily": "m2:Dynamic",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Dynamics",
@@ -3345,10 +3345,10 @@
       "@id": "m2:Self-Organization",
       "@type": "owl:Class",
       "rdfs:subClassOf": {
-        "@id": "m2:Process"
+        "@id": "m2:Convergence"
       },
       "rdfs:label": "Self-Organization",
-      "rdfs:comment": "A Process by which a system converges of itself, without external direction, toward a stable state (attractor), by decreasing its entropy locally, that is by generating negentropy through structuring (Michel, 2027-01-02). Formula A × St × It × F × D | T | _>: Negentropy (F × It × D | T | _>, the second option of m2:Entropy: entropy decreases), toward an attractor (A), by structuring (St); it contains the formula of m2:Process (D × F | T). Locally: the entropy of the system decreases, that of the system and its environment together does not — a crystal gives off heat as it forms. Without external direction is the « self » of the name; a formula cannot write an absence, so the comment says it. Distinct from m2:Regulation (A × D × F | T | L**_< | K: a position is evaluated and held inside a range; here nothing evaluates, no K), m2:Composition (St × It × A | L**_<: parts assembled into a whole, possibly by someone) and m2:Resilience (St × It × A × D × F | E | T: an identity preserved through a disturbance).",
+      "rdfs:comment": "A Convergence (never the Divergence option: subclass since 2027-01-02, Michel) by which a system converges of itself, without external direction, toward a stable state (attractor), by decreasing its entropy locally, that is by generating negentropy through structuring (Michel, 2027-01-02). Formula A × St × It × F × D | T | _>: Negentropy (F × It × D | T | _>, the second option of m2:Entropy: entropy decreases), toward an attractor (A), by structuring (St); it contains the formula of m2:Convergence (A × F × D | T). Locally: the entropy of the system decreases, that of the system and its environment together does not — a crystal gives off heat as it forms. Without external direction is the « self » of the name; a formula cannot write an absence, so the comment says it. Distinct from m2:Regulation (A × D × F | T | L**_< | K: a position is evaluated and held inside a range; here nothing evaluates, no K), m2:Composition (St × It × A | L**_<: parts assembled into a whole, possibly by someone) and m2:Resilience (St × It × A × D × F | E | T: an identity preserved through a disturbance).",
       "m2:hasFamily": "m2:Teleonomic",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Attractor",
@@ -3552,7 +3552,7 @@
         "@id": "m2:Process"
       },
       "rdfs:label": "Convergence (Convergence/Divergence)",
-      "rdfs:comment": "A Process by which a system approaches an attractor; Divergence, a Process by which it moves away from a repeller (Michel, 2027-01-02). Formula A × F × D | T (Convergence) and A**_> × F × D | T (Divergence): the formula of m2:Process (D × F | T) with an attractor, attractive (A) or repulsive (A**_>, unstable). The pair is borne by A. Minimal core: a cup of coffee cools toward the temperature of the room with nothing that evaluates (no K) and no visible restructuring (no St). Two concepts contain it: m2:Regulation (+ L**_< | K: the position is evaluated and held inside a range) and m2:Self-Organization (+ St × It | _>: the system structures itself, its entropy decreases). Distinct from m2:Trajectory (A × D × F: the path itself) and m2:Alignment (A × It × D | V + O | L | T: the gap to the attractor is measured and the result validated). Temporal pattern of the approach specified via convergence_pattern attribute.",
+      "rdfs:comment": "A Process by which a system approaches an attractor; Divergence, a Process by which it moves away from a repeller (Michel, 2027-01-02). Formula A × F × D | T (Convergence) and A**_> × F × D | T (Divergence): the formula of m2:Process (D × F | T) with an attractor, attractive (A) or repulsive (A**_>, unstable). The pair is borne by A. Minimal core: a cup of coffee cools toward the temperature of the room with nothing that evaluates (no K) and no visible restructuring (no St). Two subclasses, by its convergent option only: m2:Regulation (+ L**_< | K: the position is evaluated and held inside a range) and m2:Self-Organization (+ St × It | _>: the system structures itself, its entropy decreases). Distinct from m2:Trajectory (A × D × F: the path itself) and m2:Alignment (A × It × D | V + O | L | T: the gap to the attractor is measured and the result validated). Temporal pattern of the approach specified via convergence_pattern attribute.",
       "m2:hasFamily": "m2:Dynamic",
       "m2:hasDominantM3": [
         "m3:eagle_eye:Attractor",
