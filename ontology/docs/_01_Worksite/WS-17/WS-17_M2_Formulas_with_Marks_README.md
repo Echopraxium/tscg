@@ -56,7 +56,7 @@ current formula.
 | Dynamic | Alignment | `A × It × D \| V + O \| L \| T` | to review |
 | Dynamic | Amplification | `F × D × It \| R + O \| _< · F × D × It \| R + O \| _>` | to review |
 | Dynamic | Behavior | `St × D × F` | to review |
-| Dynamic | Convergence | `F × D \| _< · F × D \| _>` | to review |
+| Dynamic | Convergence | `F × D \| _< · F × D \| _>` | done — M2 16.75.0 (2027-01-02): `A × F × D \| T · A**_> × F × D \| T` |
 | Dynamic | Event | `D × It \| L \| T` | to review |
 | Dynamic | FeedbackLoop | `m2:Process × m2:Alignment × m2:Homeostasis` | to review |
 | Dynamic | Fusion | `St × D \| _< · St × D \| _>` | to review |
@@ -155,3 +155,7 @@ current formula.
 - 2027-01-02 — Self-Organization = `A × St × It × F × D | T | _>` (M2 16.74.0): Negentropy,
   toward an attractor, by structuring. `F**_<` considered and not kept (rule 8). Rules 8 and 9
   added. Open, by rule 8: in Regulation, only the comment says that K evaluates L.
+- 2027-01-02 — Convergence = `A × F × D | T`, Divergence = `A**_> × F × D | T` (M2 16.75.0):
+  the minimal core, contained in Regulation and Self-Organization. First M2 use of `A**_>`;
+  the three texts are Convergence, Trajectory and Tropism. `St`, `K`, `L` examined and not
+  kept (a cooling cup of coffee has none of them).

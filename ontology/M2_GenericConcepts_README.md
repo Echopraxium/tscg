@@ -172,7 +172,7 @@ is stored as a **2-element array** `[formula | _<, formula | _>]`:
 | Amplification / Attenuation | `F × D × It \| R + O \| _<` | `F × D × It \| R + O \| _>` |
 | Pattern (Recognition/Reuse) | `St × It × A \| K \| _<` | `St × It × A \| K \| _>` |
 | Activation / Inhibition | `A × D \| _<` | `A × D \| _>` |
-| Convergence / Divergence | `F × D \| _<` | `F × D \| _>` |
+| Convergence / Divergence | `A × F × D \| T` | `A**_> × F × D \| T` |
 | Coding (Encoding/Decoding) | `It × St × D \| _<` | `It × St × D \| _>` |
 | Fusion / Fission | `St × D \| _<` | `St × D \| _>` |
 | Composition / Decomposition | `St × It × A \| L**_<` | `St × It × A \| L**_>` |
@@ -274,7 +274,7 @@ from both extremes via its own dynamic (`D`).
 **Distinct from:**
 - `m2:Balance` (A×S×F|_<>) — static equilibrium STATE reached
 - `m2:Homeostasis` (A×St×F|L) — actively maintained equilibrium via regulator
-- `m2:Convergence` (F×D|_<) — geometric focusing, not 3-state topology
+- `m2:Convergence` (`A × F × D | T`) — approach of an attractor, not 3-state topology
 
 **Open question**: Does `_<>` require a new Gs primitive (C=Calibration,
 As=Adjustment, N=Normativity) for the degree of Territory/Map fit?

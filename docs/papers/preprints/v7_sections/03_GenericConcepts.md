@@ -30,10 +30,10 @@ Two relations organise the concepts among themselves:
 - **Specialisation** (`rdfs:subClassOf`): a Tropism (`A × St × D × F`) is a Behavior
   (`St × D × F`) that has an attractor. Read as monomials, a specialisation should show as
   divisibility — the parent's signature divides the child's. That is a test, not a rule
-  of the ontology: specialisations are *declared*, and 11 of the 18 declared inside M2 pass
+  of the ontology: specialisations are *declared*, and 12 of the 18 declared inside M2 pass
   it at HEAD (2027-01-02), counting every type of the formula with its multiplicity (among them
   Tropism ⊂ Behavior, Dissipation ⊂ Process, Transducer ⊂ Processor, Memory ⊂
-  Representation); the seven others are under review with the formulas (§3.6).
+  Representation); the six others are under review with the formulas (§3.6).
 - **The Choice**: one formula, two options. Entropy is `F × It × D | T | _<` and
   Negentropy `F × It × D | T | _>`; Coherence and Incoherence are the two options of
   `A × St × It | R + O`. A pair of opposites is one concept, not two. The two
@@ -92,7 +92,7 @@ recur:
   structure that shares information (Territory) with the fact of being represented
   and observed (Map). Modelisation `D × F × It | R + V + E` is both a structural
   operation and an act of knowing; it is the concept TSCG applies to itself.
-- **The Choice and its equilibria.** Nine concepts take their two forms through `_<` and
+- **The Choice and its equilibria.** Eight concepts take their two forms through `_<` and
   `_>`; Balance and TriadicBalance use Ambivalence `_<>`, Stase and Invariant Neutral
   `_><`, Storage Oscillation `_(.)`; Transducer marks its time, `T**_<>` (a constant
   rate).
@@ -109,7 +109,7 @@ new concept makes the kit harder to learn and pushes it toward **Ontological
 Overfitting** — one concept per phenomenon, which turns the map back into a copy of
 the territory. Three instruments keep M2 compact:
 
-1. **The Choice instead of new concepts.** Nine concepts carry two forms of the Choice (§3.1);
+1. **The Choice instead of new concepts.** Eight concepts carry two forms of the Choice (§3.1);
    their opposites are not added as separate entries.
 2. **Combos go down to M1.** An emergent pattern built from named concepts is a
    GenericConceptCombo, named by Fm2 in `M1_CoreConcepts` — e.g.
@@ -169,7 +169,7 @@ resolved the groups of concepts that shared a formula: there were 13 at the end 
 November 2026, there are none at HEAD (2026-12-28). **WS-17**, opened in December 2026, asks of each
 formula whether a mark of `**` says what its comment had to explain in prose — a mark only
 if the comment affirms its reading, one concept per lot; at HEAD (2027-01-02) it has rewritten
-Homeostasis, Mediator, Entropy, Regulation, Composition and Self-Organization, and kept Signal unmarked. The formulas quoted in this
+Homeostasis, Mediator, Entropy, Regulation, Composition, Self-Organization and Convergence, and kept Signal unmarked. The formulas quoted in this
 paper are those at HEAD (2027-01-02), while that review is under way.
 
 Two kinds of check apply. The M2 formula parser, run by the acceptance gate (§6.3), reads

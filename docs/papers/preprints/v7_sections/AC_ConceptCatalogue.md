@@ -1,6 +1,6 @@
 ## Appendix C — GenericConcepts Catalogue
 
-*Generated from HEAD `d3c78f87` by `gen_appendix_C.py`; regenerate before publication.*
+*Generated from HEAD `00276b4b` by `gen_appendix_C.py`; regenerate before publication.*
 
 A GenericConcept is a concept described by a structural-grammar formula (§3.1). Formulas are given as they stand at HEAD, while the reviews WS-3 (Gs) and WS-17 (the marks of `**`) are under way (§3.6): many were written before the Stereopsis monoid and the law of external composition.
 
@@ -38,7 +38,7 @@ A GenericConcept is a concept described by a structural-grammar formula (§3.1).
 | Alignment | `A × It × D \| V + O \| L \| T` |
 | Amplification | `F × D × It \| R + O \| _< ; F × D × It \| R + O \| _>` |
 | Behavior | `St × D × F` |
-| Convergence | `F × D \| _< ; F × D \| _>` |
+| Convergence | `A × F × D \| T ; A**_> × F × D \| T` |
 | Event | `D × It \| L \| T` |
 | FeedbackLoop | `m2:Process × m2:Alignment × m2:Homeostasis` |
 | Fusion | `St × D \| _< ; St × D \| _>` |
